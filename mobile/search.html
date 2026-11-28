@@ -25,6 +25,7 @@
   .sugg:hover { border-color: var(--m-ink); }
   .chip { top: 407px; height: 44px; background: var(--m-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; transition: background .2s; }
   .chip:hover { background: #ebebe6; }
+  .chip[aria-pressed="true"] { background: var(--m-ink); color: #fff; }
   .res { left: 24px; width: 382px; height: 76px; }
   .res .th { position: absolute; left: 0; top: 0; width: 76px; height: 76px; border-radius: 9px; overflow: hidden; }
   .res .th img { width: 76px; height: 76px; object-fit: cover; }
@@ -35,9 +36,9 @@
   .res .nm { transition: color .25s; } .res:hover .nm { color: var(--m); }
   .res { transition: opacity .3s, filter .3s; }
   .res.miss { opacity: .3; filter: grayscale(.9); }
-  .res .add { position: absolute; left: 298px; top: 12px; width: 84px; height: 52px; border-radius: 8px; padding-top: 7px; font-family: var(--f-inter); font-weight: 500; font-size: 14px; line-height: 1.3; text-align: center; text-transform: uppercase; }
+  .res .add { position: absolute; left: 298px; top: 12px; width: 84px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 14px; line-height: 1.3; text-align: center; text-transform: uppercase; }
   /* more signature: the search box glows in your profile colour and its placeholder cycles through the pairs,
-     colour dots filter by shoe, suggestions fill the box, results show their colourway and Add to cart takes the shoe colour */
+     colour dots filter by shoe, suggestions fill the box, results show their colourway and View takes the shoe colour */
   .search { transition: border-color .2s, box-shadow .2s, background .2s; }
   .search:focus-within { border-color: var(--acc); background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 14%, transparent); }
   .screen { height: 1298px; } /* eight results */
@@ -100,14 +101,14 @@
   <form class="search" onsubmit="event.preventDefault()"><img src="../assets/m/search-sm.svg" alt=""><input type="search" placeholder="Search shoes, brands and styles" aria-label="Search shoes, brands and styles"></form>
   <h2 class="t jk" style="left:24px;top:238px;width:196px;font-size:25px">Popular searches</h2>
   <div class="s-dots" id="sdots" role="group" aria-label="Search by colour"></div>
-  <button class="sugg" style="left:24px;top:278px">Adidas Sneakers</button>
-  <button class="sugg" style="left:221px;top:278px">Stylish Running Shoes</button>
-  <button class="sugg" style="left:24px;top:334px">Hoka</button>
-  <button class="sugg" style="left:221px;top:334px">Nike Shoes</button>
-  <button class="chip" style="left:24px;width:82px">Filters</button>
-  <button class="chip" style="left:118px;width:114px">Product type</button>
-  <button class="chip" style="left:244px;width:82px">Brand</button>
-  <button class="chip" style="left:338px;width:68px">Size</button>
+  <button class="sugg" style="left:24px;top:278px">Canvas</button>
+  <button class="sugg" style="left:221px;top:278px">Chalk Low</button>
+  <button class="sugg" style="left:24px;top:334px">Brick Low</button>
+  <button class="sugg" style="left:221px;top:334px">Violet High</button>
+  <button class="chip" style="left:24px;width:70px" data-q="" aria-pressed="true">All</button>
+  <button class="chip" style="left:106px;width:90px" data-q="men">Men’s</button>
+  <button class="chip" style="left:208px;width:104px" data-q="women">Women’s</button>
+  <button class="chip" style="left:324px;width:82px" data-q="high">High tops</button>
   <h2 class="t jk" style="left:24px;top:468px;width:240px;font-size:25px">All shoes</h2>
   <p class="t in muted rgt count" style="left:292px;top:477px;width:114px;font-size:13px">8 results</p>
   <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Swipe a pair left to add it to your bag</p>
@@ -125,7 +126,7 @@
       <a class="nm t jk" href="shoe.html?shoe=${id}">${s.name.replace('&', '&amp;')}</a>
       <p class="meta t in muted">${s.cat.replace(' Shoes', '')} · ${money(s.price)}</p>
       <span class="cw" title="Colourway: ${mSig(id).cw.map((x) => x[0]).join(' · ')}">${mSig(id).cw.map(([n, c]) => `<i style="background:${c}"></i>`).join('')}</span>
-      <a class="add btn-black hover-grey" href="shoe.html?shoe=${id}" style="background:#121212">Add to cart</a>
+      <a class="add btn-black hover-grey" href="shoe.html?shoe=${id}" style="background:#121212" aria-label="View ${M_SHOES[id].name}">View</a>
       </div>
     </div>`).join('');
   document.querySelectorAll('.res').forEach((r) => mDecorate(r.querySelector('.th'), r.dataset.id));
@@ -174,6 +175,13 @@
   });
   // Popular searches fill the box
   document.querySelectorAll('.sugg').forEach((b) => b.addEventListener('click', () => run(b.textContent)));
+  // Quick filters under them: All / Men's / Women's / one colour; the pressed one is filled in
+  const chips = [...document.querySelectorAll('.chip[data-q]')];
+  chips.forEach((b) => b.addEventListener('click', () => run(b.dataset.q)));
+  input.addEventListener('input', () => {
+    const v = input.value.trim().toLowerCase();
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === v)));
+  });
 
   // Clear button (and Esc) for the search box
   input.insertAdjacentHTML('afterend', '<button type="button" class="clear" aria-label="Clear search">×</button>');

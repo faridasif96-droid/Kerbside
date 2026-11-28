@@ -85,21 +85,22 @@
   }, true);
 
   // ---- pricing (checkout, cart and confirmation all use this) ----
-  // Desktop: Figma's per-shoe tax, $5 delivery under $50 (free from $50). Mobile: free shipping, $9.00 tax per pair.
-  const TAX_D = { white: 3.20, red: 3.68, black: 4.48, 'orange-blue': 5.44, yellow: 3.52, green: 3.84, purple: 4.48, pink: 5.28 };
+  // One rule on every page and device, so the same bag always costs the same:
+  // $5 delivery under $50 (free from $50, as the home and product pages promise) and 9% estimated tax.
   const prod = (id) => (window.VANZ_PRODUCTS || []).find((p) => p.id === norm(id)) || { price: 0 };
   bag.product = prod;
-  bag.defaultSize = (id) => (['yellow', 'green', 'purple', 'pink'].includes(norm(id)) ? 'M 6 / W 7.5' : 'M 8.5 / W 10'); // the sizes in the Figma checkouts
-  bag.totals = (kind, items) => {
+  // Only for orders placed before sizes were required; new pairs always carry the size the shopper picked.
+  bag.defaultSize = (id) => (['yellow', 'green', 'purple', 'pink'].includes(norm(id)) ? 'M 6 / W 7.5' : 'M 8.5 / W 10');
+  bag.totals = (kind, items) => { // `kind` is kept so older callers still work; both sites share the rule
     items = items || read();
-    const n = items.reduce((t, i) => t + (i.qty || 1), 0);
-    const sub = items.reduce((t, i) => t + prod(i.id).price * (i.qty || 1), 0);
-    let ship = 0, tax;
-    if (kind === 'mobile') tax = 9 * n;
-    else { ship = n && sub < 50 ? 5 : 0; tax = items.reduce((t, i) => t + (TAX_D[norm(i.id)] || prod(i.id).price * .09) * (i.qty || 1), 0); }
     const r2 = (x) => Math.round(x * 100) / 100;
-    return { n, sub: r2(sub), ship, tax: r2(tax), total: r2(sub + ship + tax) };
+    const n = items.reduce((t, i) => t + (i.qty || 1), 0);
+    const sub = r2(items.reduce((t, i) => t + prod(i.id).price * (i.qty || 1), 0));
+    const ship = n && sub < 50 ? 5 : 0, tax = r2(sub * 0.09);
+    return { n, sub, ship, tax, total: r2(sub + ship + tax) };
   };
+  // Pairs added from a card or a swipe have no size yet; checkout asks for one before the order can go through
+  bag.missingSize = () => read().findIndex((i) => !i.size); // index of the first pair without a size, or -1
   // Opening checkout straight from a product link with an empty bag: that pair becomes the bag
   bag.seed = (id, size, qty) => { if (!read().length && id) write([{ id: norm(id), size: size || null, qty: Math.max(1, +qty || 1) }]); };
 
@@ -157,7 +158,8 @@
     .chg-foot .sum { flex: 1; font-size: 14px; color: #6c6c6c; }
     .chg-foot .sum b { display: block; font: 400 22px/1.2 'Jockey One', sans-serif; color: #1e1e1e; }
     .chg-ok { height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #1e1e1e; color: #fff; font: 600 15px/1 'Inter', sans-serif; cursor: pointer; transition: background .2s; }
-    .chg-ok:hover { background: #c85c45; }
+    .chg-ok:hover { background: #a44b39; }
+    .chg-ok:disabled { background: #d4d4d4; color: #6c6c6c; cursor: not-allowed; }
     /* phones: a bottom sheet */
     .chg-scrim.sheet { align-items: flex-end; padding: 0; }
     .chg-scrim.sheet .chg-dlg { width: min(430px, 100%); border-radius: 22px 22px 0 0; padding: 14px 20px 22px; max-height: 92vh; transform: translateY(100%); }
@@ -170,13 +172,14 @@
   </style>`);
   bag.openChange = (i) => {
     const it = read()[i]; if (!it || !window.VANZ_PRODUCTS) return;
-    let pick = it.id, size = it.size || bag.defaultSize(it.id);
+    let pick = it.id, size = it.size || null;
+    const asking = !it.size; // a pair added without a size: the sheet's job is to get one
     const back = document.activeElement;
     const sheet = /\/mobile\//.test(location.pathname);
     const sc = document.createElement('div');
     sc.className = 'chg-scrim' + (sheet ? ' sheet' : '');
     sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="chg-h">
-      <div class="chg-head"><h2 id="chg-h">Change this pair</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
+      <div class="chg-head"><h2 id="chg-h">${asking ? `Choose a size for ${prod(it.id).name}` : 'Change this pair'}</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
       <p class="chg-lbl">Shoe</p>
       <div class="chg-shoes" role="group" aria-label="Shoe">${VANZ_PRODUCTS.map((p) => `<button type="button" class="chg-shoe" data-id="${p.id}" aria-pressed="false">
         <span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></span><span class="n">${p.name}</span><span class="p">$${p.price.toFixed(2)}</span></button>`).join('')}</div>
@@ -190,10 +193,12 @@
       sc.querySelectorAll('.chg-shoe').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === pick));
       sc.querySelectorAll('.chg-size').forEach((b) => b.setAttribute('aria-pressed', b.dataset.size === size));
       const p = prod(pick);
-      sc.querySelector('.sum-line').textContent = `${p.name} · ${size}${q > 1 ? ` · ×${q}` : ''}`;
+      sc.querySelector('.sum-line').textContent = `${p.name} · ${size || 'Pick a size'}${q > 1 ? ` · ×${q}` : ''}`;
       sc.querySelector('.sum-price').textContent = '$' + (p.price * q).toFixed(2);
-      const same = pick === it.id && size === (it.size || bag.defaultSize(it.id));
-      const ok = sc.querySelector('.chg-ok'); ok.textContent = same ? 'Keep this pair' : 'Update bag';
+      const same = pick === it.id && size === it.size;
+      const ok = sc.querySelector('.chg-ok');
+      ok.disabled = !size;
+      ok.textContent = !size ? 'Pick a size' : asking ? 'Save size' : same ? 'Keep this pair' : 'Update bag';
     };
     const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -203,13 +208,14 @@
       if (s) { pick = s.dataset.id; sync(); }
       if (z) { size = z.dataset.size; sync(); }
       if (e.target.closest('.chg-ok')) {
-        if (pick !== it.id || size !== (it.size || bag.defaultSize(it.id))) bag.replaceAt(i, pick, size);
+        if (!size) return;
+        if (pick !== it.id || size !== it.size) bag.replaceAt(i, pick, size);
         close();
       }
     });
     document.addEventListener('keydown', onKey);
     sync();
-    requestAnimationFrame(() => { sc.classList.add('on'); (sc.querySelector('.chg-shoe[aria-pressed="true"]') || sc.querySelector('.chg-x')).focus(); });
+    requestAnimationFrame(() => { sc.classList.add('on'); ((asking && sc.querySelector('.chg-size')) || sc.querySelector('.chg-shoe[aria-pressed="true"]') || sc.querySelector('.chg-x')).focus(); });
   };
   document.addEventListener('click', (e) => {
     const c = e.target.closest('[data-change]');

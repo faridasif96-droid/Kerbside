@@ -11,7 +11,7 @@
     .header { --h-acc: var(--accent); }
     .header .logo { display: inline-block; transition: color .3s, transform .35s cubic-bezier(.2,.9,.3,1.4); }
     .header .logo:hover { color: var(--h-acc); transform: rotate(-4deg) scale(1.04); }
-    .header .nav a.active, .header .nav a:hover { color: var(--h-acc); }
+    .header .nav a.active, .header .nav a:hover { color: color-mix(in srgb, var(--h-acc) 82%, #000); }
     .header .nav a::after { content: ''; position: absolute; left: 0; right: -2px; bottom: -7px; height: 2px; border-radius: 2px;
       background: var(--h-acc); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
     .header .nav a:hover::after, .header .nav a.active::after { transform: none; }

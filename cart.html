@@ -33,7 +33,7 @@
     display: flex; align-items: center; justify-content: center;
     font-family: var(--f-jeju); font-size: 18px; line-height: normal; color: #fff; white-space: nowrap; transition: background .2s;
   }
-  .continue:hover { background: var(--accent); }
+  .continue:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
 
   /* ---------- Presentation: gentle motion + a row of colour picks using each shoe's signature ---------- */
   .e-icon { position: relative; }
@@ -48,7 +48,13 @@
   .picks-head h3 { font-family: var(--f-display); font-weight: 400; font-size: 24px; color: var(--ink); }
   .picks-head a { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); transition: color .2s; }
   .picks-head a:hover { color: var(--accent); }
-  .p-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; }
+  .p-row { display: flex; gap: 16px; } /* tiles share the row, however many are left */
+  .p-row > .pick { flex: 1 1 0; min-width: 0; }
+  .pick[hidden] { display: none; }
+  /* a pair added without a size: the size line becomes the button that asks for one */
+  .need-size { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in srgb, var(--m, #c85c45) 82%, #000); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .need-size:hover { text-decoration-thickness: 2px; }
+  .need-size:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; border-radius: 2px; }
   .pick { display: flex; flex-direction: column; gap: 10px; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .2s); }
   .pick .tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--m) 10%, #fff); }
   .pick .motif { position: absolute; inset: 0; opacity: .16;
@@ -148,7 +154,7 @@
   .b-item .b-word { position: absolute; z-index: 0; right: 150px; bottom: -22px; font-family: var(--f-display); font-size: 120px; line-height: 1; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .12; pointer-events: none; user-select: none; }
   .b-thumb { box-shadow: 0 0 0 4px #fff; }
-  .b-price { color: var(--m); }
+  .b-price { color: var(--mt, var(--m)); }
   .qty { background: #fff; }
   .qty button:hover { background: color-mix(in srgb, var(--m) 10%, #fff); color: var(--m); }
   .b-heart, .b-rm { width: 44px !important; height: 44px !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -161,6 +167,8 @@
   .b-rm { color: var(--muted); font-size: 0; }
   .b-heart:hover, .b-heart:focus-visible { box-shadow: inset 0 0 0 1.5px #1e1e1e; outline: none; }
   .b-rm:hover, .b-rm:focus-visible { background: #fdf1f0 !important; color: #d0352b !important; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
+  /* keyboard focus gets a visible ring, not just a colour change */
+  .b-chg:focus-visible, .b-heart:focus-visible, .b-rm:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; }
   .b-heart:active, .b-rm:active { transform: scale(.92); }
   .b-sum { background: #fff; box-shadow: 0 18px 48px rgba(0,0,0,.08), inset 0 0 0 1px #ececec; }
   .b-sum h2 { position: relative; }
@@ -197,7 +205,7 @@
       <div class="e-icon"><img src="assets/cart/cart-40.svg" alt=""></div>
       <div class="e-msg">
         <h2>Your cart is empty</h2>
-        <p>A little room for your next favorite pair.<br>Explore canvas classics in fresh colors.</p>
+        <p>A little room for your next favourite pair.<br>Explore canvas classics in fresh colours.</p>
       </div>
       <a class="continue" href="shop.html">CONTINUE SHOPPING</a>
     </div>
@@ -260,6 +268,9 @@
       $('bag-wrap').hidden = !items.length;
       $('empty').hidden = !!items.length;
       document.querySelector('.picks-head h3').textContent = items.length ? 'Add another colour' : 'Start with a colour';
+      // "Add another colour" leaves out the pairs already in the bag
+      const inBag = new Set(items.map((it) => it.id));
+      document.querySelectorAll('#picks .pick').forEach((el) => { el.hidden = inBag.has(new URL(el.href).searchParams.get('shoe')); });
       if (!items.length) return;
       const list = $('b-list'), rows = [...list.querySelectorAll('.b-item')];
       // quantity change only: update the numbers in place so the rows, text and shoes stay still
@@ -274,11 +285,11 @@
       list.dataset.drawn = '1';
       list.innerHTML = items.map((it, i) => {
         const p = vanzProduct(it.id), s = VANZ_SIG[p.id];
-        return `<div class="b-item" data-id="${it.id}" data-size="${it.size || ''}" style="--m:${s.m};--mask:${s.mask.replace(/"/g, '&quot;')};--bg:${p.bg};animation-delay:${i * 50}ms">
+        return `<div class="b-item" data-id="${it.id}" data-size="${it.size || ''}" style="--m:${s.m};--mt:${s.t || s.m};--mask:${s.mask.replace(/"/g, '&quot;')};--bg:${p.bg};animation-delay:${i * 50}ms">
           <a class="b-thumb" href="product.html?shoe=${p.id}" aria-label="${p.name}"><div class="motif"><i></i></div><img src="assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></a>
           <div class="b-meta">
             <a class="nm" href="product.html?shoe=${p.id}">${p.name}</a>
-            <span class="sub">${p.cat} · ${it.size ? 'Size ' + it.size : 'Size chosen at checkout'}</span>
+            <span class="sub">${p.cat} · ${it.size ? 'Size ' + it.size : `<button type="button" class="need-size" data-change="${i}" aria-label="Choose a size for ${p.name}">Choose size</button>`}</span>
             <span class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>
             <button type="button" class="b-chg" data-change="${i}" aria-label="Change ${p.name}: pick another shoe or size">Change</button>
           </div>

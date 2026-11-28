@@ -16,7 +16,8 @@ window.VANZ_PRODUCTS = [
 
 window.vanzProduct = (id) => window.VANZ_PRODUCTS.find((p) => p.id === id) || window.VANZ_PRODUCTS[0];
 
-// Signature per shoe, shared by the product and checkout pages: watermark word, accent colour (m),
+// Signature per shoe, shared by the product and checkout pages: watermark word, accent colour (m; t = a darker
+// shade for small text where m is too light to read),
 // a pattern used as a CSS mask, an entrance offset, the product-page ground-shadow y, and its colourway
 const sigSvg = (w, h, body) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'>${body}</svg>`)}") 0 0 / ${w}px ${h}px repeat`;
 window.VANZ_SIG = {
@@ -29,10 +30,10 @@ window.VANZ_SIG = {
   black: { word: 'INK', m: '#1e1e1e', in: ['0', '28px', '0deg'], ground: 424,
     mask: 'repeating-radial-gradient(circle at 50% 50%, #000 0 1.4px, transparent 1.6px 24px)',
     cw: [['Upper', '#1e1e1e'], ['Laces', '#ffffff'], ['Sole', '#f2f2f2']] },
-  'orange-blue': { word: 'COAST', m: '#137ea2', in: ['44px', '0', '4deg'], ground: 420,
+  'orange-blue': { word: 'COAST', m: '#137ea2', t: '#0f6585', in: ['44px', '0', '4deg'], ground: 420,
     mask: sigSvg(80, 22, `<path d='M0 11C10 3 30 3 40 11S70 19 80 11'/>`),
     cw: [['Upper', '#e5612c'], ['Laces', '#ffffff'], ['Sole', '#137ea2']] },
-  yellow: { word: 'SUN', m: '#d29f41', in: ['0', '44px', '0deg'], ground: 412,
+  yellow: { word: 'SUN', m: '#d29f41', t: '#8a6414', in: ['0', '44px', '0deg'], ground: 412,
     mask: 'repeating-conic-gradient(from 0deg at 50% 50%, #000 0 3deg, transparent 3deg 15deg)',
     cw: [['Upper', '#dea52e'], ['Laces', '#ffffff'], ['Sole', '#eee4cc']] },
   green: { word: 'FOREST', m: '#316736', in: ['-36px', '20px', '-3deg'], ground: 410,
@@ -41,7 +42,7 @@ window.VANZ_SIG = {
   purple: { word: 'VIOLET', m: '#725284', in: ['0', '0', '0deg'], ground: 444,
     mask: sigSvg(90, 90, `<g fill='black' stroke='none'><path d='M20 12l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/><path d='M66 52l1.4 4.2 4.2 1.4-4.2 1.4-1.4 4.2-1.4-4.2-4.2-1.4 4.2-1.4z'/><circle cx='70' cy='16' r='1.3'/><circle cx='28' cy='70' r='1.6'/><circle cx='48' cy='38' r='.9'/></g>`),
     cw: [['Upper', '#6e4d8e'], ['Laces', '#ffffff'], ['Sole', '#eee4cc']] },
-  pink: { word: 'ROSE', m: '#b56f6b', in: ['30px', '24px', '5deg'], ground: 462,
+  pink: { word: 'ROSE', m: '#b56f6b', t: '#9a4f4b', in: ['30px', '24px', '5deg'], ground: 462,
     mask: sigSvg(80, 80, `<path d='M20 14c6-8 16-6 16 2s-10 12-16 6M60 54c-6 8-16 6-16-2s10-12 16-6'/><circle cx='62' cy='18' r='1.4' fill='black' stroke='none'/><circle cx='16' cy='60' r='1.4' fill='black' stroke='none'/>`),
     cw: [['Upper', '#e3a4a1'], ['Laces', '#ffffff'], ['Sole', '#eee4cc']] },
 };
@@ -51,7 +52,7 @@ window.VANZ_SIG = {
   const card = (p, i) => {
     const s = window.VANZ_SIG[p.id];
     return `
-    <a class="p-card" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
+    <a class="p-card" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--mt:${s.t || s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
       <div class="p-img" style="background:${p.bg}">
         <div class="p-motif"><i></i></div><div class="p-word" aria-hidden="true">${s.word}</div>
         <div class="p-art">${p.art || `<img class="photo" style="background:${p.bg}" src="assets/shoes/${p.img}.png" alt="${p.name}">`}</div>

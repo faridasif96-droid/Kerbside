@@ -123,14 +123,14 @@
   .hero .slide.on img { transform: rotate(-6deg); opacity: 1; animation: hs-float 5.5s ease-in-out 1s infinite; }
   @keyframes hs-float { 50% { translate: 0 -10px; rotate: -2deg; } }
   .hero .stage:focus-visible { box-shadow: inset 0 0 0 2px var(--h-swoosh, #c85c45); border-radius: 20px; }
-  .hero .hint { left: 0; top: 336px; width: 100%; text-align: center; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .4px; color: var(--h-copy, #4a4a4a); opacity: .7;
+  .hero .hint { left: 0; top: 336px; width: 100%; text-align: center; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .4px; color: var(--h-copy, #4a4a4a); opacity: 1;
     transition: opacity .4s; pointer-events: none; }
   .hero .hint.gone { opacity: 0; }
 
   /* name + price, dots with progress, and a button to the shoe */
   .hero .label { left: 0; top: 356px; width: 100%; display: flex; justify-content: center; align-items: baseline; gap: 10px; white-space: nowrap; }
   .hero .label strong { font-family: var(--f-display); font-weight: 400; font-size: 24px; color: var(--h-title, #1e1e1e); transition: color .8s ease; }
-  .hero .label span { font-family: var(--f-display); font-size: 19px; color: var(--h-swoosh, #c85c45); transition: color .8s ease; }
+  .hero .label span { font-family: var(--f-display); font-size: 19px; color: var(--h-copy, #4a4a4a); transition: color .8s ease; }
   .hero .label.swap { animation: hl-swap .45s ease; }
   @keyframes hl-swap { from { opacity: 0; transform: translateY(6px); } }
   .hero .dots { left: 0; top: 386px; width: 100%; height: 38px; display: flex; justify-content: center; align-items: center; gap: 0; }

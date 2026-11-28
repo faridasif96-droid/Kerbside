@@ -33,7 +33,7 @@
   .menu a:hover { background: var(--grey-bg); }
   .menu a img { width: 18px; height: 18px; flex-shrink: 0; }
   .menu a span { flex: 1 0 0; min-width: 1px; }
-  .menu a.active { background: rgba(200,92,69,.07); color: var(--accent); font-weight: 600; }
+  .menu a.active { background: rgba(200,92,69,.07); color: color-mix(in srgb, var(--accent) 82%, #000); font-weight: 600; }
   .menu a.active::after { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); flex-shrink: 0; }
   .menu hr { border: 0; border-top: 1px solid var(--line); height: 0; }
 
@@ -57,7 +57,7 @@
     align-self: flex-start; background: var(--ink); color: #fff; padding: 16px 48px; border-radius: 100px;
     font: 600 16px/1.21 'Inter', sans-serif; transition: background .2s;
   }
-  .save:hover { background: var(--accent); }
+  .save:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
 
   /* ---------- Presentation: "your colour" — pick a shoe and the profile wears its signature (data in js/products.js) ---------- */
   .main { --m: var(--accent); --tint: color-mix(in srgb, var(--m) 10%, #fff); }
@@ -78,7 +78,7 @@
   .fav button:hover { transform: scale(1.15); }
   .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
 
-  .menu a.active { background: color-mix(in srgb, var(--m) 8%, #fff); color: var(--m); transition: background .5s, color .5s; }
+  .menu a.active { background: color-mix(in srgb, var(--m) 8%, #fff); color: color-mix(in srgb, var(--m) 82%, #000); transition: background .5s, color .5s; }
   .menu a.active::after { background: var(--m); }
   .menu a { transition: background .2s, transform .2s; }
   .menu a:hover { transform: translateX(3px); }
@@ -129,7 +129,7 @@
   .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: var(--accent); }
   .sv-cat { font-size: 13px; line-height: 1.21; color: var(--muted); margin-top: -6px; }
   .sv-add { height: 38px; border-radius: 8px; background: #000; color: #fff; font: 600 13px/1 'Inter', sans-serif; transition: background .2s; }
-  .sv-add:hover { background: var(--accent); }
+  .sv-add:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
   .sv-add.done { background: #02946b; }
   .sv-empty { display: flex; align-items: center; gap: 16px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 14px; }
   .sv-empty[hidden], .sv-grid[hidden] { display: none; }
@@ -138,7 +138,7 @@
   .sv-empty p { flex: 1; font-size: 15px; line-height: 1.4; color: var(--muted); }
   .sv-empty p b { color: var(--ink); font-weight: 600; }
   .sv-empty a { padding: 10px 18px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s; }
-  .sv-empty a:hover { background: var(--accent); }
+  .sv-empty a:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
   .menu .m-heart { width: 18px; height: 18px; flex-shrink: 0; overflow: visible; }
   .menu .m-heart path { fill: none; stroke: #6c6c6c; stroke-width: 2; stroke-linejoin: round; }
   .menu .m-count { font-style: normal; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #e0303f; color: #fff;
@@ -217,7 +217,7 @@
       <div class="brief">
         <div class="b-motif" aria-hidden="true"></div><div class="b-fade" aria-hidden="true"></div>
         <div class="avatar"><div class="a-motif"></div><span class="ini">MC</span></div>
-        <div class="identity"><p class="nm">Maya Chen</p><p class="em">maya@vanz.example</p></div>
+        <div class="identity"><p class="nm">Maya Chen</p><p class="em">maya@kerbside.example</p></div>
         <p class="fav-lbl">Your colour <b id="fav-name"></b></p>
       </div>
       <nav class="menu">
@@ -258,7 +258,7 @@
           <div class="field"><label for="ln">Last Name</label><input id="ln" value="Chen"></div>
         </div>
         <div class="f-row">
-          <div class="field"><label for="em">Email Address</label><input id="em" type="email" value="maya@vanz.example"></div>
+          <div class="field"><label for="em">Email Address</label><input id="em" type="email" value="maya@kerbside.example"></div>
           <div class="field"><label for="ph">Phone Number</label><input id="ph" type="tel" value="+1 (310) 555-0148"></div>
         </div>
         <hr>

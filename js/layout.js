@@ -22,9 +22,9 @@
     <div class="foot-top">
       <div class="foot-brand">
         <div class="logo">Kerbside</div>
-        <p>Canvas sneakers for skate days and city nights. Find your color, lace up, and make the streets your own.</p>
+        <p>Canvas sneakers for skate days and city nights. Find your colour, lace up, and make the streets your own.</p>
       </div>
-      <div class="foot-col"><h4>Shop</h4><a href="shop.html">Canvas Lows</a><a href="shop.html">Canvas Highs</a><a href="shop.html">Color Edit</a><a href="shop.html">New Arrivals</a></div>
+      <div class="foot-col"><h4>Shop</h4><a href="shop.html">Canvas Lows</a><a href="shop.html">Canvas Highs</a><a href="shop.html">Colour Edit</a><a href="shop.html">New Arrivals</a></div>
       <div class="foot-col"><h4>Help</h4><a href="#">Support Center</a><a href="#">Order Tracking</a><a href="#">Shipping &amp; Returns</a><a href="#">Contact Us</a></div>
       <div class="foot-col"><h4>Follow Us</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">Pinterest</a></div>
     </div>
@@ -38,7 +38,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <div class="logo">Kerbside</div>
-        <p>Canvas classics for everyday adventures. Find your color, lace up, and make the streets your own.</p>
+        <p>Canvas classics for everyday adventures. Find your colour, lace up, and make the streets your own.</p>
       </div>
       <div class="foot-col"><h4>SHOP</h4><a href="shop.html">All Shoes</a><a href="shop.html">New Arrivals</a><a href="shop.html">Trending Now</a></div>
       <div class="foot-col"><h4>SUPPORT</h4><a href="#">Order Status</a><a href="#">Shipping &amp; Delivery</a><a href="#">Returns &amp; Exchanges</a></div>

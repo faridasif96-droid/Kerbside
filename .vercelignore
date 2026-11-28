@@ -2,3 +2,5 @@
 .claude
 # Vercel's local token file (created by `vercel link`); never publish it
 .env*
+# design-review tool settings, not part of the site
+.impeccable

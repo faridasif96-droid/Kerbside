@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T22:44:43.472Z",
+        "reason": "Claude: Inter is the body face specified in the owner's Figma design this site was built from; brand choice, not a defect"
+      }
+    ]
+  }
+}

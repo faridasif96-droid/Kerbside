@@ -66,7 +66,7 @@
   .related .block-in > h2 { color: var(--ink); }
   .f-row { display: flex; gap: 24px; align-items: flex-start; }
   .feat {
-    flex-shrink: 0; display: flex; gap: 12px; align-items: center; padding: 19px;
+    min-width: 0; display: flex; gap: 12px; align-items: center; padding: 19px;
     background: var(--c-feat); border: 1px solid var(--line); border-radius: 16px;
   }
   .f-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--c-ficon-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -80,7 +80,7 @@
 
   .banner-sec { padding: 31px 80px 0; }
   .banner {
-    height: 96px; padding: 0 24px; border-radius: 16px; background: var(--accent); color: #fff;
+    height: 96px; padding: 0 24px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 88%, #000); color: #fff;
     display: flex; align-items: center; justify-content: space-between; white-space: nowrap; line-height: normal;
   }
   .banner strong { font-family: var(--f-display); font-weight: 400; font-size: 24px; }
@@ -116,6 +116,7 @@
     font: 400 34px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 4px; transition: background .2s, transform .2s; }
   .pn-btn.prev { left: 20px; } .pn-btn.next { right: 20px; }
   .pn-btn:hover, .pn-btn:focus-visible { background: #fff; transform: scale(1.06); outline: none; }
+  .pn-btn:focus-visible { outline: 2px solid var(--m, var(--ink)); outline-offset: 3px; }
   .pn-btn em { position: absolute; top: 60px; white-space: nowrap; font: 600 12px/1 'Inter', sans-serif; font-style: normal; color: #1e1e1e;
     background: #fff; padding: 6px 10px; border-radius: 100px; box-shadow: 0 4px 12px rgba(0,0,0,.08); opacity: 0; transform: translateY(-4px);
     transition: opacity .2s, transform .2s; pointer-events: none; }
@@ -168,6 +169,7 @@
     transition: transform .2s, box-shadow .2s; }
   .others span.cur { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
   .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
+  .others a:focus-visible { outline: 2px solid var(--m, var(--ink)); outline-offset: 3px; }
   .others .o-name { font: 600 13px/1.2 'Inter', sans-serif; color: var(--oc); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
   .others .o-name span { color: var(--muted); font-weight: 500; }
   .others .o-name.on { opacity: 1; transform: none; }
@@ -299,7 +301,7 @@
   </section>
 
   <section class="banner-sec" id="banner-sec">
-    <div class="banner" id="banner"><strong>Your next everyday favorite</strong><a href="shop.html">Shop the collection →</a></div>
+    <div class="banner" id="banner"><strong>Your next everyday favourite</strong><a href="shop.html">Shop the collection →</a></div>
   </section>
 
   <div data-footer="sm"></div>
@@ -324,9 +326,9 @@
     },
     red: {
       page: '#faf4f4',
-      c: { eyebrow: '#bc2d2d', title: '#8f1616', price: '#bc2d2d', desc: '#c47878', sel: '#cc787b', bag: '#bc2d2d', 'bag-text': '#fff', 'det-title': '#bc2d2d', feat: '#994747', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#fff', ftitle: '#fff', tint: 'rgba(200,92,69,.08)', 'sec-bg': '#faf4f4', plate: '#faf4f4' },
+      c: { eyebrow: '#bc2d2d', title: '#8f1616', price: '#bc2d2d', desc: '#a64545', sel: '#cc787b', bag: '#bc2d2d', 'bag-text': '#fff', 'det-title': '#bc2d2d', feat: '#994747', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#fff', ftitle: '#fff', tint: 'rgba(200,92,69,.08)', 'sec-bg': '#faf4f4', plate: '#faf4f4' },
       ftext: ['#fff', '#fff', '#fff'], fw: [426, 402, 428],
-      desc: 'Brick-red canvas meets an ivory rubber sole. A low-top classic with just enough color to stand out.',
+      desc: 'Brick-red canvas meets an ivory rubber sole. A low-top classic with just enough colour to stand out.',
       hero: { box: [94, 110, 420, 420, 0], raw: [-52.63, -108, 566.27, 566.27, 3.99] },
       related: ['white', 'black', 'orange-blue'], banner: 179, secBgOnly: true,
     },
@@ -340,15 +342,15 @@
     },
     'orange-blue': {
       page: '#faf4f2',
-      c: { eyebrow: '#cc4a1f', title: '#cc4a1f', price: '#137ea2', desc: '#cc4a1f', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#c85c45', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
+      c: { eyebrow: '#cc4a1f', title: '#cc4a1f', price: '#137ea2', desc: '#b8431b', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#c85c45', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
       ftext: ['#6c6c6c', '#137ea2', '#137ea2'], fw: [427, 400, 422],
-      desc: 'Vibrant orange canvas pairs beautifully with a deep blue rubber sole. This high-top classic offers a pop of color that truly makes a statement.',
+      desc: 'Vibrant orange canvas pairs beautifully with a deep blue rubber sole. This high-top classic offers a pop of colour that truly makes a statement.',
       hero: { box: [74.92, 131, 420, 420, -5.48], raw: [16.28, -42, 449.46, 449.46, 0] },
       related: ['black', 'white', 'red'], banner: 160, bannerPad: '0 80px',
     },
     yellow: {
       page: '#fefdf2',
-      c: { eyebrow: '#6c6c6c', title: '#d29f41', price: '#9a7939', desc: '#b37605', sel: '#ce9c42', bag: '#c58e34', 'bag-text': '#fff', 'det-title': '#87641f', feat: '#edd9a9', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#9a7939', ftitle: '#8b6c32', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(253,243,174,.16)' },
+      c: { eyebrow: '#6c6c6c', title: '#d29f41', price: '#9a7939', desc: '#8a6414', sel: '#ce9c42', bag: '#c58e34', 'bag-text': '#fff', 'det-title': '#87641f', feat: '#edd9a9', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#9a7939', ftitle: '#8b6c32', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(253,243,174,.16)' },
       ftext: ['#b37605', '#b37605', '#b37605'], fw: [427, 400, 421],
       desc: 'Sunflower canvas with white laces and an ivory rubber sole. An easy low top for a brighter everyday rotation.',
       hero: { photo: 'sun-pdp', rect: [0, 0, 520, 450] },
@@ -366,15 +368,15 @@
       page: '#f8f5fd',
       c: { eyebrow: '#6c6c6c', title: '#725284', price: '#482f56', desc: '#725284', sel: '#9b75b1', bag: '#ac79c5', 'bag-text': '#fff', 'det-title': '#482f56', feat: '#d8c6e2', 'ficon-bg': 'rgba(72,47,86,.08)', ficon: '#482f56', ftitle: '#482f56', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(214,196,245,.16)' },
       ftext: ['#725284', '#725284', '#725284'], fw: [428, 406, 421],
-      desc: 'Deep-violet canvas with a high ankle and white laces. A fresh color on a familiar rubber-soled silhouette.',
+      desc: 'Deep-violet canvas with a high ankle and white laces. A fresh colour on a familiar rubber-soled silhouette.',
       hero: { photo: 'violet', rect: [0, 0, 520, 450] },
       related: ['yellow', 'green', 'pink'], banner: 189,
     },
     pink: {
       page: '#fef9fa',
-      c: { eyebrow: '#6c6c6c', title: '#cc8b88', price: '#825e5d', desc: '#cc8b88', sel: '#be8986', bag: '#dd9a96', 'bag-text': '#fff', 'det-title': '#825e5d', feat: '#f9dedc', 'ficon-bg': 'rgba(99,76,75,.08)', ficon: '#634c4b', ftitle: '#634c4b', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(252,216,225,.16)' },
+      c: { eyebrow: '#6c6c6c', title: '#cc8b88', price: '#825e5d', desc: '#9d5e5b', sel: '#be8986', bag: '#dd9a96', 'bag-text': '#fff', 'det-title': '#825e5d', feat: '#f9dedc', 'ficon-bg': 'rgba(99,76,75,.08)', ficon: '#634c4b', ftitle: '#634c4b', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(252,216,225,.16)' },
       ftext: ['#825e5d', '#825e5d', '#825e5d'], fw: [427, 400, 421],
-      desc: 'Rose-pink canvas, white laces, and an ivory rubber sole. A soft color with all the character of a classic high top.',
+      desc: 'Rose-pink canvas, white laces, and an ivory rubber sole. A soft colour with all the character of a classic high top.',
       hero: { photo: 'rose', rect: [0, 0, 520, 450] },
       related: ['yellow', 'green', 'purple'], banner: 186,
     },
@@ -452,7 +454,7 @@
 
     // Product details
     document.getElementById('features').innerHTML = FEATS.map(([t, d], i) => `
-      <div class="feat" style="flex:1 0 ${v.fw[i]}px">
+      <div class="feat" style="flex:1 1 ${v.fw[i]}px">
         <div class="f-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span></div>
         <div class="f-text"><h3>${t}</h3><p style="color:${v.ftext[i]}">${d}</p></div>
       </div>`).join('');
@@ -494,7 +496,7 @@
     bagBtn.classList.toggle('ready', on); bagBtn.classList.toggle('idle', !on);
     bagBtn.textContent = on ? `ADD TO BAG · ${money(p.price)}` : 'SELECT A SIZE TO ADD TO BAG';
     bagBtn.setAttribute('aria-disabled', String(!on));
-    if (!on) sNote.textContent = 'Pick your size — US men / women';
+    if (!on) sNote.textContent = '';
   }
 
   document.body.insertAdjacentHTML('beforeend', `

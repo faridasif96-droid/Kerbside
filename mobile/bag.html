@@ -43,6 +43,8 @@
   #go:hover { background: var(--m); transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); }
   .chg { text-align: right; color: var(--m); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .chg:hover { text-decoration-color: var(--m); }
+  /* a pair added without a size: the size line asks for one */
+  .need-size { text-align: left; color: color-mix(in srgb, var(--m) 82%, #000); text-decoration: underline; text-underline-offset: 3px; }
   .up { animation: b-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
   @keyframes b-rise { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) { .up, .bump, .heart.pop img { animation: none; } }
@@ -107,7 +109,7 @@
   .pick .saved { position: absolute; right: 5px; top: 5px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.9);
     display: flex; align-items: center; justify-content: center; }
   .pick .saved img { width: 14px; height: 14px; }
-  #sub, #tax, #total { transform-origin: right center; }
+  #sub, #ship, #tax, #total { transform-origin: right center; }
   #count { transform-origin: left center; }
 </style>
 </head>
@@ -130,12 +132,12 @@
   <div class="sum" style="left:24px;top:439px;width:382px;height:1px;background:var(--m-line)"></div>
   <h2 class="t jk sum" style="left:24px;top:463px;width:382px;font-size:27px">Order summary</h2>
   <p class="t in row-l sum" style="top:517px">Subtotal</p><p class="t in5 row-r sum" id="sub" style="top:517px"></p>
-  <p class="t in row-l sum" style="top:555px">Shipping &amp; handling</p><p class="t in5 row-r sum" style="top:555px">Free</p>
+  <p class="t in row-l sum" style="top:555px">Shipping &amp; handling</p><p class="t in5 row-r sum" id="ship" style="top:555px"></p>
   <p class="t in row-l sum" style="top:593px">Estimated tax</p><p class="t in5 row-r sum" id="tax" style="top:593px"></p>
   <div class="sum" style="left:24px;top:637px;width:382px;height:1px;background:var(--m-line)"></div>
   <p class="t jk sum" style="left:24px;top:658px;width:265px;font-size:22px">Estimated total</p>
   <p class="t jk rgt sum" id="total" style="left:292px;top:658px;width:114px;font-size:26px"></p>
-  <p class="t in muted sum" style="left:24px;top:711px;width:382px;font-size:13px">Shipping and estimated tax included.</p>
+  <p class="t in muted sum" id="s-note" style="left:24px;top:711px;width:382px;font-size:13px">Shipping and estimated tax included.</p>
   <a class="pill btn-black hover-brown sum" id="go" style="top:763.27px">Checkout</a>
   <div data-nav="cart" data-top="852"></div>
 </main>
@@ -162,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></svg>';
   function card(it, i, top, multi) {
-    const s = M_SHOES[toM(it.id)] || M_SHOES.white, q = it.qty || 1, sz = it.size || 'M 6 / W 7.5', g = mSig(toM(it.id));
+    const s = M_SHOES[toM(it.id)] || M_SHOES.white, q = it.qty || 1, g = mSig(toM(it.id));
     const on = saved.includes(pidOf(toM(it.id)));
     const cw = g.cw.map(([n, c]) => `<i style="background:${c}" title="${n}"></i>`).join('');
     // the item card, as in the Figma frame
@@ -171,7 +173,8 @@ document.addEventListener('DOMContentLoaded', function () {
       <img class="abs m-float" src="../assets/shoes/${s.img}.png" alt="${s.name.replace('&', '&amp;')}" style="left:12px;top:12px;width:112px;height:112px;object-fit:cover">
       <a class="abs t jk" href="shoe.html?shoe=${toM(it.id)}" style="left:140px;top:16px;width:${multi ? 160 : 226}px;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name.replace('&', '&amp;')}</a>
       <p class="abs t in muted" style="left:140px;top:53px;width:226px;font-size:14px">${s.cat.replace("'", '’')}</p>
-      <p class="abs t in muted" style="left:140px;top:79px;width:150px;font-size:14px">Size: ${sz}</p>
+      ${it.size ? `<p class="abs t in muted" style="left:140px;top:79px;width:150px;font-size:14px">Size: ${it.size}</p>`
+        : `<button type="button" class="abs t in6 need-size" data-change="${i}" aria-label="Choose a size for ${s.name.replace('&', '&amp;')}" style="left:140px;top:79px;width:150px;font-size:14px">Choose size</button>`}
       <button type="button" class="abs t in6 chg" data-change="${i}" aria-label="Change ${s.name.replace('&', '&amp;')}: pick another shoe or size" style="left:296px;top:79px;width:70px;font-size:13px">Change</button>
       <div class="abs b-word" aria-hidden="true">${g.word}</div>
       <p class="abs t in6 pr" style="left:140px;top:108px;width:120px;font-size:18px">${money(s.price * q)}</p>`;
@@ -253,12 +256,21 @@ document.addEventListener('DOMContentLoaded', function () {
     const set = (id, txt) => { const el = document.getElementById(id); if (el.textContent === txt) return; const had = el.textContent; el.textContent = txt;
       if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
     set('count', `${t.n} item${t.n === 1 ? '' : 's'}`);
-    set('sub', money(t.sub)); set('tax', money(t.tax)); set('total', money(t.total));
+    // same nudge as the desktop cart
+    document.getElementById('s-note').textContent = t.ship ? `Add ${money(50 - t.sub)} more for free delivery.` : 'Free delivery on orders $50+.';
+    set('sub', money(t.sub)); set('ship', t.ship ? money(t.ship) : 'Free'); set('tax', money(t.tax)); set('total', money(t.total));
     const go = document.getElementById('go');
     go.href = `payment.html?shoe=${toM(items[0].id)}`;
     go.textContent = `Checkout · ${money(t.total)}`; // the button carries the total
   }
 
+  // Checkout with a pair that still has no size: ask for it first (the sheet), then carry on as normal
+  document.getElementById('go').addEventListener('click', (e) => {
+    const i = vanzBag.missingSize();
+    if (i < 0) return;
+    e.preventDefault();
+    vanzBag.openChange(i);
+  });
   scr.addEventListener('click', (e) => {
     const q = e.target.closest('[data-d]'), rm = e.target.closest('[data-rm]'), h = e.target.closest('[data-heart]');
     if (q) { const i = +q.dataset.i; vanzBag.setQty(i, Math.max(1, (vanzBag.items()[i].qty || 1) + +q.dataset.d)); }
