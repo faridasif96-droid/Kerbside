@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  .pdp-bg { background: var(--sec-bg, transparent); }
+
+  .p-sec { padding: 80px 80px 0; display: flex; gap: 64px; align-items: flex-start; }
+  .p-left { flex: 1 0 0; min-width: 1px; }
+  .plate { position: relative; height: 640px; border-radius: 24px; overflow: hidden; background: var(--plate, transparent); }
+  /* the hand-placed shoe art sits on a centred 608px stage (the Figma column width) so it stays centred as the column widens */
+  .plate-stage { position: absolute; top: 0; left: 50%; width: 608px; height: 640px; margin-left: -304px; }
+  .tint { position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: var(--tint); }
+  .img-box { position: absolute; transform-origin: 0 0; }
+  .img-box img { position: absolute; display: block; object-fit: cover; transform-origin: 0 0; }
+
+  .p-right { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 32px; }
+  .p-meta { display: flex; flex-direction: column; gap: 12px; }
+  .eyebrow { font-family: var(--f-jeju); font-size: 18px; line-height: normal; text-transform: uppercase; color: var(--c-eyebrow); }
+  .t-row { display: flex; align-items: center; justify-content: space-between; }
+  .t-row h1 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--c-title); white-space: nowrap; }
+  .rating { display: flex; align-items: center; gap: 8px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
+  .stars { display: flex; gap: 2px; }
+  .stars img { width: 16px; height: 16px; }
+  .price { font-family: var(--f-display); font-size: 32px; line-height: normal; color: var(--c-price); }
+  .desc { font-family: var(--f-jeju); font-size: 16px; line-height: 1.5; color: var(--c-desc); }
+
+  .sizes { display: flex; flex-direction: column; gap: 16px; }
+  .sizes h2 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: normal; color: var(--ink); }
+  .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .s-opt {
+    padding: 16px; border-radius: 12px; background: #d9d9d9;
+    font-family: var(--f-jeju); font-size: 18px; line-height: normal; color: var(--ink); white-space: nowrap; transition: background .15s;
+  }
+  .s-opt:hover { background: #cfcfcf; }
+  .s-opt.sel { background: var(--c-sel); border: 2px solid var(--ink); padding: 14px; }
+
+  .buy { display: flex; gap: 16px; align-items: flex-start; }
+  .bag {
+    flex: 1 1 auto; padding: var(--bag-pad, 18px 48px); border-radius: 12px; background: var(--c-bag);
+    font-family: var(--f-jeju); font-size: 18px; line-height: normal; color: var(--c-bag-text); white-space: nowrap; text-align: center;
+    transition: filter .2s;
+  }
+  .bag:hover { filter: brightness(.94); }
+  .heart { width: 56px; height: 56px; border: 1.5px solid #000; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+  .heart svg { width: 24px; height: 24px; }
+  .heart:hover { border-color: #e0303f; }
+
+  .block { padding: 0 80px; }
+  .block-in { padding: 64px 0; display: flex; flex-direction: column; gap: 24px; }
+  .block-in > h2 { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: normal; color: var(--c-det-title, var(--ink)); white-space: nowrap; }
+  .related .block-in > h2 { color: var(--ink); }
+  .f-row { display: flex; gap: 24px; align-items: flex-start; }
+  .feat {
+    flex-shrink: 0; display: flex; gap: 12px; align-items: center; padding: 19px;
+    background: var(--c-feat); border: 1px solid var(--line); border-radius: 16px;
+  }
+  .f-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--c-ficon-bg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .f-icon span { width: 20px; height: 20px; overflow: hidden; display: block; }
+  .f-icon svg { width: 24px; height: 24px; display: block; stroke: var(--c-ficon); }
+  .f-text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 2px; }
+  .f-text h3 { font-family: var(--f-display); font-weight: 400; font-size: 16px; line-height: normal; color: var(--c-ftitle); white-space: nowrap; }
+  .f-text p { font-family: var(--f-jeju); font-size: 14px; line-height: 1.4; white-space: nowrap; }
+
+  .r-row { display: flex; gap: 24px; align-items: flex-start; }
+
+  .banner-sec { padding: 31px 80px 0; }
+  .banner {
+    height: 96px; padding: 0 24px; border-radius: 16px; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: space-between; white-space: nowrap; line-height: normal;
+  }
+  .banner strong { font-family: var(--f-display); font-weight: 400; font-size: 24px; }
+  .banner a { font-family: var(--f-jeju); font-size: 16px; }
+  .banner a:hover { text-decoration: underline; }
+
+  /* ---------- Presentation: one signature per shoe (word + motif + colourway), shared depth & motion ---------- */
+  .plate { --px: 0; --py: 0; }
+  .word {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
+    font-family: var(--f-display); font-size: 200px; line-height: 1; letter-spacing: 6px; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.5px var(--m); opacity: .2; pointer-events: none; user-select: none;
+  }
+  /* pattern fades out toward the circle's edge: outer mask = soft circle, inner mask = the shoe's pattern */
+  .motif { position: absolute; inset: 0; opacity: .16;
+    -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 70%); mask-image: radial-gradient(circle, #000 40%, transparent 70%); }
+  .motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  .ground {
+    position: absolute; left: 50%; top: var(--ground-y, 455px); width: 330px; height: 26px; margin-left: -165px;
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.22), transparent);
+    animation: ground 5.5s ease-in-out 1.1s infinite;
+  }
+  #hero-img { position: absolute; inset: 0; transform: translate(calc(var(--px) * 10px), calc(var(--py) * 6px)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  /* drag / swipe between pairs: the shoe follows the pointer (translate), then slides off */
+  #hero-img { translate: var(--dx, 0px) 0; }
+  #hero-img.dragging { transition: none; }
+  #hero-img.leaving { transition: translate .3s cubic-bezier(.4,0,.6,1), opacity .3s ease; opacity: 0; }
+  .plate { cursor: grab; touch-action: pan-y; user-select: none; }
+  .plate.dragging { cursor: grabbing; }
+  .plate img { -webkit-user-drag: none; }
+  .pn-btn { position: absolute; top: 50%; z-index: 5; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: rgba(255,255,255,.85);
+    box-shadow: 0 4px 14px rgba(0,0,0,.1); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    font: 400 34px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 4px; transition: background .2s, transform .2s; }
+  .pn-btn.prev { left: 20px; } .pn-btn.next { right: 20px; }
+  .pn-btn:hover, .pn-btn:focus-visible { background: #fff; transform: scale(1.06); outline: none; }
+  .pn-btn em { position: absolute; top: 60px; white-space: nowrap; font: 600 12px/1 'Inter', sans-serif; font-style: normal; color: #1e1e1e;
+    background: #fff; padding: 6px 10px; border-radius: 100px; box-shadow: 0 4px 12px rgba(0,0,0,.08); opacity: 0; transform: translateY(-4px);
+    transition: opacity .2s, transform .2s; pointer-events: none; }
+  .pn-btn.prev em { left: 0; } .pn-btn.next em { right: 0; }
+  .pn-btn:hover em, .pn-btn:focus-visible em { opacity: 1; transform: none; }
+  .pn-hint { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 5; text-align: center; font: 600 12px/1 'Inter', sans-serif; letter-spacing: .3px;
+    color: rgba(30,30,30,.6); pointer-events: none; transition: opacity .4s; }
+  .pn-hint.gone { opacity: 0; }
+  #hero-img .float { position: absolute; inset: 0; animation: shoe-in 1s cubic-bezier(.2,.8,.2,1) both, float 5.5s ease-in-out 1.1s infinite; }
+  @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 30px)) rotate(var(--in-r, 0deg)); } }
+  @keyframes shoe-pop { from { opacity: 0; transform: scale(.88); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes ground { 50% { transform: scaleX(.86); opacity: .7; } }
+  .tint { animation: tint-in .9s cubic-bezier(.2,.8,.2,1) both; }
+  .word { animation: word-in 1.2s cubic-bezier(.2,.8,.2,1) .15s both; }
+  @keyframes tint-in { from { transform: scale(.85); opacity: 0; } }
+  @keyframes word-in { from { opacity: 0; letter-spacing: 30px; } }
+
+  .p-right > *, .p-meta > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .p-meta > :nth-child(2) { animation-delay: .06s; } .p-meta > :nth-child(3) { animation-delay: .12s; }
+  .p-meta > :nth-child(4) { animation-delay: .18s; } .p-meta > :nth-child(5) { animation-delay: .24s; }
+  .p-right > .sizes { animation-delay: .3s; } .p-right > .buy { animation-delay: .38s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  .cway { display: flex; align-items: center; gap: 18px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
+  .cway b { font-weight: 400; color: var(--c-title); text-transform: uppercase; letter-spacing: .5px; }
+  .cway span { display: flex; align-items: center; gap: 7px; }
+  .cway i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+
+  .feat { transition: transform .25s, box-shadow .25s; }
+  .feat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #hero-img .float, .ground, .tint, .word, .p-right > *, .p-meta > * { animation: none; }
+    #hero-img { transition: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  .back-btn { padding: 15.217px 13.188px; }
+  .back-btn img { width: 49.219px; height: 45.938px; margin: -3.281px -3.281px; }
+
+  /* ---------- More signature ---------- */
+  /* "Other colours": all eight pairs as dots, this one ringed; hover names the pair */
+  .others { display: flex; align-items: center; gap: 14px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
+  .others b { font-weight: 400; color: var(--c-title); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+  .others .o-dots { display: flex; gap: 8px; }
+  .others a, .others span.cur { width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent;
+    transition: transform .2s, box-shadow .2s; }
+  .others span.cur { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+  .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
+  .others .o-name { font: 600 13px/1.2 'Inter', sans-serif; color: var(--oc); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .others .o-name span { color: var(--muted); font-weight: 500; }
+  .others .o-name.on { opacity: 1; transform: none; }
+  /* sizes pop when picked and the choice is read back under the grid */
+  .s-opt.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes s-pick { 40% { transform: scale(1.04); } }
+  .s-note { min-height: 18px; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
+  .s-note b { font-weight: 400; color: var(--c-title); }
+  /* the heart pops and remembers (saved pairs are kept in this browser) */
+  .heart { transition: background .2s, border-color .2s; }
+  @keyframes h-pop { 40% { transform: scale(1.35); } }
+  .buy { position: relative; }
+  @media (prefers-reduced-motion: reduce) { .s-opt.sel, .heart.on img { animation: none; } }
+
+  /* heart: white ground, outline heart that fills red when saved */
+  .heart { background: #fff !important; }
+  .heart svg { display: block; overflow: visible; }
+  .heart svg path { fill: none; stroke: #1e1e1e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
+  .heart[aria-pressed="true"] svg path { fill: #e0303f; stroke: #e0303f; }
+  .heart[aria-pressed="true"] svg { animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
+  @keyframes h-fill { 40% { transform: scale(1.25); } }
+  @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
+
+  /* ---------- Own design (like the mobile shoe page): pick a size first, sizes and Add to Bag in the shoe's colour,
+     and an "Added to bag" panel with Checkout / View Cart instead of jumping straight to checkout ---------- */
+  .sizes .s-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .sizes .s-head span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
+  .s-opt { background: #fff; border: 1px solid #d1d1d1; padding: 15px; transition: background .25s, color .25s, border-color .25s, box-shadow .25s;
+    animation: s-rise .5s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  .s-opt:hover { background: #fff; border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 12%, transparent); }
+  .s-opt.sel { background: var(--m); border: 1px solid var(--m); padding: 15px; color: #fff; }
+  @keyframes s-rise { from { opacity: 0; transform: translateY(10px); } }
+  .s-grid.nudge { animation: nudge .4s cubic-bezier(.36,.07,.19,.97); }
+  @keyframes nudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .s-note.ask { color: var(--m); }
+  .bag { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px !important; letter-spacing: .5px;
+    transition: background .3s, color .3s, border-color .3s, filter .2s, box-shadow .2s, transform .2s; }
+  .bag.idle { background: #fff; color: var(--muted); border: 1px solid #d1d1d1; cursor: pointer; }
+  .bag.idle:hover { filter: none; border-color: var(--m); color: var(--ink); }
+  .bag.ready { background: var(--m); color: #fff; border: 1px solid var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  .bag.ready:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
+  .bag:focus-visible, .heart:focus-visible { outline: 2px solid var(--m); outline-offset: 3px; }
+
+  .added-scrim { position: fixed; inset: 0; z-index: 900; background: rgba(18,18,18,.38); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .added { position: fixed; z-index: 901; top: 96px; right: 40px; width: 420px; padding: 28px; border-radius: 24px; background: #fff;
+    box-shadow: 0 24px 60px rgba(0,0,0,.22); visibility: hidden; opacity: 0; transform: translateX(40px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s; }
+  .added-on .added-scrim { opacity: 1; pointer-events: auto; }
+  .added-on .added { visibility: visible; opacity: 1; transform: none; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .added .a-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .added .a-tick { width: 30px; height: 30px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center;
+    font: 600 15px/1 'Inter', sans-serif; transform: scale(0); }
+  .added-on .added .a-tick { transform: none; transition: transform .45s cubic-bezier(.2,.9,.3,1.6) .15s; }
+  .added h2 { flex: 1; font-family: var(--f-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); outline: none; }
+  .added .a-x { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: -8px -8px 0 0;
+    font: 300 30px/1 'Inter', sans-serif; color: var(--muted); padding-bottom: 3px; transition: background .2s, color .2s; }
+  .added .a-x:hover, .added .a-x:focus-visible { background: #f3f3f1; color: var(--ink); outline: none; }
+  .added .a-item { position: relative; display: flex; gap: 16px; align-items: center; padding: 12px; border-radius: 16px; overflow: hidden;
+    background: color-mix(in srgb, var(--m) 6%, #f7f7f4); margin-bottom: 20px; }
+  .added .a-thumb { width: 96px; height: 96px; border-radius: 12px; background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+  .added .a-thumb img { width: 90%; height: 90%; object-fit: contain; transform: rotate(-6deg); }
+  .added .a-meta { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
+  .added .a-nm { font-family: var(--f-display); font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .added .a-sub { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
+  .added .a-pr { font-family: var(--f-display); font-size: 18px; color: var(--m); }
+  .added .a-word { position: absolute; right: -6px; bottom: -14px; font-family: var(--f-display); font-size: 76px; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1px var(--m); opacity: .16; pointer-events: none; }
+  .added .a-go, .added .a-view { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 12px; font-family: var(--f-jeju); font-size: 16px; letter-spacing: .5px; }
+  .added .a-go { background: var(--m); color: #fff; margin-bottom: 10px; transition: filter .2s, box-shadow .2s; }
+  .added .a-go:hover { filter: brightness(1.12); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
+  .added .a-view { border: 1px solid #d1d1d1; color: var(--ink); transition: border-color .2s; }
+  .added .a-view:hover { border-color: var(--m); }
+  .added .a-go:focus-visible, .added .a-view:focus-visible { outline: 2px solid var(--m); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .s-opt, .s-grid.nudge, .bag.ready { animation: none; } .added, .added-scrim, .added .a-tick { transition: none !important; } }
+  /* ---------- Switching pairs happens right here on the page (no reload, so the screen never blanks):
+     the shoe slides out, the text and colours glide to the new pair, and the new shoe slides in ---------- */
+  #pdp, .pdp-bg, .plate, .tint { transition: background-color .45s ease; }
+  .p-meta, #features, #related, .word { transition: opacity .18s ease; }
+  .swapping .p-meta, .swapping #features, .swapping #related, .swapping .word { opacity: 0; }
+  .swapping .p-meta > * { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #pdp, .pdp-bg, .plate, .tint, .p-meta, #features, #related, .word { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page" id="pdp">
+  <div data-header="none"></div>
+
+  <a class="back-btn" href="shop.html" aria-label="Back to shop" onclick="if(history.length>1&&document.referrer){history.back();return false}"><img src="assets/pdp/back.svg" alt=""></a>
+
+  <section class="p-sec pdp-bg">
+    <div class="p-left"><div class="plate"><div class="plate-stage"><div class="word" id="word" aria-hidden="true"></div><div class="tint"><div class="motif"><i></i></div></div><div class="ground"></div><div id="hero-img"></div></div></div></div>
+    <div class="p-right">
+      <div class="p-meta">
+        <p class="eyebrow" id="eyebrow"></p>
+        <div class="t-row">
+          <h1 id="title"></h1>
+          <div class="rating">
+            <div class="stars"><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star-half.svg" alt=""></div>
+            <span>4.5</span>
+          </div>
+        </div>
+        <p class="price" id="price"></p>
+        <p class="desc" id="desc"></p>
+        <div class="cway" id="cway"></div>
+      </div>
+      <div class="sizes">
+        <div class="s-head"><h2>Select Size</h2><span>US men / women</span></div>
+        <div class="s-grid" id="sizes"></div>
+      </div>
+      <div class="buy">
+        <a class="bag" id="bag" href="checkout.html">ADD TO BAG</a>
+        <button class="heart" id="heart" aria-label="Save to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block pdp-bg">
+    <div class="block-in">
+      <h2>Product Details</h2>
+      <div class="f-row" id="features"></div>
+    </div>
+  </section>
+
+  <section class="block related pdp-bg">
+    <div class="block-in">
+      <h2>Related Products</h2>
+      <div class="r-row" id="related"></div>
+    </div>
+  </section>
+
+  <section class="banner-sec" id="banner-sec">
+    <div class="banner" id="banner"><strong>Your next everyday favorite</strong><a href="shop.html">Shop the collection →</a></div>
+  </section>
+
+  <div data-footer="sm"></div>
+</div>
+
+<script src="js/layout.js"></script>
+<script src="js/products.js?v=2"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+(function () {
+  // Per-shoe values pulled from each desktop-pdp-* frame in Figma.
+  const MEN = ['white', 'red', 'black', 'orange-blue'];
+  const V = {
+    white: {
+      page: '#ffffff',
+      c: { eyebrow: '#6c6c6c', title: '#1e1e1e', price: '#7b7b7b', desc: '#6c6c6c', sel: '#b8b7b7', bag: '#e5e5e5', 'bag-text': '#000', 'det-title': '#1e1e1e', feat: '#f7f7f7', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#c85c45', ftitle: '#1e1e1e', tint: 'rgba(0,0,0,.078)' },
+      ftext: ['#6c6c6c', '#6c6c6c', '#6c6c6c'], fw: [427, 403, 426],
+      desc: 'Chalk-white canvas, cotton laces, and an ivory rubber sole. A clean low top that goes with your everyday rotation.',
+      hero: { box: [94, 110, 420, 420, 0], center: [213.43, 197.43, 478.823, 7.45] },
+      related: ['red', 'black', 'orange-blue'], banner: 179,
+    },
+    red: {
+      page: '#faf4f4',
+      c: { eyebrow: '#bc2d2d', title: '#8f1616', price: '#bc2d2d', desc: '#c47878', sel: '#cc787b', bag: '#bc2d2d', 'bag-text': '#fff', 'det-title': '#bc2d2d', feat: '#994747', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#fff', ftitle: '#fff', tint: 'rgba(200,92,69,.08)', 'sec-bg': '#faf4f4', plate: '#faf4f4' },
+      ftext: ['#fff', '#fff', '#fff'], fw: [426, 402, 428],
+      desc: 'Brick-red canvas meets an ivory rubber sole. A low-top classic with just enough color to stand out.',
+      hero: { box: [94, 110, 420, 420, 0], raw: [-52.63, -108, 566.27, 566.27, 3.99] },
+      related: ['white', 'black', 'orange-blue'], banner: 179, secBgOnly: true,
+    },
+    black: {
+      page: '#f9f9f9',
+      c: { eyebrow: '#6c6c6c', title: '#1e1e1e', price: '#7b7b7b', desc: '#000', sel: '#b8b7b7', bag: '#a4a4a4', 'bag-text': '#fff', 'det-title': '#1e1e1e', feat: '#e3e3e3', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#000', ftitle: '#1e1e1e', tint: 'rgba(30,30,30,.08)' },
+      ftext: ['#000', '#000', '#000'], fw: [428, 402, 426],
+      desc: 'Ink-black canvas, white laces, and a crisp white rubber sole. A bold high top that effortlessly catches the eye.',
+      hero: { box: [73.78, 132.39, 420, 420, -5.82], raw: [34.05, -45, 455.41, 455.41, 0] },
+      related: ['white', 'red', 'orange-blue'], banner: 179, bannerPad: '31px 91px 0 104px',
+    },
+    'orange-blue': {
+      page: '#faf4f2',
+      c: { eyebrow: '#cc4a1f', title: '#cc4a1f', price: '#137ea2', desc: '#cc4a1f', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#c85c45', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
+      ftext: ['#6c6c6c', '#137ea2', '#137ea2'], fw: [427, 400, 422],
+      desc: 'Vibrant orange canvas pairs beautifully with a deep blue rubber sole. This high-top classic offers a pop of color that truly makes a statement.',
+      hero: { box: [74.92, 131, 420, 420, -5.48], raw: [16.28, -42, 449.46, 449.46, 0] },
+      related: ['black', 'white', 'red'], banner: 160, bannerPad: '0 80px',
+    },
+    yellow: {
+      page: '#fefdf2',
+      c: { eyebrow: '#6c6c6c', title: '#d29f41', price: '#9a7939', desc: '#b37605', sel: '#ce9c42', bag: '#c58e34', 'bag-text': '#fff', 'det-title': '#87641f', feat: '#edd9a9', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#9a7939', ftitle: '#8b6c32', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(253,243,174,.16)' },
+      ftext: ['#b37605', '#b37605', '#b37605'], fw: [427, 400, 421],
+      desc: 'Sunflower canvas with white laces and an ivory rubber sole. An easy low top for a brighter everyday rotation.',
+      hero: { photo: 'sun-pdp', rect: [0, 0, 520, 450] },
+      related: ['green', 'purple', 'pink'], banner: 180,
+    },
+    green: {
+      page: '#f4faf3',
+      c: { eyebrow: '#6c6c6c', title: '#316736', price: '#265228', desc: '#316736', sel: '#68aa6e', bag: '#97ca97', 'bag-text': '#fff', 'det-title': '#265228', feat: '#a1d7a6', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#265228', ftitle: '#235728', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(189,226,183,.16)' },
+      ftext: ['#316736', '#316736', '#316736'], fw: [427, 403, 426],
+      desc: 'Forest-green canvas with crisp white laces and an ivory rubber sole. A grounded low top for days on the move.',
+      hero: { photo: 'forest', rect: [-38, -53, 596, 516] },
+      related: ['yellow', 'purple', 'pink'], banner: 186,
+    },
+    purple: {
+      page: '#f8f5fd',
+      c: { eyebrow: '#6c6c6c', title: '#725284', price: '#482f56', desc: '#725284', sel: '#9b75b1', bag: '#ac79c5', 'bag-text': '#fff', 'det-title': '#482f56', feat: '#d8c6e2', 'ficon-bg': 'rgba(72,47,86,.08)', ficon: '#482f56', ftitle: '#482f56', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(214,196,245,.16)' },
+      ftext: ['#725284', '#725284', '#725284'], fw: [428, 406, 421],
+      desc: 'Deep-violet canvas with a high ankle and white laces. A fresh color on a familiar rubber-soled silhouette.',
+      hero: { photo: 'violet', rect: [0, 0, 520, 450] },
+      related: ['yellow', 'green', 'pink'], banner: 189,
+    },
+    pink: {
+      page: '#fef9fa',
+      c: { eyebrow: '#6c6c6c', title: '#cc8b88', price: '#825e5d', desc: '#cc8b88', sel: '#be8986', bag: '#dd9a96', 'bag-text': '#fff', 'det-title': '#825e5d', feat: '#f9dedc', 'ficon-bg': 'rgba(99,76,75,.08)', ficon: '#634c4b', ftitle: '#634c4b', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(252,216,225,.16)' },
+      ftext: ['#825e5d', '#825e5d', '#825e5d'], fw: [427, 400, 421],
+      desc: 'Rose-pink canvas, white laces, and an ivory rubber sole. A soft color with all the character of a classic high top.',
+      hero: { photo: 'rose', rect: [0, 0, 520, 450] },
+      related: ['yellow', 'green', 'purple'], banner: 186,
+    },
+  };
+
+  const SIG = window.VANZ_SIG, P = VANZ_PRODUCTS;
+  const root = document.getElementById('pdp'), stage = document.querySelector('.plate-stage');
+  const hero = document.getElementById('hero-img'), plate = document.querySelector('.plate');
+  const VARS = ['eyebrow', 'title', 'price', 'desc', 'sel', 'bag', 'bag-text', 'det-title', 'feat', 'ficon-bg', 'ficon', 'ftitle', 'tint', 'sec-bg', 'plate'];
+  const money = (n) => '$' + n.toFixed(2);
+  const up = (q) => (q.id === 'white' ? '#e9e4d6' : SIG[q.id].cw[0][1]);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let p, v, sig, nextP, prevP, saved = [];
+
+  // ---------- Everything that belongs to one pair. Switching pairs calls this again instead of loading a new page. ----------
+  function render(id) {
+    p = vanzProduct(id); v = V[p.id]; sig = SIG[p.id];
+    root.style.background = v.page;
+    VARS.forEach((k) => root.style.removeProperty(['tint', 'sec-bg', 'plate'].includes(k) ? '--' + k : '--c-' + k));
+    Object.entries(v.c).forEach(([k, val]) => root.style.setProperty(['tint', 'sec-bg', 'plate'].includes(k) ? '--' + k : '--c-' + k, val));
+    document.querySelectorAll('.block.pdp-bg').forEach((el) => el.style.background = v.secBgOnly ? 'transparent' : '');
+    if (!MEN.includes(p.id)) root.style.setProperty('--bag-pad', '17.22px 45.92px'); else root.style.removeProperty('--bag-pad');
+    root.style.setProperty('--m', sig.m);
+
+    document.title = `${p.name} — Kerbside`;
+    document.getElementById('eyebrow').textContent = p.cat;
+    document.getElementById('title').textContent = p.name;
+    document.getElementById('price').textContent = money(p.price);
+    document.getElementById('desc').textContent = v.desc;
+    document.getElementById('bag').href = `checkout.html?shoe=${p.id}`;
+
+    // Hero image
+    const h = v.hero;
+    let html;
+    if (h.photo) {
+      html = `<div class="img-box" style="left:44px;top:95px;width:520px;height:450px;overflow:hidden"><img src="assets/shoes/${h.photo}.png" alt="${p.name}" style="left:${h.rect[0]}px;top:${h.rect[1]}px;width:${h.rect[2]}px;height:${h.rect[3]}px;border-radius:12px"></div>`;
+    } else {
+      const [bx, by, bw, bh, brot] = h.box;
+      let img;
+      if (h.center) { const [cx, cy, s, rot] = h.center; img = `<img src="assets/shoes/${p.img}.png" alt="${p.name}" style="left:${cx - s / 2}px;top:${cy - s / 2}px;width:${s}px;height:${s}px;transform-origin:50% 50%;transform:rotate(${rot}deg)">`; }
+      else { const [x, y, w, hh, rot] = h.raw; img = `<img src="assets/shoes/${p.img}.png" alt="${p.name}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;transform:rotate(${rot}deg)">`; }
+      html = `<div class="img-box" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px;transform:rotate(${brot}deg)">${img}</div>`;
+    }
+    hero.innerHTML = `<div class="float">${html}</div>`;
+
+    // Signature per shoe (word, pattern, entrance, colourway) lives in js/products.js
+    document.getElementById('word').textContent = sig.word;
+    stage.style.setProperty('--m', sig.m);
+    stage.style.setProperty('--mask', sig.mask);
+    stage.style.setProperty('--ground-y', sig.ground + 'px');
+    ['--in-x', '--in-y', '--in-r'].forEach((k, i) => stage.style.setProperty(k, sig.in[i]));
+    if (p.id === 'purple') stage.style.setProperty('--in-y', '0'), hero.querySelector('.float').style.animationName = 'shoe-pop, float';
+    document.getElementById('cway').innerHTML = `<b>Colourway</b>` + sig.cw.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+
+    // Other colours: every pair as a dot, this one ringed
+    document.querySelector('.others .o-dots').innerHTML = P.map((q) =>
+      q.id === p.id ? `<span class="cur" style="--c:${up(q)}" title="${q.name} (this pair)"></span>`
+                    : `<a href="product.html?shoe=${q.id}" aria-label="${q.name}" data-k="${q.id}" style="--c:${up(q)}"></a>`).join('');
+    document.querySelector('.others .o-name').classList.remove('on');
+
+    // Heart
+    try { saved = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { saved = []; }
+    heart.classList.toggle('on', saved.includes(p.id)); heart.setAttribute('aria-pressed', saved.includes(p.id));
+
+    // Sizes / Add to Bag (a picked size stays picked)
+    root.style.setProperty('--m', sig.m);
+    drawBag();
+
+    // "Added to bag" panel
+    panel.style.setProperty('--m', sig.m);
+    panel.querySelector('.a-thumb').style.background = p.bg || '#fff';
+    panel.querySelector('.a-thumb img').src = `assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png`;
+    panel.querySelector('.a-nm').textContent = p.name;
+    panel.querySelector('.a-word').textContent = sig.word;
+
+    // Product details
+    document.getElementById('features').innerHTML = FEATS.map(([t, d], i) => `
+      <div class="feat" style="flex:1 0 ${v.fw[i]}px">
+        <div class="f-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg></span></div>
+        <div class="f-text"><h3>${t}</h3><p style="color:${v.ftext[i]}">${d}</p></div>
+      </div>`).join('');
+
+    // Related products: the same card the Shop page uses (js/products.js → vanzCard)
+    document.getElementById('related').innerHTML = v.related.map((rid, i) => vanzCard(vanzProduct(rid), i)).join('');
+
+    // Banner section
+    const bs = document.getElementById('banner-sec');
+    bs.style.height = v.banner + 'px';
+    bs.style.padding = v.bannerPad || '';
+
+    // Neighbours for the ‹ › buttons / swipe, with their photos loaded ahead so they're ready to slide in
+    const at = P.findIndex((q) => q.id === p.id);
+    nextP = P[(at + 1) % P.length]; prevP = P[(at - 1 + P.length) % P.length];
+    const pb = plate.querySelector('.pn-btn.prev'), nb = plate.querySelector('.pn-btn.next');
+    pb.setAttribute('aria-label', `Previous pair: ${prevP.name}`); pb.querySelector('em').textContent = prevP.name;
+    nb.setAttribute('aria-label', `Next pair: ${nextP.name}`); nb.querySelector('em').textContent = nextP.name;
+    [nextP, prevP].forEach((q) => { new Image().src = `assets/shoes/${V[q.id].hero.photo || q.img}.png`; });
+  }
+
+  // ---------- The parts of the page that are built once ----------
+  plate.insertAdjacentHTML('beforeend', `
+    <button class="pn-btn prev" type="button"><span aria-hidden="true">‹</span><em></em></button>
+    <button class="pn-btn next" type="button"><span aria-hidden="true">›</span><em></em></button>
+    <p class="pn-hint" aria-hidden="true">‹ Drag or swipe the shoe, or use ← → for more colours ›</p>`);
+  const hint = plate.querySelector('.pn-hint');
+  try { if (localStorage.getItem('vanz-swiped') === '1') hint.classList.add('gone'); } catch (e) {}
+
+  const SIZES = ['M 6 / W 7.5', 'M 6.5 / W 8', 'M 7 / W 8.5', 'M 7.5 / W 9', 'M 8 / W 9.5', 'M 8.5 / W 10'];
+  const sg = document.getElementById('sizes');
+  // like the mobile shoe page: nothing is picked until you choose, and Add to Bag waits for a size
+  sg.innerHTML = SIZES.map((s, i) => `<button class="s-opt" type="button" aria-pressed="false" style="--d:${.32 + i * .04}s">${s}</button>`).join('');
+  sg.insertAdjacentHTML('afterend', '<p class="s-note" id="s-note" aria-live="polite"></p>');
+  const sNote = document.getElementById('s-note'), bagBtn = document.getElementById('bag');
+  const ready = () => !!sg.querySelector('.s-opt.sel');
+  function drawBag() {
+    const on = ready();
+    bagBtn.classList.toggle('ready', on); bagBtn.classList.toggle('idle', !on);
+    bagBtn.textContent = on ? `ADD TO BAG · ${money(p.price)}` : 'SELECT A SIZE TO ADD TO BAG';
+    bagBtn.setAttribute('aria-disabled', String(!on));
+    if (!on) sNote.textContent = 'Pick your size — US men / women';
+  }
+
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="added-scrim" id="added-scrim" aria-hidden="true"></div>
+    <section class="added" id="added" role="dialog" aria-modal="true" aria-labelledby="a-title" aria-hidden="true">
+      <div class="a-head"><span class="a-tick" aria-hidden="true">✓</span><h2 id="a-title" tabindex="-1">Added to bag</h2>
+        <button class="a-x" id="a-x" type="button" aria-label="Close and keep shopping"><span aria-hidden="true">×</span></button></div>
+      <div class="a-item"><div class="a-thumb"><img src="" alt=""></div>
+        <div class="a-meta"><p class="a-nm"></p><p class="a-sub" id="a-sub"></p><p class="a-pr" id="a-pr"></p></div>
+        <span class="a-word" aria-hidden="true"></span></div>
+      <a class="a-go" id="a-go" href="checkout.html">CHECKOUT</a>
+      <a class="a-view" id="a-view" href="cart.html">VIEW CART</a>
+    </section>`);
+  const panel = document.getElementById('added'), scrim = document.getElementById('added-scrim');
+
+  document.getElementById('cway').insertAdjacentHTML('afterend', `<div class="others"><b>Other colours</b><div class="o-dots"></div><p class="o-name" aria-hidden="true"></p></div>`);
+  const heart = document.getElementById('heart');
+
+  const ICONS = [
+    `<g transform="translate(7.15 4.65)"><path d="M2.15 0.85H12.55C13.268 0.85 13.85 1.43203 13.85 2.15V12.55C13.85 13.268 13.268 13.85 12.55 13.85H2.15C1.43203 13.85 0.85 13.268 0.85 12.55V2.15C0.85 1.43203 1.43203 0.85 2.15 0.85Z"/><path d="M5.85 0.85V5.35H8.85V0.85"/></g><path transform="translate(1.15 9.15)" d="M0.85 0.85H3.85M1.85 4.85H3.85"/>`,
+    `<path transform="translate(4.15 2.15)" d="M14.85 5.85C14.85 0.35 4.85 -0.65 0.85 4.35M4.35 4.35H0.85V0.85"/><g transform="translate(2.65 10.15)"><path d="M15.35 4.35V7.85L9.35 10.85L3.35 7.85V4.35M9.35 10.85V3.85"/><path d="M9.35 3.85L4.35 0.85L0.85 2.85L5.85 5.85L9.35 3.85ZM9.35 3.85L12.85 5.85L17.85 2.85L14.35 0.85L9.35 3.85Z"/></g>`,
+    `<g transform="translate(1.15 1.15)"><path d="M10.85 0.85L13.91 3.46L17.92 3.78L18.24 7.79L20.85 10.85L18.24 13.91L17.92 17.92L13.91 18.24L10.85 20.85L7.79 18.24L3.78 17.92L3.46 13.91L0.85 10.85L3.46 7.79L3.78 3.78L7.79 3.46L10.85 0.85Z"/><path d="M6.85 10.85L9.55 13.55L14.85 8.15"/></g>`,
+  ];
+  const FEATS = [
+    ['Free Shipping', 'Free on orders $50+. Standard delivery is $5 below.'],
+    ['30-Day Returns', 'Return unworn pairs within 30 days of delivery.'],
+    ['Quality Checked', 'Canvas, stitching, and soles checked on every pair.'],
+  ];
+
+  render(new URLSearchParams(location.search).get('shoe') || 'white');
+
+  // A little pointer parallax on the plate
+  if (!reduce) {
+    plate.addEventListener('pointermove', (e) => {
+      const r = plate.getBoundingClientRect();
+      plate.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 2);
+      plate.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 2);
+    });
+    plate.addEventListener('pointerleave', () => { plate.style.setProperty('--px', 0); plate.style.setProperty('--py', 0); });
+  }
+
+  // ---------- Move between pairs right here on the page: drag / swipe the shoe, the ‹ › buttons, ← →, or the colour dots ----------
+  // The shoe slides out, the page switches to the new pair while it's out of sight (colours glide across), and the new shoe
+  // slides in from the other side. The address is updated too (replaced, so Back still returns to where you came from).
+  let busy = false;
+  function show(id, dir) {
+    if (busy || id === p.id || !V[id]) return;
+    busy = true;
+    try { localStorage.setItem('vanz-swiped', '1'); } catch (e) {}
+    hint.classList.add('gone');
+    history.replaceState(history.state, '', `product.html?shoe=${id}`);
+    if (reduce) { render(id); busy = false; return; }
+    hero.classList.remove('dragging'); hero.classList.add('leaving');
+    hero.style.setProperty('--dx', `${dir === 'next' ? -520 : 520}px`);
+    root.classList.add('swapping');
+    setTimeout(() => {
+      // the new pair's photo was loaded ahead; wait for it to be ready, but never longer than 350ms
+      const img = new Image(); img.src = `assets/shoes/${V[id].hero.photo || vanzProduct(id).img}.png`;
+      let done = false;
+      const enter = () => {
+        if (done) return; done = true;
+        hero.classList.add('dragging'); // jump back to the middle without animating the slide
+        hero.classList.remove('leaving'); hero.style.removeProperty('--dx'); hero.style.opacity = '';
+        render(id);
+        stage.style.setProperty('--in-x', dir === 'next' ? '140px' : '-140px');
+        stage.style.setProperty('--in-y', '0px'); stage.style.setProperty('--in-r', dir === 'next' ? '6deg' : '-6deg');
+        hero.querySelector('.float').style.animationName = 'shoe-in, float';
+        hero.querySelector('.float').style.animationDuration = '.6s, 5.5s';
+        void hero.offsetWidth; hero.classList.remove('dragging');
+        root.classList.remove('swapping');
+        busy = false;
+      };
+      (img.decode ? img.decode() : Promise.resolve()).then(enter, enter);
+      setTimeout(enter, 350);
+    }, 240);
+  }
+  const go = (dir) => show((dir === 'next' ? nextP : prevP).id, dir);
+  plate.querySelector('.pn-btn.prev').addEventListener('click', () => go('prev'));
+  plate.querySelector('.pn-btn.next').addEventListener('click', () => go('next'));
+  document.addEventListener('keydown', (e) => {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') go('next'); else if (e.key === 'ArrowLeft') go('prev');
+  });
+  // drag with a mouse or swipe with a finger: the shoe follows, past 90px (or a quick flick) changes pair
+  let dragging = false, x0 = 0, dx = 0, t0 = 0;
+  plate.addEventListener('pointerdown', (e) => {
+    if (busy || e.target.closest('.pn-btn') || e.button > 0) return;
+    dragging = true; x0 = e.clientX; dx = 0; t0 = Date.now();
+    try { plate.setPointerCapture(e.pointerId); } catch (err) {}
+    plate.classList.add('dragging'); hero.classList.add('dragging');
+  });
+  plate.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = e.clientX - x0;
+    hero.style.setProperty('--dx', `${dx}px`);
+    hero.style.opacity = String(Math.max(.35, 1 - Math.abs(dx) / 500));
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false; plate.classList.remove('dragging');
+    const fast = Math.abs(dx) > 25 && Date.now() - t0 < 250;
+    hero.style.opacity = '';
+    if (dx < -90 || (fast && dx < 0)) go('next');
+    else if (dx > 90 || (fast && dx > 0)) go('prev');
+    else { hero.classList.remove('dragging'); hero.style.removeProperty('--dx'); }
+  };
+  plate.addEventListener('pointerup', end);
+  plate.addEventListener('pointercancel', () => { dx = 0; end(); });
+  plate.addEventListener('dragstart', (e) => e.preventDefault()); // no ghost-image drag of the photo
+
+  // Other colours: hover names the pair, a click switches to it right here
+  const others = document.querySelector('.others'), oName = others.querySelector('.o-name');
+  const named = (a) => vanzProduct(a.dataset.k);
+  others.addEventListener('mouseover', (e) => {
+    const a = e.target.closest('a[data-k]'); if (!a) return;
+    const q = named(a);
+    oName.innerHTML = `${q.name} <span>· $${q.price.toFixed(2)}</span>`; oName.style.setProperty('--oc', q.id === 'white' ? '#8f8a7c' : SIG[q.id].m); oName.classList.add('on');
+  });
+  others.addEventListener('mouseout', (e) => { if (e.target.closest('a[data-k]')) oName.classList.remove('on'); });
+  others.addEventListener('focusin', (e) => { const a = e.target.closest('a[data-k]'); if (a) a.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); });
+  others.addEventListener('focusout', () => oName.classList.remove('on'));
+  others.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-k]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const ids = P.map((q) => q.id);
+    show(a.dataset.k, ids.indexOf(a.dataset.k) > ids.indexOf(p.id) ? 'next' : 'prev');
+  });
+
+  // Sizes
+  sg.addEventListener('click', (e) => {
+    const b = e.target.closest('.s-opt'); if (!b) return;
+    const was = ready();
+    sg.querySelectorAll('.s-opt').forEach((o) => { o.classList.remove('sel'); o.setAttribute('aria-pressed', 'false'); });
+    void b.offsetWidth; b.classList.add('sel'); b.setAttribute('aria-pressed', 'true');
+    sNote.classList.remove('ask'); sNote.innerHTML = `Selected: <b>${b.textContent}</b>`;
+    if (!was) drawBag(); else bagBtn.textContent = `ADD TO BAG · ${money(p.price)}`;
+  });
+
+  // Add to Bag: with no size yet, the sizes give a little shake (and nothing is added — this runs before js/bag.js's own listener);
+  // with a size, the pair goes in the bag and the "Added to bag" panel opens instead of jumping to checkout
+  window.addEventListener('click', (e) => {
+    if (!e.target.closest('#bag') || ready()) return;
+    e.preventDefault(); e.stopPropagation();
+    sg.classList.remove('nudge'); void sg.offsetWidth; sg.classList.add('nudge');
+    sNote.classList.add('ask'); sNote.textContent = 'Pick a size first';
+    sg.querySelector('.s-opt').focus({ preventScroll: true });
+  }, true);
+  const openAdded = () => {
+    const size = sg.querySelector('.s-opt.sel').textContent, n = vanzBag.count();
+    const mine = vanzBag.items().filter((i) => i.id === p.id).reduce((t, i) => t + (i.qty || 1), 0);
+    document.getElementById('a-sub').textContent = `Size: ${size}`;
+    document.getElementById('a-pr').textContent = money(p.price) + (mine > 1 ? ` · ${mine} in your cart` : '');
+    document.getElementById('a-view').textContent = `VIEW CART (${n})`;
+    document.body.classList.add('added-on'); panel.setAttribute('aria-hidden', 'false');
+    setTimeout(() => document.getElementById('a-go').focus({ preventScroll: true }), 60);
+  };
+  const closeAdded = () => {
+    if (!document.body.classList.contains('added-on')) return;
+    document.body.classList.remove('added-on'); panel.setAttribute('aria-hidden', 'true');
+    bagBtn.focus({ preventScroll: true });
+  };
+  bagBtn.addEventListener('click', (e) => {
+    if (!ready() || e.metaKey || e.ctrlKey || e.shiftKey) return; // js/bag.js has already put the pair in the bag
+    e.preventDefault(); openAdded();
+  });
+  document.getElementById('a-x').addEventListener('click', closeAdded);
+  scrim.addEventListener('click', closeAdded);
+  document.addEventListener('keydown', (e) => {
+    if (!document.body.classList.contains('added-on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeAdded(); }
+    else if (e.key === 'Tab') { // keep focus inside the panel
+      const f = [...panel.querySelectorAll('button, a')], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+    if (/^Arrow(Left|Right)$/.test(e.key)) e.stopImmediatePropagation(); // no pair-swiping behind the panel
+  }, true);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) closeAdded(); }); // back from checkout / cart
+
+  // Heart: remembers saved pairs in this browser
+  heart.addEventListener('click', () => {
+    const on = !heart.classList.contains('on');
+    saved = saved.filter((x) => x !== p.id); if (on) saved.push(p.id);
+    try { localStorage.setItem('vanz-saved', JSON.stringify(saved)); } catch (e) {}
+    heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', on);
+  });
+
+  // Related products: Add to Bag on a card goes to that pair's checkout
+  document.getElementById('related').addEventListener('click', (e) => {
+    const b = e.target.closest('.bag-btn');
+    if (b) { e.preventDefault(); location.href = b.dataset.href; }
+  });
+
+  // Fade the lower sections in as they scroll into view
+  const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.block-in, .banner').forEach((el) => { if (io) { el.classList.add('reveal'); io.observe(el); } });
+})();
+</script>
+</body>
+</html>

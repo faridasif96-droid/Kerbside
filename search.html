@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>Search — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  .intro {
+    position: relative; height: 450px; padding: 10px 80px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr));
+    column-gap: 12px; background: rgba(247,245,240,.4);
+  }
+  .intro > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .13; pointer-events: none; }
+  .intro > :not(.bg) { position: relative; }
+  .intro .eyebrow { grid-column: 1 / span 5; grid-row: 1; font-family: var(--f-display); font-size: 15px; line-height: 7.26; color: var(--accent); }
+  .intro h1 { grid-column: 1 / span 5; grid-row: 2; font-family: var(--f-display); font-weight: 400; font-size: 56px; line-height: 1.79; color: var(--ink); }
+  .intro .lede { grid-column: 1 / span 2; grid-row: 3; width: 733px; font-family: var(--f-jeju); font-size: 20px; line-height: 4.53; color: #5e5e5e; }
+  .q-field { grid-column: 1 / span 5; grid-row: 4; background: #fff; border: 1px solid #dedede; border-radius: 10px; overflow: hidden; }
+  .q-field img { position: absolute; left: 11px; top: 16px; width: 41px; height: 41px; }
+  .q-field input {
+    position: absolute; left: 60px; right: 220px; top: 0; height: 100%; border: 0; outline: none; background: transparent;
+    font-family: var(--f-jeju); font-size: 20px; line-height: 1.3; color: var(--ink);
+  }
+  .q-field input::placeholder { color: #5e5e5e; opacity: 1; }
+  .q-field button {
+    position: absolute; right: -1px; top: 0; width: 196px; height: 71px; border-radius: 6px; background: var(--ink);
+    font-family: var(--f-jeju); font-size: 18px; line-height: 1.3; color: #fff; transition: background .2s;
+  }
+  .q-field button:hover { background: var(--accent); }
+  .intro h2 { grid-column: 1 / span 5; grid-row: 5; font-family: var(--f-display); font-weight: 400; font-size: 36px; line-height: 1.3; color: var(--ink); }
+  .sugg {
+    grid-row: 6; align-self: start; width: 246.4px; height: 55.833px; background: #fff; border: 1px solid #dedede; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--f-jeju); font-size: 16px; line-height: 1.3; color: var(--ink); transition: border-color .2s;
+  }
+  .sugg:hover { border-color: var(--ink); }
+
+  .results { padding: 26px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .r-bar { position: relative; width: 100%; height: 96px; line-height: 1.3; }
+  .r-bar .count { position: absolute; left: 80px; top: 33px; font-family: var(--f-display); font-size: 20px; color: var(--ink); }
+  .dd {
+    position: absolute; top: 22px; height: 48px; background: #fff; border: 1px solid #dedede; border-radius: 8px; overflow: hidden;
+    font-family: var(--f-jeju); font-size: 16px; color: var(--ink); text-align: left;
+  }
+  .dd span { position: absolute; left: 14px; top: 12px; white-space: nowrap; }
+  .dd i { position: absolute; top: 7px; width: 24px; margin-left: -12px; font-style: normal; font-size: 22px; color: #5e5e5e; text-align: center; font-family: system-ui, sans-serif; }
+  .dd:hover { border-color: var(--ink); }
+  .results .grid { width: 100%; }
+  .r-foot { width: 1280px; text-align: center; font-family: var(--f-jeju); font-size: 14px; line-height: 1.3; color: #5e5e5e; }
+
+  /* ---------- Presentation: shoe signatures in the search UI (data in js/products.js) ---------- */
+  .intro { overflow: hidden; }
+  .intro > .bg { animation: drift-bg 30s ease-in-out infinite alternate; }
+  @keyframes drift-bg { to { transform: scale(1.08) translate(-1.5%, 1%); } }
+  .intro .eyebrow, .intro h1, .intro .lede, .q-field { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .intro h1 { animation-delay: .06s; } .intro .lede { animation-delay: .12s; } .q-field { animation-delay: .18s; }
+  .q-field { transition: border-color .2s, box-shadow .2s; }
+  .q-field:focus-within { border-color: var(--ink); box-shadow: 0 10px 28px rgba(0,0,0,.07); }
+
+  /* popular searches: each chip carries a dot in a shoe's colour (the last one, all eight) */
+  .sugg { gap: 10px; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .25s); }
+  .sugg i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); flex-shrink: 0; }
+  .sugg:hover, .sugg.on { border-color: var(--m); background: color-mix(in srgb, var(--m) 8%, #fff); transform: translateY(-2px); }
+  .sugg.on { box-shadow: inset 0 0 0 1px var(--m); }
+
+  /* live results: matches stay bright, the rest step back */
+  .p-card { transition: border-color .2s, transform .2s, opacity .35s, filter .35s; }
+  .grid.filtering .p-card.miss { opacity: .28; filter: grayscale(.85); }
+  .grid.filtering .p-card.hit { border-color: var(--m); }
+  .count, .r-foot { transition: color .3s; }
+  .r-foot b { font-weight: 400; color: var(--ink); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) { .intro > .bg, .intro .eyebrow, .intro h1, .intro .lede, .q-field, .sugg { animation: none; } }
+
+  /* more signature: the field glows in your colour, a "/" shortcut and a clear button, matching words lit up
+     in the shoe names, and the count bumps as it changes */
+  .intro { --acc: var(--accent); }
+  .q-field:focus-within { border-color: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 14%, transparent), 0 10px 28px rgba(0,0,0,.07); }
+  .q-field button:hover { background: var(--acc); }
+  .q-field input { right: 262px; }
+  .q-field .kbd, .q-field .clear { position: absolute; top: 50%; transform: translateY(-50%); transition: opacity .2s; }
+  .q-field .kbd { right: 222px; padding: 3px 9px; border: 1px solid #dedede; border-bottom-width: 2px; border-radius: 6px;
+    font: 600 13px/1.2 'Inter', sans-serif; color: #8a8a8a; pointer-events: none; }
+  .q-field:focus-within .kbd, .q-field.has-q .kbd { opacity: 0; }
+  .q-field .clear { right: 216px; width: 34px; height: 34px; border-radius: 50%; font: 400 20px/34px 'Inter', sans-serif; color: #5e5e5e; text-align: center;
+    background: transparent; opacity: 0; pointer-events: none; transition: opacity .2s, background .2s, color .2s; }
+  .q-field.has-q .clear { opacity: 1; pointer-events: auto; }
+  .q-field .clear:hover { background: color-mix(in srgb, var(--acc) 12%, #fff); color: var(--acc); }
+  .p-card .name mark { background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 3px no-repeat; color: inherit; padding-bottom: 1px; }
+  .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes bump { 40% { transform: scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .count.bump { animation: none; } }
+
+  /* ---------- Own design (like the mobile search): colour dots beside "Popular searches" that search by colour,
+     soft result cards tinted in each shoe's colour with a ring on the matches, and a sort that works ---------- */
+  .s-dots { grid-column: 3 / span 3; grid-row: 5; justify-self: end; align-self: center; display: flex; align-items: center; gap: 10px; }
+  .s-dots > span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); margin-right: 4px; }
+  .s-dots button { width: 22px; height: 22px; border-radius: 50%; background: var(--c); cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s;
+    animation: dot-in .5s cubic-bezier(.2,.9,.3,1.4) both; animation-delay: calc(var(--i) * 45ms + .3s); }
+  .s-dots button:hover, .s-dots button:focus-visible { transform: scale(1.15); outline: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px #c9c9c4; }
+  .s-dots button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); transform: scale(1.1); }
+  @keyframes dot-in { from { opacity: 0; transform: scale(.4); } }
+  .r-bar { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 80px; }
+  .r-bar .count { position: static; display: inline-block; transform-origin: left; }
+  .r-bar .count + .r-q { font-family: var(--f-jeju); font-size: 15px; color: var(--muted); margin-left: 12px; margin-right: auto; }
+  .r-bar .sort { display: flex; align-items: center; gap: 8px; border: 0; background: #f3f3f0; border-radius: 100px; padding: 10px 18px; cursor: pointer;
+    font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--ink); white-space: nowrap; transition: background .2s; }
+  .r-bar .sort:hover { background: color-mix(in srgb, var(--acc) 10%, #f3f3f0); }
+  .r-bar .sort:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .r-bar .sort span { color: var(--muted); }
+  .r-bar .sort b { font-weight: 400; min-width: 70px; }
+  .r-bar .sort img { width: 16px; height: 16px; transition: transform .25s; }
+  .r-bar .sort[data-mode="2"] img { transform: rotate(180deg); }
+  .results { --acc: var(--accent); }
+
+  .results .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  .results .grid-row { display: contents; }
+  .p-card { position: relative; border: 0; padding: 16px 16px 20px; background: color-mix(in srgb, var(--m) 5%, #f5f5f2);
+    transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s; }
+  .p-card:hover, .p-card:focus-visible { background: color-mix(in srgb, var(--m) 9%, #f5f5f2); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06);
+    transform: translateY(-3px); outline: none; }
+  .p-card .p-img { border-radius: 14px; }
+  .p-card .p-info { padding: 0 4px; }
+  .p-info .name { transition: color .25s; }
+  .p-card:hover .p-info .name { color: var(--m); }
+  .p-info .price { color: var(--m); }
+  .p-card .bag-btn { background: #1e1e1e; border-radius: 10px; }
+  .grid.filtering .p-card.hit { box-shadow: inset 0 0 0 2px var(--m); background: color-mix(in srgb, var(--m) 8%, #f5f5f2); }
+  .grid.filtering .p-card.hit .p-img { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--m); }
+  .p-card .p-img { transition: box-shadow .3s; }
+  @media (prefers-reduced-motion: reduce) { .s-dots button { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div data-header="none"></div>
+
+  <section class="intro">
+    <img class="bg" src="assets/search/intro-bg.jpg" alt="">
+    <p class="eyebrow">SEARCH KERBSIDE</p>
+    <h1>Find your next pair.</h1>
+    <p class="lede">Search by style, color or name. Make the streets your own.</p>
+    <form class="q-field" onsubmit="event.preventDefault()">
+      <img src="assets/search.svg" alt="">
+      <input type="search" placeholder="Search shoes, colors or styles" aria-label="Search shoes, colors or styles">
+      <button type="submit">Search</button>
+    </form>
+    <h2>Popular searches</h2>
+    <div class="s-dots" id="sdots" role="group" aria-label="Search by colour"><span>Search by colour</span></div>
+    <a class="sugg" href="#" data-q="canvas" data-sig="black" style="grid-column:1;justify-self:center;--i:0">Canvas</a>
+    <a class="sugg" href="#" data-q="low tops" data-sig="red" style="grid-column:2;--i:1">Low tops</a>
+    <a class="sugg" href="#" data-q="high tops" data-sig="orange-blue" style="grid-column:3;--i:2">High tops</a>
+    <a class="sugg" href="#" data-q="chalk low" data-sig="white" style="grid-column:4;--i:3">Chalk Low</a>
+    <a class="sugg" href="#" data-q="colorful" data-sig="all" style="grid-column:5;--i:4">Colorful shoes</a>
+  </section>
+
+  <section class="results">
+    <div class="r-bar">
+      <p class="count">8 results</p>
+      <button class="sort" id="sort" type="button" data-mode="0" aria-label="Sort: Relevance"><span>Sort by:</span> <b>Relevance</b> <img src="assets/chevron-down.svg" alt=""></button>
+    </div>
+    <div class="grid" data-product-grid></div>
+    <p class="r-foot">Showing all 8 results</p>
+  </section>
+
+  <div data-footer="jeju"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+(function () {
+  const S = VANZ_SIG, P = VANZ_PRODUCTS;
+  const input = document.querySelector('.q-field input'), grid = document.querySelector('[data-product-grid]');
+  const count = document.querySelector('.count'), foot = document.querySelector('.r-foot');
+  const cards = [...grid.querySelectorAll('.p-card')];
+
+  // Chip dots: one shoe's colour each; "Colorful shoes" gets a ring of all eight uppers
+  const ring = `conic-gradient(${P.map((p, i) => `${S[p.id].cw[0][1]} ${i * 45}deg ${(i + 1) * 45}deg`).join(',')})`;
+  document.querySelectorAll('.sugg').forEach((a) => {
+    const id = a.dataset.sig;
+    a.style.setProperty('--c', id === 'all' ? ring : S[id].cw[0][1]);
+    a.style.setProperty('--m', id === 'all' ? 'var(--accent)' : S[id].m);
+    a.insertAdjacentHTML('afterbegin', '<i></i>');
+  });
+
+  // What each shoe answers to: its name, colour words, category, high/low, and "colorful" unless black or white
+  const COLOR = { white: 'white chalk', red: 'red brick', black: 'black ink', 'orange-blue': 'orange blue coast', yellow: 'yellow sun', green: 'green forest', purple: 'purple violet', pink: 'pink rose' };
+  const terms = P.map((p) => [p.name, p.cat, COLOR[p.id], 'canvas', /High/.test(p.name) ? 'high top tops' : 'low top tops',
+    ['white', 'black'].includes(p.id) ? '' : 'colorful colourful color'].join(' ').toLowerCase());
+
+  const field = document.querySelector('.q-field');
+  const nameEls = cards.map((c) => c.querySelector('.name'));
+  const lastCount = { v: '8 results' };
+  let sortNow = null; // set below, once the sort button is wired up
+  function run(q) {
+    const words = q.toLowerCase().replace(/shoes?|'s/g, '').split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach((c, i) => {
+      const hit = words.every((w) => terms[i].split(/[\s']+/).some((t) => t.startsWith(w.replace(/s$/, ''))));
+      c.classList.toggle('hit', hit); c.classList.toggle('miss', !hit); if (hit) n++;
+      // light up the part of the shoe's name the search matched
+      const name = P[i].name;
+      nameEls[i].innerHTML = hit && words.length ? name.split(' ').map((part) => {
+        const w = words.find((x) => part.toLowerCase().startsWith(x.replace(/s$/, '')));
+        return w ? `<mark>${part.slice(0, w.replace(/s$/, '').length)}</mark>${part.slice(w.replace(/s$/, '').length)}` : part;
+      }).join(' ') : name;
+    });
+    field.classList.toggle('has-q', q.length > 0);
+    requestAnimationFrame(() => { if (count.textContent !== lastCount.v) { lastCount.v = count.textContent; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } });
+    grid.classList.toggle('filtering', words.length > 0);
+    document.querySelectorAll('.sugg').forEach((a) => a.classList.toggle('on', a.dataset.q === q.toLowerCase().trim()));
+    document.querySelectorAll('#sdots button').forEach((b) => b.setAttribute('aria-pressed', q.trim().toLowerCase() === b.dataset.w.toLowerCase()));
+    if (typeof sortNow === 'function') sortNow();
+    if (!words.length) { count.textContent = '8 results'; foot.textContent = 'Showing all 8 results'; return; }
+    count.textContent = `${n} result${n === 1 ? '' : 's'}`;
+    foot.innerHTML = n ? `Showing <b>${n}</b> of 8 for “${q.trim().replace(/[<>&]/g, '')}”` : `No pairs match “${q.trim().replace(/[<>&]/g, '')}” yet. Try a colour, like <b>green</b>.`;
+  }
+  input.addEventListener('input', () => run(input.value));
+  document.querySelector('.q-field').addEventListener('submit', () => {
+    run(input.value);
+    document.querySelector('.results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.querySelectorAll('.sugg').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const q = a.classList.contains('on') ? '' : a.textContent.trim();
+    input.value = q; run(q);
+  }));
+
+  // Your colour for the field's glow; "/" to jump to search, a clear button, Esc clears
+  let fav = null;
+  try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+  // (Brick when no colour is chosen, like the mobile search)
+  const acc = (S[fav] || S.red).m;
+  document.querySelector('.intro').style.setProperty('--acc', acc);
+  document.querySelector('.results').style.setProperty('--acc', acc);
+
+  // Colour dots beside "Popular searches": click one to search by that pair's colour, again to clear
+  const dots = document.getElementById('sdots');
+  dots.insertAdjacentHTML('beforeend', P.map((p, i) => {
+    const w = S[p.id].word.charAt(0) + S[p.id].word.slice(1).toLowerCase();
+    return `<button type="button" data-w="${w}" title="${w}" aria-label="Search ${w}" aria-pressed="false" style="--i:${i};--c:${p.id === 'white' ? '#e9e4d6' : S[p.id].cw[0][1]}"></button>`;
+  }).join(''));
+  dots.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    input.value = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.w; run(input.value);
+  });
+
+  // Sort: Relevance (matches first) → Price ↑ → Price ↓, reordering the grid in place
+  const MODES = [['Relevance', 'Relevance'], ['Price ↑', 'Price, low to high'], ['Price ↓', 'Price, high to low']];
+  let mode = 0;
+  const sortBtn = document.getElementById('sort');
+  sortNow = () => {
+    const key = (i) => mode === 1 ? P[i].price : mode === 2 ? -P[i].price : (cards[i].classList.contains('miss') ? 1 : 0);
+    P.map((p, i) => i).sort((a, b) => key(a) - key(b) || a - b).forEach((idx, pos) => { cards[idx].style.order = pos; });
+  };
+  sortBtn.addEventListener('click', () => {
+    mode = (mode + 1) % MODES.length;
+    sortBtn.querySelector('b').textContent = MODES[mode][0];
+    sortBtn.dataset.mode = mode; sortBtn.setAttribute('aria-label', `Sort: ${MODES[mode][1]}`);
+    sortNow();
+  });
+  input.insertAdjacentHTML('afterend', '<span class="kbd" aria-hidden="true">/</span><button type="button" class="clear" aria-label="Clear search">×</button>');
+  const clear = () => { input.value = ''; run(''); input.focus(); };
+  field.querySelector('.clear').addEventListener('click', clear);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { e.preventDefault(); clear(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    e.preventDefault(); input.focus(); input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // Placeholder cycles through the eight pairs
+  let k = 0;
+  setInterval(() => { if (!input.value && document.activeElement !== input) input.placeholder = `Try “${P[k++ % P.length].name}”`; }, 2600);
+})();
+</script>
+</body>
+</html>

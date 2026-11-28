@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="../js/device.js" data-site="mobile"></script>
+<script src="../js/bag.js" defer></script>
+<title>Your Bag — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+<link href="../css/m.css" rel="stylesheet">
+<style>
+  .row-l { left: 24px; width: 265px; font-size: 16px; }
+  .row-r { left: 292px; width: 114px; font-size: 16px; text-align: right; }
+  .qty { left: 24px; top: 360px; width: 150px; height: 48px; background: #fff; border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; }
+  .qty button, .qty span { position: absolute; top: 0; width: 48px; height: 46px; font-family: var(--f-inter); font-weight: 500; font-size: 18px; line-height: 1.3; text-align: center; }
+  .qty button:hover { background: var(--m-soft); }
+  .heart { left: 190px; top: 362px; width: 45px; height: 44px; }
+  .heart { border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b8b7b7; display: flex; align-items: center; justify-content: center; }
+  .heart svg { width: 24px; height: 24px; }
+  .back { left: 24px; top: 30px; width: 181px; font-family: var(--f-inter); font-weight: 500; font-size: 28.952px; line-height: 1.3; white-space: pre; }
+  .pill { left: 52px; width: 326px; height: 53.645px; border-radius: 10.895px; display: flex; align-items: center; justify-content: center; font-family: var(--f-sans); font-weight: 700; font-size: 19.808px; letter-spacing: .5942px; line-height: normal; }
+  /* shoe signature: the shoe's outlined name and colourway in the item card, quantity and totals bump when they change,
+     the heart pops, Checkout in the shoe colour, and a staggered arrival */
+  .b-word { right: 14px; bottom: -8px; font-family: var(--f-display); font-size: 58px; line-height: 1; color: transparent;
+    -webkit-text-stroke: 1.1px var(--m); opacity: .16; pointer-events: none; user-select: none; }
+  .cw { display: flex; justify-content: flex-end; gap: 5px; }
+  .cw i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .qty button { transition: background .2s, color .2s; }
+  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, #fff); color: var(--m); }
+  .qty:focus-within, .qty:hover { border-color: color-mix(in srgb, var(--m) 45%, var(--m-line)); }
+  .qty { transition: border-color .2s; }
+  .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes bump { 40% { transform: scale(1.18); color: var(--m); } }
+  @keyframes pop { 40% { transform: scale(1.3); } }
+  #go { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s; }
+  #go:hover { background: var(--m); transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); }
+  .chg { text-align: right; color: var(--m); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .chg:hover { text-decoration-color: var(--m); }
+  .up { animation: b-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  @keyframes b-rise { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .up, .bump, .heart.pop img { animation: none; } }
+
+  /* heart: white ground, outline heart that fills red when saved */
+  .heart { background: #fff !important; }
+  .heart svg { display: block; overflow: visible; }
+  .heart svg path { fill: none; stroke: #1e1e1e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
+  .heart[aria-pressed="true"] svg path { fill: #e0303f; stroke: #e0303f; }
+  .heart[aria-pressed="true"] svg { animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
+  @keyframes h-fill { 40% { transform: scale(1.25); } }
+  @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
+
+  /* several pairs: compact controls inside each card */
+  .qty.sm { left: auto; top: auto; border-radius: 8px; }
+  .qty.sm button, .qty.sm span { height: 30px; font-size: 16px; }
+  .heart.sm { left: auto; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b8b7b7; }
+  .heart.sm svg { width: 18px; height: 18px; }
+  .b-card .rm:hover { background: #ebebe6; color: var(--m-ink); }
+
+  /* ---------- Empty bag (this page is the one bag: the old "My Bag" page's empty state lives here now) ---------- */
+  .empty-only { display: none; }
+  .is-empty .empty-only { display: block; }
+  .is-empty .sum, .is-empty #count { display: none; }
+  .e-disc { left: 125px; top: 268px; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 9%, #fff); }
+  .e-disc i { position: absolute; inset: 0; background: var(--acc); opacity: .14; -webkit-mask: var(--acc-mask); mask: var(--acc-mask); }
+  .e-ring { left: 117px; top: 260px; width: 196px; height: 196px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--acc) 40%, #fff); animation: e-spin 26s linear infinite; }
+  .e-ring b { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--c);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.08); transform: rotate(var(--a)) translateY(-98px); }
+  .e-bag { left: 179px; top: 322px; width: 72px; height: 72px; animation: e-bob 4s ease-in-out infinite; }
+  @keyframes e-spin { to { transform: rotate(360deg); } }
+  @keyframes e-bob { 50% { transform: translateY(-6px); } }
+  .go-shop { left: 24px; top: 638px; width: 382px; height: 56px; border-radius: 10px; align-items: center; justify-content: center;
+    font-family: var(--f-sans); font-weight: 700; font-size: 17.218px; line-height: normal; transition: background .25s, transform .2s, box-shadow .2s; }
+  .is-empty .go-shop { display: flex; }
+  .go-shop:hover { background: var(--acc) !important; transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--acc) 30%, transparent); }
+  .pick { position: absolute; overflow: hidden; width: 82px; height: 82px; border-radius: 14px; transition: box-shadow .25s; }
+  .pick img { width: 82px; height: 82px; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .pick:hover img { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
+  .pick:hover, .pick:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pm); outline: none; }
+  .pick.mine { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pm); }
+  .pick .yours { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 3px 6px; border-radius: 100px; background: var(--pm); color: #fff;
+    font: 700 8px/1.2 'Inter', sans-serif; letter-spacing: .4px; text-transform: uppercase; }
+  .p-label { left: 190px; top: 728px; width: 216px; font-size: 13px; text-align: right; opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
+  .p-label.on { opacity: 1; transform: none; }
+  .p-label b { font-weight: 600; color: var(--pm); }
+  @media (prefers-reduced-motion: reduce) { .e-ring, .e-bag { animation: none; } }
+
+  /* more signature: a Remove link beside quantity (one pair), pairs slide out when removed, the totals bump as they change,
+     Checkout carries the total, and saved pairs wear a heart in the empty bag's colour picks */
+  /* Remove button beside the quantity (one pair): outlined pill with a bin icon, turns red on hover */
+  .rm-one { width: 130px; height: 44px; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1.5px #b8b7b7; color: var(--m-ink);
+    display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-inter); font-weight: 500; font-size: 15px;
+    transition: box-shadow .2s, color .2s, background .2s, transform .15s; }
+  .rm-one svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rm-one:hover, .rm-one:focus-visible { color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; background: #fdf1f0; outline: none; }
+  .rm-one:active { transform: scale(.96); }
+  .b-card .rm svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .b-card .rm:hover, .b-card .rm:focus-visible { background: #fdf1f0 !important; color: #d0352b !important; outline: none; }
+  .b-card { transition: transform .26s ease, opacity .26s ease; }
+  .b-card.leaving { transform: translateX(40px); opacity: 0; }
+  .pick .saved { position: absolute; right: 5px; top: 5px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.9);
+    display: flex; align-items: center; justify-content: center; }
+  .pick .saved img { width: 14px; height: 14px; }
+  #sub, #tax, #total { transform-origin: right center; }
+  #count { transform-origin: left center; }
+</style>
+</head>
+<body>
+<main class="screen" id="scr">
+  <a class="back" id="back" href="index.html">‹  Back</a>
+  <p class="t logo ctr" style="left:308px;top:15px;width:120px;font-size:42px;line-height:1.25">Kerbside</p>
+  <h1 class="t jk" style="left:24px;top:95px;width:382px;font-size:36px">Your Bag</h1>
+  <p class="t in muted" style="left:24px;top:151px;width:382px;font-size:15px" id="count">1 item</p>
+  <div id="items"></div>
+  <div class="e-disc empty-only" aria-hidden="true"><i></i></div>
+  <div class="e-ring empty-only" id="ring" aria-hidden="true"></div>
+  <img class="e-bag empty-only" src="../assets/m/bag.svg" alt="">
+  <h2 class="t jk ctr empty-only" style="left:24px;top:485px;width:382px;font-size:32px">Your bag is empty</h2>
+  <p class="t in muted ctr empty-only" style="left:55px;top:543px;width:320px;font-size:16px">Browse our collection and add items to your bag.</p>
+  <a class="btn-black hover-grey2 go-shop empty-only" href="shop.html">Start Shopping</a>
+  <h2 class="t jk empty-only" style="left:24px;top:722px;width:382px;font-size:20px">Start with a colour</h2>
+  <p class="t in muted p-label empty-only" id="plabel" aria-live="polite"></p>
+  <div class="empty-only" id="picks" style="left:0;top:0;width:430px;height:0"></div>
+  <div class="sum" style="left:24px;top:439px;width:382px;height:1px;background:var(--m-line)"></div>
+  <h2 class="t jk sum" style="left:24px;top:463px;width:382px;font-size:27px">Order summary</h2>
+  <p class="t in row-l sum" style="top:517px">Subtotal</p><p class="t in5 row-r sum" id="sub" style="top:517px"></p>
+  <p class="t in row-l sum" style="top:555px">Shipping &amp; handling</p><p class="t in5 row-r sum" style="top:555px">Free</p>
+  <p class="t in row-l sum" style="top:593px">Estimated tax</p><p class="t in5 row-r sum" id="tax" style="top:593px"></p>
+  <div class="sum" style="left:24px;top:637px;width:382px;height:1px;background:var(--m-line)"></div>
+  <p class="t jk sum" style="left:24px;top:658px;width:265px;font-size:22px">Estimated total</p>
+  <p class="t jk rgt sum" id="total" style="left:292px;top:658px;width:114px;font-size:26px"></p>
+  <p class="t in muted sum" style="left:24px;top:711px;width:382px;font-size:13px">Shipping and estimated tax included.</p>
+  <a class="pill btn-black hover-brown sum" id="go" style="top:763.27px">Checkout</a>
+  <div data-nav="cart" data-top="852"></div>
+</main>
+<script src="../js/products.js"></script>
+<script src="../js/m.js"></script>
+<script>
+// Every pair in the bag (js/bag.js). One pair keeps the Figma layout: the item card, then quantity + heart, then the summary.
+// More pairs: one card each with its own quantity, heart and ×, and the summary moves down below them.
+document.addEventListener('DOMContentLoaded', function () {
+  const p = new URLSearchParams(location.search), scr = document.getElementById('scr');
+  if (p.get('shoe')) vanzBag.seed(p.get('shoe'), p.get('size'), p.get('qty')); // only a link that names a pair fills an empty bag
+  // Back: to wherever you came from on this site, else Home
+  document.getElementById('back').addEventListener('click', (e) => {
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+  const toM = (id) => (id === 'orange-blue' ? 'orange' : id), pidOf = (id) => (id === 'orange' ? 'orange-blue' : id);
+  const SUM_TOP = 439; // where the summary starts in the Figma frame
+  const sums = [...scr.querySelectorAll('.sum')], foot = scr.querySelector('.m-foot'), nav = scr.querySelector('.m-nav');
+  [...sums, foot, nav].forEach((el) => { if (el) el.dataset.top0 = parseFloat(el.style.top); });
+  const BASE_H = scr.offsetHeight;
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) {}
+  const HEART = document.getElementById('heart-tpl') ? '' : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z"/></svg>`;
+
+  const TRASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></svg>';
+  function card(it, i, top, multi) {
+    const s = M_SHOES[toM(it.id)] || M_SHOES.white, q = it.qty || 1, sz = it.size || 'M 6 / W 7.5', g = mSig(toM(it.id));
+    const on = saved.includes(pidOf(toM(it.id)));
+    const cw = g.cw.map(([n, c]) => `<i style="background:${c}" title="${n}"></i>`).join('');
+    // the item card, as in the Figma frame
+    let h = `<div class="b-card gen" data-id="${it.id}" data-size="${it.size || ''}" style="left:24px;top:${top}px;width:382px;height:148px;border-radius:14px;overflow:hidden;background:var(--m-soft);--m:${g.m}">
+      <div class="abs plate" style="left:12px;top:12px;width:112px;height:112px;border-radius:10px;background:${s.plate}"></div>
+      <img class="abs m-float" src="../assets/shoes/${s.img}.png" alt="${s.name.replace('&', '&amp;')}" style="left:12px;top:12px;width:112px;height:112px;object-fit:cover">
+      <a class="abs t jk" href="shoe.html?shoe=${toM(it.id)}" style="left:140px;top:16px;width:${multi ? 160 : 226}px;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name.replace('&', '&amp;')}</a>
+      <p class="abs t in muted" style="left:140px;top:53px;width:226px;font-size:14px">${s.cat.replace("'", '’')}</p>
+      <p class="abs t in muted" style="left:140px;top:79px;width:150px;font-size:14px">Size: ${sz}</p>
+      <button type="button" class="abs t in6 chg" data-change="${i}" aria-label="Change ${s.name.replace('&', '&amp;')}: pick another shoe or size" style="left:296px;top:79px;width:70px;font-size:13px">Change</button>
+      <div class="abs b-word" aria-hidden="true">${g.word}</div>
+      <p class="abs t in6 pr" style="left:140px;top:108px;width:120px;font-size:18px">${money(s.price * q)}</p>`;
+    if (multi) {
+      // its own controls inside the card: × top right, heart + quantity bottom right
+      h += `<div class="abs cw" style="left:250px;top:24px;width:80px" title="Colourway: ${g.cw.map((x) => x[0]).join(' · ')}">${cw}</div>
+        <button class="abs rm" data-rm="${i}" aria-label="Remove ${s.name.replace('&', '&amp;')}" style="left:334px;top:2px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--m-muted)">${TRASH}</button>
+        <button class="abs heart sm" data-heart="${pidOf(toM(it.id))}" aria-label="Save to favourites" aria-pressed="${on}" style="left:222px;top:104px;width:32px;height:32px">${HEART}</button>
+        <div class="abs qty sm" role="group" aria-label="Quantity" style="left:262px;top:104px;width:104px;height:32px"><button data-i="${i}" data-d="-1" aria-label="One fewer" style="left:0;width:34px;height:30px">−</button><span style="left:35px;width:34px;height:30px;padding-top:5px">${q}</span><button data-i="${i}" data-d="1" aria-label="One more" style="left:69px;width:34px;height:30px">+</button></div>`;
+    } else {
+      h += `<div class="abs cw" style="left:250px;top:24px;width:116px" title="Colourway: ${g.cw.map((x) => x[0]).join(' · ')}">${cw}</div>`;
+    }
+    h += '</div>';
+    if (!multi) {
+      // quantity + heart under the card (Figma); no "Remove item" text
+      h += `<div class="qty gen" style="top:${top + 168}px"><button data-i="${i}" data-d="-1" style="left:0" aria-label="Decrease quantity">−</button><span style="left:50px;padding-top:10px">${q}</span><button data-i="${i}" data-d="1" style="left:100px" aria-label="Increase quantity">+</button></div>
+        <button class="heart gen" data-heart="${pidOf(toM(it.id))}" aria-label="Save to favourites" aria-pressed="${on}" style="top:${top + 170}px">${HEART}</button>
+        <button class="gen rm-one" data-rm="${i}" aria-label="Remove ${s.name.replace('&', '&amp;')} from your bag" style="left:276px;top:${top + 170}px">${TRASH}<span>Remove</span></button>`;
+    }
+    return h;
+  }
+
+  // the empty bag: your colour on the disc and ring, and a two-row "Start with a colour" grid below
+  const EMPTY_DELTA = 94; // the colour picks need the page 94px longer than the one-pair layout
+  let fav = null;
+  try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+  const accSig = (window.VANZ_SIG || {})[fav] || mSig('red');
+  scr.style.setProperty('--acc', accSig.m); scr.style.setProperty('--acc-mask', accSig.mask);
+  document.getElementById('ring').innerHTML = Object.keys(M_SHOES).map((id, i) =>
+    `<b style="--c:${id === 'white' ? '#d8d3c6' : mSig(id).cw[0][1]};--a:${i * 45 + 22.5}deg"></b>`).join('');
+  const picks = document.getElementById('picks'), plabel = document.getElementById('plabel');
+  picks.innerHTML = Object.entries(M_SHOES).map(([id, s], i) =>
+    `<a class="pick" data-id="${id}" href="shoe.html?shoe=${id}" aria-label="${s.name}" style="left:${24 + (i % 4) * 100}px;top:${758 + Math.floor(i / 4) * 94}px;background:${s.plate};--pm:${mSig(id).m}"><img src="../assets/shoes/${s.img}.png" alt=""></a>`).join('');
+  picks.querySelectorAll('.pick').forEach((el) => {
+    const id = el.dataset.id, s = M_SHOES[id];
+    mDecorate(el, id);
+    if (mFromDesk(fav || '') === id && (window.VANZ_SIG || {})[fav]) { el.classList.add('mine'); el.insertAdjacentHTML('afterbegin', '<span class="yours">Yours</span>'); }
+    if (saved.includes(pidOf(id))) { el.insertAdjacentHTML('afterbegin', '<span class="saved" title="Saved"><img src="../assets/m/heart-red.svg" alt=""></span>'); el.setAttribute('aria-label', `${s.name} (saved)`); }
+    const show = () => { plabel.style.setProperty('--pm', mSig(id).m); plabel.innerHTML = `<b>${s.name}</b> · ${money(s.price)}`; plabel.classList.add('on'); };
+    const hide = () => plabel.classList.remove('on');
+    el.addEventListener('pointerenter', show); el.addEventListener('focus', show);
+    el.addEventListener('pointerleave', hide); el.addEventListener('blur', hide);
+  });
+
+  function draw() {
+    const items = vanzBag.items();
+    scr.classList.toggle('is-empty', !items.length);
+    if (!items.length) {
+      scr.querySelectorAll('.gen').forEach((el) => el.remove());
+      [foot, nav].forEach((el) => { if (el && !isNaN(el.dataset.top0)) el.style.top = (+el.dataset.top0 + EMPTY_DELTA) + 'px'; });
+      scr.style.height = (BASE_H + EMPTY_DELTA) + 'px';
+      document.title = 'Your Bag — Kerbside';
+      return;
+    }
+    const t = vanzBag.totals('mobile'), multi = items.length > 1;
+    // quantity change only: update the numbers in place, the cards stay still
+    const cards = [...scr.querySelectorAll('.b-card')];
+    const same = cards.length === items.length && cards.every((c, i) => c.dataset.id === items[i].id && c.dataset.size === (items[i].size || ''));
+    if (same) {
+      cards.forEach((c, i) => {
+        const q = items[i].qty || 1, s = M_SHOES[toM(items[i].id)] || M_SHOES.white;
+        c.querySelector('.pr').textContent = money(s.price * q);
+        const span = (multi ? c : scr).querySelector('.qty span'); if (span) span.textContent = q;
+      });
+    } else {
+      scr.querySelectorAll('.gen').forEach((el) => el.remove());
+      let y = 192, html = '';
+      items.forEach((it, i) => { html += card(it, i, y, multi); y += 164; });
+      document.getElementById('items').insertAdjacentHTML('afterend', html);
+      // how far the summary (and footer, nav) move: one pair = the Figma layout
+      const sumTop = multi ? y + 8 : SUM_TOP, delta = sumTop - SUM_TOP;
+      [...sums, foot, nav].forEach((el) => { if (el && !isNaN(el.dataset.top0)) el.style.top = (+el.dataset.top0 + delta) + 'px'; });
+      scr.style.height = (BASE_H + delta) + 'px';
+      const g = mSig(toM(items[0].id));
+      scr.style.setProperty('--m', g.m);
+    }
+    document.title = multi ? `Your Bag · ${t.n} pairs — Kerbside` : `Your Bag · ${(M_SHOES[toM(items[0].id)] || M_SHOES.white).name} — Kerbside`;
+    // numbers that change give a small bump
+    const set = (id, txt) => { const el = document.getElementById(id); if (el.textContent === txt) return; const had = el.textContent; el.textContent = txt;
+      if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
+    set('count', `${t.n} item${t.n === 1 ? '' : 's'}`);
+    set('sub', money(t.sub)); set('tax', money(t.tax)); set('total', money(t.total));
+    const go = document.getElementById('go');
+    go.href = `payment.html?shoe=${toM(items[0].id)}`;
+    go.textContent = `Checkout · ${money(t.total)}`; // the button carries the total
+  }
+
+  scr.addEventListener('click', (e) => {
+    const q = e.target.closest('[data-d]'), rm = e.target.closest('[data-rm]'), h = e.target.closest('[data-heart]');
+    if (q) { const i = +q.dataset.i; vanzBag.setQty(i, Math.max(1, (vanzBag.items()[i].qty || 1) + +q.dataset.d)); }
+    if (rm) {
+      // the pair slides out before it's taken from the bag
+      const i = +rm.dataset.rm, gone = [...scr.querySelectorAll('.b-card')][i];
+      if (gone && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gone.classList.add('leaving'); setTimeout(() => vanzBag.removeAt(i), 260);
+      } else vanzBag.removeAt(i);
+    }
+    if (h) {
+      const id = h.dataset.heart, on = h.getAttribute('aria-pressed') !== 'true';
+      saved = saved.filter((x) => x !== id); if (on) saved.push(id);
+      try { localStorage.setItem('vanz-saved', JSON.stringify(saved)); } catch (err) {}
+      h.setAttribute('aria-pressed', on);
+    }
+  });
+  document.addEventListener('vanzbag', draw);
+  draw();
+});
+</script>
+</body>
+</html>

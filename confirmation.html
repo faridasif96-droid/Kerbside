@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>Order Confirmed — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  .conf-main { padding: 57px 80px 100px 80px; display: flex; flex-direction: column; align-items: center; gap: 48px; align-self: stretch; }
+  .success { position: relative; width: 120px; height: 120px; }
+  .success img { position: absolute; left: -10px; top: -6px; width: 140px; height: 140px; }
+  .success { animation: pop .5s cubic-bezier(.2,.9,.3,1.3) both; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .success { animation: none; } }
+
+  .heads { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; line-height: normal; white-space: nowrap; }
+  .heads h1 { font-family: var(--f-display); font-weight: 400; font-size: 48px; color: var(--ink); }
+  .heads .num { font-family: var(--f-jeju); font-size: 18px; color: var(--muted); }
+  .heads .thanks { font-family: var(--f-jeju); font-size: 20px; color: var(--ink); }
+
+  .card { width: 640px; padding: 40px; border-radius: 20px; background: var(--grey-bg); display: flex; flex-direction: column; gap: 24px; }
+  .card h2 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: normal; color: var(--ink); white-space: nowrap; }
+  .d-row { display: flex; justify-content: space-between; gap: var(--row-gap, 0); font-family: var(--f-jeju); font-size: 16px; line-height: normal; color: var(--ink); white-space: nowrap; }
+  .card hr { border: 0; border-top: 1px solid #b8b7b7; height: 0; }
+  .info { display: flex; justify-content: space-between; align-items: flex-start; white-space: nowrap; }
+  .addr { width: 240px; display: flex; flex-direction: column; gap: 8px; }
+  .addr h3 { font-family: var(--f-display); font-weight: 400; font-size: 16px; line-height: normal; color: var(--ink); }
+  .addr p { font-family: var(--f-jeju); font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .totals { width: 200px; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; line-height: normal; }
+  .totals div { display: flex; gap: 8px; justify-content: flex-end; width: 100%; font-family: var(--f-jeju); font-size: 14px; }
+  .totals div span:first-child { color: var(--muted); }
+  .totals .ship { color: var(--c-ship); }
+  .totals .tax { color: var(--ink); }
+  .totals div.total { font-family: var(--f-display); font-size: 20px; }
+  .totals div.total span { color: var(--ink); }
+  .totals div.total span:last-child { color: var(--c-total); }
+
+  .cont {
+    width: 280px; padding: 20px; border-radius: 100px; background: var(--c-btn);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--f-display); font-size: 18px; line-height: normal; letter-spacing: 1px; color: #fff; white-space: nowrap;
+    transition: background .2s, transform .2s;
+  }
+  .cont:hover { background: var(--accent); transform: translateY(-2px); }
+
+  /* ---------- Presentation: the shoe's signature (shared data in js/products.js) ---------- */
+  .conf-main { --m: var(--ink); }
+  /* soft rings in the shoe's colour pulse out from the tick */
+  .success::before, .success::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--m); opacity: 0;
+    animation: ring 2.6s cubic-bezier(.2,.7,.3,1) .15s infinite; }
+  .success::after { animation-delay: 1.45s; }
+  @keyframes ring { 0% { transform: scale(.9); opacity: .35; } 100% { transform: scale(1.7); opacity: 0; } }
+
+  .show { position: relative; height: 220px; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--m) 9%, #fff); }
+  .show .word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
+    font-family: var(--f-display); font-size: 140px; line-height: 1; letter-spacing: 4px; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .22; pointer-events: none; user-select: none;
+    animation: word-in .7s cubic-bezier(.2,.8,.2,1) .1s both; }
+  .show .motif { position: absolute; inset: 0; opacity: .16;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%); }
+  .show .motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  .show .ground { position: absolute; left: 50%; bottom: 30px; width: 190px; height: 14px; margin-left: -95px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.22), transparent); animation: ground 5.5s ease-in-out .7s infinite; }
+  .show .shoe { position: absolute; left: 50%; top: 50%; width: 256px; height: 256px; margin: -138px 0 0 -128px;
+    animation: shoe-in .55s cubic-bezier(.2,.8,.2,1) .08s both, float 5.5s ease-in-out .7s infinite; }
+  .show .shoe img { width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--tilt, -6deg)); }
+  .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: #fff;
+    font-family: var(--f-jeju); font-size: 12px; line-height: normal; color: var(--m); letter-spacing: .4px; text-transform: uppercase; }
+  .show .cw { position: absolute; right: 14px; top: 12px; display: flex; gap: 6px; padding: 6px 8px; border-radius: 100px; background: #fff; }
+  .show .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 20px)) rotate(var(--in-r, 0deg)); } }
+  @keyframes float { 50% { transform: translateY(-7px); } }
+  @keyframes ground { 50% { transform: scaleX(.86); opacity: .7; } }
+  @keyframes word-in { from { opacity: 0; letter-spacing: 24px; } }
+
+  .heads .num b { font-weight: 400; color: var(--m); }
+  .cont { background: var(--m) !important; }
+  .cont:hover { filter: brightness(1.1); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
+  .heads > *, .card, .cont { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+  /* a quick, tight stagger: everything is on screen within about half a second */
+  .heads > :nth-child(1) { animation-delay: .04s; } .heads > :nth-child(2) { animation-delay: .08s; } .heads > :nth-child(3) { animation-delay: .12s; }
+  .card { animation-delay: .1s; } .cont { animation-delay: .2s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .success::before, .success::after, .show .word, .show .ground, .show .shoe, .heads > *, .card, .cont { animation: none; }
+  }
+
+  /* ---------- More signature ---------- */
+  /* arriving from checkout, the same wash of the shoe's colour lifts away */
+  .wash { position: fixed; inset: 0; z-index: 500; pointer-events: none; display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--m) 12%, #fff); animation: wash-out .32s ease-out forwards; }
+  .wash i { position: absolute; inset: 0; opacity: .14; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  /* the same tick as on checkout, picked up where it was, shrinking away as the wash lifts */
+  .wash b { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center;
+    font: 400 40px/1 'Inter', sans-serif; animation: wash-tick .32s ease-in forwards; }
+  @keyframes wash-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes wash-tick { to { transform: scale(.6); opacity: 0; } }
+  /* order number copies on click */
+  .heads .num b { cursor: pointer; border-bottom: 1.5px dashed color-mix(in srgb, var(--m) 45%, transparent); transition: border-color .2s; }
+  .heads .num b:hover { border-bottom-color: var(--m); }
+  .heads .num .copied { margin-left: 8px; font: 600 12px/1 'Inter', sans-serif; color: var(--m); opacity: 0; transition: opacity .2s; }
+  .heads .num .copied.on { opacity: 1; }
+  /* delivery track: four stops in the shoe's colour, the first done, an estimated date */
+  .track { display: flex; flex-direction: column; gap: 14px; }
+  .track .t-head { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; }
+  .track .t-head span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
+  .track .t-head b { font-weight: 400; color: var(--ink); }
+  .track ol { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 0; }
+  .track ol::before, .track ol::after { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 3px; border-radius: 2px; background: #d9d9d9; }
+  .track ol::after { right: auto; width: 0; background: var(--m); animation: track-fill .5s cubic-bezier(.2,.8,.2,1) .3s forwards; }
+  @keyframes track-fill { to { width: 25%; } }
+  .track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--f-jeju); font-size: 13px; color: var(--muted); }
+  .track li i { width: 21px; height: 21px; border-radius: 50%; background: var(--grey-bg); box-shadow: inset 0 0 0 2px #d9d9d9; display: flex; align-items: center; justify-content: center;
+    font: 700 11px/1 'Inter', sans-serif; font-style: normal; color: #fff; }
+  .track li.done i { background: var(--m); box-shadow: none; animation: t-pop .4s cubic-bezier(.2,.9,.3,1.5) .2s both; }
+  .track li.next i { box-shadow: inset 0 0 0 2px var(--m); animation: t-pulse 2s ease-in-out .9s infinite; }
+  .track li.done, .track li.next { color: var(--ink); }
+  @keyframes t-pop { from { transform: scale(0); } }
+  @keyframes t-pulse { 50% { box-shadow: inset 0 0 0 2px var(--m), 0 0 0 5px color-mix(in srgb, var(--m) 18%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .wash { display: none; } .track ol::after { animation: none; width: 25%; } .track li i { animation: none !important; } }
+
+  /* ---------- Every pair in the order ---------- */
+  .d-list { display: flex; flex-direction: column; gap: 12px; }
+  .d-row .d-nm { display: inline-flex; align-items: center; gap: 10px; }
+  .d-row .d-nm i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .show .shoes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .show .shoes img { width: 170px; height: 170px; object-fit: contain; margin: 0 -16px; transform: rotate(var(--r)) translateY(var(--y));
+    animation: shoe-in .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * .6); filter: drop-shadow(0 8px 8px rgba(0,0,0,.12)); }
+  .show.multi .shoe, .show.multi .ground { display: none; }
+
+  /* ---------- A design of its own, like the mobile confirmation ----------
+     the top of the page is painted in the pair's confirmation colour (the same themes as the mobile frames), with its
+     pattern fading down; the tick and headings sit on it in the theme's ink, and the order card lifts off its lower edge */
+  .conf-main { position: relative; --t-bg: #ecebe6; --t-fg: #1b1b1b; --t-sub: #626262; --t-icon: #1b1b1b; }
+  .conf-main > :not(.band) { position: relative; z-index: 1; }
+  .band { position: absolute; left: 0; right: 0; top: 0; height: 470px; background: var(--t-bg); overflow: hidden; opacity: 0; }
+  .themed .band { opacity: 1; transition: opacity .2s ease-out; } /* shown once its colours are set, so it never flashes a default colour */
+  .conf-main:not(.themed) > .success, .conf-main:not(.themed) > .heads { visibility: hidden; }
+  .band i { position: absolute; inset: 0; opacity: .12; background: var(--t-fg); -webkit-mask: var(--mask); mask: var(--mask); }
+  .band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, var(--t-bg) 95%); }
+  .success { width: 104px; height: 100px; }
+  .success .tick-svg { width: 104px; height: 100px; display: block; }
+  .success .tick-svg path { fill: var(--t-icon); }
+  .success::before, .success::after { border-color: var(--t-icon); }
+  .heads h1 { color: var(--t-fg); font-size: 56px; }
+  .heads .num { color: var(--t-sub); }
+  .heads .num b { color: var(--t-fg); border-bottom-color: color-mix(in srgb, var(--t-fg) 45%, transparent); }
+  .heads .num b:hover { border-bottom-color: var(--t-fg); }
+  .heads .num .copied { color: var(--t-fg); }
+  .heads .thanks { color: var(--t-fg); opacity: .9; }
+  /* the card lifts off the band: white, with a soft shadow */
+  .card { background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); }
+  .card .show { background: color-mix(in srgb, var(--m) 9%, #fff); }
+  /* the shoe's outlined name, huge and faint, across the band behind the headings */
+  .band .b-word { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); font-family: var(--f-display); font-size: 300px; line-height: 1;
+    white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px var(--t-fg); opacity: .1; letter-spacing: 8px; animation: word-in .8s cubic-bezier(.2,.8,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) { .band .b-word { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div data-header="none"></div>
+
+  <main class="conf-main" id="conf">
+    <div class="band" aria-hidden="true"><i></i></div>
+    <div class="success" role="img" aria-label="Order confirmed"><svg class="tick-svg" viewBox="0 0 72 70" aria-hidden="true"><path d="M36 0C28.8799 0 21.9197 2.03596 15.9995 5.85041C10.0793 9.66486 5.46511 15.0865 2.74035 21.4297C0.0155982 27.7729 -0.697322 34.7528 0.691746 41.4867C2.08081 48.2206 5.50948 54.4061 10.5442 59.261C15.5789 64.1159 21.9934 67.4221 28.9768 68.7615C35.9601 70.101 43.1985 69.4135 49.7766 66.7861C56.3547 64.1586 61.9772 59.7092 65.9329 54.0005C69.8886 48.2918 72 41.5801 72 34.7143C72 25.5075 68.2072 16.6778 61.4558 10.1676C54.7045 3.65739 45.5478 0 36 0ZM30.8572 48.5752L18 36.1772L22.0886 32.2347L30.8572 40.6901L49.9114 22.3163L54.0154 26.249L30.8572 48.5752Z"/></svg></div>
+    <div class="heads">
+      <h1>YOUR ORDER IS CONFIRMED</h1>
+      <p class="num" id="num"></p>
+      <p class="thanks">Thanks, Maya. Your next pair is on its way.</p>
+    </div>
+    <section class="card">
+      <div class="show"><div class="motif"><i></i></div><div class="word" id="word" aria-hidden="true"></div><div class="ground"></div><div class="shoe" id="shoe"></div><span class="tag" id="tag"></span><span class="cw" id="cw"></span></div>
+      <div class="track" id="track"></div>
+      <hr>
+      <h2>ORDER DETAILS</h2>
+      <div class="d-list" id="d-list"></div>
+      <hr>
+      <div class="info">
+        <div class="addr">
+          <h3>SHIPPING ADDRESS</h3>
+          <p>Maya Chen<br>824 Rose Avenue<br>Venice, CA 90291</p>
+        </div>
+        <div class="totals">
+          <div><span>Shipping:</span><span class="ship" id="ship"></span></div>
+          <div><span>Tax:</span><span class="tax" id="tax"></span></div>
+          <div class="total"><span>Total:</span><span id="total"></span></div>
+        </div>
+      </div>
+    </section>
+    <a class="cont" href="shop.html">CONTINUE SHOPPING</a>
+  </main>
+
+  <div data-footer="conf"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (deferred), which saves the order
+  // Values from each confirmation-* frame in Figma
+  const MEN_SIZE = 'M 8.5 / W 10', WOMEN_SIZE = 'M 6 / W 7.5', GREEN = '#02946b';
+  const C = {
+    white:  { order: 98125, size: MEN_SIZE,   ship: '$5.00', shipC: GREEN,     tax: '$3.20', total: '$43.19' },
+    red:    { order: 98126, size: MEN_SIZE,   ship: '$5.00', shipC: GREEN,     tax: '$3.68', total: '$49.67' },
+    black:  { order: 98127, size: MEN_SIZE,   ship: 'Free',  shipC: GREEN,     tax: '$4.48', total: '$55.47' },
+    'orange-blue': { order: 98128, size: MEN_SIZE, ship: 'Free', shipC: GREEN, tax: '$5.44', total: '$68.43' },
+    yellow: { order: 98129, size: WOMEN_SIZE, ship: '$5.00', shipC: '#1e1e1e', tax: '$3.52', total: '$47.51', women: true },
+    green:  { order: 98130, size: WOMEN_SIZE, ship: '$5.00', shipC: '#1e1e1e', tax: '$3.84', total: '$51.83', women: true },
+    purple: { order: 98131, size: WOMEN_SIZE, ship: 'Free',  shipC: GREEN,     tax: '$4.48', total: '$60.47', women: true },
+    pink:   { order: 98132, size: WOMEN_SIZE, ship: 'Free',  shipC: GREEN,     tax: '$5.28', total: '$71.27', women: true },
+  };
+  // The order placed at checkout (?order=1), else the single pair named in the link
+  const q = new URLSearchParams(location.search), order = q.get('order') === '1' ? vanzBag.lastOrder() : null;
+  const items = order && order.items.length ? order.items : [{ id: q.get('shoe') || 'white', size: q.get('size'), qty: +q.get('qty') || 1 }];
+  let id = items[0].id;
+  if (!C[id]) id = 'white';
+  const c = C[id], p = vanzProduct(id), root = document.getElementById('conf');
+  const t = vanzBag.totals('desktop', items), single = items.length === 1 && t.n === 1;
+  const money = (n) => '$' + n.toFixed(2);
+  root.style.setProperty('--c-ship', c.shipC);
+  root.style.setProperty('--c-total', c.women ? '#1e1e1e' : '#000');
+  root.style.setProperty('--c-btn', c.women ? '#1e1e1e' : '#000');
+  if (c.women) root.style.setProperty('--row-gap', '24px');
+  // The band's colours: the same confirmation themes as the mobile pages (bg, ink, sub-text, tick)
+  const TH = {
+    white:  { bg: '#ecebe6', fg: '#1b1b1b', sub: '#626262', icon: '#1b1b1b' },
+    red:    { bg: '#602b2f', fg: '#ffffff', sub: '#ffe9e9', icon: '#ffffff' },
+    black:  { bg: '#141414', fg: '#ffffff', sub: '#c8c8c8', icon: '#ffffff' },
+    'orange-blue': { bg: '#ed794b', fg: '#082c3e', sub: '#152e39', icon: '#082c3e' },
+    yellow: { bg: '#e9b949', fg: '#3b2a05', sub: '#5a4511', icon: '#3b2a05' },
+    green:  { bg: '#2f5d3a', fg: '#ffffff', sub: '#d7ecd5', icon: '#ffffff' },
+    purple: { bg: '#4b2f63', fg: '#ffffff', sub: '#e6dcf1', icon: '#ffffff' },
+    pink:   { bg: '#e7a9b4', fg: '#4a2a30', sub: '#5e3a40', icon: '#4a2a30' },
+  }[id];
+  Object.entries(TH).forEach(([k, v]) => root.style.setProperty('--t-' + k, v));
+  const sigB = VANZ_SIG[id];
+  root.querySelector('.band').insertAdjacentHTML('beforeend', `<span class="b-word">${sigB.word}</span>`);
+  root.classList.add('themed');
+  document.getElementById('num').innerHTML = `Order Number: <b>#VN-2026-${single || !order ? c.order : order.no}</b>`;
+  if (t.n > 1) document.querySelector('.heads .thanks').textContent = `Thanks, Maya. Your ${t.n} new pairs are on their way.`;
+
+  // Shoe showcase styled with this shoe's signature
+  const sig = window.VANZ_SIG[id];
+  root.style.setProperty('--m', sig.m);
+  root.style.setProperty('--mask', sig.mask);
+  ['--in-x', '--in-y', '--in-r'].forEach((k, i) => root.style.setProperty(k, sig.in[i]));
+  if (['black', 'orange-blue', 'purple', 'pink'].includes(id)) root.style.setProperty('--tilt', '-3deg');
+  document.getElementById('word').textContent = sig.word;
+  document.getElementById('tag').textContent = p.cat;
+  document.getElementById('shoe').innerHTML = `<img src="assets/shoes/${p.img}.png" alt="${p.name}">`;
+  document.getElementById('cw').innerHTML = sig.cw.map(([n, col]) => `<i style="background:${col}" title="${n}"></i>`).join('');
+  document.getElementById('cw').title = 'Colourway: ' + sig.cw.map((x) => x[0]).join(' · ');
+  // one row per pair; totals from the shared pricing (a single pair comes out at the Figma figures)
+  document.getElementById('d-list').innerHTML = items.map((it) => {
+    const r = vanzProduct(it.id), s = VANZ_SIG[r.id];
+    return `<div class="d-row"><span class="d-nm"><i style="--c:${r.id === 'white' ? '#e9e4d6' : s.cw[0][1]}"></i>${r.name} (Size ${it.size || vanzBag.defaultSize(r.id)})</span><span>${it.qty || 1} × ${money(r.price)}</span></div>`;
+  }).join('');
+  document.getElementById('ship').textContent = t.ship ? money(t.ship) : 'Free';
+  document.getElementById('tax').textContent = money(t.tax);
+  document.getElementById('total').textContent = money(t.total);
+  // several different pairs: they line up in the showcase
+  const ids = [...new Set(items.map((i) => i.id))];
+  if (ids.length > 1) {
+    const show = document.querySelector('.show');
+    show.classList.add('multi');
+    show.insertAdjacentHTML('beforeend', `<div class="shoes">${ids.slice(0, 4).map((sid, i, a) => {
+      const r = vanzProduct(sid), mid = (a.length - 1) / 2;
+      return `<img src="assets/shoes/${sid === 'yellow' ? 'sun-pdp' : r.img}.png" alt="${r.name}" style="--r:${(i - mid) * 7 - 4}deg;--y:${Math.abs(i - mid) * 6}px;--d:${.25 + i * .09}s;z-index:${10 - Math.abs(i - mid)}">`;
+    }).join('')}</div>`);
+    document.getElementById('tag').textContent = `${t.n} pairs`;
+  }
+
+  // Arriving from checkout: the colour wash lifts away
+  if (/checkout\.html/.test(document.referrer)) {
+    document.body.insertAdjacentHTML('beforeend', `<div class="wash" aria-hidden="true" style="--m:${sig.m};--mask:${sig.mask.replace(/"/g, '&quot;')}"><i></i><b>✓</b></div>`);
+  }
+
+  // Order number copies on click
+  const num = document.getElementById('num'), b = num.querySelector('b');
+  b.title = 'Copy order number'; b.tabIndex = 0; b.setAttribute('role', 'button');
+  num.insertAdjacentHTML('beforeend', '<span class="copied" aria-live="polite"></span>');
+  const copied = num.querySelector('.copied');
+  const copy = () => {
+    const done = () => { copied.textContent = 'Copied'; copied.classList.add('on'); setTimeout(() => copied.classList.remove('on'), 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.textContent).then(done, () => {}); else done();
+  };
+  b.addEventListener('click', copy);
+  b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); } });
+
+  // Delivery track with an estimated date (free shipping a day slower)
+  const eta = new Date(); eta.setDate(eta.getDate() + (t.ship ? 4 : 5));
+  const etaTxt = eta.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  document.getElementById('track').innerHTML = `
+    <div class="t-head"><h2>ON ITS WAY</h2><span>Estimated delivery <b>${etaTxt}</b></span></div>
+    <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((s, i) =>
+      `<li class="${i === 0 ? 'done' : i === 1 ? 'next' : ''}"><i>${i === 0 ? '✓' : ''}</i>${s}</li>`).join('')}</ol>`;
+});
+</script>
+</body>
+</html>

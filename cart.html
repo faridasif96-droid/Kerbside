@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>Your Cart — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  .cart { padding: 64px 80px 80px; display: flex; flex-direction: column; gap: 32px; }
+  .c-head { display: flex; gap: 16px; align-items: baseline; white-space: nowrap; line-height: normal; }
+  .c-head h1 { font-family: var(--f-display); font-weight: 400; font-size: 48px; color: var(--ink); }
+  .c-head span { font-family: var(--f-jeju); font-size: 16px; color: var(--muted); }
+  .divider { border: 0; border-top: 1px solid var(--line); height: 0; }
+  .empty { padding: 24px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .e-icon { width: 88px; height: 88px; border-radius: 100px; background: #f9f9f9; display: flex; align-items: center; justify-content: center; }
+  .e-icon img { width: 40px; height: 40px; }
+  .e-msg { width: 500px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .e-msg h2 { font-family: var(--f-display); font-weight: 400; font-size: 36px; line-height: normal; color: var(--ink); }
+  .e-msg p { font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .continue {
+    width: 280px; height: 56px; padding: 20px; border-radius: 12px; background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--f-jeju); font-size: 18px; line-height: normal; color: #fff; white-space: nowrap; transition: background .2s;
+  }
+  .continue:hover { background: var(--accent); }
+
+  /* ---------- Presentation: gentle motion + a row of colour picks using each shoe's signature ---------- */
+  .e-icon { position: relative; }
+  .e-icon::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px dashed #d6d6d6; animation: spin 24s linear infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .continue { transition: background .2s, transform .2s; }
+  .continue:hover { transform: translateY(-2px); }
+
+  .picks { display: flex; flex-direction: column; gap: 20px; padding-top: 16px; }
+  .picks-head { display: flex; justify-content: space-between; align-items: baseline; line-height: normal; white-space: nowrap; }
+  .picks-head h3 { font-family: var(--f-display); font-weight: 400; font-size: 24px; color: var(--ink); }
+  .picks-head a { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); transition: color .2s; }
+  .picks-head a:hover { color: var(--accent); }
+  .p-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; }
+  .pick { display: flex; flex-direction: column; gap: 10px; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .2s); }
+  .pick .tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--m) 10%, #fff); }
+  .pick .motif { position: absolute; inset: 0; opacity: .16;
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 72%); mask-image: radial-gradient(circle, #000 30%, transparent 72%); }
+  .pick .motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  .pick .word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-family: var(--f-display); font-size: 54px; line-height: 1;
+    white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--m); opacity: 0; letter-spacing: 12px; transition: opacity .35s, letter-spacing .5s; }
+  .pick img { position: absolute; left: 8%; top: 6%; width: 84%; height: 84%; object-fit: contain; transform: rotate(-6deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .pick:hover img { transform: translateY(-6px) rotate(-10deg) scale(1.04); }
+  .pick:hover .word { opacity: .25; letter-spacing: 2px; }
+  .pick .nm { display: flex; justify-content: space-between; gap: 6px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--ink); white-space: nowrap; }
+  .pick .nm b { font-family: var(--f-display); font-weight: 400; color: var(--m); }
+  .pick .cw { display: flex; gap: 4px; }
+  .pick .cw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+
+  .empty > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .empty > :nth-child(2) { animation-delay: .08s; } .empty > :nth-child(3) { animation-delay: .16s; }
+  .empty > .e-icon { animation: rise .7s cubic-bezier(.2,.8,.2,1) both, bob 4s ease-in-out .7s infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .e-icon, .e-icon::after, .empty > *, .pick { animation: none !important; }
+  }
+
+  /* ---------- More signature: the empty state wears your colour ---------- */
+  .cart { --acc: var(--accent); --acc-mask: none; }
+  .e-icon { background: color-mix(in srgb, var(--acc) 9%, #fff); overflow: visible; }
+  .e-icon .e-pat { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
+  .e-icon .e-pat i { position: absolute; inset: 0; background: var(--acc); opacity: .16; -webkit-mask: var(--acc-mask); mask: var(--acc-mask); }
+  .e-icon img { position: relative; }
+  .e-icon::after { border-color: color-mix(in srgb, var(--acc) 40%, #fff); }
+  /* the eight uppers ride round on the ring */
+  .e-orbit { position: absolute; inset: -8px; border-radius: 50%; animation: spin 24s linear infinite; pointer-events: none; }
+  .e-orbit b { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--c);
+    box-shadow: 0 0 0 2px #fff; transform: rotate(var(--a)) translateY(-52px); }
+  .continue:hover { background: var(--acc); box-shadow: 0 10px 22px color-mix(in srgb, var(--acc) 28%, transparent); }
+  /* your colour's tile is marked in the picks */
+  .pick .yours { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 9px; border-radius: 100px; background: var(--m); color: #fff;
+    font: 600 10px/1.2 'Inter', sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+  .pick.mine .tile { box-shadow: inset 0 0 0 2px var(--m); }
+  @media (prefers-reduced-motion: reduce) { .e-orbit { animation: none; } }
+
+  /* ---------- The bag, when it has pairs in it ---------- */
+  .bag-wrap { display: flex; gap: 48px; align-items: flex-start; }
+  .bag-wrap[hidden], .empty[hidden] { display: none; }
+  .b-list { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; }
+  .b-item { display: flex; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
+  .b-item:first-child { padding-top: 0; }
+  .b-list.settled .b-item { animation: none; }
+  .b-chg { align-self: flex-start; margin-top: 4px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 100px; background: #fff;
+    font-family: var(--f-jeju); font-size: 13px; line-height: normal; color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s; }
+  .b-chg:hover, .b-chg:focus-visible { border-color: var(--m); color: var(--m); outline: none; }
+  .b-thumb { position: relative; width: 140px; height: 140px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: var(--bg); }
+  .b-thumb .motif { position: absolute; inset: 0; opacity: .22; -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 75%); mask-image: radial-gradient(circle, #000 30%, transparent 75%); }
+  .b-thumb .motif i { position: absolute; inset: 0; background: #fff; -webkit-mask: var(--mask); mask: var(--mask); }
+  .b-thumb img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .b-item:hover .b-thumb img { transform: translateY(-4px) rotate(-10deg) scale(1.04); }
+  .b-meta { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 6px; line-height: normal; }
+  .b-meta a.nm { font-family: var(--f-display); font-size: 26px; color: var(--ink); transition: color .2s; }
+  .b-meta a.nm:hover { color: var(--m); }
+  .b-meta .sub { font-family: var(--f-jeju); font-size: 15px; color: var(--muted); }
+  .b-meta .cw { display: flex; gap: 4px; margin-top: 2px; }
+  .b-meta .cw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; height: 44px; }
+  .qty button { width: 40px; height: 42px; font-family: var(--f-jeju); font-size: 20px; color: var(--ink); transition: background .2s; }
+  .qty button:hover { background: #f5f5f5; }
+  .qty span { min-width: 28px; text-align: center; font-family: var(--f-jeju); font-size: 16px; }
+  .b-price { width: 110px; text-align: right; font-family: var(--f-display); font-size: 24px; line-height: normal; color: var(--accent); }
+  .b-rm { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; color: var(--muted); transition: background .2s, color .2s; }
+  .b-rm:hover { background: #f5f5f5; color: var(--ink); }
+
+  .b-sum { width: 420px; flex-shrink: 0; padding: 32px; border-radius: 16px; background: #f9f9f9; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 120px; }
+  .b-sum h2 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: normal; color: var(--ink); }
+  .b-sum .row { display: flex; justify-content: space-between; font-family: var(--f-jeju); font-size: 16px; line-height: normal; }
+  .b-sum .row span:first-child { color: var(--muted); }
+  .b-sum .row.total { font-family: var(--f-display); font-size: 24px; }
+  .b-sum .row.total span:first-child { color: var(--ink); }
+  .b-sum .note { font-family: var(--f-jeju); font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .b-sum hr { border: 0; border-top: 1px solid var(--line); }
+  .b-go { display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 12px; background: var(--ink); color: #fff;
+    font-family: var(--f-jeju); font-size: 18px; transition: background .2s, transform .2s; }
+  .b-go:hover { background: var(--acc); transform: translateY(-2px); }
+  .b-more { text-align: center; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
+  .b-more:hover { color: var(--accent); }
+
+  /* ---------- A design of its own, like the mobile bag ----------
+     each pair sits on its own soft card with its outlined name watermarked behind it, a heart to save it and a bin to
+     remove it (the card slides out); the page wears the first pair's colour; CHECKOUT carries the total; numbers bump */
+  .cart { --lead: var(--ink); }
+  .c-head h1 { position: relative; }
+  .c-head h1::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 48px; height: 4px; border-radius: 2px; background: var(--lead); transition: background .3s; }
+  .b-list { gap: 16px; }
+  .b-item { position: relative; overflow: hidden; padding: 20px 24px 20px 20px !important; border: 0; border-radius: 20px;
+    background: color-mix(in srgb, var(--m) 5%, #f7f7f4); transition: transform .26s ease, opacity .26s ease, box-shadow .25s; }
+  .b-item:hover { box-shadow: 0 10px 28px rgba(0,0,0,.06); }
+  .b-item.leaving { transform: translateX(60px); opacity: 0; }
+  .b-item > * { position: relative; z-index: 1; }
+  .b-item .b-word { position: absolute; z-index: 0; right: 150px; bottom: -22px; font-family: var(--f-display); font-size: 120px; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .12; pointer-events: none; user-select: none; }
+  .b-thumb { box-shadow: 0 0 0 4px #fff; }
+  .b-price { color: var(--m); }
+  .qty { background: #fff; }
+  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, #fff); color: var(--m); }
+  .b-heart, .b-rm { width: 44px !important; height: 44px !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    background: #fff; box-shadow: inset 0 0 0 1.5px #dcdcdc; transition: box-shadow .2s, color .2s, background .2s, transform .15s; }
+  .b-heart svg, .b-rm svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .b-heart { color: #1e1e1e; }
+  .b-heart[aria-pressed="true"] { color: #e0303f; box-shadow: inset 0 0 0 1.5px #e0303f; }
+  .b-heart[aria-pressed="true"] svg { fill: #e0303f; animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
+  @keyframes h-fill { 40% { transform: scale(1.25); } }
+  .b-rm { color: var(--muted); font-size: 0; }
+  .b-heart:hover, .b-heart:focus-visible { box-shadow: inset 0 0 0 1.5px #1e1e1e; outline: none; }
+  .b-rm:hover, .b-rm:focus-visible { background: #fdf1f0 !important; color: #d0352b !important; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
+  .b-heart:active, .b-rm:active { transform: scale(.92); }
+  .b-sum { background: #fff; box-shadow: 0 18px 48px rgba(0,0,0,.08), inset 0 0 0 1px #ececec; }
+  .b-sum h2 { position: relative; }
+  .b-go { background: var(--lead); }
+  .b-go:hover { background: var(--lead); filter: brightness(1.12); box-shadow: 0 10px 22px color-mix(in srgb, var(--lead) 30%, transparent); }
+  .b-sum .row.total span:last-child { color: var(--lead); }
+  .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); display: inline-block; }
+  @keyframes bump { 40% { transform: scale(1.14); color: var(--lead); } }
+  @media (prefers-reduced-motion: reduce) { .bump, .b-heart[aria-pressed="true"] svg { animation: none; } .b-item { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div data-header="none"></div>
+
+  <main class="cart">
+    <div class="c-head"><h1>Your Cart</h1><span id="c-count">0 items</span></div>
+    <hr class="divider">
+    <div class="bag-wrap" id="bag-wrap" hidden>
+      <div class="b-list" id="b-list"></div>
+      <aside class="b-sum">
+        <h2>Order Summary</h2>
+        <div class="row"><span>Subtotal</span><span id="s-sub"></span></div>
+        <div class="row"><span>Shipping</span><span id="s-ship"></span></div>
+        <div class="row"><span>Estimated Tax</span><span id="s-tax"></span></div>
+        <hr>
+        <div class="row total"><span>Total</span><span id="s-total"></span></div>
+        <p class="note" id="s-note"></p>
+        <a class="b-go" id="b-go" href="checkout.html">CHECKOUT</a>
+        <a class="b-more" href="shop.html">Continue shopping</a>
+      </aside>
+    </div>
+    <div class="empty" id="empty">
+      <div class="e-icon"><img src="assets/cart/cart-40.svg" alt=""></div>
+      <div class="e-msg">
+        <h2>Your cart is empty</h2>
+        <p>A little room for your next favorite pair.<br>Explore canvas classics in fresh colors.</p>
+      </div>
+      <a class="continue" href="shop.html">CONTINUE SHOPPING</a>
+    </div>
+    <section class="picks" aria-label="Start with a colour">
+      <div class="picks-head"><h3>Start with a colour</h3><a href="shop.html">See all shoes →</a></div>
+      <div class="p-row" id="picks"></div>
+    </section>
+  </main>
+
+  <div data-footer="jeju"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  // One tile per shoe, each in its own signature (word, pattern, colour, colourway from js/products.js)
+  document.getElementById('picks').innerHTML = VANZ_PRODUCTS.map((p, i) => {
+    const s = VANZ_SIG[p.id];
+    return `<a class="pick" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
+      <div class="tile"><div class="motif"><i></i></div><div class="word" aria-hidden="true">${s.word}</div><img src="assets/shoes/${p.img}.png" alt="${p.name}"></div>
+      <div class="nm"><span>${p.name}</span><b>$${p.price.toFixed(2)}</b></div>
+      <div class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</div>
+    </a>`;
+  }).join('');
+
+  (function () {
+    // accent: your profile colour (pattern from it too), else the Kerbside orange with Brick's pattern
+    let fav = null;
+    try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+    const cart = document.querySelector('.cart'), acc = VANZ_SIG[fav];
+    if (acc) cart.style.setProperty('--acc', acc.m);
+    cart.style.setProperty('--acc-mask', (acc || VANZ_SIG.red).mask);
+    const icon = document.querySelector('.e-icon');
+    icon.insertAdjacentHTML('afterbegin', '<span class="e-pat" aria-hidden="true"><i></i></span>');
+    icon.insertAdjacentHTML('beforeend', `<span class="e-orbit" aria-hidden="true">${VANZ_PRODUCTS.map((p, i) =>
+      `<b style="--c:${p.id === 'white' ? '#d8d3c6' : VANZ_SIG[p.id].cw[0][1]};--a:${i * 45}deg"></b>`).join('')}</span>`);
+    // mark your colour's tile
+    if (acc) {
+      const mine = document.querySelector(`.pick[href="product.html?shoe=${fav}"]`);
+      if (mine) { mine.classList.add('mine'); mine.querySelector('.tile').insertAdjacentHTML('afterbegin', '<span class="yours">Your colour</span>'); }
+    }
+  })();
+</script>
+<script>
+  // The bag (js/bag.js): list each pair with quantity, remove, and an order summary; empty state when there's nothing in it.
+  // Pricing comes from js/bag.js (vanzBag.totals), shared with checkout and confirmation.
+  document.addEventListener('DOMContentLoaded', function () {
+    const $ = (id) => document.getElementById(id), money = (n) => '$' + n.toFixed(2);
+    // icons and saved pairs (the same saved list as the product and mobile pages)
+    const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.9 13.4C3.4 11.9 2 10.3 2 8.3 2 5.9 3.9 4 6.3 4c1.5 0 2.8.7 3.7 1.8L12 7.9l2-2.1C14.9 4.7 16.2 4 17.7 4 20.1 4 22 5.9 22 8.3c0 2-1.4 3.6-2.9 5.1L12 20.3Z"/></svg>';
+    const BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></svg>';
+    const saved = () => { try { return JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { return []; } };
+    // numbers that change give a small bump
+    const set = (id, txt) => { const el = $(id); if (el.textContent === txt) return; const had = el.textContent; el.textContent = txt;
+      if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
+    function draw() {
+      const items = vanzBag.items(), n = vanzBag.count();
+      $('c-count').textContent = `${n} item${n === 1 ? '' : 's'}`;
+      $('bag-wrap').hidden = !items.length;
+      $('empty').hidden = !!items.length;
+      document.querySelector('.picks-head h3').textContent = items.length ? 'Add another colour' : 'Start with a colour';
+      if (!items.length) return;
+      const list = $('b-list'), rows = [...list.querySelectorAll('.b-item')];
+      // quantity change only: update the numbers in place so the rows, text and shoes stay still
+      if (rows.length === items.length && rows.every((r, i) => r.dataset.id === items[i].id && r.dataset.size === (items[i].size || ''))) {
+        rows.forEach((r, i) => {
+          const n = items[i].qty || 1;
+          r.querySelector('.qty span').textContent = n;
+          r.querySelector('.b-price').textContent = money(vanzProduct(items[i].id).price * n);
+        });
+      } else {
+      if (list.dataset.drawn) list.classList.add('settled'); // after the first paint, rows don't replay their entrance
+      list.dataset.drawn = '1';
+      list.innerHTML = items.map((it, i) => {
+        const p = vanzProduct(it.id), s = VANZ_SIG[p.id];
+        return `<div class="b-item" data-id="${it.id}" data-size="${it.size || ''}" style="--m:${s.m};--mask:${s.mask.replace(/"/g, '&quot;')};--bg:${p.bg};animation-delay:${i * 50}ms">
+          <a class="b-thumb" href="product.html?shoe=${p.id}" aria-label="${p.name}"><div class="motif"><i></i></div><img src="assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></a>
+          <div class="b-meta">
+            <a class="nm" href="product.html?shoe=${p.id}">${p.name}</a>
+            <span class="sub">${p.cat} · ${it.size ? 'Size ' + it.size : 'Size chosen at checkout'}</span>
+            <span class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span>
+            <button type="button" class="b-chg" data-change="${i}" aria-label="Change ${p.name}: pick another shoe or size">Change</button>
+          </div>
+          <div class="qty" role="group" aria-label="Quantity for ${p.name}">
+            <button data-i="${i}" data-d="-1" aria-label="One fewer">−</button><span>${it.qty || 1}</span><button data-i="${i}" data-d="1" aria-label="One more">+</button>
+          </div>
+          <span class="b-price">${money(p.price * (it.qty || 1))}</span>
+          <button class="b-heart" type="button" data-heart="${p.id}" aria-pressed="${saved().includes(p.id)}" aria-label="Save ${p.name} to favourites">${HEART}</button>
+          <button class="b-rm" data-rm="${i}" aria-label="Remove ${p.name} from your cart">${BIN}</button>
+          <span class="b-word" aria-hidden="true">${s.word}</span>
+        </div>`;
+      }).join('');
+      }
+      const t = vanzBag.totals('desktop'); // same pricing as checkout
+      set('s-sub', money(t.sub));
+      set('s-ship', t.ship ? money(t.ship) : 'Free');
+      set('s-tax', money(t.tax));
+      set('s-total', money(t.total));
+      // the page wears the first pair's colour: title bar, summary accents, and CHECKOUT (which now shows the total)
+      const lead = VANZ_SIG[vanzProduct(items[0].id).id];
+      document.querySelector('.cart').style.setProperty('--lead', lead.m === '#1e1e1e' ? '#1e1e1e' : lead.m);
+      $('b-go').textContent = `CHECKOUT · ${money(t.total)}`;
+      $('s-note').textContent = t.ship ? `Add ${money(50 - t.sub)} more for free delivery.` : 'Free delivery on orders $50+.';
+      $('b-go').href = 'checkout.html'; // checkout lists the whole bag
+    }
+    $('b-list').addEventListener('click', (e) => {
+      const q = e.target.closest('[data-d]'), rm = e.target.closest('[data-rm]'), h = e.target.closest('[data-heart]');
+      if (q) { const i = +q.dataset.i; vanzBag.setQty(i, (vanzBag.items()[i].qty || 1) + +q.dataset.d); }
+      if (rm) {
+        // the card slides out before the pair leaves the cart
+        const i = +rm.dataset.rm, card = rm.closest('.b-item');
+        if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('leaving'); setTimeout(() => vanzBag.removeAt(i), 260); }
+        else vanzBag.removeAt(i);
+      }
+      if (h) {
+        const id = h.dataset.heart, on = h.getAttribute('aria-pressed') !== 'true';
+        let s = saved().filter((x) => x !== id); if (on) s.push(id);
+        try { localStorage.setItem('vanz-saved', JSON.stringify(s)); } catch (err) {}
+        h.setAttribute('aria-pressed', on);
+      }
+    });
+    document.addEventListener('vanzbag', draw); // also fires when another tab changes the bag
+    draw();
+  });
+</script>
+</body>
+</html>

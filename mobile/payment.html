@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="../js/device.js" data-site="mobile"></script>
+<script src="../js/bag.js" defer></script>
+<title>Delivery &amp; payment — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+<link href="../css/m.css" rel="stylesheet">
+<style>
+  .screen { height: 1019px; background: var(--m-soft); }
+  .lbl { font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; color: var(--m-muted); }
+  .field { height: 52px; }
+  .back { left: 24px; top: 30px; width: 181px; font-family: var(--f-inter); font-weight: 500; font-size: 28.952px; line-height: 1.3; white-space: pre; }
+  .pill { left: 52px; width: 326px; height: 53.645px; border-radius: 10.895px; display: flex; align-items: center; justify-content: center; font-family: var(--f-sans); font-weight: 700; font-size: 19.808px; letter-spacing: .5942px; line-height: normal; }
+  .check { left: 26px; top: 735px; width: 16.506px; height: 16.506px; }
+  .check img { width: 100%; height: 100%; }
+  /* "Transition Page": the frame fills with the confirmation colour, then the confirmation fades in */
+  .flash { inset: 0; z-index: 30; opacity: 0; pointer-events: none; transition: opacity .15s ease-out; }
+  .flash.on { opacity: 1; pointer-events: auto; }
+  /* the field you're typing in picks up the shoe's colour */
+  .field { transition: border-color .2s, box-shadow .2s; }
+  .field:focus-within { border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
+  /* shoe signature: numbered steps that tick off as you fill them, colourway dots, the button in the shoe colour,
+     a staggered arrival, and the shoe's pattern carried into the transition to the confirmation */
+  .step { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--m); color: var(--m); background: #fff;
+    display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1;
+    transition: background .3s, color .3s, transform .3s cubic-bezier(.2,.9,.3,1.5); }
+  .step::before { content: attr(data-n); }
+  .step.done { background: var(--m); color: #fff; transform: scale(1.08); }
+  .step.done::before { content: '✓'; }
+  .cw { display: flex; gap: 5px; }
+  .cw i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  #buy { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s; }
+  #buy:hover { background: var(--m); transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); }
+  .edit { text-align: right; color: var(--m); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .edit:hover { text-decoration-color: var(--m); }
+  .up { animation: p-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  @keyframes p-rise { from { opacity: 0; transform: translateY(12px); } }
+  .flash .f-motif { position: absolute; inset: 0; opacity: .1; -webkit-mask-image: linear-gradient(#000, transparent 45%); mask-image: linear-gradient(#000, transparent 45%); }
+  .flash .f-motif i { position: absolute; inset: 0; background: var(--fg); -webkit-mask: var(--mask); mask: var(--mask); }
+  @media (prefers-reduced-motion: reduce) { .up { animation: none; } .step { transition: none; } }
+  /* remove from the summary card: the same bin button as the bag, red on hover */
+  .rm { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--m-muted);
+    transition: background .2s, color .2s, transform .15s; }
+  .rm svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rm:hover, .rm:focus-visible { background: #fdf1f0; color: #d0352b; outline: none; }
+  .rm:active { transform: scale(.92); }
+  .leaving { transition: opacity .25s ease, transform .25s ease; opacity: 0; transform: translateX(30px); }
+</style>
+</head>
+<body>
+<main class="screen" id="scr">
+  <a class="back" id="back" href="bag.html">‹  Back</a>
+  <p class="t logo ctr" style="left:308px;top:15px;width:120px;font-size:42px;line-height:1.25">Kerbside</p>
+  <h1 class="t jk" style="left:24px;top:107px;width:382px;font-size:36px">Delivery &amp; payment</h1>
+  <div style="left:24px;top:166px;width:382px;height:90px;border-radius:12px;overflow:hidden;background:#fff">
+    <div class="abs" id="plate" style="left:12px;top:10px;width:70px;height:70px;border-radius:8px"></div>
+    <img class="abs" id="photo" alt="" style="left:12px;top:10px;width:70px;height:70px;object-fit:cover">
+    <p class="abs t jk" id="nm" style="left:96px;top:13px;width:166px;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></p>
+    <p class="abs t in muted" id="meta" style="left:96px;top:45px;width:270px;font-size:13px"></p>
+    <div class="abs cw" id="cw" style="left:96px;top:68px"></div>
+    <a class="abs t in6 edit" id="edit" href="bag.html" style="left:316px;top:14px;width:50px;font-size:13px">Edit</a>
+    <button class="abs rm" id="rm" type="button" style="left:266px;top:3px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></svg></button>
+    <p class="abs t in6 rgt" id="sum" style="left:270px;top:60px;width:96px;font-size:16px"></p>
+  </div>
+
+  <form id="form" onsubmit="event.preventDefault()">
+    <span class="abs step" id="st1" data-n="1" aria-hidden="true" style="left:24px;top:287px"></span>
+    <h2 class="abs t jk" style="left:60px;top:285px;width:346px;font-size:25px">Delivery address</h2>
+    <label class="abs lbl" for="ad" style="left:24px;top:326px;width:382px">Street address</label>
+    <div class="abs field" style="left:24px;top:348px;width:382px"><input id="ad" placeholder="Address and apartment" autocomplete="street-address"></div>
+    <label class="abs lbl" for="ci" style="left:24px;top:414px;width:235px">City</label>
+    <div class="abs field" style="left:24px;top:436px;width:235px"><input id="ci" placeholder="City" autocomplete="address-level2"></div>
+    <label class="abs lbl" for="pc" style="left:271px;top:414px;width:135px">Postal code</label>
+    <div class="abs field" style="left:271px;top:436px;width:135px"><input id="pc" placeholder="Postal code" autocomplete="postal-code"></div>
+
+    <span class="abs step" id="st2" data-n="2" aria-hidden="true" style="left:24px;top:508px"></span>
+    <h2 class="abs t jk" style="left:60px;top:506px;width:346px;font-size:25px">Payment details</h2>
+    <label class="abs lbl" for="cn" style="left:24px;top:546px;width:382px">Card number</label>
+    <div class="abs field" style="left:24px;top:568px;width:382px"><input id="cn" placeholder="0000  0000  0000  0000" inputmode="numeric" autocomplete="off"></div>
+    <label class="abs lbl" for="ex" style="left:24px;top:634px;width:185px">Expiry date</label>
+    <div class="abs field" style="left:24px;top:656px;width:185px"><input id="ex" placeholder="MM / YY" autocomplete="off"></div>
+    <label class="abs lbl" for="cv" style="left:221px;top:634px;width:185px">CVV</label>
+    <div class="abs field" style="left:221px;top:656px;width:185px"><input id="cv" placeholder="3–4 digits" inputmode="numeric" autocomplete="off"></div>
+  </form>
+
+  <button class="check" id="check" role="checkbox" aria-checked="false" aria-labelledby="ml"><img src="../assets/m/check-off.svg" alt=""></button>
+  <p class="t in muted" id="ml" style="left:56px;top:732px;width:350px;font-size:14px;cursor:pointer">Join our mailing list (optional)</p>
+  <p class="t jk" style="left:24px;top:773px;width:265px;font-size:22px">Total</p>
+  <p class="t jk rgt" id="total" style="left:292px;top:773px;width:114px;font-size:26px"></p>
+  <a class="pill btn-black hover-brown" id="buy" href="confirmation.html" style="top:826px">PURCHASE</a>
+  <p class="t in muted ctr" id="note" style="left:24px;top:896px;width:382px;font-size:12px"></p>
+  <div data-nav="none" data-top="939"></div>
+  <div class="flash" id="flash"><div class="f-motif"><i></i></div></div>
+</main>
+<script src="../js/products.js"></script>
+<script src="../js/m.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (deferred)
+  const p = new URLSearchParams(location.search), scr = document.getElementById('scr');
+  vanzBag.seed(p.get('shoe') || 'white', p.get('size'), p.get('qty'));
+  const toM = (id) => (id === 'orange-blue' ? 'orange' : id);
+  const items = vanzBag.items(), t = vanzBag.totals('mobile');
+  const sh = (it) => M_SHOES[toM(it.id)] || M_SHOES.white;
+  const s = Object.assign({ id: toM(items[0].id) }, sh(items[0])); // the page wears the first pair
+  const g = mSig(s.id);
+  document.getElementById('back').href = 'bag.html';
+  scr.style.setProperty('--m', g.m);
+  const plate = document.getElementById('plate'), im = document.getElementById('photo');
+  if (items.length > 1) {
+    // several styles: their photos fan out in the summary card
+    const box = plate.parentElement;
+    plate.remove(); im.remove();
+    box.insertAdjacentHTML('afterbegin', items.slice(0, 3).map((it, i) => `<div class="abs" style="left:${12 + i * 16}px;top:10px;width:70px;height:70px;border-radius:8px;overflow:hidden;background:${sh(it).plate};box-shadow:0 0 0 2px #fff;z-index:${5 - i}"><img src="../assets/shoes/${sh(it).img}.png" alt="${sh(it).name.replace('&', '&amp;')}" style="width:70px;height:70px;object-fit:cover"></div>`).join(''));
+    const shift = Math.min(items.length, 3) * 16 - 16;
+    ['nm', 'meta', 'cw'].forEach((id) => { const el = document.getElementById(id); el.style.left = (96 + shift) + 'px'; el.style.width = (206 - shift) + 'px'; });
+  } else {
+    plate.style.background = s.plate;
+    im.src = `../assets/shoes/${s.img}.png`; im.alt = s.name;
+    mDecorate(plate, s.id);
+    im.classList.add('m-float');
+  }
+  document.getElementById('nm').textContent = items.length > 1 ? `${t.n} pairs` : s.name;
+  document.getElementById('meta').textContent = items.length > 1
+    ? items.map((it) => sh(it).name + ((it.qty || 1) > 1 ? ` ×${it.qty}` : '')).join(', ')
+    : `${items[0].size || 'M 6 / W 7.5'} · ${t.n} ${t.n === 1 ? 'item' : 'items'}`;
+  Object.assign(document.getElementById('meta').style, { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' });
+  document.getElementById('sum').textContent = money(t.total);
+  document.getElementById('total').textContent = money(t.total);
+  document.getElementById('note').textContent = `Free shipping · Includes ${money(t.tax)} estimated tax`;
+
+  // Colourway dots in the summary card (one per style when there are several)
+  const cw = document.getElementById('cw');
+  if (items.length > 1) {
+    cw.innerHTML = items.map((it) => `<i style="background:${toM(it.id) === 'white' ? '#e9e4d6' : mSig(toM(it.id)).cw[0][1]}" title="${sh(it).name}"></i>`).join('');
+    cw.title = items.map((it) => sh(it).name).join(' · ');
+  } else {
+    cw.innerHTML = g.cw.map(([n, c]) => `<i style="background:${c}" title="${n}"></i>`).join('');
+    cw.title = 'Colourway: ' + g.cw.map((x) => x[0]).join(' · ');
+  }
+  // Each section's number turns into a tick once all its fields are filled
+  const steps = [['st1', ['ad', 'ci', 'pc']], ['st2', ['cn', 'ex', 'cv']]];
+  const mark = () => steps.forEach(([st, ids]) =>
+    document.getElementById(st).classList.toggle('done', ids.every((id) => document.getElementById(id).value.trim())));
+  document.getElementById('form').addEventListener('input', mark); mark();
+  // Card fields tidy themselves as you type: number in fours, expiry as MM / YY, CVV digits only
+  const fmt = (id, f) => { const el = document.getElementById(id); el.addEventListener('input', () => { el.value = f(el.value); mark(); }); };
+  fmt('cn', (v) => v.replace(/\D/g, '').slice(0, 19).replace(/(.{4})(?=.)/g, '$1  '));
+  fmt('ex', (v) => { const d = v.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d; });
+  fmt('cv', (v) => v.replace(/\D/g, '').slice(0, 4));
+  // "Edit" in the summary card goes back to the bag
+  document.getElementById('edit').href = 'bag.html';
+  // Remove: one pair → it slides out of the summary, leaves the bag, and you're taken back to the (now empty) bag;
+  // several pairs → the bag, where each pair has its own remove button
+  const rm = document.getElementById('rm');
+  rm.setAttribute('aria-label', items.length > 1 ? 'Remove pairs (opens your bag)' : `Remove ${s.name} from your bag`);
+  rm.title = items.length > 1 ? 'Remove pairs in your bag' : 'Remove from bag';
+  rm.addEventListener('click', () => {
+    if (items.length > 1) { location.href = 'bag.html'; return; }
+    const card = rm.parentElement;
+    const go = () => { vanzBag.removeAt(0); location.href = 'bag.html'; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) go();
+    else { card.classList.add('leaving'); setTimeout(go, 260); }
+  });
+
+  // Staggered arrival
+  [scr.querySelector(':scope > h1'), scr.querySelector(':scope > div:not(.flash):not(.m-nav)'), ...scr.querySelectorAll('#form > *'),
+    document.getElementById('check'), document.getElementById('ml'), ...scr.querySelectorAll(':scope > p.jk'), document.getElementById('buy'), document.getElementById('note')]
+    .forEach((el, i, a) => { if (!el) return; el.classList.add('up'); el.style.setProperty('--d', `${Math.min(i, 24) * .025}s`); });
+
+  const ck = document.getElementById('check');
+  const toggle = () => { const on = ck.getAttribute('aria-checked') !== 'true'; ck.setAttribute('aria-checked', on); ck.firstChild.src = `../assets/m/check-${on ? 'on' : 'off'}.svg`; };
+  ck.onclick = toggle; document.getElementById('ml').onclick = toggle;
+
+  // PURCHASE → the confirmation colour fills the screen → Confirmation (no hold: the old 0.8s pause felt like a delay)
+  const FLASH = { white: '#ffffff', red: '#602b2f', black: '#141414', orange: '#ed794b', yellow: '#e9b949', green: '#2f5d3a', purple: '#4b2f63', pink: '#e7a9b4' };
+  const buy = document.getElementById('buy');
+  buy.href = `confirmation.html?shoe=${s.id}&order=1`; // js/bag.js turns the bag into the order there
+  buy.addEventListener('click', (e) => {
+    e.preventDefault();
+    const f = document.getElementById('flash');
+    f.style.background = FLASH[s.id];
+    f.style.setProperty('--fg', { white: '#1b1b1b', red: '#ffffff', black: '#ffffff', orange: '#082c3e', yellow: '#3b2a05', green: '#ffffff', purple: '#ffffff', pink: '#4a2a30' }[s.id]);
+    f.style.setProperty('--mask', g.mask);
+    f.classList.add('on');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = buy.href; return; }
+    setTimeout(() => { location.href = buy.href; }, 170); // as soon as the colour has covered the screen
+  });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) document.getElementById('flash').classList.remove('on'); }); // back from the confirmation
+  // fetch the confirmation page ahead of time, so it's ready the moment PURCHASE is pressed
+  const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = buy.href; document.head.append(pre);
+});
+</script>
+</body>
+</html>

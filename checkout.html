@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>Checkout — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  /* Layout A (Chalk Low, Brick Low): two 608px columns, Jeju Gothic text */
+  .co { display: flex; gap: 64px; align-items: flex-start; padding: 80px 80px 19px; --f-ui: var(--f-jeju); --lh-ui: normal; }
+  .co-left { flex: 1 1 0; min-width: 0; height: 731.818px; display: flex; flex-direction: column; gap: 48px; }
+  .co-left h1 { height: 29px; font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--c-title, var(--ink)); }
+  .co-sec { display: flex; flex-direction: column; gap: 24px; }
+  .co-sec h2 { font-family: var(--f-display); font-weight: 400; font-size: 24px; line-height: normal; color: var(--ink); }
+  .row { display: flex; gap: 16px; }
+  .fld { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 8px; }
+  .fld label { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--muted); white-space: nowrap; }
+  .fld input {
+    width: 100%; padding: 11px 15px; background: #f9f9f9; border: 1px solid var(--line); border-radius: 8px; outline: none;
+    font-family: var(--f-ui); font-size: 16px; line-height: var(--lh-ui); color: var(--ink); transition: border-color .2s;
+  }
+  .fld input:focus { border-color: var(--accent); }
+  .co-left hr { border: 0; border-top: 1px solid var(--line); height: 0; }
+
+  .summary { flex: 1 1 0; min-width: 0; height: 617px; padding: 32px; border-radius: 16px; background: #f9f9f9; display: flex; flex-direction: column; gap: 24px; }
+  .summary h2 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: normal; color: var(--ink); }
+  .item { display: flex; gap: 16px; align-items: center; }
+  .thumb { position: relative; width: 100px; height: 100px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+  .thumb img { position: absolute; object-fit: cover; }
+  .meta { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 4px; font-family: var(--f-ui); line-height: var(--lh-ui); }
+  .meta .nm { font-size: 18px; color: var(--ink); }
+  .meta .sub { font-size: 14px; color: var(--muted); }
+  .item .pr { font-family: var(--f-display); font-size: 18px; line-height: normal; color: var(--c-price); white-space: nowrap; }
+  .summary hr { border: 0; border-top: 1px solid var(--line); height: 0; }
+  .breakdown { display: flex; flex-direction: column; gap: 12px; }
+  .b-row { display: flex; justify-content: space-between; font-family: var(--f-ui); font-size: 16px; line-height: var(--lh-ui); white-space: nowrap; }
+  .b-row span:first-child { color: var(--muted); }
+  .b-row span:last-child { color: var(--ink); }
+  .t-row { display: flex; justify-content: space-between; font-family: var(--f-display); font-size: 22px; line-height: normal; white-space: nowrap; }
+  .t-row span:last-child { color: var(--c-price); }
+  .place {
+    width: 386px; padding: 16px; border-radius: 12px; background: #919191; text-align: center;
+    font-family: var(--f-jeju); font-size: 15px; line-height: normal; color: #fff; white-space: nowrap; transition: background .2s;
+  }
+  .place:hover { background: var(--ink); }
+
+  /* Layout B (Ink High and the four women's pairs): wider form, Source Sans text */
+  .co.b { padding: 80px; --f-ui: var(--f-sans); --lh-ui: var(--lh-sans); }
+  .co.b .co-left { flex: 766 1 0; height: 711px; }
+  .co.b .summary { flex: 450 1 0; height: 486px; }
+  .co.b .place { width: 100%; }
+
+  /* Red variant: white summary card with a border */
+  .co.red { padding: 85.45px 80px 11px; }
+  .co.red .co-left { height: 744.55px; }
+  .co.red .summary { height: 593px; background: #fff; border: 1px solid var(--line); padding: 31px; }
+
+  /* ---------- Presentation: the shoe's signature (shared data in js/products.js) ---------- */
+  .co { --m: var(--ink); }
+  .summary { height: auto !important; position: sticky; top: 122px; }
+  .show {
+    position: relative; height: 200px; border-radius: 12px; overflow: hidden;
+    background: color-mix(in srgb, var(--m) 9%, #fff);
+  }
+  .show .word {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
+    font-family: var(--f-display); font-size: 120px; line-height: 1; letter-spacing: 4px; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .22; pointer-events: none; user-select: none;
+    animation: word-in 1.2s cubic-bezier(.2,.8,.2,1) .1s both;
+  }
+  .show .motif { position: absolute; inset: 0; opacity: .16;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 75%); }
+  .show .motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  .show .ground { position: absolute; left: 50%; bottom: 30px; width: 170px; height: 14px; margin-left: -85px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.22), transparent); animation: ground 5.5s ease-in-out 1s infinite; }
+  .show .shoe { position: absolute; left: 50%; top: 50%; width: 236px; height: 236px; margin: -128px 0 0 -118px;
+    animation: shoe-in .9s cubic-bezier(.2,.8,.2,1) both, float 5.5s ease-in-out 1s infinite; }
+  .show .shoe img { width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--tilt, -6deg)); }
+  .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: #fff;
+    font-family: var(--f-ui); font-size: 12px; line-height: var(--lh-ui); color: var(--m); letter-spacing: .4px; text-transform: uppercase; }
+  @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 20px)) rotate(var(--in-r, 0deg)); } }
+  @keyframes float { 50% { transform: translateY(-7px); } }
+  @keyframes ground { 50% { transform: scaleX(.86); opacity: .7; } }
+  @keyframes word-in { from { opacity: 0; letter-spacing: 24px; } }
+  .item .thumb { display: none; }
+  .meta .cw { display: flex; gap: 5px; margin-top: 2px; }
+  .meta .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+
+  .co-sec h2 { display: flex; align-items: center; gap: 10px; }
+  .co-sec h2 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+  .fld input:focus { border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); background: #fff; }
+  .fld input { transition: border-color .2s, box-shadow .2s, background .2s; }
+  .place { background: var(--m) !important; transition: transform .2s, box-shadow .2s, filter .2s; }
+  .place:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
+
+  .co-left > *, .summary { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .co-left > :nth-child(2) { animation-delay: .08s; } .co-left > :nth-child(3) { animation-delay: .14s; }
+  .co-left > :nth-child(4) { animation-delay: .2s; } .summary { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .show .word, .show .ground, .show .shoe, .co-left > *, .summary { animation: none; }
+  }
+
+  /* ---------- More signature ---------- */
+  /* each section's number turns into a tick once its fields are filled */
+  .co-sec h2 .n { position: relative; background: #fff; color: var(--m); box-shadow: inset 0 0 0 1.5px var(--m);
+    transition: background .3s, color .3s, transform .3s cubic-bezier(.2,.9,.3,1.5); }
+  .co-sec h2 .n::before { content: attr(data-n); }
+  .co-sec.done h2 .n { background: var(--m); color: #fff; transform: scale(1.08); }
+  .co-sec.done h2 .n::before { content: '✓'; }
+  .co-sec h2 .n { font-size: 0; } .co-sec h2 .n::before { font-size: 15px; }
+  /* Place Order hands over to the confirmation through a wash of the shoe's colour, pattern and a tick */
+  .wash { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; pointer-events: none;
+    background: color-mix(in srgb, var(--m) 12%, #fff); opacity: 0; transition: opacity .16s ease-out; }
+  .wash.on { opacity: 1; pointer-events: auto; }
+  .wash .w-pat { position: absolute; inset: 0; opacity: .14; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  /* the tick pops straight away (no waiting); the confirmation page opens with the same tick in the same place, then the wash lifts */
+  .wash .w-tick { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center;
+    font: 400 40px/1 'Inter', sans-serif; transform: scale(.4); transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
+  .wash.on .w-tick { transform: none; }
+  .place.busy { pointer-events: none; }
+
+  /* ---------- Every pair in the bag ---------- */
+  .items { display: flex; flex-direction: column; gap: 16px; max-height: 336px; overflow-y: auto; margin-right: -8px; padding-right: 8px; }
+  .items .item .thumb { display: block; width: 72px; height: 72px; background: var(--bg); }
+  .items .item .thumb img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; transform: rotate(-6deg); }
+  .items .item .nm a:hover { color: var(--m); }
+
+  /* swap a pair's colour from checkout: the shoe follows a drag, ‹ › on the showcase (one pair) or beside each pair (several) */
+  .show .shoe { translate: var(--dx, 0px) 0; transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+  .show.dragging .shoe { transition: none; }
+  .show .shoe.leaving { transition: translate .26s cubic-bezier(.4,0,.6,1), opacity .26s ease; opacity: 0; }
+  .show.swappable { cursor: grab; touch-action: pan-y; user-select: none; }
+  .show.dragging { cursor: grabbing; }
+  .show img { -webkit-user-drag: none; }
+  .show .sw-btn, .show .sw-hint { display: none; }
+  .show.swappable .sw-btn { display: flex; position: absolute; top: 50%; z-index: 3; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%;
+    background: rgba(255,255,255,.88); box-shadow: 0 3px 10px rgba(0,0,0,.1); align-items: center; justify-content: center; cursor: pointer;
+    font: 400 26px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 3px; transition: transform .15s, background .2s; }
+  .show .sw-btn.prev { left: 12px; } .show .sw-btn.next { right: 12px; }
+  .show .sw-btn:hover, .show .sw-btn:focus-visible { background: #fff; transform: scale(1.08); outline: none; }
+  .show.swappable .sw-hint { display: block; position: absolute; left: 0; right: 0; bottom: 8px; z-index: 3; text-align: center;
+    font: 600 11px/1 'Inter', sans-serif; letter-spacing: .3px; color: rgba(30,30,30,.55); pointer-events: none; }
+  .items .item { position: relative; }
+  .items .item .sw-mini { display: flex; gap: 4px; margin-left: 4px; }
+  .items .item .sw-mini button { width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px #d8d8d8;
+    font: 400 20px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 2px; cursor: pointer; transition: box-shadow .2s, color .2s; }
+  .items .item .sw-mini button:hover, .items .item .sw-mini button:focus-visible { box-shadow: inset 0 0 0 1.5px var(--m); color: var(--m); outline: none; }
+  @media (prefers-reduced-motion: reduce) { .show .shoe { transition: none; } }
+  .count { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--muted); margin-top: -16px; }
+  /* several pairs: they line up in the showcase */
+  .show .shoes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .show .shoes img { width: 150px; height: 150px; object-fit: contain; margin: 0 -14px; transform: rotate(var(--r)) translateY(var(--y));
+    animation: shoe-in .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d); filter: drop-shadow(0 8px 8px rgba(0,0,0,.12)); }
+  .show.multi .shoe, .show.multi .ground { display: none; }
+
+  /* ---------- Own design (like the mobile payment page): a soft page in the shoe's colour, each step on its own card,
+     a trail from cart to confirmation that fills as you go, every pair on a soft card with its name in outline and a bin,
+     PLACE ORDER carrying the total, a mailing-list tick, and numbers that bump when they change ---------- */
+  .co { background: color-mix(in srgb, var(--m) 5%, #f7f7f4); }
+  .co-left { height: auto !important; gap: 24px; }
+  .co-left > hr { display: none; }
+  .co-left h1 { position: relative; height: auto; width: max-content; }
+  .co-left h1::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 48px; height: 4px; border-radius: 2px; background: var(--m); }
+  .trail { display: flex; align-items: center; gap: 0; list-style: none; margin: 8px 0 8px; padding: 0; }
+  .trail li { display: flex; align-items: center; gap: 8px; font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--muted); white-space: nowrap; transition: color .3s; }
+  .trail li + li::before { content: ''; width: 56px; height: 2px; margin: 0 12px; border-radius: 1px;
+    background: linear-gradient(90deg, var(--m) 50%, #dcdcd8 50%) right / 200% 100% no-repeat; transition: background-position .45s cubic-bezier(.2,.8,.2,1); }
+  .trail li.done + li::before { background-position: left; }
+  .trail i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #cfcfca; background: #fff; display: inline-flex; align-items: center; justify-content: center;
+    font: 600 11px/1 'Inter', sans-serif; font-style: normal; color: var(--muted); transition: background .3s, box-shadow .3s, color .3s; }
+  .trail li.done, .trail li.now { color: var(--ink); }
+  .trail li.now i { box-shadow: inset 0 0 0 1.5px var(--m); color: var(--m); }
+  .trail li.done i { background: var(--m); box-shadow: none; color: #fff; font-size: 0; }
+  .trail li.done i::before { content: '✓'; font-size: 12px; }
+  .trail a { color: inherit; } .trail a:hover { color: var(--m); }
+  .co-sec { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.05);
+    transition: box-shadow .3s; }
+  .co-sec:focus-within { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--m) 40%, transparent), 0 14px 34px color-mix(in srgb, var(--m) 12%, transparent); }
+  .co-sec .fld input { background: #f7f7f5; }
+  .mail { display: flex; align-items: center; gap: 12px; padding: 4px 4px 0; cursor: pointer; font-family: var(--f-ui); font-size: 15px; line-height: var(--lh-ui); color: var(--muted); width: max-content; }
+  .mail input { position: absolute; opacity: 0; pointer-events: none; }
+  .mail .box { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #c9c9c4; background: #fff; display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font: 600 13px/1 'Inter', sans-serif; transition: background .2s, box-shadow .2s, transform .2s cubic-bezier(.2,.9,.3,1.5); }
+  .mail input:checked + .box { background: var(--m); box-shadow: none; transform: scale(1.06); }
+  .mail input:checked + .box::before { content: '✓'; }
+  .mail input:focus-visible + .box { box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 25%, transparent), inset 0 0 0 1.5px var(--m); }
+  .mail:hover { color: var(--ink); }
+
+  .co .summary, .co.red .summary { background: #fff; border: 0; padding: 32px; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 40px rgba(0,0,0,.07); }
+  .s-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .s-head .edit { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--m); text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .s-head .edit:hover { text-decoration-color: var(--m); }
+  .items { gap: 10px; }
+  .items .item { overflow: hidden; gap: 12px; padding: 10px 6px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--m) 6%, #f7f7f4);
+    transition: opacity .25s ease, transform .25s ease; }
+  .items .item > :not(.i-word) { position: relative; z-index: 1; }
+  .items .item .i-word { position: absolute; z-index: 0; right: 96px; bottom: -14px; font-family: var(--f-display); font-size: 72px; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1px var(--m); opacity: .16; pointer-events: none; user-select: none; }
+  .items .item .thumb { background: #fff; }
+  .items .item.leaving { opacity: 0; transform: translateX(30px); }
+  .i-rm { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer;
+    transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
+  .i-rm svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .i-rm:hover, .i-rm:focus-visible { background: #fdf1f0; color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
+  .i-rm:active { transform: scale(.92); }
+  .items .item .sw-mini { margin-left: 0; }
+  .t-row span:last-child { color: var(--m); }
+  .place { width: 100% !important; letter-spacing: .5px; }
+  .s-note { margin-top: -12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--f-ui); font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
+  .s-note svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); display: inline-block; }
+  @keyframes bump { 40% { transform: scale(1.14); color: var(--m); } }
+  @media (prefers-reduced-motion: reduce) { .bump { animation: none; } .trail li + li::before, .items .item, .co-sec { transition: none; } }
+
+  .back-btn { padding: 9.565px 8.29px; }
+  .back-btn img { width: 30.94px; height: 28.87px; margin: -2.062px; }
+</style>
+</head>
+<body>
+<div class="page" id="co-page">
+  <div data-header="none"></div>
+  <a class="back-btn" id="back" href="product.html" aria-label="Back to product"><img src="assets/pdp/back.svg" alt=""></a>
+
+  <main class="co" id="co">
+    <form class="co-left" onsubmit="event.preventDefault()">
+      <h1>Checkout</h1>
+      <ol class="trail" aria-label="Checkout progress">
+        <li class="done"><i>1</i><a href="cart.html">Cart</a></li>
+        <li data-step="0"><i>2</i>Delivery</li>
+        <li data-step="1"><i>3</i>Payment</li>
+        <li><i>4</i>Confirmed</li>
+      </ol>
+      <div class="co-sec">
+        <h2><span class="n">1</span>Shipping Address</h2>
+        <div class="row">
+          <div class="fld"><label for="fn">First Name</label><input id="fn" value="Maya"></div>
+          <div class="fld"><label for="ln">Last Name</label><input id="ln" value="Chen"></div>
+        </div>
+        <div class="fld"><label for="ad">Address</label><input id="ad" value="824 Rose Avenue"></div>
+        <div class="row">
+          <div class="fld"><label for="ci">City</label><input id="ci" value="Venice"></div>
+          <div class="fld"><label for="st">State</label><input id="st" value="CA"></div>
+          <div class="fld"><label for="zp">Zip</label><input id="zp" value="90291"></div>
+        </div>
+      </div>
+      <hr>
+      <div class="co-sec">
+        <h2><span class="n">2</span>Payment Method</h2>
+        <div class="fld"><label for="cn">Card Number</label><input id="cn" inputmode="numeric" autocomplete="off"></div>
+        <div class="row">
+          <div class="fld"><label for="ex">Expiration Date</label><input id="ex" value="12 / 28" autocomplete="off"></div>
+          <div class="fld"><label for="cv">CVV</label><input id="cv" value="•••" autocomplete="off"></div>
+        </div>
+      </div>
+      <label class="mail"><input type="checkbox" id="mail"><span class="box" aria-hidden="true"></span>Join our mailing list (optional)</label>
+    </form>
+
+    <aside class="summary">
+      <div class="s-head"><h2>Order Summary</h2><a class="edit" href="cart.html">Edit cart</a></div>
+      <p class="count"></p>
+      <div class="show" id="show"><div class="motif"><i></i></div><div class="word" id="word" aria-hidden="true"></div><div class="ground"></div><div class="shoe" id="shoe"></div><span class="tag" id="tag"></span></div>
+      <div class="items" id="items"></div>
+      <hr>
+      <div class="breakdown">
+        <div class="b-row"><span>Subtotal</span><span id="sub"></span></div>
+        <div class="b-row"><span>Shipping</span><span id="ship"></span></div>
+        <div class="b-row"><span>Estimated Tax</span><span id="tax"></span></div>
+        <hr>
+        <div class="t-row"><span>Total</span><span id="total"></span></div>
+      </div>
+      <a class="place" id="place" href="confirmation.html">PLACE ORDER</a>
+      <p class="s-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="note">Secure checkout</span></p>
+    </aside>
+  </main>
+
+  <div data-footer="jeju" id="footer-slot"></div>
+</div>
+
+<script>
+  // Values from each checkout-* frame in Figma (pick the footer before layout.js renders it)
+  window.CO = {
+    white:  { layout: 'a', price: '#7b7b7b', ship: '$5.00', tax: '$3.20', total: '$43.19', card: '4321', size: 'M 8.5 / W 10' },
+    red:    { layout: 'a red', price: '#bc2d2d', ship: '$5.00', tax: '$3.68', total: '$49.67', card: '9876', size: 'M 8.5 / W 10', title: '#000',
+              thumb: { raw: [-2.55, -8.42, 111.13, 3.02] } },
+    black:  { layout: 'b', price: '#000', ship: 'Free ($0.00)', tax: '$4.48', total: '$55.47', card: '4321', size: 'M 8.5 / W 10' },
+    'orange-blue': { layout: 'b', price: '#c85c45', ship: 'Free ($0.00)', tax: '$5.44', total: '$68.43', card: '4321', size: 'M 8.5 / W 10' },
+    yellow: { layout: 'b', price: '#c85c45', ship: '$5.00', tax: '$3.52', total: '$47.51', card: '4321', size: 'M 6 / W 7.5' },
+    green:  { layout: 'b', price: '#c85c45', ship: '$5.00', tax: '$3.84', total: '$51.83', card: '4321', size: 'M 6 / W 7.5' },
+    purple: { layout: 'b', price: '#c85c45', ship: 'Free ($0.00)', tax: '$4.48', total: '$60.47', card: '4321', size: 'M 6 / W 7.5' },
+    pink:   { layout: 'b', price: '#c85c45', ship: 'Free ($0.00)', tax: '$5.28', total: '$71.27', card: '4321', size: 'M 6 / W 7.5' },
+  };
+  // The page wears the first pair in the bag (js/bag.js); with an empty bag, the ?shoe in the link
+  window.CO_ID = new URLSearchParams(location.search).get('shoe') || 'white';
+  try { const b = JSON.parse(localStorage.getItem('vanz-bag') || '[]'); if (b.length) CO_ID = b[0].id; } catch (e) {}
+  if (!CO[CO_ID]) CO_ID = 'white';
+  if (CO[CO_ID].layout.startsWith('b')) document.getElementById('footer-slot').dataset.footer = 'sans';
+</script>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (deferred)
+  const q = new URLSearchParams(location.search);
+  vanzBag.seed(q.get('shoe') || CO_ID, q.get('size'), q.get('qty'));
+  const id = CO_ID, c = CO[id], p = vanzProduct(id);
+  const co = document.getElementById('co');
+  co.className = 'co ' + c.layout;
+  co.style.setProperty('--c-price', c.price);
+  if (c.title) co.style.setProperty('--c-title', c.title);
+  document.getElementById('back').href = 'cart.html';
+  document.getElementById('back').setAttribute('aria-label', 'Back to your cart');
+  document.getElementById('place').href = `confirmation.html?shoe=${id}&order=1`;
+  document.getElementById('cn').value = '•••• •••• •••• ' + c.card;
+
+  // Every pair in the bag, with its size, quantity and line price
+  const money = (n) => '$' + n.toFixed(2);
+  const BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></svg>';
+  // numbers that change give a small bump
+  const set = (id, txt) => { const el = document.getElementById(id), had = el.textContent && el.textContent !== txt; el.textContent = txt;
+    if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
+  function drawItems() {
+    const items = vanzBag.items(), t = vanzBag.totals('desktop');
+    document.title = items.length > 1 ? `Checkout · ${t.n} pairs — Kerbside` : `Checkout · ${p.name} — Kerbside`;
+    document.getElementById('items').innerHTML = items.map((it, idx) => {
+      const r = vanzProduct(it.id), s = VANZ_SIG[r.id], n = it.qty || 1;
+      return `<div class="item" style="--bg:${r.bg};--m:${s.m}">
+        <a class="thumb" href="product.html?shoe=${r.id}" aria-label="${r.name}"><img src="assets/shoes/${r.id === 'yellow' ? 'sun-pdp' : r.img}.png" alt=""></a>
+        <div class="meta"><p class="nm"><a href="product.html?shoe=${r.id}">${r.name}</a></p>
+          <span class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([nm, col]) => `<i style="background:${col}" title="${nm}"></i>`).join('')}</span>
+          <p class="sub">Size: ${it.size || vanzBag.defaultSize(r.id)} · Qty: ${n}</p></div>
+        <p class="pr">${money(r.price * n)}</p>
+        ${items.length > 1 ? `<div class="sw-mini" role="group" aria-label="Change colour of ${r.name}">
+          <button type="button" data-sw="${idx}" data-dir="prev" aria-label="Previous colour for this pair">‹</button>
+          <button type="button" data-sw="${idx}" data-dir="next" aria-label="Next colour for this pair">›</button></div>` : ''}
+        <button class="i-rm" type="button" data-rm="${idx}" aria-label="Remove ${r.name} from your order" title="Remove">${BIN}</button>
+        <span class="i-word" aria-hidden="true">${s.word}</span>
+      </div>`;
+    }).join('');
+    document.querySelector('.summary .count').textContent = `${t.n} item${t.n === 1 ? '' : 's'}`;
+    set('sub', money(t.sub));
+    set('ship', t.ship ? money(t.ship) : 'Free ($0.00)');
+    set('tax', money(t.tax));
+    set('total', money(t.total));
+    document.getElementById('place').textContent = `PLACE ORDER · ${money(t.total)}`;
+    document.getElementById('note').textContent = `Secure checkout · ${t.ship ? money(t.ship) + ' shipping' : 'Free shipping'} · Includes ${money(t.tax)} tax`;
+    // the showcase: one shoe, or the pairs side by side
+    const show = document.getElementById('show'), ids = [...new Set(items.map((i) => i.id))];
+    show.classList.toggle('multi', ids.length > 1);
+    show.querySelector('.shoes') && show.querySelector('.shoes').remove();
+    if (ids.length > 1) {
+      show.insertAdjacentHTML('beforeend', `<div class="shoes">${ids.slice(0, 4).map((sid, i, a) => {
+        const r = vanzProduct(sid), mid = (a.length - 1) / 2;
+        return `<img src="assets/shoes/${sid === 'yellow' ? 'sun-pdp' : r.img}.png" alt="${r.name}" style="--r:${(i - mid) * 7 - 4}deg;--y:${Math.abs(i - mid) * 6}px;--d:${i * 90}ms;z-index:${10 - Math.abs(i - mid)}">`;
+      }).join('')}</div>`);
+      document.getElementById('tag').textContent = `${t.n} pairs`;
+    } else document.getElementById('tag').textContent = p.cat;
+  }
+  document.addEventListener('vanzbag', drawItems);
+
+  // Shoe showcase in the summary, styled with this shoe's signature
+  const sig = window.VANZ_SIG[id];
+  co.style.setProperty('--m', sig.m);
+  co.style.setProperty('--mask', sig.mask);
+  ['--in-x', '--in-y', '--in-r'].forEach((k, i) => co.style.setProperty(k, sig.in[i]));
+  document.getElementById('word').textContent = sig.word;
+  document.getElementById('shoe').innerHTML = `<img src="assets/shoes/${p.img}.png" alt="${p.name}">`;
+  if (id === 'black' || id === 'orange-blue' || id === 'purple' || id === 'pink') co.style.setProperty('--tilt', '-3deg');
+  drawItems();
+
+  // ---------- Swap a pair's colour right here: swipe / drag the shoe, the ‹ › buttons, or ← → (one pair),
+  // or the ‹ › beside each pair (several). Size and quantity stay; the page re-themes to the new colour. ----------
+  (function () {
+    const P = VANZ_PRODUCTS.map((x) => x.id), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = document.getElementById('show'), shoeEl = document.getElementById('shoe');
+    const fields = [...document.querySelectorAll('.co-left input')];
+    // coming back from a swap: restore what was typed, and slide the new pair in from that side
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
+      if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
+      const came = sessionStorage.getItem('vanz-co-swap'); sessionStorage.removeItem('vanz-co-swap');
+      if (came === 'next' || came === 'prev') {
+        co.style.setProperty('--in-x', came === 'next' ? '120px' : '-120px'); co.style.setProperty('--in-y', '0px');
+        co.style.setProperty('--in-r', came === 'next' ? '6deg' : '-6deg');
+      }
+    } catch (e) {}
+    let busy = false;
+    function swap(i, dir) {
+      if (busy) return;
+      const b = vanzBag.items(); if (!b[i]) return;
+      busy = true;
+      const cur = P.indexOf(b[i].id), nid = P[(cur + (dir === 'next' ? 1 : P.length - 1)) % P.length];
+      const dup = b.findIndex((x, k) => k !== i && x.id === nid && x.size === b[i].size); // same pair and size already in the bag: merge
+      if (dup > -1) { b[dup].qty = Math.min(9, (b[dup].qty || 1) + (b[i].qty || 1)); b.splice(i, 1); } else b[i].id = nid;
+      try {
+        localStorage.setItem('vanz-bag', JSON.stringify(b));
+        sessionStorage.setItem('vanz-co-form', JSON.stringify(Object.fromEntries(fields.map((f) => [f.id, f.value]))));
+        sessionStorage.setItem('vanz-co-swap', dir);
+      } catch (e) {}
+      const reload = () => location.replace('checkout.html'); // the page wears the new colour (layout, accents, footer)
+      if (reduce || b.length > 1) return reload();
+      shoeEl.classList.add('leaving'); shoeEl.style.setProperty('--dx', `${dir === 'next' ? -360 : 360}px`);
+      setTimeout(reload, 260);
+    }
+    // one pair: controls on the showcase
+    const single = () => vanzBag.items().length === 1;
+    show.insertAdjacentHTML('beforeend', `
+      <button class="sw-btn prev" type="button"><span aria-hidden="true">‹</span></button>
+      <button class="sw-btn next" type="button"><span aria-hidden="true">›</span></button>
+      <p class="sw-hint" aria-hidden="true">Swipe or use ‹ › to change colour</p>`);
+    const label = () => {
+      const it = vanzBag.items()[0]; if (!it) return;
+      const at = P.indexOf(it.id), nm = (k) => vanzProduct(P[(at + k + P.length) % P.length]).name;
+      show.querySelector('.sw-btn.prev').setAttribute('aria-label', `Change to ${nm(-1)}`);
+      show.querySelector('.sw-btn.next').setAttribute('aria-label', `Change to ${nm(1)}`);
+    };
+    const sync = () => { show.classList.toggle('swappable', single()); label(); };
+    document.addEventListener('vanzbag', sync); sync();
+    show.querySelector('.sw-btn.prev').addEventListener('click', () => swap(0, 'prev'));
+    show.querySelector('.sw-btn.next').addEventListener('click', () => swap(0, 'next'));
+    document.addEventListener('keydown', (e) => {
+      if (!single() || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') swap(0, 'next'); else if (e.key === 'ArrowLeft') swap(0, 'prev');
+    });
+    let dragging = false, x0 = 0, dx = 0, t0 = 0;
+    show.addEventListener('pointerdown', (e) => {
+      if (!single() || e.target.closest('.sw-btn') || e.button > 0) return;
+      dragging = true; x0 = e.clientX; dx = 0; t0 = Date.now();
+      try { show.setPointerCapture(e.pointerId); } catch (err) {}
+      show.classList.add('dragging');
+    });
+    show.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      dx = e.clientX - x0;
+      shoeEl.style.setProperty('--dx', `${dx}px`); shoeEl.style.opacity = String(Math.max(.35, 1 - Math.abs(dx) / 320));
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; show.classList.remove('dragging'); shoeEl.style.opacity = '';
+      const fast = Math.abs(dx) > 20 && Date.now() - t0 < 250;
+      if (dx < -70 || (fast && dx < 0)) swap(0, 'next');
+      else if (dx > 70 || (fast && dx > 0)) swap(0, 'prev');
+      else shoeEl.style.removeProperty('--dx');
+    };
+    show.addEventListener('pointerup', end);
+    show.addEventListener('pointercancel', () => { dx = 0; end(); });
+    show.addEventListener('dragstart', (e) => e.preventDefault());
+    // several pairs: ‹ › beside each one
+    document.getElementById('items').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sw]'); if (btn) swap(+btn.dataset.sw, btn.dataset.dir);
+      // remove a pair: its card slides out; the last pair out takes you back to the (empty) cart,
+      // and if the pair the page is dressed in goes, the page re-dresses in the next one (typed details kept)
+      const rm = e.target.closest('[data-rm]'); if (!rm || busy) return;
+      busy = true;
+      const i = +rm.dataset.rm, row = rm.closest('.item');
+      const go = () => {
+        vanzBag.removeAt(i);
+        const b = vanzBag.items();
+        if (!b.length) { location.href = 'cart.html'; return; }
+        if (b[0].id !== id) {
+          try { sessionStorage.setItem('vanz-co-form', JSON.stringify(Object.fromEntries(fields.map((f) => [f.id, f.value])))); } catch (err) {}
+          location.replace('checkout.html'); return;
+        }
+        busy = false;
+      };
+      if (reduce) go(); else { row.classList.add('leaving'); setTimeout(go, 260); }
+    });
+  })();
+
+  // Steps tick off as their fields are filled
+  const secs = [...document.querySelectorAll('.co-sec')];
+  secs.forEach((s) => { const n = s.querySelector('.n'); n.dataset.n = n.textContent; });
+  const trail = [...document.querySelectorAll('.trail li[data-step]')];
+  const mark = () => {
+    secs.forEach((s) => s.classList.toggle('done', [...s.querySelectorAll('input')].every((i) => i.value.trim())));
+    // the trail fills up to the first step still to do
+    let now = false;
+    trail.forEach((li) => { const d = secs[+li.dataset.step].classList.contains('done');
+      li.classList.toggle('done', d); li.classList.toggle('now', !d && !now); if (!d) now = true; });
+  };
+  document.querySelector('.co-left').addEventListener('input', mark); mark();
+  // Expiry tidies itself as MM / YY, CVV keeps to digits (the saved dots stay until you type)
+  const ex = document.getElementById('ex'), cv = document.getElementById('cv');
+  ex.addEventListener('input', () => { const d = ex.value.replace(/\D/g, '').slice(0, 4); ex.value = d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d; mark(); });
+  cv.addEventListener('input', () => { cv.value = cv.value.replace(/\D/g, '').slice(0, 4); mark(); });
+
+  // Card number groups itself in fours as you type (digits only)
+  const cn = document.getElementById('cn');
+  cn.addEventListener('input', () => {
+    if (/•/.test(cn.value)) return;
+    const d = cn.value.replace(/\D/g, '').slice(0, 19);
+    cn.value = d.replace(/(.{4})(?=.)/g, '$1 ');
+  });
+
+  // Place Order: a wash of the shoe's colour and pattern with a tick, then on to the confirmation
+  document.body.insertAdjacentHTML('beforeend', `<div class="wash" aria-hidden="true" style="--m:${sig.m};--mask:${sig.mask.replace(/"/g, '&quot;')}"><div class="w-pat"></div><div class="w-tick">✓</div></div>`);
+  const place = document.getElementById('place'), wash = document.querySelector('.wash');
+  place.addEventListener('click', (e) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    place.classList.add('busy'); wash.classList.add('on');
+    // move on as soon as the wash has covered the page (it used to sit for 0.9s before even starting to load)
+    setTimeout(() => { location.href = place.href; }, 200);
+  });
+  // fetch the confirmation page ahead of time, so it's ready the moment Place Order is pressed
+  const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = place.href; document.head.append(pre);
+  window.addEventListener('pageshow', () => { wash.classList.remove('on'); place.classList.remove('busy'); });
+
+});
+</script>
+</body>
+</html>

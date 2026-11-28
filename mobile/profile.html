@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="../js/device.js" data-site="mobile"></script>
+<script src="../js/bag.js" defer></script>
+<title>Profile — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+<link href="../css/m.css" rel="stylesheet">
+<style>
+  .screen { height: 1131px; }
+  .grp-title { left: 24px; width: 382px; font-size: 27px; }
+  .menu { left: 24px; width: 382px; border-radius: 10px; overflow: hidden; background: var(--m-soft); }
+  .menu a { position: relative; display: block; height: 44px; transition: background .2s; }
+  .menu a:hover { background: #ecece7; }
+  .menu a span { position: absolute; left: 16px; top: 12px; width: 320px; font-size: 16px; line-height: 1.3; }
+  .menu a i { position: absolute; left: 340px; top: 8px; width: 25px; font-style: normal; font-size: 23px; line-height: 1.3; text-align: center; color: var(--m-muted); }
+  /* "Your colour": pick a shoe and the profile card + menu wear its signature (shared with the desktop profile) */
+  .me { transition: background .5s; background: color-mix(in srgb, var(--m, #121212) 9%, #f5f5f2) !important; }
+  .me .m-motif { opacity: .16; -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000); mask-image: linear-gradient(90deg, transparent 35%, #000); }
+  .me > p { position: absolute; }
+  .fav { position: absolute; left: 226px; top: 30px; width: 140px; text-align: right; font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--m-muted); }
+  .fav b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--m); }
+  /* the colour picker: its own row of big, named swatches under the card (easy to tap) */
+  .dots { left: 24px; top: 250px; width: 382px; display: flex; justify-content: space-between; }
+  .dots button { width: 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--f-inter); font-weight: 500; font-size: 11px; line-height: 1.2; color: var(--m-muted); }
+  .dots button i { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent;
+    transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
+  .dots button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--c-ring, var(--c)); }
+  .dots button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 16px/1 'Inter', sans-serif; color: var(--tick, #fff); }
+  .dots button[aria-pressed="true"] { color: var(--m-ink); font-weight: 600; }
+  .dots button:active i { transform: scale(.92); }
+  .grp-title { transition: color .4s; }
+  .grp-title::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--m); vertical-align: middle; }
+  .menu a:hover i { color: var(--m); }
+  .menu a + a::before { content: ""; position: absolute; left: 16px; top: -1px; width: 350px; height: 1px; background: var(--m-line); }
+  /* more signature: an avatar wearing your colour, an outlined echo of its name behind the title, menus that rise in and
+     nudge their arrows, and the header, drawer, bottom nav and footer switching colour as soon as you pick */
+  .av { position: absolute; left: 14px; top: 14px; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; z-index: 1;
+    background: color-mix(in srgb, var(--m) 14%, #fff); box-shadow: 0 0 0 2px #fff; display: flex; align-items: center; justify-content: center; transition: background .5s; }
+  .av i { position: absolute; inset: 0; background: var(--m); opacity: .2; -webkit-mask: var(--mask); mask: var(--mask); transition: background .5s; }
+  .av span { position: relative; font-family: var(--f-display); font-size: 21px; line-height: 1; color: var(--m); transition: color .5s; }
+  .av.pop { animation: av-pop .5s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes av-pop { 40% { transform: scale(1.12); } }
+  .echo { left: 150px; top: 90px; width: 256px; text-align: right; font-family: var(--f-display); font-size: 62px; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.1px var(--m); opacity: .2; pointer-events: none; user-select: none; transition: opacity .25s; }
+  .echo.swap { opacity: 0; }
+  .menu a i { transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+  .menu a:hover i { transform: translateX(4px); }
+  .up { animation: p-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  @keyframes p-rise { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .up, .av.pop { animation: none; } }
+</style>
+</head>
+<body>
+<main class="screen">
+  <p class="t logo" style="left:24px;top:14px;width:170px;font-size:54px">Kerbside</p>
+  <div class="echo" id="echo" aria-hidden="true"></div>
+  <h1 class="t jk" style="left:24px;top:100px;width:382px;font-size:36px">Profile</h1>
+  <div class="me" id="me" style="left:24px;top:154px;width:382px;height:80px;border-radius:12px;background:var(--m-soft)">
+    <div class="av" id="av" aria-hidden="true"><i></i><span>PN</span></div>
+    <p class="abs t jk" style="left:80px;top:14px;width:150px;font-size:20px">Profile Name</p>
+    <p class="abs t in muted" style="left:80px;top:45px;width:150px;font-size:14px">profile@email.com</p>
+  </div>
+  <h2 class="t jk grp-title" style="top:334px">Orders</h2>
+  <nav class="menu" style="top:372px"><a href="#"><span class="in">My orders</span><i>›</i></a></nav>
+  <h2 class="t jk grp-title" style="top:442px">Sell</h2>
+  <nav class="menu" style="top:480px"><a href="#"><span class="in">My Listings</span><i>›</i></a><a href="#"><span class="in">My Sales</span><i>›</i></a><a href="#"><span class="in">Payments</span><i>›</i></a></nav>
+  <h2 class="t jk grp-title" style="top:636px">Account and Security</h2>
+  <nav class="menu" style="top:674px"><a href="#"><span class="in">Contact</span><i>›</i></a><a href="#"><span class="in">Addresses</span><i>›</i></a><a href="#"><span class="in">Payment methods</span><i>›</i></a></nav>
+  <h2 class="t jk grp-title" style="top:830px">Support</h2>
+  <nav class="menu" style="top:868px"><a href="#"><span class="in">Help Centre</span><i>›</i></a><a href="#"><span class="in">Terms &amp; Policies</span><i>›</i></a><a href="../about.html"><span class="in">About us</span><i>›</i></a></nav>
+  <button data-burger></button>
+  <div data-nav="profile" data-top="1051"></div>
+</main>
+<script src="../js/products.js"></script>
+<script src="../js/m.js"></script>
+<script>
+(function () {
+  const me = document.getElementById('me'), scr = document.querySelector('.screen');
+  me.insertAdjacentHTML('beforeend', '<p class="fav">Your colour <b id="fav-name"></b></p>');
+  me.insertAdjacentHTML('afterend', '<div class="dots" id="dots" role="group" aria-label="Pick your colour"></div>');
+  const dots = document.getElementById('dots');
+  // big named swatches; Chalk gets a darker ring and tick so it reads on white
+  dots.innerHTML = VANZ_PRODUCTS.map((p) => {
+    const g = VANZ_SIG[p.id], nm = g.word.charAt(0) + g.word.slice(1).toLowerCase();
+    const light = p.id === 'white' || p.id === 'yellow' || p.id === 'pink';
+    return `<button type="button" data-id="${p.id}" aria-label="${nm} (${p.name})" style="--c:${g.cw[0][1]};--c-ring:${p.id === 'white' ? '#8f8a7c' : g.cw[0][1]};--tick:${light ? '#1e1e1e' : '#fff'}"><i></i>${nm}</button>`;
+  }).join('');
+  const motif = document.createElement('div'); motif.className = 'm-motif ink'; motif.setAttribute('aria-hidden', 'true'); motif.innerHTML = '<i></i>';
+  me.classList.add('m-sig-host'); me.prepend(motif);
+  const echo = document.getElementById('echo'), av = document.getElementById('av');
+  // stagger the card, group titles and menus in
+  [me, dots, ...scr.querySelectorAll(':scope > .grp-title, :scope > .menu')].forEach((el, i) => { el.classList.add('up'); el.style.setProperty('--d', `${i * .04}s`); });
+  function pick(id, animate) {
+    const g = VANZ_SIG[id];
+    if (animate) {
+      echo.classList.add('swap'); setTimeout(() => { echo.textContent = g.word; echo.classList.remove('swap'); }, 200);
+      av.classList.remove('pop'); void av.offsetWidth; av.classList.add('pop');
+    } else echo.textContent = g.word;
+    // the rest of the page's chrome follows straight away (header accent, drawer, bottom nav, footer)
+    scr.style.setProperty('--h-acc', g.m); scr.style.setProperty('--h-mask', g.mask);
+    scr.querySelectorAll('.drawer, .m-nav, .m-foot').forEach((el) => { el.style.setProperty('--m', g.m); el.style.setProperty('--mask', g.mask); });
+    scr.querySelectorAll('.drawer .d-fav').forEach((el) => { el.textContent = g.word.charAt(0) + g.word.slice(1).toLowerCase(); });
+    scr.style.setProperty('--m', g.m); me.style.setProperty('--m', g.m); me.style.setProperty('--mask', g.mask);
+    document.getElementById('fav-name').textContent = g.word.charAt(0) + g.word.slice(1).toLowerCase();
+    dots.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id));
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('vanz-fav'); } catch (e) {}   // same key as the desktop profile
+  pick(VANZ_SIG[saved] ? saved : 'red');
+  dots.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    pick(b.dataset.id, true);
+    try { localStorage.setItem('vanz-fav', b.dataset.id); } catch (err) {}
+  });
+})();
+</script>
+<script>
+// Saved: the pairs you've hearted (shared with the desktop site in this browser), as a row of tiles above Orders.
+// Everything below the row moves down to make room.
+(function () {
+  const scr = document.querySelector('.screen'), TOP = 334;
+  const toM = (id) => (id === 'orange-blue' ? 'orange' : id);
+  const HEART = 'M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z';
+  const read = () => { try { return JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { return []; } };
+  const write = (a) => { try { localStorage.setItem('vanz-saved', JSON.stringify(a)); } catch (e) {} };
+  const movers = [...scr.querySelectorAll(':scope > .grp-title, :scope > .menu, :scope > .m-foot, :scope > .m-nav')];
+  movers.forEach((el) => { el.dataset.top0 = parseFloat(getComputedStyle(el).top); });
+  const BASE_H = scr.offsetHeight;
+  scr.insertAdjacentHTML('beforeend', `<style>
+    .sv-title { left: 24px; width: 382px; font-size: 27px; }
+    .sv-title span { font-family: var(--f-inter); font-size: 14px; color: var(--m-muted); margin-left: 6px; vertical-align: middle; }
+    .sv-row { left: 0; width: 430px; display: flex; gap: 12px; padding: 0 24px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
+    .sv-row::-webkit-scrollbar { display: none; }
+    .sv-tile { position: relative; flex: 0 0 104px; scroll-snap-align: start; transition: opacity .3s, transform .3s; }
+    .sv-tile.out { opacity: 0; transform: scale(.9); }
+    .sv-tile a.pic { display: block; width: 104px; height: 104px; border-radius: 14px; overflow: hidden; }
+    .sv-tile a.pic img { width: 104px; height: 104px; object-fit: cover; }
+    .sv-tile .nm { margin-top: 8px; font-family: var(--f-display); font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sv-tile .pr { font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.3; color: var(--m-muted); }
+    .sv-tile .un { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    .sv-tile .un svg { width: 16px; height: 16px; overflow: visible; }
+    .sv-tile .un path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }
+    .sv-none { left: 24px; width: 382px; height: 52px; border: 1.5px dashed var(--m-line); border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
+      font-family: var(--f-inter); font-size: 14px; line-height: 1.3; color: var(--m-muted); }
+    .sv-none svg { width: 20px; height: 20px; flex-shrink: 0; overflow: visible; }
+    .sv-none path { fill: none; stroke: #c9c9c9; stroke-width: 2; stroke-linejoin: round; }
+  </style>`);
+
+  function draw() {
+    scr.querySelectorAll('.sv-gen').forEach((el) => el.remove());
+    const ids = read().filter((id) => M_SHOES[toM(id)]);
+    let h = `<h2 class="t jk grp-title sv-title sv-gen" style="top:${TOP}px">Saved${ids.length ? `<span>${ids.length}</span>` : ''}</h2>`;
+    let blockH;
+    if (ids.length) {
+      h += `<div class="sv-row sv-gen" style="top:${TOP + 40}px">${ids.map((id) => {
+        const s = M_SHOES[toM(id)];
+        return `<div class="sv-tile" data-id="${id}">
+          <a class="pic" href="shoe.html?shoe=${toM(id)}" style="background:${s.plate}" aria-label="${s.name.replace('&', '&amp;')}"><img src="../assets/shoes/${s.img}.png" alt=""></a>
+          <button class="un" data-unsave="${id}" aria-label="Remove ${s.name.replace('&', '&amp;')} from saved" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></button>
+          <p class="nm">${s.name.replace('&', '&amp;')}</p><p class="pr">${money(s.price)}</p>
+        </div>`;
+      }).join('')}</div>`;
+      blockH = 40 + 104 + 8 + 18 + 17 + 6 + 30; // title + tile + name + price + gap
+    } else {
+      h += `<a class="sv-none sv-gen" href="shop.html" style="top:${TOP + 40}px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg>Tap the heart on any pair to save it here.</a>`;
+      blockH = 40 + 52 + 30;
+    }
+    scr.insertAdjacentHTML('beforeend', h);
+    movers.forEach((el) => { el.style.top = (+el.dataset.top0 + blockH) + 'px'; });
+    scr.style.height = (BASE_H + blockH) + 'px';
+  }
+  scr.addEventListener('click', (e) => {
+    const un = e.target.closest('[data-unsave]');
+    if (!un) return;
+    write(read().filter((x) => x !== un.dataset.unsave));
+    un.closest('.sv-tile').classList.add('out');
+    setTimeout(draw, 300);
+  });
+  window.addEventListener('storage', (e) => { if (e.key === 'vanz-saved') draw(); });
+  draw();
+})();
+</script>
+</body>
+</html>

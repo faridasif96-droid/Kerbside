@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>My Profile — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  .main { padding: 64px 80px 80px; display: flex; gap: 64px; align-items: flex-start; font-family: 'Inter', sans-serif; line-height: 1.21; } /* Inter 'normal' as Figma measures it */
+
+  .sidebar { width: 280px; flex-shrink: 0; border-right: 1px solid var(--line); padding-right: 31px; display: flex; flex-direction: column; gap: 32px; }
+  .brief { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .avatar { width: 96px; height: 96px; border-radius: 100px; background: #9d9d9d; border: 1px solid var(--line); }
+  .identity { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+  .identity .nm { line-height: normal; font-family: var(--f-display); font-size: 28px; color: var(--ink); }
+  .identity .em { font-size: 14px; color: var(--muted); }
+  .menu { display: flex; flex-direction: column; gap: 8px; }
+  .menu a {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 100px;
+    font-size: 16px; font-weight: 500; color: var(--ink); transition: background .2s;
+  }
+  .menu a:hover { background: var(--grey-bg); }
+  .menu a img { width: 18px; height: 18px; flex-shrink: 0; }
+  .menu a span { flex: 1 0 0; min-width: 1px; }
+  .menu a.active { background: rgba(200,92,69,.07); color: var(--accent); font-weight: 600; }
+  .menu a.active::after { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); flex-shrink: 0; }
+  .menu hr { border: 0; border-top: 1px solid var(--line); height: 0; }
+
+  .content { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 40px; }
+  .t-block { display: flex; flex-direction: column; gap: 8px; }
+  .t-block h1 { line-height: normal; font-family: var(--f-display); font-weight: 400; font-size: 48px; color: var(--ink); }
+  .t-block p { font-size: 16px; color: var(--muted); }
+  .fields { display: flex; flex-direction: column; gap: 24px; }
+  .f-row { display: flex; gap: 24px; }
+  .field { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 8px; }
+  .field label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .field input {
+    width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    font: 400 16px/1.21 'Inter', sans-serif; color: var(--ink); outline: none; transition: border-color .2s;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .fields hr { border: 0; border-top: 1px solid var(--line); height: 0; }
+  .addr { display: flex; flex-direction: column; gap: 24px; }
+  .addr h2 { line-height: normal; font-family: var(--f-display); font-weight: 400; font-size: 28px; color: var(--ink); }
+  .save {
+    align-self: flex-start; background: var(--ink); color: #fff; padding: 16px 48px; border-radius: 100px;
+    font: 600 16px/1.21 'Inter', sans-serif; transition: background .2s;
+  }
+  .save:hover { background: var(--accent); }
+
+  /* ---------- Presentation: "your colour" — pick a shoe and the profile wears its signature (data in js/products.js) ---------- */
+  .main { --m: var(--accent); --tint: color-mix(in srgb, var(--m) 10%, #fff); }
+  .avatar { position: relative; overflow: hidden; background: var(--tint); border-color: color-mix(in srgb, var(--m) 25%, #fff);
+    display: flex; align-items: center; justify-content: center; transition: background .5s, border-color .5s; }
+  .avatar .a-motif { position: absolute; inset: 0; opacity: .22; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); transition: background .5s; }
+  .avatar .ini { position: relative; font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--m); transition: color .5s; }
+  .avatar::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; box-shadow: inset 0 0 0 3px #fff; }
+  .brief .avatar { animation: pop .6s cubic-bezier(.2,.9,.3,1.3) both; }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } }
+
+  .fav { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .fav p { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .fav p b { font-weight: 600; color: var(--m); transition: color .5s; }
+  .fav .dots { display: flex; gap: 8px; }
+  .fav button { width: 20px; height: 20px; border-radius: 50%; background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s; }
+  .fav button:hover { transform: scale(1.15); }
+  .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+
+  .menu a.active { background: color-mix(in srgb, var(--m) 8%, #fff); color: var(--m); transition: background .5s, color .5s; }
+  .menu a.active::after { background: var(--m); }
+  .menu a { transition: background .2s, transform .2s; }
+  .menu a:hover { transform: translateX(3px); }
+  .field input { transition: border-color .2s, box-shadow .2s; }
+  .field input:focus { border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
+  .save { transition: background .3s, transform .2s, box-shadow .2s; min-width: 220px; }
+  .save:hover { background: var(--m); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 28%, transparent); }
+  .save.done { background: var(--m); }
+
+  /* the title gets a faint outlined echo of the chosen shoe's name */
+  .t-block { position: relative; }
+  .t-block .echo { position: absolute; right: 0; top: -18px; font-family: var(--f-display); font-size: 110px; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .16; pointer-events: none; user-select: none; transition: opacity .3s; }
+  .t-block .echo.swap { opacity: 0; }
+
+  .sidebar > *, .content > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .sidebar > :nth-child(2) { animation-delay: .1s; }
+  .content > :nth-child(2) { animation-delay: .08s; } .content > :nth-child(3) { animation-delay: .16s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) { .sidebar > *, .content > *, .brief .avatar { animation: none; } }
+
+  /* more signature: the name and initials follow what you type, menu icons hop, and Save marks unsaved changes */
+  .menu a img { transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
+  .menu a:hover img { transform: translateY(-2px) rotate(-10deg); }
+  .save.dirty::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--m);
+    box-shadow: 0 0 0 2px #fff; animation: pop .35s cubic-bezier(.2,.9,.3,1.5); }
+  .save.dirty:hover::after { background: #fff; box-shadow: none; }
+
+  /* ---------- Saved pairs (the hearts from the product pages, kept in this browser) ---------- */
+  .saved { margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 120px; }
+  .sv-head { display: flex; align-items: baseline; gap: 12px; }
+  .sv-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: normal; color: var(--ink); }
+  .sv-count { font-size: 14px; color: var(--muted); }
+  .sv-all { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
+  .sv-all:hover { color: var(--m, var(--accent)); }
+  .sv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s; }
+  .sv-card.out { opacity: 0; transform: scale(.94); }
+  .sv-tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg); }
+  .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .sv-card:hover .sv-tile img { transform: translateY(-5px) rotate(-10deg) scale(1.04); }
+  .sv-heart { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: #fff;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s; }
+  .sv-heart:hover { transform: scale(1.08); }
+  .sv-heart svg { width: 18px; height: 18px; overflow: visible; }
+  .sv-heart svg path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }
+  .sv-name { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.21; color: var(--ink); }
+  .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: var(--accent); }
+  .sv-cat { font-size: 13px; line-height: 1.21; color: var(--muted); margin-top: -6px; }
+  .sv-add { height: 38px; border-radius: 8px; background: #000; color: #fff; font: 600 13px/1 'Inter', sans-serif; transition: background .2s; }
+  .sv-add:hover { background: var(--accent); }
+  .sv-add.done { background: #02946b; }
+  .sv-empty { display: flex; align-items: center; gap: 16px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 14px; }
+  .sv-empty[hidden], .sv-grid[hidden] { display: none; }
+  .sv-empty svg { width: 28px; height: 28px; flex-shrink: 0; overflow: visible; }
+  .sv-empty svg path { fill: none; stroke: #c9c9c9; stroke-width: 2; stroke-linejoin: round; }
+  .sv-empty p { flex: 1; font-size: 15px; line-height: 1.4; color: var(--muted); }
+  .sv-empty p b { color: var(--ink); font-weight: 600; }
+  .sv-empty a { padding: 10px 18px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+  .sv-empty a:hover { background: var(--accent); }
+  .menu .m-heart { width: 18px; height: 18px; flex-shrink: 0; overflow: visible; }
+  .menu .m-heart path { fill: none; stroke: #6c6c6c; stroke-width: 2; stroke-linejoin: round; }
+  .menu .m-count { font-style: normal; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #e0303f; color: #fff;
+    font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+  .menu .m-count:empty { display: none; }
+
+  /* ---------- Own design (like the mobile profile): a soft page in your colour, the profile card wearing your colour and
+     its pattern, the colour picker as its own row of big named swatches, menus grouped into soft boxes with › arrows,
+     and the form and saved pairs on white cards ---------- */
+  .main { background: color-mix(in srgb, var(--m) 4%, #f7f7f4); transition: background .5s; }
+  .sidebar { border-right: 0; padding-right: 0; gap: 24px; }
+  .brief { position: relative; overflow: hidden; align-items: flex-start; text-align: left; padding: 24px; border-radius: 20px;
+    background: color-mix(in srgb, var(--m) 10%, #fff); transition: background .5s; }
+  .brief .b-motif { position: absolute; inset: 0; opacity: .14; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); pointer-events: none; transition: background .5s; }
+  .brief .b-fade { position: absolute; inset: 0; background: linear-gradient(110deg, color-mix(in srgb, var(--m) 10%, #fff) 35%, transparent); pointer-events: none; transition: background .5s; }
+  .brief > :not(.b-motif):not(.b-fade) { position: relative; }
+  .brief .avatar { width: 72px; height: 72px; background: #fff; border: 0; box-shadow: 0 0 0 3px #fff; }
+  .brief .avatar .ini { font-size: 28px; }
+  .brief .avatar.pop { animation: av-pop .5s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes av-pop { 40% { transform: scale(1.12); } }
+  .identity .nm { font-size: 26px; }
+  .brief .fav-lbl { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+  .brief .fav-lbl b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--m); transition: color .5s; }
+  .menu { gap: 0; }
+  .menu .m-title { margin: 14px 0 8px 4px; font-family: var(--f-display); font-size: 20px; line-height: 1.2; color: var(--ink); }
+  .menu .m-title::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--m); vertical-align: middle; transition: background .5s; }
+  .menu .m-title:first-child { margin-top: 0; }
+  .menu .m-box { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04); }
+  .menu .m-box a { position: relative; border-radius: 0; padding: 13px 16px; }
+  .menu .m-box a + a::before { content: ''; position: absolute; left: 46px; right: 16px; top: 0; height: 1px; background: var(--line); }
+  .menu a:hover { transform: none; background: color-mix(in srgb, var(--m) 6%, #fff); }
+  .menu a .arr { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+  .menu a:hover .arr { color: var(--m); transform: translateX(4px); }
+  .menu a.active::after { display: none; }
+  .menu a.active .arr { color: var(--m); }
+  .menu .m-out { margin-top: 16px; border-radius: 14px; }
+  .menu .m-out:hover { background: #fff; }
+
+  .content { gap: 24px; }
+  .t-block { margin-bottom: 8px; }
+  .card { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.05); }
+  .card > h2, .addr h2, .pick-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: normal; color: var(--ink); }
+  .fields.card { gap: 22px; }
+  .fields > hr { display: none; }
+  .addr { padding-top: 6px; }
+  .card:focus-within { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--m) 35%, transparent), 0 14px 34px color-mix(in srgb, var(--m) 10%, transparent); }
+  .card { transition: box-shadow .3s; }
+  .field input { background: #f7f7f5; }
+  .field input:focus { background: #fff; }
+  .pick { display: flex; flex-direction: column; gap: 18px; }
+  .pick-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .pick-head p { font-size: 14px; color: var(--muted); }
+  .swatches { display: flex; justify-content: space-between; }
+  .swatches button { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.2 'Inter', sans-serif; color: var(--muted); cursor: pointer; }
+  .swatches button i { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
+  .swatches button:hover i { transform: scale(1.08); }
+  .swatches button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--c-ring, var(--c)); }
+  .swatches button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Inter', sans-serif; color: var(--tick, #fff); }
+  .swatches button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+  .swatches button:focus-visible { outline: none; } .swatches button:focus-visible i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+  .swatches button:active i { transform: scale(.92); }
+  .saved.card { margin-top: 0; border-top: 0; padding-top: 28px; }
+  .sv-name b { color: var(--pm); }
+  .sv-add { border-radius: 10px; background: #1e1e1e; }
+  .sv-add:hover { background: var(--pm); }
+  @media (prefers-reduced-motion: reduce) { .brief .avatar.pop { animation: none; } .swatches button i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div data-header="none"></div>
+
+  <main class="main">
+    <aside class="sidebar">
+      <div class="brief">
+        <div class="b-motif" aria-hidden="true"></div><div class="b-fade" aria-hidden="true"></div>
+        <div class="avatar"><div class="a-motif"></div><span class="ini">MC</span></div>
+        <div class="identity"><p class="nm">Maya Chen</p><p class="em">maya@vanz.example</p></div>
+        <p class="fav-lbl">Your colour <b id="fav-name"></b></p>
+      </div>
+      <nav class="menu">
+        <p class="m-title">Account</p>
+        <div class="m-box">
+          <a class="active" href="profile.html" aria-current="page"><img src="assets/profile/user.svg" alt=""><span>My Profile</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="#saved" id="menu-saved"><svg class="m-heart" viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg><span>Saved</span><em class="m-count" id="menu-count"></em><i class="arr" aria-hidden="true">›</i></a>
+          <a href="#"><img src="assets/profile/map-pin.svg" alt=""><span>Addresses</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="#"><img src="assets/profile/credit-card.svg" alt=""><span>Payments</span><i class="arr" aria-hidden="true">›</i></a>
+        </div>
+        <p class="m-title">Orders</p>
+        <div class="m-box">
+          <a href="#"><img src="assets/profile/package.svg" alt=""><span>My Orders</span><i class="arr" aria-hidden="true">›</i></a>
+        </div>
+        <p class="m-title">Support</p>
+        <div class="m-box">
+          <a href="#"><img src="assets/profile/help-circle.svg" alt=""><span>Help Centre</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="about.html"><img src="assets/profile/user.svg" alt=""><span>About us</span><i class="arr" aria-hidden="true">›</i></a>
+        </div>
+        <a class="m-out" href="index.html"><img src="assets/profile/log-out.svg" alt=""><span>Log Out</span></a>
+      </nav>
+    </aside>
+
+    <form class="content" onsubmit="event.preventDefault()">
+      <div class="t-block">
+        <span class="echo" id="echo" aria-hidden="true"></span>
+        <h1>My Profile</h1>
+        <p>Keep your contact details and delivery address up to date.</p>
+      </div>
+      <section class="card pick" aria-labelledby="pick-h">
+        <div class="pick-head"><h2 id="pick-h">Your colour</h2><p>The site wears it: header, cart, shop and more</p></div>
+        <div class="swatches" id="fav" role="group" aria-label="Pick your colour"></div>
+      </section>
+      <div class="fields card">
+        <h2>Contact Details</h2>
+        <div class="f-row">
+          <div class="field"><label for="fn">First Name</label><input id="fn" value="Maya"></div>
+          <div class="field"><label for="ln">Last Name</label><input id="ln" value="Chen"></div>
+        </div>
+        <div class="f-row">
+          <div class="field"><label for="em">Email Address</label><input id="em" type="email" value="maya@vanz.example"></div>
+          <div class="field"><label for="ph">Phone Number</label><input id="ph" type="tel" value="+1 (310) 555-0148"></div>
+        </div>
+        <hr>
+        <div class="addr">
+          <h2>Default Shipping Address</h2>
+          <div class="field"><label for="st">Street Address</label><input id="st" value="824 Rose Avenue"></div>
+          <div class="f-row">
+            <div class="field"><label for="ci">City</label><input id="ci" value="Venice"></div>
+            <div class="field"><label for="sp">State / Province</label><input id="sp" value="California"></div>
+            <div class="field"><label for="zp">ZIP / Postal Code</label><input id="zp" value="90291"></div>
+          </div>
+        </div>
+      </div>
+      <button class="save" type="submit">SAVE CHANGES</button>
+
+      <section class="saved card" id="saved" aria-labelledby="saved-h">
+        <div class="sv-head"><h2 id="saved-h">Saved Pairs</h2><span class="sv-count" id="sv-count"></span><a class="sv-all" href="shop.html">Browse all shoes →</a></div>
+        <div class="sv-grid" id="sv-grid"></div>
+        <div class="sv-empty" id="sv-empty" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="sv-heart-path" d=""/></svg>
+          <p><b>No saved pairs yet.</b> Tap the heart on any shoe to keep it here.</p>
+          <a href="shop.html">Find your pair</a>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <div data-footer="inter"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+(function () {
+  const main = document.querySelector('.main'), fav = document.getElementById('fav'), echo = document.getElementById('echo');
+  let saved = null;
+  try { saved = localStorage.getItem('vanz-fav'); } catch (e) {}
+  const title = (w) => w.charAt(0) + w.slice(1).toLowerCase();
+
+  // big named swatches (like the mobile profile); Chalk, Sun and Rose get a dark tick, Chalk a darker ring so it reads on white
+  fav.innerHTML = VANZ_PRODUCTS.map((p) => {
+    const g = VANZ_SIG[p.id], light = ['white', 'yellow', 'pink'].includes(p.id);
+    return `<button type="button" data-id="${p.id}" aria-label="${title(g.word)} (${p.name})" style="--c:${g.cw[0][1]};--c-ring:${p.id === 'white' ? '#8f8a7c' : g.cw[0][1]};--tick:${light ? '#1e1e1e' : '#fff'}"><i></i>${title(g.word)}</button>`;
+  }).join('');
+
+  function pick(id, animate) {
+    const s = VANZ_SIG[id];
+    main.style.setProperty('--m', s.m);
+    main.style.setProperty('--mask', s.mask);
+    document.getElementById('fav-name').textContent = title(s.word);
+    fav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id));
+    if (animate) {
+      echo.classList.add('swap'); setTimeout(() => { echo.textContent = s.word; echo.classList.remove('swap'); }, 200);
+      const av = document.querySelector('.brief .avatar'); av.classList.remove('pop'); void av.offsetWidth; av.classList.add('pop');
+    }
+    else echo.textContent = s.word;
+  }
+  fav.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    pick(b.dataset.id, true);
+    try { localStorage.setItem('vanz-fav', b.dataset.id); } catch (err) {}
+    const hdr = document.querySelector('.header'); // the header's accent follows the choice straight away
+    if (hdr) {
+      const g = VANZ_SIG[b.dataset.id];
+      hdr.style.setProperty('--h-acc', g.m); hdr.style.setProperty('--h-mask', g.mask);
+      const acct = hdr.querySelector('.actions a[href="profile.html"]');
+      if (acct && !acct.querySelector('.h-me')) acct.insertAdjacentHTML('beforeend', '<span class="h-me" aria-hidden="true"></span>');
+      if (acct) acct.setAttribute('aria-label', `Account · ${title(g.word)}`);
+    }
+  });
+  pick(VANZ_SIG[saved] ? saved : 'red', false);
+
+  // A little confirmation on save
+  const form = document.querySelector('.content'), save = form.querySelector('.save');
+  // The name, email and initials in the sidebar follow what you type; Save marks unsaved changes
+  const nm = document.querySelector('.identity .nm'), em = document.querySelector('.identity .em'), ini = document.querySelector('.avatar .ini');
+  const fn = document.getElementById('fn'), ln = document.getElementById('ln'), emIn = document.getElementById('em');
+  form.addEventListener('input', (e) => {
+    const f = fn.value.trim(), l = ln.value.trim();
+    nm.textContent = `${f} ${l}`.trim() || 'Your name';
+    ini.textContent = ((f[0] || '') + (l[0] || '')).toUpperCase() || '·';
+    if (e.target === emIn) em.textContent = emIn.value.trim();
+    save.classList.add('dirty');
+  });
+  form.addEventListener('submit', () => {
+    save.classList.remove('dirty');
+    save.textContent = 'SAVED ✓'; save.classList.add('done');
+    setTimeout(() => { save.textContent = 'SAVE CHANGES'; save.classList.remove('done'); }, 1800);
+  });
+})();
+</script>
+<script>
+// Saved pairs: the hearts from the product pages (desktop and mobile share 'vanz-saved' in this browser)
+document.addEventListener('DOMContentLoaded', function () {
+  const HEART = 'M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z';
+  document.querySelectorAll('#sv-heart-path, .menu .m-heart path').forEach((p) => p.setAttribute('d', HEART));
+  const read = () => { try { return JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { return []; } };
+  const write = (a) => { try { localStorage.setItem('vanz-saved', JSON.stringify(a)); } catch (e) {} };
+  const grid = document.getElementById('sv-grid');
+
+  function draw() {
+    const ids = read().filter((id) => window.VANZ_PRODUCTS.some((p) => p.id === id));
+    document.getElementById('sv-count').textContent = ids.length ? `${ids.length} pair${ids.length === 1 ? '' : 's'}` : '';
+    document.getElementById('menu-count').textContent = ids.length || '';
+    document.getElementById('sv-empty').hidden = !!ids.length;
+    grid.hidden = !ids.length;
+    grid.innerHTML = ids.map((id) => {
+      const p = vanzProduct(id);
+      return `<div class="sv-card" data-id="${id}" style="--pm:${VANZ_SIG[id].m}">
+        <a class="sv-tile" href="product.html?shoe=${id}" style="--bg:${p.bg}" aria-label="${p.name}"><img src="assets/shoes/${id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></a>
+        <button type="button" class="sv-heart" data-unsave="${id}" aria-label="Remove ${p.name} from saved" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></button>
+        <a class="sv-name" href="product.html?shoe=${id}"><span>${p.name}</span><b>$${p.price.toFixed(2)}</b></a>
+        <p class="sv-cat">${p.cat}</p>
+        <button type="button" class="sv-add" data-add="${id}">Add to Bag</button>
+      </div>`;
+    }).join('');
+  }
+  grid.addEventListener('click', (e) => {
+    const un = e.target.closest('[data-unsave]'), add = e.target.closest('[data-add]');
+    if (un) {
+      const card = un.closest('.sv-card');
+      write(read().filter((x) => x !== un.dataset.unsave));
+      card.classList.add('out');
+      setTimeout(draw, 300);
+    }
+    if (add) {
+      vanzBag.add(add.dataset.add); // count shows on the cart icon
+      add.textContent = 'Added ✓'; add.classList.add('done');
+      setTimeout(() => { add.textContent = 'Add to Bag'; add.classList.remove('done'); }, 1400);
+    }
+  });
+  window.addEventListener('storage', (e) => { if (e.key === 'vanz-saved') draw(); }); // hearts changed in another tab
+  draw();
+});
+</script>
+</body>
+</html>

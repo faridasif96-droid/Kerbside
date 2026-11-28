@@ -1,0 +1,4 @@
+# local tooling, not part of the site
+.claude
+# Vercel's local token file (created by `vercel link`); never publish it
+.env*

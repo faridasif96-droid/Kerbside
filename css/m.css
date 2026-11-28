@@ -1,0 +1,270 @@
+/* Kerbside mobile — shared styles for the 430px "Final Mobile" Figma frames */
+:root {
+  --m-ink: #121212;
+  --m-muted: #5c5c5c;
+  --m-line: #d4d4d4;
+  --m-soft: #f5f5f2;
+  --f-logo: 'Jolly Lodger', cursive;
+  --f-display: 'Jockey One', sans-serif;
+  --f-inter: 'Inter', sans-serif;
+  --f-jeju: 'Jeju Gothic', 'Inter', sans-serif;
+  --f-sans: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #e9e9e9; }
+body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 24px 0; -webkit-font-smoothing: antialiased; font-family: var(--f-inter); color: var(--m-ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+input { font: inherit; color: inherit; }
+img { display: block; }
+
+/* The phone screen: every child is placed exactly as in its Figma frame */
+.screen { position: relative; width: 430px; height: 932px; flex-shrink: 0; overflow: hidden; border-radius: 20px; background: #fff; animation: m-dissolve .3s ease both; }
+@keyframes m-dissolve { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 460px) { body { padding: 0; background: #fff; } .screen { border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .screen, .sheet, .drawer { animation: none !important; transition: none !important; } }
+
+.screen > *, .abs { position: absolute; }
+.t { line-height: 1.3; white-space: normal; }
+.logo { font-family: var(--f-logo); font-weight: 400; }
+.jk { font-family: var(--f-display); font-weight: 400; }
+.in { font-family: var(--f-inter); font-weight: 400; }
+.in5 { font-family: var(--f-inter); font-weight: 500; }
+.in6 { font-family: var(--f-inter); font-weight: 600; }
+.ctr { text-align: center; }
+.rgt { text-align: right; }
+.muted { color: var(--m-muted); }
+.img-cover { object-fit: cover; }
+
+/* Bottom navigation (component "Navigation • labeled destinations") */
+.m-nav { left: 0; width: 430px; height: 80px; background: #fff; overflow: hidden; z-index: 5; }
+.m-nav::before { content: ""; position: absolute; left: 0; top: 0; width: 430px; height: 1px; background: var(--m-line); }
+.m-nav a, .m-nav span { position: absolute; top: 19px; width: 42px; height: 42px; transition: opacity .2s; }
+.m-nav img { width: 42px; height: 42px; }
+
+/* Compact footer (built in js/m.js) */
+.m-foot { left: 0; width: 430px; background: #121212; color: #fff; overflow: hidden; z-index: 4; }
+.m-foot > * { position: absolute; }
+.m-foot .mf-bar { left: 0; top: 0; width: 430px; height: 3px; display: flex; }
+.m-foot .mf-bar i { flex: 1; }
+.m-foot .mf-motif { right: -40px; bottom: -40px; width: 260px; height: 200px; opacity: .08; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 70% 75%, #000 15%, transparent 65%); mask-image: radial-gradient(circle at 70% 75%, #000 15%, transparent 65%); }
+.m-foot .mf-motif i { position: absolute; inset: 0; background: #fff; -webkit-mask: var(--mask); mask: var(--mask); }
+.m-foot .mf-logo { left: 24px; top: 22px; font-size: 44px; line-height: 1.2; color: #fff; transform-origin: 30% 60%; transition: transform .35s cubic-bezier(.2,.9,.3,1.4); }
+.m-foot .mf-tag { left: 24px; top: 82px; width: 220px; font-family: var(--f-inter); font-size: 13px; line-height: 1.45; color: #a4a4a4; }
+.m-foot .mf-dots { left: 24px; top: 146px; display: flex; gap: 8px; }
+.m-foot .mf-dots a { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18); transition: transform .2s; }
+.m-foot .mf-dots a:hover { transform: scale(1.25); }
+.m-foot .mf-links { left: 290px; top: 30px; display: flex; flex-direction: column; gap: 14px; }
+.m-foot .mf-links a { position: relative; align-self: flex-start; font-family: var(--f-display); font-size: 17px; line-height: 1.2; color: #fff; }
+.m-foot .mf-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px; background: var(--m, #fff);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.m-foot .mf-links a:hover::after { transform: none; }
+.m-foot .mf-line { left: 24px; top: 186px; width: 382px; height: 1px; background: #333; }
+.m-foot .mf-copy, .m-foot .mf-legal { top: 202px; font-family: var(--f-inter); font-size: 12px; line-height: 1.3; color: #6c6c6c; }
+.m-foot .mf-copy { left: 24px; }
+.m-foot .mf-legal { right: 24px; }
+
+/* Header signature touches (classes added in js/m.js) */
+.h-logo { cursor: pointer; transform-origin: 30% 60%; transition: color .3s, transform .35s cubic-bezier(.2,.9,.3,1.4); animation: h-drop .55s cubic-bezier(.2,.8,.2,1) both; }
+.burger { transition: transform .25s cubic-bezier(.2,.9,.3,1.4), opacity .3s; animation: h-drop .55s cubic-bezier(.2,.8,.2,1) .08s both; }
+.burger:active { transform: scale(.9); }
+.drawer-open .burger { opacity: 0; }
+.h-back { transition: transform .2s; animation: h-drop .55s cubic-bezier(.2,.8,.2,1) both; }
+.h-back:hover { transform: translateX(-4px); }
+.h-title::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 34px; height: 4px; border-radius: 2px; background: var(--m, var(--h-acc));
+  transform: scaleX(0); transform-origin: left; animation: h-bar .6s cubic-bezier(.2,.8,.2,1) .35s forwards; }
+@keyframes h-drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes h-bar { to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .h-logo, .burger, .h-back { animation: none; } .h-title::after { animation: none; transform: none; } }
+
+/* Bottom-nav signature touches (built in js/m.js) */
+.m-nav { animation: n-up .5s cubic-bezier(.2,.8,.2,1) .15s both; }
+@keyframes n-up { from { transform: translateY(100%); } }
+.m-nav .n-bar { position: absolute; left: 0; top: 0; width: 430px; height: 3px; display: flex; z-index: 1; }
+.m-nav .n-bar i { flex: 1; }
+/* current page: a soft accent disc behind the icon and a dot beneath it */
+.m-nav span[aria-current]::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: color-mix(in srgb, var(--m, #121212) 13%, #fff);
+  animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .45s both; }
+.m-nav span[aria-current]::after { content: ''; position: absolute; left: 18px; top: 47px; width: 6px; height: 6px; border-radius: 50%; background: var(--m, #121212);
+  animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .55s both; }
+.m-nav span[aria-current] img { position: relative; }
+@keyframes n-pop { from { transform: scale(0); opacity: 0; } }
+.m-nav a { transition: opacity .2s, transform .2s; }
+.m-nav a.tap img { animation: n-tap .35s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes n-tap { 40% { transform: scale(.82); } }
+@media (prefers-reduced-motion: reduce) { .m-nav, .m-nav span[aria-current]::before, .m-nav span[aria-current]::after, .m-nav a.tap img { animation: none; } }
+
+/* Burger + slide-in drawer (frame "Nav - Mobile") */
+.burger { left: 369px; top: 34px; width: 36.571px; height: 32px; z-index: 6; }
+.burger img { width: 100%; height: 100%; }
+.scrim { inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 20; }
+.drawer { left: 0; top: 0; width: 286px; height: 100%; background: #fff; transform: translateX(-100%); transition: transform .3s ease; z-index: 21; }
+.drawer-open .scrim { opacity: 1; pointer-events: auto; }
+.drawer-open .drawer { transform: none; }
+.drawer a.item { position: absolute; left: 16px; width: 254px; height: 60px; border-radius: 10px; overflow: hidden; background: #fff; transition: background .2s; }
+.drawer a.item:hover { background: var(--m-soft); }
+.drawer a.item img { position: absolute; left: 16px; top: 18px; }
+.drawer a.item span { position: absolute; left: 60px; top: 17px; width: 174px; font-family: var(--f-display); font-size: 20px; line-height: 1.3; color: var(--m-ink); }
+
+/* Drawer signature touches (built in js/m.js): accent from the profile colour, staggered entrance, colour tiles */
+.drawer a.item { transition: background .2s, transform .25s; }
+.drawer a.item:hover { background: color-mix(in srgb, var(--m, #121212) 8%, #fff); transform: translateX(3px); }
+.drawer a.item.here { background: color-mix(in srgb, var(--m, #121212) 10%, #fff); }
+.drawer a.item.here span { color: var(--m); }
+.drawer a.item.here::after { content: ''; position: absolute; left: 228px; top: 27px; width: 6px; height: 6px; border-radius: 50%; background: var(--m); }
+.drawer .d-pick { position: absolute; width: 113px; height: 100px; border-radius: 14px; overflow: hidden; }
+.drawer .d-pick img { width: 113px; height: 100px; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.drawer .d-pick:hover img { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
+/* drawer footer: a tinted panel pinned to the bottom of the drawer */
+.drawer .d-foot { position: absolute; left: 0; bottom: 0; width: 286px; height: 158px; overflow: hidden;
+  background: color-mix(in srgb, var(--m, #121212) 6%, #fff); }
+.drawer .d-foot > * { position: absolute; }
+.drawer .df-bar { left: 0; top: 0; width: 286px; height: 3px; display: flex; }
+.drawer .df-bar i { flex: 1; }
+.drawer .df-tag { left: 24px; top: 26px; width: 238px; font-size: 22px; color: var(--m-ink); }
+.drawer .df-tag::after { content: ''; display: block; width: 28px; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--m); }
+.drawer .df-links { left: 24px; top: 84px; display: flex; gap: 18px; }
+.drawer .df-links a { position: relative; font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; color: var(--m-muted); transition: color .2s; }
+.drawer .df-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px; background: var(--m);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.drawer .df-links a:hover { color: var(--m-ink); }
+.drawer .df-links a:hover::after { transform: none; }
+.drawer .df-copy { left: 24px; top: 122px; font-family: var(--f-inter); font-size: 11px; line-height: 1.3; color: #9a9a9a; }
+.drawer .d-foot { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+.drawer-open .drawer .d-foot { opacity: 1; transform: none; transition-delay: .45s; }
+.drawer .d-motif { position: absolute; right: -30px; bottom: -30px; width: 220px; height: 170px; opacity: .14; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 70% 75%, #000 15%, transparent 68%); mask-image: radial-gradient(circle at 70% 75%, #000 15%, transparent 68%); }
+.drawer .d-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+.drawer a.item, .drawer .d-head, .drawer .d-pick { opacity: 0; transform: translateX(-16px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1), background .2s; }
+.drawer-open .drawer a.item, .drawer-open .drawer .d-head, .drawer-open .drawer .d-pick { opacity: 1; transform: none; transition-delay: calc(var(--i, 3.5) * 45ms + 120ms), calc(var(--i, 3.5) * 45ms + 120ms), 0s; }
+.drawer-open .drawer a.item:hover { transform: translateX(3px); transition-delay: 0s; }
+
+/* Shared controls */
+.btn-black { background: #000; color: #fff; transition: background .2s; }
+.btn-black.hover-brown:hover { background: #752f00; }   /* Button component "Variant2" */
+.btn-black.hover-grey:hover { background: #5c5c5c; }    /* Add to Bag "Gray" variant */
+.btn-black.hover-grey2:hover { background: #737373; }   /* cta-shop-now "Gray" variant */
+.field { background: #fff; border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; }
+.field input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 12px; border: 0; outline: none; background: transparent; font-family: var(--f-inter); font-size: 15px; line-height: 1.3; color: var(--m-ink); }
+.field input::placeholder { color: var(--m-muted); opacity: 1; }
+.field:focus-within { border-color: var(--m-ink); }
+
+/* Shoe signatures (see mDecorate in js/m.js) */
+.m-sig-host { overflow: hidden; }
+.m-sig-host > img { position: relative; }
+.m-motif { position: absolute; inset: 0; opacity: .32; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 72%); mask-image: radial-gradient(circle, #000 30%, transparent 72%); }
+.m-motif i { position: absolute; inset: 0; background: #fff; -webkit-mask: var(--mask); mask: var(--mask); }
+.m-motif.ink { opacity: .14; }
+.m-motif.ink i { background: var(--m); }
+.m-word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-family: var(--f-display); line-height: 1; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.2px #fff; opacity: .5; pointer-events: none; user-select: none; }
+.m-float { animation: m-float 5s ease-in-out 1s infinite; }
+.m-rise { animation: m-rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes m-float { 50% { transform: translateY(-8px); } }
+@keyframes m-rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .m-float, .m-rise { animation: none !important; } }
+
+/* drawer, more signature: a close button, a "you" row wearing the profile colour, item icons that hop, tile names on hover */
+.drawer .d-close { position: absolute; left: 228px; top: 34px; width: 40px; height: 40px; border-radius: 50%; transition: background .2s, transform .3s cubic-bezier(.2,.9,.3,1.4); }
+.drawer .d-close::before, .drawer .d-close::after { content: ''; position: absolute; left: 11px; top: 19px; width: 18px; height: 2px; border-radius: 2px; background: var(--m-ink); transform: rotate(45deg); }
+.drawer .d-close::after { transform: rotate(-45deg); }
+.drawer .d-close:hover { background: color-mix(in srgb, var(--m, #121212) 10%, #fff); transform: rotate(90deg); }
+.drawer .d-me { position: absolute; left: 24px; top: 92px; width: 238px; height: 36px; display: flex; align-items: center; gap: 10px; }
+.drawer .d-av { position: relative; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--m, #121212) 14%, #fff); transition: transform .3s cubic-bezier(.2,.9,.3,1.4); }
+.drawer .d-av i { position: absolute; inset: 0; background: var(--m); opacity: .22; -webkit-mask: var(--mask); mask: var(--mask); }
+.drawer .d-av b { position: relative; font-family: var(--f-display); font-weight: 400; font-size: 14px; line-height: 1; color: var(--m); }
+.drawer .d-me:hover .d-av { transform: scale(1.08) rotate(-6deg); }
+.drawer .d-hi { display: flex; flex-direction: column; font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.25; color: var(--m-ink); }
+.drawer .d-hi small { font-weight: 500; font-size: 11px; color: var(--m-muted); }
+.drawer .d-hi em { font-style: normal; font-weight: 600; color: var(--m); }
+.drawer .d-me, .drawer .d-close { opacity: 0; transition: opacity .35s ease .1s, background .2s, transform .3s cubic-bezier(.2,.9,.3,1.4); }
+.drawer-open .drawer .d-me, .drawer-open .drawer .d-close { opacity: 1; }
+.drawer a.item img { transition: transform .35s cubic-bezier(.2,.9,.3,1.5); }
+.drawer a.item:hover img { transform: translateY(-3px) rotate(-8deg); }
+.drawer .d-lab { left: 130px; top: 468px; width: 132px; white-space: nowrap; text-align: right; font-family: var(--f-inter); font-weight: 600; font-size: 11.5px; line-height: 1.3;
+  opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
+.drawer .d-lab.on { opacity: 1; transform: none; }
+
+/* bottom nav, more signature: your colour's pattern glows faintly around the current tab,
+   and tapping another tab hands the accent disc over to it as the next page loads */
+.m-nav .n-motif { position: absolute; top: 3px; width: 150px; height: 77px; margin-left: -54px; opacity: .13; pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent); mask-image: radial-gradient(closest-side, #000 20%, transparent);
+  animation: n-pop .6s ease .5s both; }
+.m-nav .n-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+.m-nav a img, .m-nav span img { position: relative; }
+.m-nav a::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: color-mix(in srgb, var(--m, #121212) 13%, #fff); transform: scale(0); opacity: 0; }
+.m-nav.n-go a.tap::before { transform: none; opacity: 1; transition: transform .35s cubic-bezier(.2,.9,.3,1.4), opacity .2s; }
+.m-nav.n-go span[aria-current]::before, .m-nav.n-go span[aria-current]::after { animation: n-out .25s ease forwards; }
+.m-nav.n-go .n-motif { animation: n-out .25s ease forwards; }
+@keyframes n-out { to { transform: scale(.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .m-nav .n-motif { animation: none; } .m-nav.n-go a.tap::before { transition: none; } }
+
+/* header, more signature:
+   and your colour's pattern sits faintly in the top-right corner behind the header */
+.h-logo .h-l { display: inline-block; }
+@keyframes h-hop { 40% { transform: translateY(-7px) rotate(-4deg); } }
+.h-motif { right: 0; top: 0; width: 230px; height: 130px; opacity: .1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000 10%, transparent 70%); mask-image: radial-gradient(circle at 100% 0, #000 10%, transparent 70%);
+  animation: h-fade .9s ease .2s both; }
+.h-motif i { position: absolute; inset: 0; background: var(--h-acc); -webkit-mask: var(--h-mask); mask: var(--h-mask); }
+@keyframes h-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .h-motif { animation: none; } }
+
+/* footer, more signature: the logo's letters hop, dots name their pair, a back-to-top button sits on the divider,
+   and the footer's parts fade up one after another when it scrolls into view */
+.m-foot .mf-logo .h-l { display: inline-block; }
+.m-foot .mf-name { left: 24px; top: 166px; font-family: var(--f-inter); font-weight: 600; font-size: 11px; line-height: 1.3; color: var(--c, #fff);
+  opacity: 0; transform: translateY(3px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.m-foot .mf-name.on { opacity: 1; transform: none; }
+.m-foot .mf-top { left: 198px; top: 169px; width: 34px; height: 34px; border-radius: 50%; background: #121212; box-shadow: inset 0 0 0 1px #3a3a3a;
+  color: #fff; font-family: var(--f-inter); font-size: 15px; line-height: 34px; text-align: center; transition: box-shadow .25s, transform .25s cubic-bezier(.2,.9,.3,1.4), color .25s; }
+.m-foot .mf-top:hover, .m-foot .mf-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--m, #fff); color: var(--m, #fff); transform: translateY(-3px); outline: none; }
+.m-foot .mf-rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.m-foot.mf-in .mf-rv { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .m-foot .mf-rv { opacity: 1; transform: none; transition: none; } }
+
+/* drawer footer, more signature: the colour strip fills in segment by segment as the drawer opens, the tagline's bar
+   stretches on hover, and a row of mini colour dots names each pair in place of the copyright line */
+.drawer .df-bar i { transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.drawer-open .drawer .df-bar i { transform: none; transition-delay: calc(var(--i) * 45ms + .55s); }
+.drawer .df-tag::after { transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.drawer .d-foot:hover .df-tag::after { width: 64px; }
+.drawer .df-dots { left: auto; right: 24px; top: 123px; display: flex; gap: 5px; }
+.drawer .df-dots a { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); transition: transform .2s; }
+.drawer .df-dots a:hover, .drawer .df-dots a:focus-visible { transform: scale(1.35); outline: none; }
+.drawer .df-copy { transition: opacity .2s; }
+.drawer .df-copy.swap { opacity: 0; }
+.drawer .df-name { left: 24px; top: 122px; font-family: var(--f-inter); font-weight: 600; font-size: 11px; line-height: 1.3; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.drawer .df-name.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .drawer .df-bar i { transform: none; transition: none; } }
+
+/* the shoe photos are the desktop ones (assets/shoes), which have more room around the shoe — enlarge them a little in their frames */
+.screen img[src*="assets/shoes/"] { scale: 1.16; }
+
+/* drawer, more: a Saved row of hearted pairs, and the drawer fitted to the visible screen */
+.drawer .d-head span { margin-left: 6px; font-family: var(--f-inter); font-size: 12px; font-weight: 600; color: var(--m-muted); }
+.drawer .d-saved { position: absolute; left: 24px; top: 562px; display: flex; gap: 10px; }
+.drawer .d-saved a { position: relative; width: 52px; height: 52px; border-radius: 12px; overflow: hidden;
+  opacity: 0; transform: translateX(-16px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
+.drawer-open .drawer .d-saved a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 45ms + 120ms); }
+.drawer .d-saved img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: rotate(-6deg); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.drawer .d-saved a:hover img { transform: rotate(-10deg) translateY(-3px); }
+.drawer .d-saved a::after { content: ''; position: absolute; right: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff url("../assets/m/heart-red.svg") center / 8px no-repeat; }
+
+/* footer, more: the current page's link stays underlined in your colour, the shoe you're viewing is ringed,
+   and your colour's dot has a small marker beneath it */
+.m-foot .mf-links a.here { color: var(--m, #fff); }
+.m-foot .mf-links a.here::after { transform: none; }
+.m-foot .mf-dots a { position: relative; }
+.m-foot .mf-dots a.cur { box-shadow: 0 0 0 2px #121212, 0 0 0 3.5px #fff; }
+.m-foot .mf-dots a.fav::after { content: ''; position: absolute; left: 50%; top: calc(100% + 4px); width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #fff; }
+.m-foot .mf-name { top: 171px; }
+
+/* bottom nav, more: a dot of your colour on the Profile tab */
+.m-nav .n-dot { position: absolute; right: 4px; top: 4px; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, inset 0 0 0 1px rgba(0,0,0,.14);
+  animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .6s both; }
+@media (prefers-reduced-motion: reduce) { .m-nav .n-dot { animation: none; } }

@@ -1,0 +1,252 @@
+// Kerbside mobile — shared bottom nav, burger drawer, and shoe catalogue.
+window.M_SHOES = {
+  white:  { name: 'Chalk Low',   cat: "Men's Shoes",   price: 34.99, img: 'chalk',  plate: '#bfbfbf', page: '#e6e6e6' },
+  red:    { name: 'Brick Low',   cat: "Men's Shoes",   price: 40.99, img: 'brick',  plate: '#cc7075', page: '#f5d6d6' },
+  black:  { name: 'Ink High',    cat: "Men's Shoes",   price: 50.99, img: 'ink',    plate: '#474747', page: '#e0e0e0' },
+  orange: { name: 'Coast High',  cat: "Men's Shoes",   price: 62.99, img: 'coast',  plate: '#e07347', page: '#ffdec4' },
+  yellow: { name: 'Sun Low',     cat: "Women's Shoes", price: 38.99, img: 'sun',    plate: '#eccb6a', page: '#fdf3d2' },
+  green:  { name: 'Forest Low',  cat: "Women's Shoes", price: 42.99, img: 'forest', plate: '#8fbf86', page: '#e2f0de' },
+  purple: { name: 'Violet High', cat: "Women's Shoes", price: 55.99, img: 'violet', plate: '#a98bc4', page: '#ece3f5' },
+  pink:   { name: 'Rose High',   cat: "Women's Shoes", price: 65.99, img: 'rose',   plate: '#e7a9b4', page: '#fbe3e8' },
+};
+// desktop product id → mobile shoe id (only Coast differs)
+window.mFromDesk = (id) => (id === 'orange-blue' ? 'orange' : id);
+window.mShoe = () => {
+  const id = new URLSearchParams(location.search).get('shoe');
+  return Object.assign({ id: M_SHOES[id] ? id : 'white' }, M_SHOES[M_SHOES[id] ? id : 'white']);
+};
+window.money = (n) => '$' + n.toFixed(2);
+
+// Shoe signatures (shared with the desktop pages via js/products.js): pattern, outlined word, accent colour.
+window.mSig = (id) => (window.VANZ_SIG || {})[id === 'orange' ? 'orange-blue' : id];
+// Put a shoe's pattern (and optionally its outlined name) inside a plate/thumbnail element.
+// opts: { word: fontSizePx, ink: true to draw the pattern in the shoe colour instead of white }
+window.mDecorate = (el, id, opts = {}) => {
+  const g = mSig(id);
+  if (!g || !el) return g;
+  el.classList.add('m-sig-host');
+  el.style.setProperty('--m', g.m);
+  el.style.setProperty('--mask', g.mask);
+  el.insertAdjacentHTML('afterbegin', `<div class="m-motif${opts.ink ? ' ink' : ''}" aria-hidden="true"><i></i></div>` +
+    (opts.word ? `<div class="m-word" aria-hidden="true" style="font-size:${opts.word}px">${g.word}</div>` : ''));
+  return g;
+};
+
+// Fit any phone: the screens are laid out on a 430px-wide frame, so on narrower phones (e.g. 320–414px)
+// the whole frame is scaled down to the phone's width. window.mZoom() gives the current scale for scripts
+// that turn finger/pointer distances into layout pixels.
+window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
+(function () {
+  const fitPhone = () => {
+    const s = document.querySelector('.screen'); if (!s) return;
+    const w = document.documentElement.clientWidth || window.innerWidth;
+    const z = w < 430 ? Math.max(.6, w / 430) : 1;
+    s.style.zoom = z === 1 ? '' : String(Math.floor(z * 1000) / 1000);
+  };
+  fitPhone();
+  window.addEventListener('resize', fitPhone);
+  window.addEventListener('orientationchange', fitPhone);
+})();
+
+(function () {
+  const A = '../assets/m/';
+  const screen = document.querySelector('.screen');
+  if (!screen) return;
+
+  // Bottom navigation: <div data-nav="home|search|cart|profile|none" data-top="852">
+  document.querySelectorAll('[data-nav]').forEach((el) => {
+    const cur = el.dataset.nav, top = el.dataset.top || (screen.offsetHeight - 80);
+    const item = (key, href, icon, left, label, cls = '') => cur === key
+      ? `<span class="${cls}" style="left:${left}px" aria-current="page" aria-label="${label}"><img src="${A}${icon}.svg" alt=""></span>`
+      : `<a class="${cls}" href="${href}" style="left:${left}px" aria-label="${label}"><img src="${A}${icon}.svg" alt=""></a>`;
+    el.outerHTML = `<nav class="m-nav" style="top:${top}px">
+      ${item('home', 'index.html', 'nav-home', 29, 'Home')}
+      ${item('search', 'search.html', 'nav-search', 135, 'Search')}
+      ${item('cart', 'bag.html', 'nav-cart', 241, 'Cart')}
+      ${item('profile', 'profile.html', 'nav-user', 347, 'Profile', 'n-me')}
+    </nav>`;
+  });
+
+  // Compact footer (not in the Figma frames): sits after the page content, above the bottom nav.
+  // The screen grows by its height and the nav moves down below it.
+  {
+    const FH = 236, nav = screen.querySelector('.m-nav');
+    const S = window.VANZ_SIG || {}, P = window.VANZ_PRODUCTS || [];
+    let fav = null;
+    try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+    const acc = S[fav] || S.red;
+    const h = screen.offsetHeight, top = nav ? parseFloat(nav.style.top) : h;
+    const up = (p) => (p.id === 'white' ? '#d8d3c6' : p.id === 'black' ? '#565656' : S[p.id] ? S[p.id].cw[0][1] : p.bg);
+    screen.insertAdjacentHTML('beforeend', `
+      <footer class="m-foot" style="top:${top}px;height:${FH}px;${acc ? `--mask:${acc.mask.replace(/"/g, '&quot;')};--m:${acc.m}` : ''}">
+        <div class="mf-bar" aria-hidden="true">${P.map((p) => `<i style="background:${up(p)}"></i>`).join('')}</div>
+        <div class="mf-motif" aria-hidden="true"><i></i></div>
+        <a class="mf-logo logo" href="index.html">Kerbside</a>
+        <p class="mf-tag">Canvas classics for every day. Find your colour, lace up, make the streets your own.</p>
+        <nav class="mf-links" aria-label="Footer"><a href="shop.html">Shop all</a><a href="../about.html">About</a><a href="#">Help</a><a href="../index.html">Desktop site</a></nav>
+        <div class="mf-line"></div>
+        <p class="mf-copy">© 2026 Kerbside Inc.</p><p class="mf-legal">Privacy · Terms</p>
+      </footer>`);
+    const ft = screen.querySelector('.m-foot');
+    // black accent reads as nothing on the dark footer, so lift it to white
+    if (acc && acc.m === '#1e1e1e') ft.style.setProperty('--m', '#fff');
+    // logo letters (they hop on hover)
+    const fl = ft.querySelector('.mf-logo');
+    fl.setAttribute('aria-label', 'Kerbside home');
+    fl.innerHTML = [...'Kerbside'].map((c, i) => `<span class="h-l" aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+    ft.insertAdjacentHTML('beforeend', '<button class="mf-top" type="button" aria-label="Back to top">↑</button>');
+    // where you are: the current page's link is marked
+    const page = location.pathname.split('/').pop() || 'index.html';
+    ft.querySelectorAll('.mf-links a').forEach((a) => { if (a.getAttribute('href') === page) { a.classList.add('here'); a.setAttribute('aria-current', 'page'); } });
+    ft.querySelector('.mf-top').addEventListener('click', () =>
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    // fade the parts up when the footer scrolls into view
+    if ('IntersectionObserver' in window) {
+      ['.mf-logo', '.mf-tag', '.mf-links', '.mf-top', '.mf-copy', '.mf-legal'].forEach((q, i) => {
+        const el = ft.querySelector(q); el.classList.add('mf-rv'); el.style.setProperty('--d', `${i * 70}ms`); });
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ft.classList.add('mf-in'); io.disconnect();
+        setTimeout(() => ft.querySelectorAll('.mf-rv').forEach((el) => el.classList.remove('mf-rv')), 1200); } }, { threshold: .25 });
+      io.observe(ft);
+    }
+    screen.style.height = (h + FH) + 'px';
+    if (nav) nav.style.top = (top + FH) + 'px';
+  }
+
+  // Header signature touches: accent (page's shoe colour, else the profile colour, else Brick) on the logo hover
+  // and a short accent bar drawn in under the page title; the logo, burger and back link drop in on load.
+  {
+    let fav = null;
+    try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+    const S = window.VANZ_SIG || {}, acc = S[fav] || S.red;
+    if (acc) {
+      screen.style.setProperty('--h-acc', acc.m); screen.style.setProperty('--h-mask', acc.mask);
+      // the profile colour's pattern, faintly, in the top-right corner (not on the confirmation, which has its own)
+      if (!screen.querySelector('.bg-motif')) screen.insertAdjacentHTML('afterbegin', '<div class="h-motif" aria-hidden="true"><i></i></div>');
+    }
+    const logo = screen.querySelector(':scope > p.logo');
+    if (logo) { logo.classList.add('h-logo');
+      logo.setAttribute('aria-label', logo.textContent.trim());
+      logo.innerHTML = [...logo.textContent.trim()].map((c, i) => `<span class="h-l" aria-hidden="true" style="--i:${i}">${c}</span>`).join(''); logo.setAttribute('role', 'link'); logo.tabIndex = 0;
+      const go = () => { location.href = 'index.html'; };
+      logo.addEventListener('click', go); logo.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }); }
+    const h1 = screen.querySelector(':scope > h1');
+    // (not on centred titles, nor the shoe page's name, which sits right on top of the price)
+    if (h1 && !h1.classList.contains('ctr') && h1.id !== 'nm') h1.classList.add('h-title');
+    screen.querySelectorAll(':scope > a[aria-label="Back"], :scope > a.back').forEach((b) => b.classList.add('h-back'));
+  }
+
+  // Bottom-nav signature touches: accent from the profile colour (default Brick), a colourway strip along the top edge
+  screen.querySelectorAll('.m-nav').forEach((nav) => {
+    let fav = null;
+    try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+    const S = window.VANZ_SIG || {}, acc = S[fav] || S.red;
+    if (acc) {
+      nav.style.setProperty('--m', acc.m); nav.style.setProperty('--mask', acc.mask);
+      // the profile colour's pattern, faintly, around the current tab
+      const cur = nav.querySelector('span[aria-current]');
+      if (cur) nav.insertAdjacentHTML('afterbegin', `<div class="n-motif" aria-hidden="true" style="left:${parseFloat(cur.style.left)}px"><i></i></div>`);
+    }
+    // the Profile tab wears a small dot of your colour once you've picked one
+    const me = nav.querySelector('.n-me');
+    if (me && S[fav]) {
+      me.insertAdjacentHTML('beforeend', `<b class="n-dot" aria-hidden="true" style="background:${S[fav].cw[0][1]}"></b>`);
+      me.setAttribute('aria-label', `Profile · your colour ${S[fav].word.charAt(0) + S[fav].word.slice(1).toLowerCase()}`);
+    }
+    if (window.VANZ_PRODUCTS) {
+      const up = (p) => (p.id === 'white' ? '#d8d3c6' : S[p.id] ? S[p.id].cw[0][1] : p.bg);
+      nav.insertAdjacentHTML('afterbegin', `<div class="n-bar" aria-hidden="true">${VANZ_PRODUCTS.map((p) => `<i style="background:${up(p)}"></i>`).join('')}</div>`);
+    }
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('pointerdown', () => {
+      nav.querySelectorAll('a.tap').forEach((o) => o.classList.remove('tap'));
+      void a.offsetWidth; a.classList.add('tap'); nav.classList.add('n-go');
+    }));
+  });
+
+  window.addEventListener('pageshow', () => screen.querySelectorAll('.m-nav').forEach((n) => { n.classList.remove('n-go'); n.querySelectorAll('a.tap').forEach((a) => a.classList.remove('tap')); }));
+
+  // Burger + drawer: <button data-burger></button>
+  const burger = document.querySelector('[data-burger]');
+  if (burger) {
+    burger.className = 'burger';
+    burger.setAttribute('aria-label', 'Open menu');
+    burger.innerHTML = `<img src="${A}burger.svg" alt="">`;
+    screen.insertAdjacentHTML('beforeend', `
+      <div class="scrim"></div>
+      <aside class="drawer" aria-label="Menu">
+        <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color:#121212">Kerbside</p>
+        <button class="d-close" type="button" aria-label="Close menu"></button>
+        <a class="d-me" href="profile.html"><span class="d-av" aria-hidden="true"><i></i><b>PN</b></span><span class="d-hi">Hi, Profile Name<small>Your colour: <em class="d-fav"></em></small></span></a>
+        <a class="item" href="index.html" style="top:138px"><img src="${A}nav-home.svg" alt="" style="width:26.906px;height:26.906px"><span>Home</span></a>
+        <a class="item" href="shop.html" style="top:214px"><img src="${A}nav-shop.svg" alt="" style="width:26px;height:26px"><span>Shop</span></a>
+        <a class="item" href="search.html" style="top:290px"><img src="${A}nav-search.svg" alt="" style="width:24.216px;height:24.216px"><span>Search</span></a>
+        <a class="item" href="bag.html" style="top:366px"><img src="${A}nav-cart.svg" alt="" style="width:22.1px;height:22.1px"><span>Cart</span></a>
+        <a class="item" href="profile.html" style="top:442px"><img src="${A}nav-user.svg" alt="" style="width:22.601px;height:22.601px"><span>Profile</span></a>
+        <div class="d-foot">
+          <div class="df-bar" aria-hidden="true"></div>
+          <div class="d-motif" aria-hidden="true"><i></i></div>
+          <p class="df-tag t jk">Find your next pair.</p>
+          <nav class="df-links" aria-label="More"><a href="../about.html">About</a><a href="#">Help</a><a href="../index.html">Desktop site</a></nav>
+          <p class="df-copy">© 2026 Kerbside Inc.</p>
+        </div>
+      </aside>`);
+    // Signature touches: accent = the colour picked on the profile (default Brick), current page marked,
+    // and the accent's pattern faintly behind the tagline.
+    const drawer = screen.querySelector('.drawer');
+    let fav = null;
+    try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+    const acc = (window.VANZ_SIG || {})[fav] || mSig('red');
+    if (acc) { drawer.style.setProperty('--m', acc.m); drawer.style.setProperty('--mask', acc.mask); }
+    const here = location.pathname.split('/').pop() || 'index.html';
+    drawer.querySelectorAll('a.item').forEach((a, i) => {
+      a.style.setProperty('--i', i);
+      if (a.getAttribute('href') === here) a.classList.add('here');
+    });
+    // Drawer footer: the colourway strip along its top edge
+    const S8 = window.VANZ_SIG || {};
+    const dfUp = (p) => (p.id === 'white' ? '#d8d3c6' : S8[p.id] ? S8[p.id].cw[0][1] : p.bg);
+    drawer.querySelector('.df-bar').innerHTML = (window.VANZ_PRODUCTS || []).map((p, i) =>
+      `<i style="background:${dfUp(p)};--i:${i}"></i>`).join('');
+    // mini colour dots (each opens its pair); hovering one shows its name where the copyright line sits
+    const dfoot = drawer.querySelector('.d-foot'), mShoeFor = Object.fromEntries((window.VANZ_PRODUCTS || []).map((p) => [p.id, mFromDesk(p.id)]));
+    dfoot.insertAdjacentHTML('beforeend', `<p class="df-name" aria-hidden="true"></p><div class="df-dots">${(window.VANZ_PRODUCTS || []).map((p) =>
+      `<a href="${mShoeFor[p.id] ? `shoe.html?shoe=${mShoeFor[p.id]}` : `../product.html?shoe=${p.id}`}" title="${p.name}" aria-label="${p.name}" style="--c:${dfUp(p)}"></a>`).join('')}</div>`);
+    const dfName = dfoot.querySelector('.df-name'), dfCopy = dfoot.querySelector('.df-copy');
+    dfoot.querySelectorAll('.df-dots a').forEach((a) => {
+      const show = () => { dfName.textContent = a.title; dfName.style.color = a.style.getPropertyValue('--c') === '#d8d3c6' ? '#8f8a7c' : a.style.getPropertyValue('--c');
+        dfName.classList.add('on'); dfCopy.classList.add('swap'); };
+      const hide = () => { dfName.classList.remove('on'); dfCopy.classList.remove('swap'); };
+      a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
+      a.addEventListener('pointerleave', hide); a.addEventListener('blur', hide);
+    });
+    if (acc) drawer.querySelector('.d-fav').textContent = acc.word.charAt(0) + acc.word.slice(1).toLowerCase();
+
+    // Saved: the pairs you've hearted, as small tiles under the menu (hidden when there are none)
+    let hearts = [];
+    try { hearts = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) {}
+    const savedIds = hearts.map(mFromDesk).filter((id) => window.M_SHOES && M_SHOES[id]);
+    if (savedIds.length) {
+      drawer.insertAdjacentHTML('beforeend', `<p class="abs t jk d-head" style="left:24px;top:528px;width:238px;font-size:18px">Saved <span>${savedIds.length}</span></p>
+        <div class="d-saved">${savedIds.slice(0, 4).map((id, i) => `<a href="shoe.html?shoe=${id}" aria-label="${M_SHOES[id].name} (saved)" data-id="${id}"
+          style="background:${M_SHOES[id].plate};--i:${i + 5}"><img src="../assets/shoes/${M_SHOES[id].img}.png" alt=""></a>`).join('')}</div>`);
+      drawer.querySelectorAll('.d-saved a').forEach((el) => mDecorate(el, el.dataset.id));
+    }
+
+    // Fit the drawer to the part of the screen you're looking at, so its footer is always in view,
+    // and hold the page still while it's open
+    const fit = () => {
+      const r = screen.getBoundingClientRect(), z = mZoom(); // rects are in scaled pixels on small phones
+      const top = Math.max(0, -r.top) / z, h = (Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top)) / z;
+      drawer.style.top = top + 'px';
+      drawer.style.height = Math.min(screen.offsetHeight - top, Math.max(h, 700)) + 'px';
+    };
+    const toggle = (on) => {
+      if (on) fit();
+      screen.classList.toggle('drawer-open', on);
+      document.documentElement.style.overflow = on ? 'hidden' : '';
+    };
+    drawer.querySelector('.d-close').addEventListener('click', () => toggle(false));
+    burger.addEventListener('click', () => toggle(true));
+    screen.querySelector('.scrim').addEventListener('click', () => toggle(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  }
+})();

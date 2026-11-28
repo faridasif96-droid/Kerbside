@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="../js/device.js" data-site="mobile"></script>
+<script src="../js/bag.js" defer></script>
+<title>Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="../css/m.css" rel="stylesheet">
+<style>
+  .screen .t { line-height: 1.25; }
+  .size {
+    width: 185px; height: 52px; background: #fff; border: 1px solid #d1d1d1; border-radius: 8px;
+    font-family: var(--f-inter); font-size: 16px; line-height: 1.25; color: var(--m-ink); text-align: center;
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .size:hover { border-color: var(--m-ink); }
+  .size.sel { background: #121212; border-color: #121212; color: #fff; font-weight: 600; }
+  .cta { left: 24px; top: 762px; width: 382px; height: 56px; border-radius: 10px; overflow: hidden; }
+  .cta.idle { background: #fff; border: 1px solid #d1d1d1; font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; color: var(--m-muted); text-align: center; cursor: default; }
+  .cta.ready { background: #000; }
+  .cta.ready span { position: absolute; left: 64px; top: 8.5px; width: 254px; padding: 12px; border-radius: 8px; background: #000; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: #fff; text-align: center; transition: background .3s; }
+  .cta.ready:hover span { background: #5c5c5c; }
+  .picked { left: 24px; top: 827px; width: 382px; font-size: 12px; text-align: center; opacity: 0; transition: opacity .3s; }
+  .has-size .picked { opacity: 1; }
+
+  /* "Added to bag" sheet (Shop Page 3) */
+  .sheet {
+    left: 0; width: 430px; height: 352px; border-radius: 24px 24px 0 0; background: #fff; z-index: 8;
+    filter: drop-shadow(1px -8px 2.65px rgba(0,0,0,.25));
+    transform: translateY(110%); transition: transform .806s ease;
+  }
+  .sheet::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -1px 4px rgba(0,0,0,.25); pointer-events: none; }
+  .sheet-open .sheet { transform: none; transition-duration: .3s; }
+  /* the screen is taller now (footer), so hide the closed sheet instead of relying on it sliding off the edge */
+  .sheet { visibility: hidden; transition: transform .806s ease, visibility 0s linear .806s; }
+  .sheet-open .sheet { visibility: visible; transition: transform .3s ease, visibility 0s; }
+  .sheet .t { line-height: 1.25; }
+  .sheet .go { position: absolute; left: 24px; top: 205px; width: 382px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--f-jeju); font-size: 20px; line-height: normal; }
+  .sheet .view { position: absolute; left: 24px; top: 275px; width: 382px; height: 52px; border: 1px solid #d1d1d1; border-radius: 10px; background: #fff; font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; text-align: center; transition: border-color .2s; }
+  .sheet .view:hover { border-color: var(--m-ink); }
+  .catcher { inset: 0; z-index: 7; display: none; }
+
+  /* shoe signature: pattern + outlined name on the plate, the shoe floats over a soft shadow, sizes pick up the shoe colour */
+  .ground { left: 105px; top: 418px; width: 220px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.25), transparent); animation: ground 5s ease-in-out 1s infinite; }
+  @keyframes ground { 50% { transform: scaleX(.85); opacity: .7; } }
+  #photo { animation: shoe-in .8s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
+  @keyframes shoe-in { from { opacity: 0; transform: translateX(-30px) rotate(-6deg); } }
+  .size.sel { background: var(--m, #121212); border-color: var(--m, #121212); }
+  @media (prefers-reduced-motion: reduce) { #photo, .ground { animation: none; } }
+  .sheet-open .catcher { display: block; }
+  /* heart beside the name (remembers saved pairs, shared with the desktop product page) and the other colours beside the price */
+  .heart { left: 358px; top: 106px; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.7);
+    transition: background .2s, transform .15s; }
+  .heart svg { width: 28px; height: 28px; }
+  .heart:active { transform: scale(.92); }
+  @keyframes h-pop { 40% { transform: scale(1.3); } }
+  .others { left: 186px; top: 170px; width: 220px; display: flex; justify-content: flex-end; gap: 7px; }
+  .others a, .others span { width: 17px; height: 17px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s; }
+  .others span { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--m-ink); }
+  .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
+  .o-name { left: 150px; top: 194px; width: 256px; text-align: right; font-size: 11px; color: var(--oc); opacity: 0; transition: opacity .2s; z-index: 3; }
+  .o-name.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .heart.on img { animation: none; } }
+  /* more signature: colourway chip on the plate, the shoe follows your finger/pointer a little, sizes rise in and
+     pick up the shoe colour, the Add to Bag and sheet Checkout buttons in the shoe colour */
+  .cway { left: 24px; top: 218px; width: 370px; display: flex; justify-content: flex-end; z-index: 2; pointer-events: none; }
+  .cway span { display: flex; align-items: center; gap: 6px; padding: 5px 9px 5px 10px; border-radius: 100px; background: rgba(255,255,255,.85);
+    font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .6px; color: #555; }
+  .cway i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  #photo { translate: var(--px, 0) var(--py, 0); transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+  .size { animation: s-rise .5s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  @keyframes s-rise { from { opacity: 0; transform: translateY(10px); } }
+  .size:hover { border-color: var(--m, var(--m-ink)); }
+  .size.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes s-pick { 40% { transform: scale(1.05); } }
+  .cta.ready { background: var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  /* the label fills the whole button, so the hover lights up the full button, not an inner strip */
+  .cta.ready span { left: 0; top: 0; width: 100%; height: 100%; padding: 0; border-radius: 0; background: transparent;
+    display: flex; align-items: center; justify-content: center; }
+  .cta.ready:hover span { background: transparent; }
+  .cta.ready { transition: filter .2s; }
+  .cta.ready:hover { filter: brightness(1.15); }
+  .sheet .go { background: var(--m); transition: filter .2s; }
+  .sheet .go:hover { background: var(--m); filter: brightness(1.15); }
+  .s-tick { left: 198px; top: 36px; width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; transform: scale(0); }
+  .sheet-open .s-tick { transform: none; transition: transform .45s cubic-bezier(.2,.9,.3,1.6) .2s; }
+  @media (prefers-reduced-motion: reduce) { .size, .size.sel, .cta.ready { animation: none; } #photo { transition: none; } }
+
+  /* heart: white ground, outline heart that fills red when saved */
+  .heart { background: #fff !important; }
+  .heart svg { display: block; overflow: visible; }
+  .heart svg path { fill: none; stroke: #1e1e1e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
+  .heart[aria-pressed="true"] svg path { fill: #e0303f; stroke: #e0303f; }
+  .heart[aria-pressed="true"] svg { animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
+  @keyframes h-fill { 40% { transform: scale(1.25); } }
+  @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
+
+  /* ---------- Swipe between pairs: drag the shoe left / right (or tap the arrows, or use ← →) ---------- */
+  .swipe { left: 24px; top: 206px; width: 382px; height: 280px; border-radius: 18px; z-index: 3; touch-action: pan-y; cursor: grab; }
+  .swipe.dragging { cursor: grabbing; }
+  #photo.dragging { transition: none; }
+  #photo.leaving { transition: translate .28s cubic-bezier(.4,0,.6,1), opacity .28s ease; opacity: 0; }
+  .nav-arrow { top: 322px; width: 40px; height: 40px; border-radius: 50%; z-index: 4; background: rgba(255,255,255,.8); color: var(--m-ink);
+    display: flex; align-items: center; justify-content: center; font: 400 28px/1 'Inter', sans-serif; padding-bottom: 3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s, background .2s; }
+  .nav-arrow:active { transform: scale(.9); }
+  .nav-arrow:focus-visible { outline: 2px solid var(--m); outline-offset: 2px; }
+  .nav-arrow.prev { left: 32px; } .nav-arrow.next { left: 358px; }
+  .swipe-hint { left: 24px; top: 458px; width: 382px; text-align: center; font-size: 11px; letter-spacing: .3px; color: rgba(255,255,255,.95);
+    text-shadow: 0 1px 3px rgba(0,0,0,.35); z-index: 4; pointer-events: none; transition: opacity .4s; }
+  .swipe-hint.gone { opacity: 0; }
+  /* arriving from a swipe: the new pair slides in from the side it came from */
+  .from-next #photo { animation: shoe-in-r .55s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
+  .from-prev #photo { animation: shoe-in-l .55s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
+  @keyframes shoe-in-r { from { opacity: 0; transform: translateX(90px) rotate(6deg); } }
+  @keyframes shoe-in-l { from { opacity: 0; transform: translateX(-90px) rotate(-6deg); } }
+  @media (prefers-reduced-motion: reduce) { .from-next #photo, .from-prev #photo { animation: none; } }
+
+  /* ---------- "Added to bag" sheet, done properly ----------
+     the page behind dims (and closes the sheet when tapped), the sheet can be dragged down by its top or closed with ×,
+     and it always rises from the bottom of what you can see (placed by script) */
+  .catcher { display: block !important; inset: 0; z-index: 7; background: rgba(18,18,18,.38); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .sheet-open .catcher { opacity: 1; pointer-events: auto; }
+  .sheet-open .sheet { transform: translateY(var(--dy, 0px)); }
+  .sheet.dragging { transition: none !important; }
+  .sheet .grab { left: 0; top: 0; width: 430px; height: 28px; cursor: grab; touch-action: none; }
+  .sheet .grab i { position: absolute; left: 191px; top: 12px; width: 48px; height: 4px; border-radius: 2px; background: #d1d1d1; }
+  .sheet #s-title { cursor: grab; touch-action: none; outline: none; }
+  .sheet .s-close { left: 362px; top: 24px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font: 300 30px/1 'Inter', sans-serif; color: var(--m-muted); padding-bottom: 3px; transition: background .2s, color .2s; }
+  .sheet .s-close:hover, .sheet .s-close:focus-visible { background: var(--m-soft); color: var(--m-ink); outline: none; }
+  .sheet .go:focus-visible, .sheet .view:focus-visible { outline: 2px solid var(--m); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .catcher { transition: none; } }
+  /* ---------- Switching pairs happens right here on the page (no reload, so the screen never blanks):
+     the shoe slides out, the colours glide to the new pair, and the new shoe slides in ---------- */
+  .screen, #plate, #s-plate { transition: background-color .45s ease; }
+  #eyebrow, #nm, #pr { transition: opacity .16s ease; }
+  .swapping #eyebrow, .swapping #nm, .swapping #pr { opacity: 0; }
+  #plate .m-word, #plate .m-motif { animation: sw-fade .45s ease both; }
+  @keyframes sw-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .screen, #plate, #s-plate, #eyebrow, #nm, #pr { transition: none; } #plate .m-word, #plate .m-motif { animation: none; } }
+</style>
+</head>
+<body>
+<main class="screen" id="scr">
+  <a href="index.html" aria-label="Back" style="left:20px;top:18px;width:48px;height:48px"><img src="../assets/m/arrow-left.svg" alt="" style="width:48px;height:48px"></a>
+  <p class="t in6 muted" id="eyebrow" style="left:24px;top:84px;width:382px;font-size:12px;text-transform:uppercase">Men’s Shoes</p>
+  <h1 class="t jk" id="nm" style="left:24px;top:108px;width:382px;font-size:36px"></h1>
+  <p class="t jk" id="pr" style="left:24px;top:158px;width:382px;font-size:28px"></p>
+  <button class="heart" id="heart" aria-label="Save to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z"/></svg></button>
+  <div class="others" id="others" role="group" aria-label="Other colours"></div>
+  <p class="o-name t in6" id="o-name" aria-hidden="true"></p>
+  <div id="plate" style="left:24px;top:206px;width:382px;height:280px;border-radius:18px"></div>
+  <div class="cway" aria-hidden="true"><span id="cway"></span></div>
+  <div class="ground" aria-hidden="true"></div>
+  <img id="photo" alt="" style="left:65px;top:188px;width:300px;height:300px;object-fit:cover">
+  <div class="swipe" id="swipe" aria-hidden="true"></div>
+  <button class="nav-arrow prev" id="prev" type="button"><span aria-hidden="true">‹</span></button>
+  <button class="nav-arrow next" id="next" type="button"><span aria-hidden="true">›</span></button>
+  <p class="swipe-hint t in6" id="swipe-hint" aria-hidden="true">‹ Swipe for more colours ›</p>
+  <h2 class="t jk" style="left:24px;top:508px;width:220px;font-size:26px">Select size</h2>
+  <p class="t in muted rgt" style="left:228px;top:516px;width:178px;font-size:13px">US men / women</p>
+  <div id="sizes"></div>
+  <button class="cta idle" id="cta">Select a size to add to bag</button>
+  <p class="picked t in5 muted" id="picked"></p>
+  <div data-nav="none" data-top="852"></div>
+  <button data-burger></button>
+
+  <div class="catcher" id="catcher" aria-hidden="true"></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title" aria-hidden="true">
+    <div class="abs grab" id="grab" aria-hidden="true"><i></i></div>
+    <h2 class="abs t jk" id="s-title" tabindex="-1" style="left:24px;top:32px;width:300px;font-size:30px">Added to bag</h2>
+    <span class="abs s-tick" aria-hidden="true">✓</span>
+    <button class="abs s-close" id="s-close" type="button" aria-label="Close and keep shopping"><span aria-hidden="true">×</span></button>
+    <div class="abs" id="s-plate" style="left:24px;top:82px;width:96px;height:96px;border-radius:10px"></div>
+    <img class="abs" id="s-photo" alt="" style="left:24px;top:82px;width:96px;height:96px;object-fit:cover">
+    <p class="abs t jk" id="s-nm" style="left:136px;top:84px;width:270px;font-size:19px"></p>
+    <p class="abs t in muted" id="s-meta" style="left:136px;top:115px;width:270px;font-size:13px"></p>
+    <p class="abs t in6" id="s-pr" style="left:136px;top:143px;width:270px;font-size:17px"></p>
+    <a class="go btn-black hover-grey" id="go">Checkout</a>
+    <a class="view" id="view" href="bag.html" style="padding-top:15px">View Bag (1)</a>
+  </section>
+</main>
+<script src="../js/products.js"></script>
+<script src="../js/m.js"></script>
+<script>
+(function () {
+  let s = mShoe();
+  const scr = document.getElementById('scr');
+  const plate = document.getElementById('plate'), photo = document.getElementById('photo');
+  const others = document.getElementById('others'), oName = document.getElementById('o-name');
+  const heart = document.getElementById('heart');
+  const prevBtn = document.getElementById('prev'), nextBtn = document.getElementById('next'), hint = document.getElementById('swipe-hint');
+  const ids = Object.keys(M_SHOES);
+  let pid, nextId, prevId, saved = [], size = null;
+
+  // Everything on the page that belongs to one pair. Switching pairs calls this again instead of loading a new page.
+  function render() {
+    document.title = `${s.name} — Kerbside`;
+    scr.style.background = s.page;
+    document.getElementById('nm').textContent = s.name;
+    document.getElementById('eyebrow').textContent = s.cat.replace("'", '’');
+    document.getElementById('pr').textContent = money(s.price);
+    plate.style.background = s.plate;
+    document.getElementById('s-plate').style.background = s.plate;
+    ['photo', 's-photo'].forEach((id) => { const im = document.getElementById(id); im.src = `../assets/shoes/${s.img}.png`; im.alt = s.name; });
+    document.getElementById('s-nm').textContent = s.name;
+    document.getElementById('s-pr').textContent = money(s.price);
+    [plate, document.getElementById('s-plate')].forEach((el) => el.querySelectorAll('.m-motif, .m-word').forEach((x) => x.remove()));
+    const g = mDecorate(plate, s.id, { word: 104 });
+    mDecorate(document.getElementById('s-plate'), s.id);
+    scr.style.setProperty('--m', g.m);
+    document.getElementById('cway').innerHTML = 'COLOURWAY' + g.cw.map(([n, c]) => `<i style="background:${c}" title="${n}"></i>`).join('');
+    // The other pairs as dots beside the price (this one ringed); hover names them
+    oName.classList.remove('on');
+    others.innerHTML = Object.entries(M_SHOES).map(([k, o]) => {
+      const gg = mSig(k), c = k === 'white' ? '#e9e4d6' : gg.cw[0][1];
+      return k === s.id ? `<span style="--c:${c}" title="${o.name} (this pair)"></span>`
+                        : `<a href="shoe.html?shoe=${k}" aria-label="${o.name}" data-k="${k}" style="--c:${c}"></a>`;
+    }).join('');
+    others.querySelectorAll('a').forEach((a) => {
+      const o = M_SHOES[a.dataset.k], gg = mSig(a.dataset.k);
+      const show = () => { oName.textContent = `${o.name} · ${money(o.price)}`; oName.style.setProperty('--oc', a.dataset.k === 'white' ? '#8f8a7c' : gg.m); oName.classList.add('on'); };
+      const hide = () => oName.classList.remove('on');
+      a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
+      a.addEventListener('pointerleave', hide); a.addEventListener('blur', hide);
+    });
+    // Heart: saved pairs are kept in this browser, under the same ids as the desktop product page
+    pid = s.id === 'orange' ? 'orange-blue' : s.id;
+    try { saved = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { saved = []; }
+    heart.classList.toggle('on', saved.includes(pid)); heart.setAttribute('aria-pressed', saved.includes(pid));
+    // neighbours for the arrows / swipe, with their photos loaded ahead so they're ready to slide in
+    const at = ids.indexOf(s.id);
+    nextId = ids[(at + 1) % ids.length]; prevId = ids[(at - 1 + ids.length) % ids.length];
+    prevBtn.setAttribute('aria-label', `Previous pair: ${M_SHOES[prevId].name}`);
+    nextBtn.setAttribute('aria-label', `Next pair: ${M_SHOES[nextId].name}`);
+    [nextId, prevId].forEach((k) => { new Image().src = `../assets/shoes/${M_SHOES[k].img}.png`; });
+  }
+  render();
+
+  heart.addEventListener('click', () => {
+    const on = !heart.classList.contains('on');
+    saved = saved.filter((x) => x !== pid); if (on) saved.push(pid);
+    try { localStorage.setItem('vanz-saved', JSON.stringify(saved)); } catch (e) {}
+    heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', on);
+  });
+
+  ['nm', 'pr'].forEach((id, i) => { const el = document.getElementById(id); el.classList.add('m-rise'); el.style.setProperty('--d', `${.05 + i * .07}s`); });
+  // The shoe leans a little toward the pointer / finger over the plate
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lean = (e) => {
+      const r = plate.getBoundingClientRect();
+      photo.style.setProperty('--px', `${((e.clientX - r.left) / r.width - .5) * 16}px`);
+      photo.style.setProperty('--py', `${((e.clientY - r.top) / r.height - .5) * 10}px`);
+    };
+    const rest = () => { photo.style.removeProperty('--px'); photo.style.removeProperty('--py'); };
+    [plate, photo, document.getElementById('swipe')].forEach((el) => {
+      el.addEventListener('pointermove', (e) => { if (!dragging && !busy) lean(e); });
+      el.addEventListener('pointerleave', () => { if (!dragging && !busy) rest(); });
+    });
+  }
+
+  // ---------- Swipe (or the arrows / ← → / the colour dots) to another pair, right here on the page ----------
+  // The old shoe slides out, the page switches to the new pair while it's out of sight, and the new one slides in from
+  // the other side. The address is updated too (replaced, so Back still returns to where you came from).
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let swiped = false;
+  try { swiped = localStorage.getItem('vanz-swiped') === '1'; } catch (e) {}
+  if (swiped) hint.classList.add('gone');
+  let busy = false;
+  function show(id, dir) {
+    if (busy || id === s.id || !M_SHOES[id]) return;
+    busy = true;
+    try { localStorage.setItem('vanz-swiped', '1'); } catch (e) {}
+    hint.classList.add('gone');
+    history.replaceState(history.state, '', `shoe.html?shoe=${id}`);
+    const swap = () => { s = Object.assign({ id }, M_SHOES[id]); render(); };
+    if (reduce) { swap(); busy = false; return; }
+    photo.classList.remove('dragging'); photo.classList.add('leaving');
+    photo.style.setProperty('--px', `${dir === 'next' ? -420 : 420}px`);
+    scr.classList.add('swapping');
+    setTimeout(() => {
+      swap();
+      const enter = () => {
+        photo.classList.remove('leaving'); photo.style.removeProperty('--px'); photo.style.removeProperty('--py');
+        scr.classList.remove('from-next', 'from-prev', 'swapping');
+        void photo.offsetWidth; // restart the slide-in
+        scr.classList.add('from-' + dir);
+        busy = false;
+      };
+      // wait for the new photo to be ready (it was loaded ahead, so this is quick), but never longer than 350ms
+      let done = false;
+      const once = () => { if (!done) { done = true; enter(); } };
+      (photo.decode ? photo.decode() : Promise.resolve()).then(once, once);
+      setTimeout(once, 350);
+    }, 220);
+  }
+  const go = (dir) => show(dir === 'next' ? nextId : prevId, dir);
+  prevBtn.addEventListener('click', () => go('prev'));
+  nextBtn.addEventListener('click', () => go('next'));
+  others.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-k]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    show(a.dataset.k, ids.indexOf(a.dataset.k) > ids.indexOf(s.id) ? 'next' : 'prev');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (scr.classList.contains('sheet-open') || scr.classList.contains('drawer-open')) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') go('next'); else if (e.key === 'ArrowLeft') go('prev');
+  });
+  // drag: the shoe follows your finger; past 60px (or a quick flick) moves to the next / previous pair
+  const swipe = document.getElementById('swipe');
+  let dragging = false, x0 = 0, dx = 0, t0 = 0;
+  swipe.addEventListener('pointerdown', (e) => {
+    if (busy) return;
+    dragging = true; x0 = e.clientX; dx = 0; t0 = Date.now();
+    try { swipe.setPointerCapture(e.pointerId); } catch (err) {}
+    swipe.classList.add('dragging'); photo.classList.add('dragging'); photo.style.removeProperty('--py');
+  });
+  swipe.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = (e.clientX - x0) / mZoom();
+    photo.style.setProperty('--px', `${dx}px`);
+    photo.style.opacity = String(Math.max(.35, 1 - Math.abs(dx) / 360));
+  });
+  const end = () => {
+    if (!dragging) return;
+    dragging = false; swipe.classList.remove('dragging');
+    const fast = Math.abs(dx) > 20 && Date.now() - t0 < 250;
+    if (dx < -60 || (fast && dx < 0)) { photo.style.opacity = ''; go('next'); }
+    else if (dx > 60 || (fast && dx > 0)) { photo.style.opacity = ''; go('prev'); }
+    else { photo.classList.remove('dragging'); photo.style.opacity = ''; photo.style.removeProperty('--px'); }
+  };
+  swipe.addEventListener('pointerup', end);
+  swipe.addEventListener('pointercancel', () => { dx = 0; end(); });
+
+  const SIZES = ['M 6 / W 7.5', 'M 6.5 / W 8', 'M 7 / W 8.5', 'M 7.5 / W 9', 'M 8 / W 9.5', 'M 8.5 / W 10'];
+  document.getElementById('sizes').outerHTML = SIZES.map((z, i) =>
+    `<button class="size" style="--d:${.25 + i * .05}s;left:${i % 2 ? 221 : 24}px;top:${550 + Math.floor(i / 2) * 64}px">${z}</button>`).join('');
+
+  const cta = document.getElementById('cta');
+  scr.addEventListener('click', (e) => {
+    const b = e.target.closest('.size');
+    if (!b) return;
+    size = b.textContent;
+    scr.querySelectorAll('.size').forEach((o) => o.classList.toggle('sel', o === b));
+    scr.classList.add('has-size');
+    cta.className = 'cta ready';
+    cta.innerHTML = '<span>Add to Bag</span>';
+    document.getElementById('picked').textContent = 'Selected: ' + size;
+  });
+  // ---------- "Added to bag" sheet ----------
+  // It rises from the bottom of the part of the page you're looking at (not a fixed spot on the tall page), dims the page
+  // behind it and holds it still, takes focus, and closes with ×, a tap on the dimmed page, Esc, or a drag down.
+  const sheet = document.getElementById('sheet'), catcher = document.getElementById('catcher');
+  const SHEET_H = 352;
+  let lastFocus = null;
+  function placeSheet() {
+    const r = scr.getBoundingClientRect(), z = mZoom();
+    const visBottom = (Math.min(window.innerHeight, r.bottom) - r.top) / z; // bottom of the screen you can see, in page pixels
+    sheet.style.top = Math.max(0, Math.min(scr.offsetHeight, visBottom) - SHEET_H) + 'px';
+  }
+  function openSheet() {
+    placeSheet();
+    sheet.style.removeProperty('--dy');
+    lastFocus = document.activeElement;
+    scr.classList.add('sheet-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('s-title').focus({ preventScroll: true }), 50);
+  }
+  function closeSheet() {
+    if (!scr.classList.contains('sheet-open')) return;
+    scr.classList.remove('sheet-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    sheet.style.removeProperty('--dy');
+    const back = lastFocus && lastFocus !== document.body && !sheet.contains(lastFocus) ? lastFocus : cta;
+    back.focus({ preventScroll: true });
+  }
+  cta.addEventListener('click', () => {
+    if (!size) return;
+    document.getElementById('s-meta').textContent = s.cat.replace("'", '’') + ' · ' + size;
+    // say how many of this pair (this size) are in the bag now, so a second tap isn't a silent extra pair
+    setTimeout(() => {
+      const it = (window.vanzBag ? vanzBag.items() : []).find((x) => x.id === (s.id === 'orange' ? 'orange-blue' : s.id) && x.size === size);
+      const n = it ? it.qty || 1 : 1;
+      document.getElementById('s-pr').textContent = n > 1 ? `${money(s.price)} · ${n} in your bag` : money(s.price);
+    }, 0);
+    // Checkout goes straight to delivery & payment; View Bag goes to the bag (they used to both open the bag)
+    document.getElementById('go').href = `payment.html?shoe=${s.id}&size=${encodeURIComponent(size)}`;
+    openSheet();
+  });
+  catcher.addEventListener('click', closeSheet);
+  document.getElementById('s-close').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => {
+    if (!scr.classList.contains('sheet-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+    if (e.key === 'Tab') { // keep keyboard focus inside the sheet while it's open
+      const f = [...sheet.querySelectorAll('a[href], button')];
+      if (!f.length) return;
+      if (e.shiftKey && (document.activeElement === f[0] || !sheet.contains(document.activeElement))) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.addEventListener('resize', () => { if (scr.classList.contains('sheet-open')) placeSheet(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) closeSheet(); }); // coming back from the bag: start closed
+  // drag the sheet down by its top (handle or title area) to dismiss it
+  const grabZone = (t) => t.closest('#grab') || t.closest('#s-title') || (t === sheet);
+  let dragY = null, dy = 0;
+  sheet.addEventListener('pointerdown', (e) => {
+    if (!grabZone(e.target)) return;
+    dragY = e.clientY; dy = 0;
+    try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
+    sheet.classList.add('dragging');
+  });
+  sheet.addEventListener('pointermove', (e) => {
+    if (dragY === null) return;
+    dy = Math.max(0, (e.clientY - dragY) / mZoom());
+    sheet.style.setProperty('--dy', dy + 'px');
+  });
+  const endDrag = () => {
+    if (dragY === null) return;
+    dragY = null; sheet.classList.remove('dragging');
+    if (dy > 90) closeSheet(); else sheet.style.removeProperty('--dy');
+  };
+  sheet.addEventListener('pointerup', endDrag);
+  sheet.addEventListener('pointercancel', endDrag);
+})();
+</script>
+</body>
+</html>

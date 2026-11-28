@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="../js/device.js" data-site="mobile"></script>
+<script src="../js/bag.js" defer></script>
+<title>Shop — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
+<link href="../css/m.css" rel="stylesheet">
+<style>
+  /* Mobile shop: all eight pairs in a two-column grid, each opening its mobile shoe page, with working filter chips */
+  .screen { height: 1488px; --acc: #bc2d2d; }
+  .intro { left: 24px; top: 152px; width: 382px; font-size: 15px; line-height: 1.4; }
+
+  .chips { left: 0; top: 206px; width: 430px; padding: 0 24px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 100px; background: var(--m-soft); font-family: var(--f-inter); font-weight: 500; font-size: 14px;
+    color: var(--m-ink); white-space: nowrap; transition: background .25s, color .25s, transform .15s; }
+  .chip:active { transform: scale(.96); }
+  .chip[aria-pressed="true"] { background: var(--acc); color: #fff; }
+  .count { left: 24px; top: 264px; width: 220px; font-size: 13px; }
+  .count b { font-weight: 600; color: var(--m-ink); }
+
+  .grid { left: 24px; top: 316px; width: 382px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { position: relative; display: block; height: 258px; border-radius: 16px; background: var(--m-soft); overflow: hidden;
+    transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s; }
+  .card:hover, .card:focus-visible { background: color-mix(in srgb, var(--m) 8%, #f5f5f2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 24%, transparent); outline: none; }
+  .card:active { transform: scale(.98); }
+  .cell { position: relative; border-radius: 16px; overflow: hidden; transition: opacity .35s, filter .35s; }
+  .cell.miss { opacity: .3; filter: grayscale(.9); }
+  .card .plate { position: absolute; left: 0; top: 0; width: 100%; height: 160px; border-radius: 16px; overflow: hidden; }
+  .card .plate img { position: absolute; left: 12px; top: 0; width: 161px; height: 160px; object-fit: contain; transform: rotate(-6deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .plate img { transform: translateY(-4px) rotate(-10deg) scale(1.04); }
+  .card .nm { position: absolute; left: 12px; top: 170px; width: 161px; font-size: 19px; transition: color .25s; }
+  .card:hover .nm { color: var(--m); }
+  .card .cat { position: absolute; left: 12px; top: 198px; width: 161px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .card .cw { display: flex; gap: 3px; }
+  .card .cw i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .card .pr { position: absolute; left: 12px; top: 222px; width: 161px; font-size: 16px; color: var(--m); }
+  .card .yours { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 3px 7px; border-radius: 100px; background: var(--m); color: #fff;
+    font: 700 9px/1.2 'Inter', sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+  .card.mine { box-shadow: inset 0 0 0 1.5px var(--m); }
+  .card .saved { position: absolute; right: 8px; top: 8px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.9);
+    display: flex; align-items: center; justify-content: center; }
+  .card .saved img { width: 14px; height: 14px; }
+  @media (prefers-reduced-motion: reduce) { .card .plate img { transition: none; } }
+
+  /* more signature: your colour's name echoes behind the title, a sort toggle, each card's outlined name
+     rises into its plate on hover, and the count bumps as it changes */
+  .echo { left: 150px; top: 90px; width: 256px; text-align: right; font-family: var(--f-display); font-size: 62px; line-height: 1; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.1px var(--acc); opacity: .2; pointer-events: none; user-select: none; }
+  .sort { left: 256px; top: 258px; width: 150px; height: 28px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    font-family: var(--f-inter); font-weight: 600; font-size: 13px; color: var(--m-ink); }
+  .sort span { color: var(--m-muted); font-weight: 500; }
+  .sort b { display: inline-block; font-weight: 600; transition: transform .2s; }
+  .sort:active b { transform: translateY(2px); }
+  .card .c-word { position: absolute; left: 10px; bottom: 100px; font-family: var(--f-display); font-size: 40px; line-height: 1; color: transparent;
+    -webkit-text-stroke: 1px var(--m); opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); pointer-events: none; z-index: 1; }
+  .card:hover .c-word, .card:focus-visible .c-word { opacity: .35; transform: none; }
+  .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); transform-origin: left; }
+  @keyframes bump { 40% { transform: scale(1.12); } }
+  /* ---------- Swipe a card left to add that pair to your bag ----------
+     Each card sits in a cell; behind it is a panel in the shoe's colour that the card slides away to reveal. */
+  .cell .card { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+  .cell .card img { -webkit-user-drag: none; }
+  .cell .card.dragging { transition: none !important; }
+  .cell .card.settle { transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s, box-shadow .3s; }
+  .cell .act { position: absolute; inset: 1px; border-radius: 16px; background: var(--m); color: #fff; }
+  .cell .act > div { position: absolute; right: 0; top: 0; bottom: 0; width: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    font: 700 14px/1.15 'Inter', sans-serif; text-align: center; }
+  .cell .act b { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.22); align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 600; transition: transform .2s cubic-bezier(.2,.9,.3,1.6), background .2s; }
+  .cell.armed .act b { transform: scale(1.18); background: rgba(255,255,255,.4); }
+  .cell .act .done { display: none; }
+  .cell.added .act .add { display: none; } .cell.added .act .done { display: inline; }
+  .cell.added .act b { background: #fff; color: var(--m); }
+  .swipe-tip { left: 24px; top: 292px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px; }
+  .swipe-tip .arr { display: inline-block; animation: tip-nudge 1.6s ease-in-out infinite; }
+  @keyframes tip-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(-5px); } }
+  .cell.peek .card { animation: c-peek 1.4s cubic-bezier(.4,0,.2,1) 1.1s both; }
+  @keyframes c-peek { 0%, 100% { transform: none; } 35%, 55% { transform: translateX(-72px); } }
+  @media (prefers-reduced-motion: reduce) { .swipe-tip .arr, .cell.peek .card { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .count.bump { animation: none; } .card .c-word { transition: none; } }
+</style>
+</head>
+<body>
+<main class="screen" id="scr">
+  <button data-burger></button>
+  <p class="t logo" style="left:24px;top:14px;width:170px;font-size:54px">Kerbside</p>
+  <div class="echo" id="echo" aria-hidden="true"></div>
+  <h1 class="t jk" style="left:24px;top:100px;width:382px;font-size:36px">Shop</h1>
+  <p class="t in muted intro">Everyday canvas in eight colours. Find the low or high top that feels like you.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter shoes"></div>
+  <p class="t in muted count" id="count" aria-live="polite"></p>
+  <button type="button" class="sort" id="sort"><span>Sort:</span> <b>Featured</b></button>
+  <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Swipe a pair left to add it to your bag</p>
+  <div class="grid" id="grid"></div>
+  <div data-nav="none" data-top="1408"></div>
+</main>
+<script src="../js/products.js"></script>
+<script src="../js/m.js"></script>
+<script>
+(function () {
+  const P = VANZ_PRODUCTS, S = VANZ_SIG, scr = document.getElementById('scr');
+  const toMobile = Object.fromEntries(P.map((p) => [p.id, mFromDesk(p.id)]));
+
+  // accent for the active chip: your profile colour (default Brick)
+  let fav = null, saved = [];
+  try { fav = localStorage.getItem('vanz-fav'); saved = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) {}
+  scr.style.setProperty('--acc', (S[fav] || S.red).m);
+
+  // cards: each opens its mobile shoe page
+  const grid = document.getElementById('grid');
+  grid.innerHTML = P.map((p, i) => {
+    const g = S[p.id], href = toMobile[p.id] ? `shoe.html?shoe=${toMobile[p.id]}` : `../product.html?shoe=${p.id}`;
+    return `<div class="cell m-rise" style="--m:${g.m};--d:${.08 + i * .05}s">
+    <div class="act" aria-hidden="true"><div><b><span class="add">+</span><span class="done">✓</span></b><span class="add">Add to<br>bag</span><span class="done">Added</span></div></div>
+    <a class="card" href="${href}" data-id="${p.id}" draggable="false">
+      <div class="plate" style="background:${p.bg}"><img src="../assets/shoes/${p.img}.png" alt=""></div>
+      <span class="c-word" aria-hidden="true">${g.word}</span>
+      <p class="nm t jk">${p.name}</p>
+      <p class="cat t in muted">${p.cat}<span class="cw" title="Colourway: ${g.cw.map((x) => x[0]).join(' · ')}">${g.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span></p>
+      <p class="pr t in6">$${p.price.toFixed(2)}</p>
+    </a></div>`;
+  }).join('');
+  grid.querySelectorAll('.card').forEach((c) => {
+    const id = c.dataset.id;
+    mDecorate(c.querySelector('.plate'), toMobile[id] || id);
+    if (S[fav] && id === fav) { c.classList.add('mine'); c.insertAdjacentHTML('beforeend', '<span class="yours">Your colour</span>'); }
+    c.setAttribute('aria-label', `${c.querySelector('.nm').textContent}, ${c.querySelector('.pr').textContent}`);
+  });
+
+  // filter chips: matching pairs stay, the rest step back; the count follows
+  const TESTS = {
+    All: () => true,
+    "Men's": (p) => p.cat.startsWith('Men'),
+    "Women's": (p) => p.cat.startsWith('Women'),
+    'High tops': (p) => / High$/.test(p.name),
+    'Low tops': (p) => / Low$/.test(p.name),
+  };
+  const chips = document.getElementById('chips'), count = document.getElementById('count'), cells = [...grid.children];
+  chips.innerHTML = Object.keys(TESTS).map((k, i) => `<button type="button" class="chip" aria-pressed="${i === 0}">${k}</button>`).join('');
+  const apply = (chip) => {
+    const test = TESTS[chip.textContent];
+    let n = 0;
+    cells.forEach((c, i) => { const hit = test(P[i]); c.classList.toggle('miss', !hit); if (hit) n++; });
+    chips.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', b === chip));
+    const txt = n === P.length ? `All <b>${n}</b> pairs` : `<b>${n}</b> of ${P.length} pairs`;
+    if (count.innerHTML !== txt) { count.innerHTML = txt; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }
+  };
+  chips.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) apply(b); });
+  apply(chips.firstElementChild);
+
+  // your colour's name, faintly behind the title
+  document.getElementById('echo').textContent = (S[fav] || S.red).word;
+
+  // sort toggle: Featured → Price ↑ → Price ↓ (reorders the grid in place)
+  const MODES = [['Featured', () => 0], ['Price ↑', (a, b) => a.price - b.price], ['Price ↓', (a, b) => b.price - a.price]];
+  let mode = 0;
+  const sortBtn = document.getElementById('sort');
+  sortBtn.addEventListener('click', () => {
+    mode = (mode + 1) % MODES.length;
+    const [label, cmp] = MODES[mode];
+    sortBtn.querySelector('b').textContent = label;
+    sortBtn.setAttribute('aria-label', `Sort: ${label}`);
+    const order = P.map((p, i) => i).sort((a, b) => cmp(P[a], P[b]) || a - b);
+    order.forEach((idx, pos) => { cells[idx].style.order = pos; });
+  });
+
+  // ---------- Swipe a card left to add it to the bag ----------
+  // The card follows your finger; let go past 70px (or flick) and the pair goes in your bag (no size yet; you pick it in the bag).
+  const MAX = 104, GO = 70, tip = document.getElementById('swipe-tip');
+  let used = false;
+  try { used = localStorage.getItem('vanz-card-swiped') === '1'; } catch (e) {}
+  if (!used) cells[0].classList.add('peek');
+  cells.forEach((cell) => {
+    const card = cell.querySelector('.card');
+    let x0 = 0, y0 = 0, dx = 0, t0 = 0, down = false, horiz = null, moved = false, done = 0;
+    const set = (x) => { card.style.transform = x ? `translateX(${x}px)` : ''; };
+    card.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      cells.forEach((c) => c.classList.remove('peek'));
+      down = true; horiz = null; moved = false; dx = 0; x0 = e.clientX; y0 = e.clientY; t0 = Date.now();
+    });
+    card.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const z = mZoom(), mx = (e.clientX - x0) / z, my = (e.clientY - y0) / z;
+      if (horiz === null && Math.hypot(mx, my) > 8) {
+        horiz = Math.abs(mx) > Math.abs(my);
+        if (!horiz) { down = false; return; } // it's a scroll: let the page have it
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        card.classList.remove('settle'); card.classList.add('dragging'); moved = true;
+      }
+      if (!horiz) return;
+      dx = Math.min(0, mx);
+      if (dx < -MAX) dx = -MAX - (-dx - MAX) * .25; // gentle resistance past the panel
+      set(dx);
+      cell.classList.toggle('armed', dx <= -GO);
+    });
+    const end = () => {
+      if (!down) return;
+      down = false;
+      card.classList.remove('dragging'); card.classList.add('settle');
+      if (!horiz) return;
+      const fast = dx < -30 && Date.now() - t0 < 250;
+      cell.classList.remove('armed');
+      if (dx <= -GO || fast) {
+        window.vanzBag && vanzBag.add(card.dataset.id);
+        try { localStorage.setItem('vanz-card-swiped', '1'); } catch (e) {}
+        tip.innerHTML = '<span aria-hidden="true">✓</span> Added to your bag — swipe another';
+        cell.classList.add('added'); set(-MAX);
+        clearTimeout(done);
+        done = setTimeout(() => { set(0); setTimeout(() => cell.classList.remove('added'), 350); }, 1100);
+      } else set(0);
+    };
+    card.addEventListener('pointerup', end);
+    card.addEventListener('pointercancel', () => { dx = 0; end(); });
+    // a swipe isn't a tap: don't open the shoe page after dragging
+    card.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } });
+    card.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+})();
+</script>
+</body>
+</html>

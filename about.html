@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#c85c45">
+<script src="js/device.js" data-site="desktop"></script>
+<script src="js/bag.js" defer></script>
+<title>About — Kerbside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
+<link href="css/vanz.css" rel="stylesheet">
+<style>
+  .a-hero { background: var(--grey-bg); padding: 62px 80px 61px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .a-hero h1 { font-family: var(--f-display); font-weight: 400; font-size: 72px; line-height: 1.1; color: var(--ink); }
+  .a-hero p { width: 720px; font-family: var(--f-jeju); font-size: 22px; line-height: 1.5; color: var(--muted); }
+
+  .story { padding: 120px 80px; display: flex; gap: 80px; align-items: center; }
+  .story-img { flex: 1 0 0; min-width: 1px; height: 480px; border-radius: 24px; overflow: hidden; background: var(--grey-bg); }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; }
+  .story-text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 28px; }
+  .story-text h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--ink); }
+  .story-text .paras { display: flex; flex-direction: column; gap: 18px; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: var(--muted); }
+
+  .values { background: var(--grey-bg); padding: 100px 80px; display: flex; flex-direction: column; gap: 56px; }
+  .values h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--ink); text-align: center; }
+  .v-row { display: flex; gap: 24px; align-items: flex-start; }
+  .v-card {
+    flex: 1 0 0; min-width: 1px; background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 35px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;
+  }
+  .v-icon { background: var(--grey-bg); border-radius: 100px; padding: 16px; display: flex; }
+  .v-icon svg, .v-icon img { width: 28px; height: 28px; display: block; }
+  .v-card h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: normal; color: var(--ink); }
+  .v-card p { font-family: var(--f-jeju); font-size: 16px; line-height: 1.5; color: var(--muted); }
+
+  .cta-band { background: var(--accent); padding: 80px; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .cta-band h2 { font-family: var(--f-display); font-weight: 400; font-size: 54px; line-height: normal; color: #fff; text-align: center; }
+  .cta-band .btn-pill { background: var(--ink); padding: 18px 48px; border-radius: 100px; font-family: var(--f-jeju); font-size: 18px; line-height: normal; }
+  .cta-band .btn-pill:hover { background: #000; transform: translateY(-2px); }
+
+  /* ---------- Presentation: the eight shoe signatures woven through the page (data in js/products.js) ---------- */
+  /* hero: the shoe names drift slowly behind the title as outlined words */
+  .a-hero { position: relative; overflow: hidden; }
+  .a-hero > h1, .a-hero > p { position: relative; z-index: 1; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+  .a-hero > p { animation-delay: .1s; }
+  .drift { position: absolute; left: 0; top: 50%; display: flex; gap: 56px; transform: translateY(-50%); white-space: nowrap; pointer-events: none;
+    animation: drift 60s linear infinite; }
+  .drift span { font-family: var(--f-display); font-size: 150px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .16; }
+  @keyframes drift { to { transform: translate(-50%, -50%); } }
+
+  /* story: colour palette under the copy */
+  .story-img img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .story-img:hover img { transform: scale(1.04); }
+  .palette { display: flex; gap: 10px; flex-wrap: wrap; }
+  .palette a { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 100px; background: var(--grey-bg);
+    font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s, transform .2s; }
+  .palette a i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .palette a:hover { background: color-mix(in srgb, var(--m) 12%, #fff); color: var(--m); transform: translateY(-2px); }
+
+  /* values: each card wears one shoe's pattern in its corner */
+  .v-card { position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
+  .v-card > * { position: relative; }
+  .v-card .v-motif { position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; opacity: .14;
+    -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%); transition: opacity .3s; }
+  .v-card .v-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
+  .v-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,.07); border-color: color-mix(in srgb, var(--m) 35%, #fff); }
+  .v-card:hover .v-motif { opacity: .26; }
+  .v-icon { background: color-mix(in srgb, var(--m) 10%, #fff); transition: transform .3s; }
+  .v-card:hover .v-icon { transform: rotate(-8deg) scale(1.06); }
+
+  /* CTA: the eight pairs roll past above the heading */
+  .cta-band { overflow: hidden; }
+  .parade { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .parade-track { display: flex; gap: 48px; width: max-content; animation: drift-x 40s linear infinite; }
+  .parade a { width: 120px; height: 104px; flex-shrink: 0; transition: transform .3s; }
+  .parade a:nth-child(odd) { transform: rotate(-6deg); } .parade a:nth-child(even) { transform: rotate(5deg) translateY(6px); }
+  .parade a:hover { transform: translateY(-6px) scale(1.08); }
+  .parade img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.18)); }
+  .parade:hover .parade-track { animation-play-state: paused; }
+  @keyframes drift-x { to { transform: translateX(-50%); } }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .drift, .parade-track, .a-hero > h1, .a-hero > p { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- More signature ---------- */
+  /* hero: a bar in your colour under the title, and your colour's name drifts a little stronger */
+  .a-hero { --acc: var(--accent); }
+  .a-hero > h1::after { content: ''; display: block; width: 56px; height: 4px; margin: 10px auto 0; border-radius: 2px; background: var(--acc);
+    transform: scaleX(0); animation: bar-in .6s cubic-bezier(.2,.8,.2,1) .5s forwards; }
+  @keyframes bar-in { to { transform: none; } }
+  .drift span.mine { opacity: .32; -webkit-text-stroke-width: 1.6px; }
+  /* story: the colours named in the copy are underlined in their shoe colour; hovering a palette chip
+     floats that pair over the photo */
+  .story-text .hl { color: var(--ink); background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 2px no-repeat; transition: background-size .3s; text-decoration: none; }
+  .story-text .hl:hover { background-size: 100% 100%; color: #fff; }
+  .story-img { position: relative; }
+  .peek { position: absolute; right: 22px; bottom: 22px; width: 190px; padding: 14px 14px 12px; border-radius: 18px; background: rgba(255,255,255,.92);
+    box-shadow: 0 14px 30px rgba(0,0,0,.14); opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .peek.on { opacity: 1; transform: none; }
+  .peek .pk-img { height: 104px; border-radius: 12px; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .peek img { width: 118%; height: auto; transform: rotate(-6deg); }
+  .peek p { margin-top: 10px; font-family: var(--f-display); font-size: 18px; line-height: 1.1; color: var(--m); }
+  .peek span { display: block; margin-top: 2px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--muted); }
+  /* values: numbered in each card's colour */
+  .v-card .v-num { position: absolute; right: 28px; top: 26px; font-family: var(--f-display); font-size: 40px; line-height: 1; color: transparent;
+    -webkit-text-stroke: 1.2px var(--m); opacity: .55; transition: opacity .3s, transform .3s; }
+  .v-card:hover .v-num { opacity: .9; transform: translateY(-3px); }
+  /* CTA: the pair you hover in the parade names itself under the heading */
+  .cta-band { position: relative; }
+  .pa-name { height: 20px; margin-top: -18px; font: 600 15px/20px 'Inter', sans-serif; color: #fff; opacity: 0; transition: opacity .2s; }
+  .pa-name.on { opacity: .95; }
+  @media (prefers-reduced-motion: reduce) { .a-hero > h1::after { animation: none; transform: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div data-header="about"></div>
+
+  <section class="a-hero">
+    <div class="drift" id="drift" aria-hidden="true"></div>
+    <h1>ABOUT KERBSIDE</h1>
+    <p>For the long way home and the next spot on your map. Canvas classics with a little more character.</p>
+  </section>
+
+  <section class="story">
+    <div class="story-img"><img src="assets/about/story.jpg" alt="Skater kickflipping in a sunny skatepark wearing white canvas sneakers"></div>
+    <div class="story-text">
+      <h2>OUR STORY</h2>
+      <div class="paras">
+        <p>A good pair goes everywhere: the skatepark, the record shop, the last train home. Kerbside is a place for people who see sneakers as part of their everyday story. We bring together easy canvas shapes and colors that feel distinctly yours.</p>
+        <p>Our edit keeps things simple: low tops, high tops, and plenty of personality. From chalk white to deep violet, each pair is made to work with what you already wear. Pick a color, lace up, and take the long way.</p>
+      </div>
+      <div class="palette" id="palette"></div>
+    </div>
+  </section>
+
+  <section class="values">
+    <h2>WHAT MOVES US</h2>
+    <div class="v-row">
+      <div class="v-card">
+        <div class="v-icon">
+          <svg viewBox="0 0 28 28" fill="none" stroke="#c85c45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(1.15 1.15)">
+              <path d="M10.85 0.85L13.91 3.46L17.92 3.78L18.24 7.79L20.85 10.85L18.24 13.91L17.92 17.92L13.91 18.24L10.85 20.85L7.79 18.24L3.78 17.92L3.46 13.91L0.85 10.85L3.46 7.79L3.78 3.78L7.79 3.46L10.85 0.85Z"/>
+              <path d="M6.85 10.85L9.55 13.55L14.85 8.15"/>
+            </g>
+          </svg>
+        </div>
+        <h3>THE DETAILS MATTER</h3>
+        <p>Textured canvas, neat stitching, and rubber soles. Simple details that make a pair feel right from the first lace-up.</p>
+      </div>
+      <div class="v-card">
+        <div class="v-icon"><img src="assets/about/users-round.svg" alt=""></div>
+        <h3>YOUR KIND OF PEOPLE</h3>
+        <p>For skaters, music lovers, and curious city wanderers. Different routes, shared ground, and room for everyone.</p>
+      </div>
+      <div class="v-card">
+        <div class="v-icon"><img src="assets/about/infinity.svg" alt=""></div>
+        <h3>LESS TREND. MORE YOU.</h3>
+        <p>A familiar shape. A color that feels like you. Easy pairs to reach for long after this season has moved on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="parade" id="parade"></div>
+    <p class="pa-name" id="pa-name" aria-hidden="true"></p>
+    <h2>FIND YOUR EVERYDAY PAIR</h2>
+    <a class="btn-pill" href="shop.html">SHOP NOW</a>
+  </section>
+
+  <div data-footer="sans"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/products.js"></script>
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+<script>
+(function () {
+  const P = VANZ_PRODUCTS, S = VANZ_SIG;
+  // Hero: the eight names, twice over so the drift loops seamlessly
+  const words = P.map((p) => `<span style="--m:${S[p.id].m}">${S[p.id].word}</span>`).join('');
+  document.getElementById('drift').innerHTML = words + words;
+
+  // Story: the palette, chalk white to deep violet
+  document.getElementById('palette').innerHTML = P.map((p) =>
+    `<a href="product.html?shoe=${p.id}" style="--c:${S[p.id].cw[0][1]};--m:${S[p.id].m}"><i></i>${S[p.id].word.charAt(0) + S[p.id].word.slice(1).toLowerCase()}</a>`).join('');
+
+  // Values: one signature pattern per card
+  ['white', 'orange-blue', 'purple'].forEach((id, i) => {
+    const c = document.querySelectorAll('.v-card')[i];
+    c.style.setProperty('--m', S[id].m);
+    c.style.setProperty('--mask', S[id].mask);
+    c.insertAdjacentHTML('afterbegin', '<div class="v-motif" aria-hidden="true"><i></i></div>');
+  });
+
+  // CTA: a looping parade of all eight pairs
+  const shoes = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}"><img src="assets/shoes/${p.img}.png" alt=""></a>`).join('');
+  document.getElementById('parade').innerHTML = `<div class="parade-track">${shoes}${shoes}</div>`;
+
+  // Your colour: the hero bar, and its name drifts a little stronger
+  let fav = null;
+  try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+  if (S[fav]) {
+    document.querySelector('.a-hero').style.setProperty('--acc', S[fav].m);
+    document.querySelectorAll('#drift span').forEach((sp) => { if (sp.textContent === S[fav].word) sp.classList.add('mine'); });
+  }
+
+  // Story copy: "chalk white" and "deep violet" link to their pairs, underlined in their colour
+  const paras = document.querySelectorAll('.story-text .paras p');
+  const p2 = paras[paras.length - 1];
+  p2.innerHTML = p2.innerHTML
+    .replace('chalk white', `<a class="hl" href="product.html?shoe=white" style="--m:#b9b1a0">chalk white</a>`)
+    .replace('deep violet', `<a class="hl" href="product.html?shoe=purple" style="--m:${S.purple.m}">deep violet</a>`);
+
+  // Palette chips float their pair over the photo
+  const sImg = document.querySelector('.story-img');
+  sImg.insertAdjacentHTML('beforeend', '<div class="peek" aria-hidden="true"><div class="pk-img"><img alt=""></div><p></p><span></span></div>');
+  const peek = sImg.querySelector('.peek');
+  document.querySelectorAll('#palette a').forEach((a, i) => {
+    const p = P[i];
+    const show = () => {
+      peek.style.setProperty('--bg', p.bg); peek.style.setProperty('--m', p.id === 'white' ? '#8f8a7c' : S[p.id].m);
+      peek.querySelector('img').src = `assets/shoes/${p.img}.png`;
+      peek.querySelector('p').textContent = p.name;
+      peek.querySelector('span').textContent = `${p.cat} · $${p.price.toFixed(2)}`;
+      peek.classList.add('on');
+    };
+    const hide = () => peek.classList.remove('on');
+    a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+    a.addEventListener('mouseleave', hide); a.addEventListener('blur', hide);
+  });
+
+  // Values: 01 / 02 / 03
+  document.querySelectorAll('.v-card').forEach((c, i) => c.insertAdjacentHTML('beforeend', `<span class="v-num" aria-hidden="true">0${i + 1}</span>`));
+
+  // Parade: the hovered pair names itself under the shoes
+  const paName = document.getElementById('pa-name');
+  document.querySelectorAll('.parade a').forEach((a, i) => {
+    const p = P[i % P.length];
+    a.addEventListener('mouseenter', () => { paName.textContent = `${p.name} · $${p.price.toFixed(2)}`; paName.classList.add('on'); });
+    a.addEventListener('mouseleave', () => paName.classList.remove('on'));
+  });
+
+  // Fade sections in as they scroll into view
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    document.querySelectorAll('.story-img, .story-text, .values h2, .v-card, .cta-band h2, .cta-band .btn-pill').forEach((el, i) => {
+      el.classList.add('reveal'); io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
