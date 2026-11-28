@@ -268,3 +268,35 @@ img { display: block; }
 .m-nav .n-dot { position: absolute; right: 4px; top: 4px; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, inset 0 0 0 1px rgba(0,0,0,.14);
   animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .6s both; }
 @media (prefers-reduced-motion: reduce) { .m-nav .n-dot { animation: none; } }
+
+/* ---------- Tap targets: every control answers to at least a 44×44px touch, without moving anything ----------
+   A transparent layer is centred on each small control and grows it to 44px (or the space it has, for packed
+   dot rows, where neighbouring layers meet instead of overlapping). It is invisible and only catches taps. */
+.m-nav a::after, .burger::after, .card-heart::after, .heart.sm::after, .b-card .qty button::after, .b-card .chg::after,
+.b-card .need-size::after, .b-card a.jk::after, .back::after, .edit::after, #check::after, .ord span::after,
+.res .nm::after, .nav-arrow::after, .sort::after, .mf-top::after, .drawer .d-me::after,
+p.sub > a[href="profile.html"]::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px);
+  transform: translate(-50%, -50%); background: transparent;
+}
+/* links that already use ::after for their underline take ::before instead */
+.mf-links a::before, .drawer .df-links a::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 34px; transform: translate(-50%, -50%);
+}
+/* controls that sit in the normal flow need to anchor their layer */
+.ord span, p.sub > a[href="profile.html"], .s-dots button, .others a, .drawer .df-dots a { position: relative; }
+/* packed dot rows: the layer is full height and fills the gap to the next dot (search and shoe colours 24px wide,
+   the menu's small dots 15px) so neighbours meet instead of overlapping */
+.s-dots button::after, .others a::after, .drawer .df-dots a::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 24px; height: 44px; transform: translate(-50%, -50%);
+}
+.drawer .df-dots a::before { width: 15px; }
+/* the menu's close button grows to 44px around the same centre */
+.drawer .d-close { left: 226px; top: 32px; width: 44px; height: 44px; }
+/* small quantity steppers in a multi-pair bag: let their tap layers reach past the rounded box */
+.b-card .qty.sm { overflow: visible; }
+.b-card .qty.sm button:first-child { border-radius: 7px 0 0 7px; }
+.b-card .qty.sm button:last-of-type { border-radius: 0 7px 7px 0; }
+/* lift small controls above the text beside them, so their tap layer isn't covered */
+.b-card .chg, .b-card .need-size, .b-card .qty.sm { z-index: 3; }
+.others { z-index: 3; }

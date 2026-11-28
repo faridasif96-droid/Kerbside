@@ -41,7 +41,7 @@
     .bag-badge.pop { animation: bag-pop .45s cubic-bezier(.2,.9,.3,1.6); }
     @keyframes bag-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
     .m-nav .bag-badge { top: -6px; right: -10px; left: auto; width: auto; height: 19px; } /* beats ".m-nav span" icon sizing */
-    .drawer .bag-badge { top: 9px; right: auto; left: 30px; }
+    .drawer .bag-badge, .drawer a.item .bag-badge { top: 9px; right: auto; left: 30px; width: auto; height: 19px; font: 600 11px/1 'Inter', 'Source Sans 3', sans-serif; color: #fff; } /* beats ".drawer a.item span" label sizing */
     @media (prefers-reduced-motion: reduce) { .bag-badge.pop { animation: none; } }
   </style>`);
 
