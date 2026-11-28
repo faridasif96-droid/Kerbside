@@ -72,7 +72,7 @@
   .row .act .done { display: none; }
   .row.added .act .add { display: none; } .row.added .act .done { display: inline; }
   .row.added .act b { background: #fff; color: var(--m); }
-  .swipe-tip { left: 24px; top: 792px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px;
+  .swipe-tip { left: 24px; top: 798px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px;
     transition: opacity .4s; }
   .swipe-tip .arr { display: inline-block; animation: tip-nudge 1.6s ease-in-out infinite; }
   @keyframes tip-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(-5px); } }
@@ -202,7 +202,7 @@
     return pick;
   })();
   document.getElementById('cards').outerHTML = TRENDING.map((id) => [id, M_SHOES[id]]).map(([id, s], i) => `
-    <div class="row m-rise" style="top:${818 + i * 132}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
+    <div class="row m-rise" style="top:${826 + i * 132}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
     <div class="act" aria-hidden="true"><span class="add">Add to bag</span><span class="done">Added</span><b><span class="add">+</span><span class="done">✓</span></b></div>
     <a class="card" data-id="${id}" href="shoe.html?shoe=${id}" draggable="false">
       <div class="plate" style="background:${PLATES[id]}"><img src="../assets/shoes/${s.img}.png" alt="${s.name}"></div>

@@ -40,7 +40,7 @@
      colour dots filter by shoe, suggestions fill the box, results show their colourway and Add to cart takes the shoe colour */
   .search { transition: border-color .2s, box-shadow .2s, background .2s; }
   .search:focus-within { border-color: var(--acc); background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 14%, transparent); }
-  .screen { height: 1288px; } /* eight results */
+  .screen { height: 1298px; } /* eight results */
   .s-dots { left: 220px; top: 244px; width: 186px; display: flex; justify-content: flex-end; gap: 7px; }
   .s-dots button { width: 17px; height: 17px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent;
     transition: transform .2s, box-shadow .2s; }
@@ -84,7 +84,7 @@
   .res .act .ok { display: none; }
   .res.added .act .yes { display: none; } .res.added .act .ok { display: inline; }
   .res.added .act b { background: #fff; color: var(--m); }
-  .swipe-tip { left: 24px; top: 502px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px; }
+  .swipe-tip { left: 24px; top: 508px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px; }
   .swipe-tip .arr { display: inline-block; animation: tip-nudge 1.6s ease-in-out infinite; }
   @keyframes tip-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(-5px); } }
   .res.peek .slide { animation: c-peek 1.4s cubic-bezier(.4,0,.2,1) 1.1s both; }
@@ -112,13 +112,13 @@
   <p class="t in muted rgt count" style="left:292px;top:477px;width:114px;font-size:13px">8 results</p>
   <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Swipe a pair left to add it to your bag</p>
   <div id="results"></div>
-  <div data-nav="search" data-top="1208"></div>
+  <div data-nav="search" data-top="1218"></div>
 </main>
 <script src="../js/products.js"></script>
 <script src="../js/m.js"></script>
 <script>
   document.getElementById('results').outerHTML = Object.entries(M_SHOES).map(([id, s], i) => `
-    <div class="res m-rise" data-id="${id}" style="top:${526 + i * 82}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
+    <div class="res m-rise" data-id="${id}" style="top:${536 + i * 82}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
       <div class="act" aria-hidden="true"><div><b><span class="yes">+</span><span class="ok">✓</span></b><span class="yes">Add to bag</span><span class="ok">Added</span></div></div>
       <div class="slide">
       <a class="th" href="shoe.html?shoe=${id}" style="background:${s.plate}"><img src="../assets/shoes/${s.img}.png" alt="${s.name}"></a>
