@@ -328,7 +328,7 @@
   /* Local Favorites: each card picks up its shoe's colour and pattern */
   .card .accent { display: none; }
   .card .pic { position: relative; border-radius: 16px; overflow: hidden; }
-  .card .pic::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--m) 9%, #fff); opacity: 0; transition: opacity .4s; }
+  .card .pic::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--m) var(--hv, 9%), #fff); opacity: 0; transition: opacity .4s; }
   .card .c-motif { position: absolute; inset: 0; opacity: 0; transition: opacity .4s;
     -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); }
   .card .c-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }

@@ -27,7 +27,7 @@ window.VANZ_SIG = {
   red: { word: 'BRICK', m: '#bc2d2d', in: ['-48px', '0', '-4deg'], ground: 420,
     mask: sigSvg(64, 32, `<path d='M0 1H64M0 17H64M16 1V17M48 17V32'/>`),
     cw: [['Upper', '#bc2d2d'], ['Laces', '#f6f0e6'], ['Sole', '#ece3d1']] },
-  black: { word: 'INK', m: '#1e1e1e', hv: 34, ring: 85, in: ['0', '28px', '0deg'], ground: 424,
+  black: { word: 'INK', m: '#1e1e1e', hv: 15, ring: 70, in: ['0', '28px', '0deg'], ground: 424,
     mask: 'repeating-radial-gradient(circle at 50% 50%, #000 0 1.4px, transparent 1.6px 24px)',
     cw: [['Upper', '#1e1e1e'], ['Laces', '#ffffff'], ['Sole', '#f2f2f2']] },
   'orange-blue': { word: 'COAST', m: '#137ea2', t: '#0f6585', in: ['44px', '0', '4deg'], ground: 420,
