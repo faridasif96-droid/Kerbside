@@ -176,7 +176,7 @@
   /* colourway picker under the circle */
   .colorways {
     position: absolute; left: 300.5px; top: 636px; transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    display: flex; align-items: center; gap: 18px;
     opacity: 0; animation: fade-in .7s ease 1.3s forwards;
   }
   @keyframes fade-in { to { opacity: 1; } }
@@ -186,6 +186,19 @@
   .cw-label.swap { animation: label-swap .5s ease; }
   @keyframes label-swap { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
   .cw-dots { display: flex; gap: 10px; align-items: center; }
+  .cw-pick { width: 232px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .cw-arrow {
+    width: 38px; height: 38px; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer;
+    background: rgba(255,255,255,.82); color: var(--h-title, var(--ink));
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.12);
+    transition: background .2s, color .9s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
+  }
+  .cw-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cw-arrow:hover { background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 4px 12px rgba(0,0,0,.16); }
+  .cw-arrow.prev:hover { transform: translateX(-2px); }
+  .cw-arrow.next:hover { transform: translateX(2px); }
+  .cw-arrow:active { transform: scale(.94); }
+  .cw-arrow:focus-visible { outline: 2px solid var(--h-title, var(--ink)); outline-offset: 3px; }
   .cw-dot {
     position: relative; width: 16px; height: 16px; border-radius: 10px; padding: 0;
     background: var(--c); box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0,0,0,.25);
@@ -415,9 +428,13 @@
     </div>
     <p class="hero-copy">Canvas classics for skate days, late nights, and everything between. Find your colour. Make it your everyday pair.</p>
     <a class="hero-cta" href="shop.html"><span class="lbl">Cruise around</span><span class="arr" aria-hidden="true">→</span></a>
-    <div class="colorways" aria-label="Colourways">
-      <p class="cw-label" id="cw-label" aria-live="polite"><strong>Chalk Low</strong><span>$34.99</span></p>
-      <div class="cw-dots" id="cw-dots"></div>
+    <div class="colorways" id="cw-nav" aria-label="Colourways">
+      <button class="cw-arrow prev" id="cw-prev" type="button" aria-label="Previous colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+      <div class="cw-pick">
+        <p class="cw-label" id="cw-label" aria-live="polite"><strong>Chalk Low</strong><span>$34.99</span></p>
+        <div class="cw-dots" id="cw-dots"></div>
+      </div>
+      <button class="cw-arrow next" id="cw-next" type="button" aria-label="Next colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
     </div>
     </div>
   </section>
@@ -631,6 +648,9 @@
   function resume() { if (!paused) return; paused = false; hero.classList.remove('paused'); schedule(Math.max(remaining, 400)); }
 
   btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  const step = (d) => show((cur + d + SHOES.length) % SHOES.length);
+  document.getElementById('cw-prev').addEventListener('click', () => step(-1));
+  document.getElementById('cw-next').addEventListener('click', () => step(1));
   // ← / → step through the colourways while the hero is on screen (not while typing)
   document.addEventListener('keydown', (e) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey) return;
@@ -640,7 +660,8 @@
     show((cur + (e.key === 'ArrowRight' ? 1 : SHOES.length - 1)) % SHOES.length);
   });
   stage.addEventListener('mouseenter', pause); stage.addEventListener('mouseleave', resume);
-  dots.addEventListener('mouseenter', pause); dots.addEventListener('mouseleave', resume);
+  const cwNav = document.getElementById('cw-nav');
+  cwNav.addEventListener('mouseenter', pause); cwNav.addEventListener('mouseleave', resume);
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
   setTimeout(() => schedule(DUR), 1300); // start once the intro has played
 
