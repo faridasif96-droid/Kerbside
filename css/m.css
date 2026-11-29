@@ -37,7 +37,8 @@ img { display: block; }
 .img-cover { object-fit: cover; }
 
 /* Bottom navigation (component "Navigation • labeled destinations") */
-.m-nav { left: 0; width: 430px; height: 80px; background: #fff; overflow: hidden; z-index: 5; }
+.m-nav { left: 0; width: 430px; height: 80px; background: #fff; overflow: hidden; z-index: 5; transition: box-shadow .25s; }
+.m-nav.n-float { box-shadow: 0 -6px 18px rgba(0,0,0,.08); } /* lifted while it rides along the bottom of the view */
 .m-nav::before { content: ""; position: absolute; left: 0; top: 0; width: 430px; height: 1px; background: var(--m-line); }
 .m-nav a, .m-nav span { position: absolute; top: 19px; width: 42px; height: 42px; transition: opacity .2s; }
 .m-nav img { width: 42px; height: 42px; }

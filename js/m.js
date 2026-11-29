@@ -162,6 +162,28 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     }));
   });
 
+  // Sticky bottom nav: it rests at the end of the page (its style.top, which some pages move), but while you scroll
+  // it rides along the bottom of the part of the screen you can see. Uses `translate`, since the entrance animation owns `transform`.
+  screen.querySelectorAll('.m-nav').forEach((nav) => {
+    let queued = false;
+    const place = () => {
+      queued = false;
+      const r = screen.getBoundingClientRect(), z = mZoom();
+      const visBottom = (Math.min(window.innerHeight, r.bottom) - r.top) / z; // in page pixels
+      const rest = parseFloat(nav.style.top) + 80;
+      const dy = Math.min(0, Math.round(visBottom - rest));
+      nav.style.translate = dy ? `0 ${dy}px` : '';
+      nav.classList.toggle('n-float', dy < 0);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+    ['scroll', 'resize'].forEach((e) => window.addEventListener(e, queue, { passive: true }));
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(screen);
+    // pages that move the nav's resting spot (empty bag, profile colour picker) change its top
+    let lastTop = nav.style.top;
+    new MutationObserver(() => { if (nav.style.top !== lastTop) { lastTop = nav.style.top; queue(); } }).observe(nav, { attributes: true, attributeFilter: ['style'] });
+    place();
+  });
+
   window.addEventListener('pageshow', () => screen.querySelectorAll('.m-nav').forEach((n) => { n.classList.remove('n-go'); n.querySelectorAll('a.tap').forEach((a) => a.classList.remove('tap')); }));
 
   // Burger + drawer: <button data-burger></button>
