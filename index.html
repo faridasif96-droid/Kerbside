@@ -256,7 +256,7 @@
     border-radius: 20px;
     filter: drop-shadow(0 4px 2px rgba(0,0,0,.25)) drop-shadow(0 10px 12px rgba(0,0,0,.05));
     transition: transform .25s ease;
-    overflow: hidden; /* keeps the hover stripe inside the rounded corners */
+    overflow: hidden;
   }
   .card:hover { transform: translateY(-4px); }
   .card::before { content: ""; position: absolute; inset: 0; background: #fff; border-radius: 20px; pointer-events: none; }
@@ -327,8 +327,6 @@
 
   /* Local Favorites: each card picks up its shoe's colour and pattern */
   .card .accent { display: none; }
-  .card .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--m); transform: scaleY(0); transform-origin: top; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .card:first-child .stripe, .card:hover .stripe { transform: none; }
   .card .pic { position: relative; border-radius: 16px; overflow: hidden; }
   .card .pic::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--m) 9%, #fff); opacity: 0; transition: opacity .4s; }
   .card .c-motif { position: absolute; inset: 0; opacity: 0; transition: opacity .4s;
@@ -338,11 +336,18 @@
   .card:hover .pic::before { opacity: 1; }
   .card:hover .c-motif { opacity: .18; }
   .card:hover .img { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
-  .card .stripe { background: var(--accent); transition: transform .4s cubic-bezier(.2,.8,.2,1), background .3s; }
-  .card:hover .stripe { background: var(--m); }
   .card .price { transition: color .3s; }
   .card:hover .price { color: var(--m); }
   .card:hover .btn-sm { background: var(--m); }
+  /* same hover as the shop cards: a tint of the shoe's colour, a thin outline in it, a lift, and the name in its colour */
+  .card { transition: transform .25s ease, filter .3s; }
+  .card::before { transition: background .3s; }
+  .card::after { transition: box-shadow .3s; }
+  .card:hover { filter: drop-shadow(0 4px 2px rgba(0,0,0,.2)) drop-shadow(0 14px 30px rgba(0,0,0,.08)); }
+  .card:hover::before { background: color-mix(in srgb, var(--m) 9%, #fff); }
+  .card:hover::after { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent); }
+  .card .name { transition: color .25s; }
+  .card:hover .name { color: var(--m); }
   .card .cat { display: flex; justify-content: space-between; align-items: center; }
   .card .cw { display: flex; gap: 4px; }
   .card .cw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
@@ -715,7 +720,6 @@
   document.querySelectorAll('.catalog .card').forEach((c) => {
     const id = new URL(c.href).searchParams.get('shoe'), g = VANZ_SIG[id];
     c.style.setProperty('--m', g.m); c.style.setProperty('--mask', g.mask);
-    c.insertAdjacentHTML('afterbegin', '<span class="stripe"></span>');
     const img = c.querySelector('.img'), pic = document.createElement('div');
     pic.className = 'pic'; img.before(pic); pic.innerHTML = '<div class="c-motif"><i></i></div>'; pic.append(img);
     c.querySelector('.cat').insertAdjacentHTML('beforeend', `<span class="cw" title="${g.cw.map((x) => x[0]).join(' · ')}">${g.cw.map(([, col]) => `<i style="background:${col}"></i>`).join('')}</span>`);
