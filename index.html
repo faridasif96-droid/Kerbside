@@ -344,10 +344,11 @@
   .card::before { transition: background .3s; }
   .card::after { transition: box-shadow .3s; }
   .card:hover { filter: drop-shadow(0 4px 2px rgba(0,0,0,.2)) drop-shadow(0 14px 30px rgba(0,0,0,.08)); }
-  .card:hover::before { background: color-mix(in srgb, var(--m) 9%, #fff); }
-  .card:hover::after { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent); }
+  .card:hover::before { background: color-mix(in srgb, var(--m) var(--hv, 9%), #fff); }
+  .card:hover::after { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) var(--ring, 30%), transparent); }
   .card .name { transition: color .25s; }
   .card:hover .name { color: var(--m); }
+  .card.dk:hover .cat { color: #2e2e2e; } /* stays readable on the dark Ink tint */
   .card .cat { display: flex; justify-content: space-between; align-items: center; }
   .card .cw { display: flex; gap: 4px; }
   .card .cw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
@@ -720,6 +721,8 @@
   document.querySelectorAll('.catalog .card').forEach((c) => {
     const id = new URL(c.href).searchParams.get('shoe'), g = VANZ_SIG[id];
     c.style.setProperty('--m', g.m); c.style.setProperty('--mask', g.mask);
+    if (g.hv > 20) c.classList.add('dk');
+    c.style.setProperty('--hv', (g.hv || 9) + '%'); c.style.setProperty('--ring', (g.ring || 30) + '%');
     const img = c.querySelector('.img'), pic = document.createElement('div');
     pic.className = 'pic'; img.before(pic); pic.innerHTML = '<div class="c-motif"><i></i></div>'; pic.append(img);
     c.querySelector('.cat').insertAdjacentHTML('beforeend', `<span class="cw" title="${g.cw.map((x) => x[0]).join(' · ')}">${g.cw.map(([, col]) => `<i style="background:${col}"></i>`).join('')}</span>`);

@@ -27,7 +27,7 @@ window.VANZ_SIG = {
   red: { word: 'BRICK', m: '#bc2d2d', in: ['-48px', '0', '-4deg'], ground: 420,
     mask: sigSvg(64, 32, `<path d='M0 1H64M0 17H64M16 1V17M48 17V32'/>`),
     cw: [['Upper', '#bc2d2d'], ['Laces', '#f6f0e6'], ['Sole', '#ece3d1']] },
-  black: { word: 'INK', m: '#1e1e1e', in: ['0', '28px', '0deg'], ground: 424,
+  black: { word: 'INK', m: '#1e1e1e', hv: 34, ring: 85, in: ['0', '28px', '0deg'], ground: 424,
     mask: 'repeating-radial-gradient(circle at 50% 50%, #000 0 1.4px, transparent 1.6px 24px)',
     cw: [['Upper', '#1e1e1e'], ['Laces', '#ffffff'], ['Sole', '#f2f2f2']] },
   'orange-blue': { word: 'COAST', m: '#137ea2', t: '#0f6585', in: ['44px', '0', '4deg'], ground: 420,
@@ -52,7 +52,7 @@ window.VANZ_SIG = {
   const card = (p, i) => {
     const s = window.VANZ_SIG[p.id];
     return `
-    <a class="p-card" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--mt:${s.t || s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
+    <a class="p-card${s.hv > 20 ? ' dk' : ''}" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--hv:${s.hv || 9}%;--ring:${s.ring || 30}%;--mt:${s.t || s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
       <div class="p-img" style="background:${p.bg}">
         <div class="p-motif"><i></i></div><div class="p-word" aria-hidden="true">${s.word}</div>
         <div class="p-art">${p.art || `<img class="photo" style="background:${p.bg}" src="assets/shoes/${p.img}.png" alt="${p.name}">`}</div>
