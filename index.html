@@ -176,7 +176,7 @@
   /* colourway picker under the circle */
   .colorways {
     position: absolute; left: 300.5px; top: 636px; transform: translateX(-50%);
-    display: flex; align-items: center; gap: 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
     opacity: 0; animation: fade-in .7s ease 1.3s forwards;
   }
   @keyframes fade-in { to { opacity: 1; } }
@@ -186,14 +186,18 @@
   .cw-label.swap { animation: label-swap .5s ease; }
   @keyframes label-swap { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
   .cw-dots { display: flex; gap: 10px; align-items: center; }
-  .cw-pick { width: 232px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  /* arrows sit on the circle's left and right edges (centre 300.5,349.5; radius 224.644 x 1.2) */
   .cw-arrow {
-    width: 38px; height: 38px; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer;
-    background: rgba(255,255,255,.82); color: var(--h-title, var(--ink));
-    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.12);
+    position: absolute; top: 325.5px; z-index: 2;
+    width: 48px; height: 48px; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer;
+    background: rgba(255,255,255,.5); color: var(--h-title, var(--ink));
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.14);
+    opacity: 0; animation: fade-in .7s ease 1.3s forwards;
     transition: background .2s, color .9s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
   }
-  .cw-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cw-arrow.prev { left: 6.9px; }
+  .cw-arrow.next { left: 546.1px; }
+  .cw-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .cw-arrow:hover { background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 4px 12px rgba(0,0,0,.16); }
   .cw-arrow.prev:hover { transform: translateX(-2px); }
   .cw-arrow.next:hover { transform: translateX(2px); }
@@ -235,7 +239,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .depth-shape, .shoe-stage .float, .hero-bg-drift, .hero-cta::after { animation: none; }
-    .hero-title .m > span, .hero-copy, .hero-cta, .colorways { animation: none; opacity: 1; transform: none; }
+    .hero-title .m > span, .hero-copy, .hero-cta, .colorways, .cw-arrow { animation: none; opacity: 1; transform: none; }
     .colorways { transform: translateX(-50%); }
     .swoosh path { animation: none; stroke-dashoffset: 0; }
     .cw-dot.is-active::after { animation: none; }
@@ -252,6 +256,7 @@
     border-radius: 20px;
     filter: drop-shadow(0 4px 2px rgba(0,0,0,.25)) drop-shadow(0 10px 12px rgba(0,0,0,.05));
     transition: transform .25s ease;
+    overflow: hidden; /* keeps the hover stripe inside the rounded corners */
   }
   .card:hover { transform: translateY(-4px); }
   .card::before { content: ""; position: absolute; inset: 0; background: #fff; border-radius: 20px; pointer-events: none; }
@@ -322,7 +327,7 @@
 
   /* Local Favorites: each card picks up its shoe's colour and pattern */
   .card .accent { display: none; }
-  .card .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--m); border-radius: 20px 0 0 20px; transform: scaleY(0); transform-origin: top; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .card .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--m); transform: scaleY(0); transform-origin: top; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .card:first-child .stripe, .card:hover .stripe { transform: none; }
   .card .pic { position: relative; border-radius: 16px; overflow: hidden; }
   .card .pic::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--m) 9%, #fff); opacity: 0; transition: opacity .4s; }
@@ -428,13 +433,11 @@
     </div>
     <p class="hero-copy">Canvas classics for skate days, late nights, and everything between. Find your colour. Make it your everyday pair.</p>
     <a class="hero-cta" href="shop.html"><span class="lbl">Cruise around</span><span class="arr" aria-hidden="true">→</span></a>
+    <button class="cw-arrow prev" id="cw-prev" type="button" aria-label="Previous colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="cw-arrow next" id="cw-next" type="button" aria-label="Next colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
     <div class="colorways" id="cw-nav" aria-label="Colourways">
-      <button class="cw-arrow prev" id="cw-prev" type="button" aria-label="Previous colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-      <div class="cw-pick">
-        <p class="cw-label" id="cw-label" aria-live="polite"><strong>Chalk Low</strong><span>$34.99</span></p>
-        <div class="cw-dots" id="cw-dots"></div>
-      </div>
-      <button class="cw-arrow next" id="cw-next" type="button" aria-label="Next colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      <p class="cw-label" id="cw-label" aria-live="polite"><strong>Chalk Low</strong><span>$34.99</span></p>
+      <div class="cw-dots" id="cw-dots"></div>
     </div>
     </div>
   </section>
@@ -661,7 +664,7 @@
   });
   stage.addEventListener('mouseenter', pause); stage.addEventListener('mouseleave', resume);
   const cwNav = document.getElementById('cw-nav');
-  cwNav.addEventListener('mouseenter', pause); cwNav.addEventListener('mouseleave', resume);
+  [cwNav, document.getElementById('cw-prev'), document.getElementById('cw-next')].forEach((el) => { el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', resume); });
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
   setTimeout(() => schedule(DUR), 1300); // start once the intro has played
 
