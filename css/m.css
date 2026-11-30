@@ -38,6 +38,11 @@ img { display: block; }
 
 /* Bottom navigation (component "Navigation • labeled destinations") */
 .m-nav { left: 0; width: 430px; height: 80px; background: #fff; overflow: hidden; z-index: 5; transition: box-shadow .25s; }
+/* sticky: the nav and an empty spacer in front of it (height = its resting spot, set in m.js) are the screen's only
+   in-flow children. The screen clips instead of hiding overflow so it isn't a scroll box. */
+.screen { overflow: clip; display: flow-root; }
+.screen > .n-gap { position: static; pointer-events: none; }
+.screen > .m-nav { position: sticky; top: auto !important; bottom: 0; }
 .m-nav.n-float { box-shadow: 0 -6px 18px rgba(0,0,0,.08); } /* lifted while it rides along the bottom of the view */
 .m-nav::before { content: ""; position: absolute; left: 0; top: 0; width: 430px; height: 1px; background: var(--m-line); }
 .m-nav a, .m-nav span { position: absolute; top: 19px; width: 42px; height: 42px; transition: opacity .2s; }

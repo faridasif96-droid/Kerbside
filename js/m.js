@@ -162,26 +162,27 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     }));
   });
 
-  // Sticky bottom nav: it rests at the end of the page (its style.top, which some pages move), but while you scroll
-  // it rides along the bottom of the part of the screen you can see. Uses `translate`, since the entrance animation owns `transform`.
+  // Sticky bottom nav: the browser keeps it on the bottom of the view (position: sticky in m.css), so it never lags
+  // or clips while scrolling. Its resting spot at the end of the page is its style.top (some pages move it); a sticky
+  // nav sits in the normal flow, so an empty spacer of that height goes in front of it (a margin would pin it in place).
+  // The shadow shows only while it's lifted off that spot.
   screen.querySelectorAll('.m-nav').forEach((nav) => {
-    let queued = false;
-    const place = () => {
-      queued = false;
-      const r = screen.getBoundingClientRect(), z = mZoom();
-      const visBottom = (Math.min(window.innerHeight, r.bottom) - r.top) / z; // in page pixels
-      const rest = parseFloat(nav.style.top) + 80;
-      const dy = Math.min(0, Math.round(visBottom - rest));
-      nav.style.translate = dy ? `0 ${dy}px` : '';
-      nav.classList.toggle('n-float', dy < 0);
-    };
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
-    ['scroll', 'resize'].forEach((e) => window.addEventListener(e, queue, { passive: true }));
-    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(screen);
-    // pages that move the nav's resting spot (empty bag, profile colour picker) change its top
+    const gap = document.createElement('div');
+    gap.className = 'n-gap'; gap.setAttribute('aria-hidden', 'true');
+    nav.before(gap);
+    const sync = () => { gap.style.height = nav.style.top; };
     let lastTop = nav.style.top;
-    new MutationObserver(() => { if (nav.style.top !== lastTop) { lastTop = nav.style.top; queue(); } }).observe(nav, { attributes: true, attributeFilter: ['style'] });
-    place();
+    new MutationObserver(() => { if (nav.style.top !== lastTop) { lastTop = nav.style.top; sync(); } }).observe(nav, { attributes: true, attributeFilter: ['style'] });
+    sync();
+    let queued = false;
+    const shade = () => {
+      queued = false;
+      const z = mZoom(), rest = screen.getBoundingClientRect().top + (parseFloat(nav.style.top) + 80) * z;
+      nav.classList.toggle('n-float', rest - nav.getBoundingClientRect().bottom > 1);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(shade); } };
+    ['scroll', 'resize'].forEach((e) => window.addEventListener(e, queue, { passive: true }));
+    shade();
   });
 
   window.addEventListener('pageshow', () => screen.querySelectorAll('.m-nav').forEach((n) => { n.classList.remove('n-go'); n.querySelectorAll('a.tap').forEach((a) => a.classList.remove('tap')); }));

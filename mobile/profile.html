@@ -134,7 +134,7 @@
   const read = () => { try { return JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { return []; } };
   const write = (a) => { try { localStorage.setItem('vanz-saved', JSON.stringify(a)); } catch (e) {} };
   const movers = [...scr.querySelectorAll(':scope > .grp-title, :scope > .menu, :scope > .m-foot, :scope > .m-nav')];
-  movers.forEach((el) => { el.dataset.top0 = parseFloat(getComputedStyle(el).top); });
+  movers.forEach((el) => { el.dataset.top0 = parseFloat(el.style.top || getComputedStyle(el).top); }); // the sticky nav's computed top is auto
   const BASE_H = scr.offsetHeight;
   scr.insertAdjacentHTML('beforeend', `<style>
     .sv-title { left: 24px; width: 382px; font-size: 27px; }
