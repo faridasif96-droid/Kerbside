@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="../js/device.js" data-site="mobile"></script>
 <script src="../js/bag.js" defer></script>
 <title>Home — Kerbside</title>
@@ -96,7 +96,7 @@
   .hero .ttl .w:nth-child(2) .m > span { animation-delay: .1s; } .hero .ttl .w:nth-child(3) .m > span { animation-delay: .2s; }
   @keyframes hw-up { to { transform: none; } }
   .hero .swoosh { position: absolute; left: -2%; bottom: -12px; width: 104%; height: 14px; overflow: visible; pointer-events: none; }
-  .hero .swoosh path { fill: none; stroke: var(--h-swoosh, #c85c45); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420;
+  .hero .swoosh path { fill: none; stroke: var(--h-swoosh, #b9533d); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420;
     transition: stroke .8s ease; animation: hw-draw .9s cubic-bezier(.6,0,.2,1) .8s forwards; }
   @keyframes hw-draw { to { stroke-dashoffset: 0; } }
 
@@ -122,7 +122,7 @@
     transform: rotate(-8deg) scale(.78); opacity: .25; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s; scale: 1.1; }
   .hero .slide.on img { transform: rotate(-6deg); opacity: 1; animation: hs-float 5.5s ease-in-out 1s infinite; }
   @keyframes hs-float { 50% { translate: 0 -10px; rotate: -2deg; } }
-  .hero .stage:focus-visible { box-shadow: inset 0 0 0 2px var(--h-swoosh, #c85c45); border-radius: 20px; }
+  .hero .stage:focus-visible { box-shadow: inset 0 0 0 2px var(--h-swoosh, #b9533d); border-radius: 20px; }
   .hero .hint { left: 0; top: 336px; width: 100%; text-align: center; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .4px; color: var(--h-copy, #4a4a4a); opacity: 1;
     transition: opacity .4s; pointer-events: none; }
   .hero .hint.gone { opacity: 0; }
@@ -139,11 +139,19 @@
   .hero .dots button i { position: relative; display: block; width: 14px; height: 14px; border-radius: 10px; background: var(--c); overflow: hidden;
     box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0,0,0,.25); transition: width .35s cubic-bezier(.2,.8,.2,1), transform .15s; }
   .hero .dots button:active i { transform: scale(.85); }
-  .hero .dots button:focus-visible { outline: none; } .hero .dots button:focus-visible i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--h-swoosh, #c85c45); }
+  .hero .dots button:focus-visible { outline: none; } .hero .dots button:focus-visible i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--h-swoosh, #b9533d); }
   .hero .dots button.on i { width: 34px; }
   .hero .dots button.on i::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.45); transform-origin: left; transform: scaleX(0);
     animation: hd-prog var(--dur, 4.5s) linear forwards; }
   .hero.paused .dots button.on i::after { animation-play-state: paused; }
+  .hero .dots .h-play { margin-left: 6px; }
+  .hero .dots .h-play b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.7);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.1); color: var(--h-title, #1e1e1e); }
+  .hero .dots .h-play svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .hero .dots .h-play .i-play { fill: currentColor; stroke-width: 1.5; display: none; }
+  .hero .dots .h-play[aria-pressed="true"] .i-pause { display: none; } .hero .dots .h-play[aria-pressed="true"] .i-play { display: inline; }
+  .hero .dots .h-play:focus-visible b { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--h-swoosh, #b9533d); }
+  @media (prefers-reduced-motion: reduce) { .hero .dots .h-play { display: none; } }
   @keyframes hd-prog { to { transform: scaleX(1); } }
   .hero .cta { left: 90px; top: 430px; width: 250px; height: 50px; border-radius: 100px; background: var(--h-cta, #000); color: #fff;
     display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-sans); font-weight: 700; font-size: 17px;
@@ -254,12 +262,15 @@
         const fast = dx < -40 && Date.now() - t0 < 250;
         row.classList.remove('armed');
         if (dx <= -GO || fast) {
-          window.vanzBag && vanzBag.add(card.dataset.id);
+          set(0);
           try { localStorage.setItem('vanz-card-swiped', '1'); } catch (e) {}
-          tip.innerHTML = '<span aria-hidden="true">✓</span> Added to your bag — swipe another';
-          row.classList.add('added'); set(-MAX);
-          clearTimeout(done);
-          done = setTimeout(() => { set(0); setTimeout(() => row.classList.remove('added'), 350); }, 1100);
+          // the swipe opens the size sheet; once a size is picked and the pair added, the row says so
+          window.vanzBag && vanzBag.quickAdd(card.dataset.id, () => {
+            tip.innerHTML = '<span aria-hidden="true">✓</span> Added to your bag — swipe another';
+            row.classList.add('added'); set(-MAX);
+            clearTimeout(done);
+            done = setTimeout(() => { set(0); setTimeout(() => row.classList.remove('added'), 350); }, 1100);
+          });
         } else set(0);
       };
       card.addEventListener('pointerup', end);
@@ -297,7 +308,7 @@
   // ---------- Hero: swipe (or tap a dot / use ← →) to change the shoe; the colours follow it ----------
   (function () {
     const SHOES = [ // colour themes from the desktop hero, one per pair
-      { id: 'white',  tint: 'rgba(93,93,93,.51)',    bg: '#f3f1ed', title: '#1e1e1e', copy: '#4a4a4a', cta: '#000000', swoosh: '#c85c45', dot: '#efebe2' },
+      { id: 'white',  tint: 'rgba(93,93,93,.51)',    bg: '#f3f1ed', title: '#1e1e1e', copy: '#4a4a4a', cta: '#000000', swoosh: '#b9533d', dot: '#efebe2' },
       { id: 'red',    tint: 'rgba(204,120,123,.62)', bg: '#f6e1dd', title: '#8f1616', copy: '#7a3a35', cta: '#bc2d2d', swoosh: '#bc2d2d', dot: '#b5463a' },
       { id: 'black',  tint: 'rgba(150,150,150,.55)', bg: '#e4e4e4', title: '#111111', copy: '#3a3a3a', cta: '#1e1e1e', swoosh: '#6c6c6c', dot: '#1e1e1e' },
       { id: 'orange', tint: 'rgba(246,167,141,.66)', bg: '#fbe3d6', title: '#cc4a1f', copy: '#0f6585', cta: '#cc4a1f', swoosh: '#137ea2', dot: '#e8782e' },
@@ -314,6 +325,8 @@
     track.innerHTML = SHOES.map((t) => `<div class="slide"><img src="../assets/shoes/${M_SHOES[t.id].img}.png" alt="${M_SHOES[t.id].name}" draggable="false"></div>`).join('');
     dots.innerHTML = SHOES.map((t) => `<button type="button" style="--c:${t.dot};--dur:${DUR}ms" aria-label="Show ${M_SHOES[t.id].name}"><i aria-hidden="true"></i></button>`).join('');
     const slides = [...track.children], btns = [...dots.children];
+    // pause / play for the auto-advancing hero (WCAG 2.2.2), at the end of the dots
+    dots.insertAdjacentHTML('beforeend', `<button type="button" class="h-play" id="h-play" aria-pressed="false" aria-label="Pause the slideshow"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></b></button>`);
 
     let cur = -1, timer = 0, paused = false;
     function show(n, animate = true) {
@@ -338,7 +351,15 @@
       timer = setTimeout(() => show(cur + 1), DUR);
     }
     const pause = () => { paused = true; clearTimeout(timer); hero.classList.add('paused'); };
-    const resume = () => { paused = false; hero.classList.remove('paused'); schedule(); };
+    let held = false; // the shopper pressed pause: a swipe or a tab switch doesn't restart it
+    const resume = () => { if (held) return; paused = false; hero.classList.remove('paused'); schedule(); };
+    const play = document.getElementById('h-play');
+    play.addEventListener('click', () => {
+      held = !held;
+      if (held) pause(); else resume();
+      play.setAttribute('aria-pressed', String(held));
+      play.setAttribute('aria-label', held ? 'Play the slideshow' : 'Pause the slideshow');
+    });
 
     // swipe: drag the track with your finger; past 50px (or a quick flick) moves to the next / previous pair
     let x0 = 0, dx = 0, t0 = 0, dragging = false;

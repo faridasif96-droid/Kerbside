@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
 <title>Order Confirmed — Kerbside</title>
@@ -178,7 +178,7 @@
     <div class="heads">
       <h1>YOUR ORDER IS CONFIRMED</h1>
       <p class="num" id="num"></p>
-      <p class="thanks">Thanks, Maya. Your next pair is on its way.</p>
+      <p class="thanks">Thanks! Your next pair is on its way.</p>
     </div>
     <section class="card">
       <div class="show"><div class="motif"><i></i></div><div class="word" id="word" aria-hidden="true"></div><div class="ground"></div><div class="shoe" id="shoe"></div><span class="tag" id="tag"></span><span class="cw" id="cw"></span></div>
@@ -190,7 +190,7 @@
       <div class="info">
         <div class="addr">
           <h3>SHIPPING ADDRESS</h3>
-          <p>Maya Chen<br>824 Rose Avenue<br>Venice, CA 90291</p>
+          <p id="addr">No address was entered. This is a demo order, so nothing will ship.</p>
         </div>
         <div class="totals">
           <div><span>Shipping:</span><span class="ship" id="ship"></span></div>
@@ -250,7 +250,11 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   root.querySelector('.band').insertAdjacentHTML('beforeend', `<span class="b-word">${sigB.word}</span>`);
   root.classList.add('themed');
   document.getElementById('num').innerHTML = `Order Number: <b>#VN-2026-${single || !order ? c.order : order.no}</b>`;
-  if (t.n > 1) document.querySelector('.heads .thanks').textContent = `Thanks, Maya. Your ${t.n} new pairs are on their way.`;
+    // Thank the shopper by the name they typed at checkout, and show their address (nothing typed: a plain thank-you)
+  const ship = vanzBag.shipTo(), first = (ship.name || '').split(/\s+/)[0];
+  document.querySelector('.heads .thanks').textContent = `Thanks${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' new pairs are' : 'next pair is'} on its way.`;
+  const lines = [ship.name, ship.ad, [ship.ci, ship.pc].filter(Boolean).join(' ')].filter(Boolean);
+  if (lines.length) { const a = document.getElementById('addr'); a.textContent = ''; lines.forEach((l, i) => { if (i) a.append(document.createElement('br')); a.append(l); }); }
 
   // Shoe showcase styled with this shoe's signature
   const sig = window.VANZ_SIG[id];

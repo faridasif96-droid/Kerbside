@@ -45,7 +45,10 @@ img { display: block; }
 .screen > .m-nav { position: sticky; top: auto !important; bottom: 0; }
 .m-nav.n-float { box-shadow: 0 -6px 18px rgba(0,0,0,.08); } /* lifted while it rides along the bottom of the view */
 .m-nav::before { content: ""; position: absolute; left: 0; top: 0; width: 430px; height: 1px; background: var(--m-line); }
-.m-nav a, .m-nav span { position: absolute; top: 19px; width: 42px; height: 42px; transition: opacity .2s; }
+.m-nav a, .m-nav span { position: absolute; top: 9px; width: 42px; height: 42px; transition: opacity .2s; }
+/* a word under each icon, so the tabs don't rely on recognising the icons */
+.m-nav .n-lbl { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); font: 500 11px/1 var(--f-inter); font-style: normal; letter-spacing: .1px; color: #5f5f5f; white-space: nowrap; pointer-events: none; }
+.m-nav span[aria-current] .n-lbl { color: var(--m, #121212); font-weight: 600; }
 .m-nav img { width: 42px; height: 42px; }
 
 /* Compact footer (built in js/m.js) */
@@ -92,8 +95,7 @@ img { display: block; }
 /* current page: a soft accent disc behind the icon and a dot beneath it */
 .m-nav span[aria-current]::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: color-mix(in srgb, var(--m, #121212) 13%, #fff);
   animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .45s both; }
-.m-nav span[aria-current]::after { content: ''; position: absolute; left: 18px; top: 47px; width: 6px; height: 6px; border-radius: 50%; background: var(--m, #121212);
-  animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .55s both; }
+.m-nav span[aria-current]::after { content: none; } /* the label under the current tab marks it now (was a dot) */
 .m-nav span[aria-current] img { position: relative; }
 @keyframes n-pop { from { transform: scale(0); opacity: 0; } }
 .m-nav a { transition: opacity .2s, transform .2s; }
@@ -263,7 +265,7 @@ img { display: block; }
 
 /* footer, more: the current page's link stays underlined in your colour, the shoe you're viewing is ringed,
    and your colour's dot has a small marker beneath it */
-.m-foot .mf-links a.here { color: var(--m, #fff); }
+.m-foot .mf-links a.here { color: #fff; } /* white text on the dark footer; the accent shows in its underline (readable with every colour) */
 .m-foot .mf-links a.here::after { transform: none; }
 .m-foot .mf-dots a { position: relative; }
 .m-foot .mf-dots a.cur { box-shadow: 0 0 0 2px #121212, 0 0 0 3.5px #fff; }
@@ -306,3 +308,6 @@ p.sub > a[href="profile.html"]::after {
 /* lift small controls above the text beside them, so their tap layer isn't covered */
 .b-card .chg, .b-card .need-size, .b-card .qty.sm { z-index: 3; }
 .others { z-index: 3; }
+
+/* bottom nav: the touch area covers the icon and its label */
+.m-nav a::after { top: -4px; width: 64px; height: 66px; transform: translateX(-50%); }

@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
 <title>Checkout — Kerbside</title>
@@ -141,27 +141,8 @@
   .items .item .thumb img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; transform: rotate(-6deg); }
   .items .item .nm a:hover { color: var(--m); }
 
-  /* swap a pair's colour from checkout: the shoe follows a drag, ‹ › on the showcase (one pair) or beside each pair (several) */
-  .show .shoe { translate: var(--dx, 0px) 0; transition: translate .4s cubic-bezier(.2,.8,.2,1); }
-  .show.dragging .shoe { transition: none; }
-  .show .shoe.leaving { transition: translate .26s cubic-bezier(.4,0,.6,1), opacity .26s ease; opacity: 0; }
-  .show.swappable { cursor: grab; touch-action: pan-y; user-select: none; }
-  .show.dragging { cursor: grabbing; }
-  .show img { -webkit-user-drag: none; }
-  .show .sw-btn, .show .sw-hint { display: none; }
-  .show.swappable .sw-btn { display: flex; position: absolute; top: 50%; z-index: 3; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%;
-    background: rgba(255,255,255,.88); box-shadow: 0 3px 10px rgba(0,0,0,.1); align-items: center; justify-content: center; cursor: pointer;
-    font: 400 26px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 3px; transition: transform .15s, background .2s; }
-  .show .sw-btn.prev { left: 12px; } .show .sw-btn.next { right: 12px; }
-  .show .sw-btn:hover, .show .sw-btn:focus-visible { background: #fff; transform: scale(1.08); outline: none; }
-  .show.swappable .sw-hint { display: block; position: absolute; left: 0; right: 0; bottom: 8px; z-index: 3; text-align: center;
-    font: 600 11px/1 'Inter', sans-serif; letter-spacing: .3px; color: rgba(30,30,30,.55); pointer-events: none; }
   .items .item { position: relative; }
-  .items .item .sw-mini { display: flex; gap: 4px; margin-left: 4px; }
-  .items .item .sw-mini button { width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px #d8d8d8;
-    font: 400 20px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 2px; cursor: pointer; transition: box-shadow .2s, color .2s; }
-  .items .item .sw-mini button:hover, .items .item .sw-mini button:focus-visible { box-shadow: inset 0 0 0 1.5px var(--m); color: var(--m); outline: none; }
-  @media (prefers-reduced-motion: reduce) { .show .shoe { transition: none; } }
+  .co, .summary { --muted: #5c5c5c; } /* grey text stays readable (5.6:1) on the grey checkout panels */
   .count { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--muted); margin-top: -16px; }
   /* several pairs: they line up in the showcase */
   .show .shoes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -220,13 +201,12 @@
   .i-rm svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .i-rm:hover, .i-rm:focus-visible { background: #fdf1f0; color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
   /* a pair added without a size: the size line becomes the button that asks for one */
-  .need-size { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in srgb, var(--m, #c85c45) 82%, #000); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .need-size { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in srgb, var(--m, #b9533d) 82%, #000); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .need-size:hover { text-decoration-thickness: 2px; }
   .need-size:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; border-radius: 2px; }
   /* keyboard focus gets a visible ring, not just a colour change */
-  .show .sw-btn:focus-visible, .items .item .sw-mini button:focus-visible, .i-rm:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; }
+  .i-rm:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; }
   .i-rm:active { transform: scale(.92); }
-  .items .item .sw-mini { margin-left: 0; }
   .t-row span:last-child { color: var(--m); }
   .place { width: 100% !important; letter-spacing: .5px; }
   .s-note { margin-top: -12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--f-ui); font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
@@ -241,37 +221,34 @@
 </head>
 <body>
 <div class="page" id="co-page">
-  <div data-header="none"></div>
+  <div data-header="checkout"></div>
   <a class="back-btn" id="back" href="product.html" aria-label="Back to product"><img src="assets/pdp/back.svg" alt=""></a>
 
   <main class="co" id="co">
     <form class="co-left" onsubmit="event.preventDefault()">
       <h1>Checkout</h1>
       <ol class="trail" aria-label="Checkout progress">
-        <li class="done"><i>1</i><a href="cart.html">Cart</a></li>
+        <li class="done"><i>1</i><a href="cart.html">Bag</a></li>
         <li data-step="0"><i>2</i>Delivery</li>
         <li data-step="1"><i>3</i>Payment</li>
         <li><i>4</i>Confirmed</li>
       </ol>
       <div class="co-sec">
-        <h2><span class="n">1</span>Shipping Address</h2>
-        <div class="row">
-          <div class="fld"><label for="fn">First Name</label><input id="fn" placeholder="First name" autocomplete="given-name"></div>
-          <div class="fld"><label for="ln">Last Name</label><input id="ln" placeholder="Last name" autocomplete="family-name"></div>
-        </div>
-        <div class="fld"><label for="ad">Address</label><input id="ad" placeholder="Street address and apartment" autocomplete="street-address"></div>
+        <h2><span class="n">2</span>Delivery address</h2>
+        <!-- the same fields, labels and order as the mobile checkout (mobile/payment.html) -->
+        <div class="fld"><label for="nm-in">Full name</label><input id="nm-in" placeholder="First and last name" autocomplete="name"></div>
+        <div class="fld"><label for="ad">Street address</label><input id="ad" placeholder="Address and apartment" autocomplete="street-address"></div>
         <div class="row">
           <div class="fld"><label for="ci">City</label><input id="ci" placeholder="City" autocomplete="address-level2"></div>
-          <div class="fld"><label for="st">State</label><input id="st" placeholder="CA" autocomplete="address-level1" maxlength="2"></div>
-          <div class="fld"><label for="zp">Zip</label><input id="zp" placeholder="5 digits" inputmode="numeric" autocomplete="postal-code" maxlength="10"></div>
+          <div class="fld"><label for="pc">Postal code</label><input id="pc" placeholder="Postal code" autocomplete="postal-code" maxlength="10"></div>
         </div>
       </div>
       <hr>
       <div class="co-sec">
-        <h2><span class="n">2</span>Payment Method</h2>
-        <div class="fld"><label for="cn">Card Number</label><input id="cn" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"></div>
+        <h2><span class="n">3</span>Payment details</h2>
+        <div class="fld"><label for="cn">Card number</label><input id="cn" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"></div>
         <div class="row">
-          <div class="fld"><label for="ex">Expiration Date</label><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
+          <div class="fld"><label for="ex">Expiry date</label><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
           <div class="fld"><label for="cv">CVV</label><input id="cv" placeholder="3–4 digits" inputmode="numeric" autocomplete="cc-csc"></div>
         </div>
       </div>
@@ -279,7 +256,7 @@
     </form>
 
     <aside class="summary">
-      <div class="s-head"><h2>Order Summary</h2><a class="edit" href="cart.html">Edit cart</a></div>
+      <div class="s-head"><h2>Order Summary</h2><a class="edit" href="cart.html">Edit bag</a></div>
       <p class="count"></p>
       <div class="show" id="show"><div class="motif"><i></i></div><div class="word" id="word" aria-hidden="true"></div><div class="ground"></div><div class="shoe" id="shoe"></div><span class="tag" id="tag"></span></div>
       <div class="items" id="items"></div>
@@ -306,11 +283,11 @@
     red:    { layout: 'a red', price: '#bc2d2d', ship: '$5.00', tax: '$3.68', total: '$49.67', card: '9876', size: 'M 8.5 / W 10', title: '#000',
               thumb: { raw: [-2.55, -8.42, 111.13, 3.02] } },
     black:  { layout: 'b', price: '#000', ship: 'Free ($0.00)', tax: '$4.48', total: '$55.47', card: '4321', size: 'M 8.5 / W 10' },
-    'orange-blue': { layout: 'b', price: '#c85c45', ship: 'Free ($0.00)', tax: '$5.44', total: '$68.43', card: '4321', size: 'M 8.5 / W 10' },
-    yellow: { layout: 'b', price: '#c85c45', ship: '$5.00', tax: '$3.52', total: '$47.51', card: '4321', size: 'M 6 / W 7.5' },
-    green:  { layout: 'b', price: '#c85c45', ship: '$5.00', tax: '$3.84', total: '$51.83', card: '4321', size: 'M 6 / W 7.5' },
-    purple: { layout: 'b', price: '#c85c45', ship: 'Free ($0.00)', tax: '$4.48', total: '$60.47', card: '4321', size: 'M 6 / W 7.5' },
-    pink:   { layout: 'b', price: '#c85c45', ship: 'Free ($0.00)', tax: '$5.28', total: '$71.27', card: '4321', size: 'M 6 / W 7.5' },
+    'orange-blue': { layout: 'b', price: '#b9533d', ship: 'Free ($0.00)', tax: '$5.44', total: '$68.43', card: '4321', size: 'M 8.5 / W 10' },
+    yellow: { layout: 'b', price: '#b9533d', ship: '$5.00', tax: '$3.52', total: '$47.51', card: '4321', size: 'M 6 / W 7.5' },
+    green:  { layout: 'b', price: '#b9533d', ship: '$5.00', tax: '$3.84', total: '$51.83', card: '4321', size: 'M 6 / W 7.5' },
+    purple: { layout: 'b', price: '#b9533d', ship: 'Free ($0.00)', tax: '$4.48', total: '$60.47', card: '4321', size: 'M 6 / W 7.5' },
+    pink:   { layout: 'b', price: '#b9533d', ship: 'Free ($0.00)', tax: '$5.28', total: '$71.27', card: '4321', size: 'M 6 / W 7.5' },
   };
   // The page wears the first pair in the bag (js/bag.js); with an empty bag, the ?shoe in the link
   window.CO_ID = new URLSearchParams(location.search).get('shoe') || 'white';
@@ -332,7 +309,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   co.style.setProperty('--c-price', c.price);
   if (c.title) co.style.setProperty('--c-title', c.title);
   document.getElementById('back').href = 'cart.html';
-  document.getElementById('back').setAttribute('aria-label', 'Back to your cart');
+  document.getElementById('back').setAttribute('aria-label', 'Back to your bag');
   document.getElementById('place').href = `confirmation.html?shoe=${id}&order=1`;
 
   // Every pair in the bag, with its size, quantity and line price
@@ -352,9 +329,6 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
           <span class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([nm, col]) => `<i style="background:${col}" title="${nm}"></i>`).join('')}</span>
           <p class="sub">Size: ${it.size || `<button type="button" class="need-size" data-change="${idx}" aria-label="Choose a size for ${r.name}">Choose size</button>`} · Qty: ${n}</p></div>
         <p class="pr">${money(r.price * n)}</p>
-        ${items.length > 1 ? `<div class="sw-mini" role="group" aria-label="Change colour of ${r.name}">
-          <button type="button" data-sw="${idx}" data-dir="prev" aria-label="Previous colour for this pair">‹</button>
-          <button type="button" data-sw="${idx}" data-dir="next" aria-label="Next colour for this pair">›</button></div>` : ''}
         <button class="i-rm" type="button" data-rm="${idx}" aria-label="Remove ${r.name} from your order" title="Remove">${BIN}</button>
         <span class="i-word" aria-hidden="true">${s.word}</span>
       </div>`;
@@ -390,86 +364,18 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   if (id === 'black' || id === 'orange-blue' || id === 'purple' || id === 'pink') co.style.setProperty('--tilt', '-3deg');
   drawItems();
 
-  // ---------- Swap a pair's colour right here: swipe / drag the shoe, the ‹ › buttons, or ← → (one pair),
-  // or the ‹ › beside each pair (several). Size and quantity stay; the page re-themes to the new colour. ----------
+  // ---------- Typed details survive a re-dress (removing the pair the page wears reloads it), and a pair can be removed ----------
   (function () {
-    const P = VANZ_PRODUCTS.map((x) => x.id), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = document.getElementById('show'), shoeEl = document.getElementById('shoe');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fields = [...document.querySelectorAll('.co-left input')];
-    // coming back from a swap: restore what was typed, and slide the new pair in from that side
+    // coming back after the page re-dressed: restore what was typed
     try {
       const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
       if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
-      const came = sessionStorage.getItem('vanz-co-swap'); sessionStorage.removeItem('vanz-co-swap');
-      if (came === 'next' || came === 'prev') {
-        co.style.setProperty('--in-x', came === 'next' ? '120px' : '-120px'); co.style.setProperty('--in-y', '0px');
-        co.style.setProperty('--in-r', came === 'next' ? '6deg' : '-6deg');
-      }
     } catch (e) {}
-    let busy = false;
-    function swap(i, dir) {
-      if (busy) return;
-      const b = vanzBag.items(); if (!b[i]) return;
-      busy = true;
-      const cur = P.indexOf(b[i].id), nid = P[(cur + (dir === 'next' ? 1 : P.length - 1)) % P.length];
-      const dup = b.findIndex((x, k) => k !== i && x.id === nid && x.size === b[i].size); // same pair and size already in the bag: merge
-      if (dup > -1) { b[dup].qty = Math.min(9, (b[dup].qty || 1) + (b[i].qty || 1)); b.splice(i, 1); } else b[i].id = nid;
-      try {
-        localStorage.setItem('vanz-bag', JSON.stringify(b));
-        sessionStorage.setItem('vanz-co-form', JSON.stringify(Object.fromEntries(fields.map((f) => [f.id, f.value]))));
-        sessionStorage.setItem('vanz-co-swap', dir);
-      } catch (e) {}
-      const reload = () => location.replace('checkout.html'); // the page wears the new colour (layout, accents, footer)
-      if (reduce || b.length > 1) return reload();
-      shoeEl.classList.add('leaving'); shoeEl.style.setProperty('--dx', `${dir === 'next' ? -360 : 360}px`);
-      setTimeout(reload, 260);
-    }
-    // one pair: controls on the showcase
-    const single = () => vanzBag.items().length === 1;
-    show.insertAdjacentHTML('beforeend', `
-      <button class="sw-btn prev" type="button"><span aria-hidden="true">‹</span></button>
-      <button class="sw-btn next" type="button"><span aria-hidden="true">›</span></button>
-      <p class="sw-hint" aria-hidden="true">Swipe or use ‹ › to change colour</p>`);
-    const label = () => {
-      const it = vanzBag.items()[0]; if (!it) return;
-      const at = P.indexOf(it.id), nm = (k) => vanzProduct(P[(at + k + P.length) % P.length]).name;
-      show.querySelector('.sw-btn.prev').setAttribute('aria-label', `Change to ${nm(-1)}`);
-      show.querySelector('.sw-btn.next').setAttribute('aria-label', `Change to ${nm(1)}`);
-    };
-    const sync = () => { show.classList.toggle('swappable', single()); label(); };
-    document.addEventListener('vanzbag', sync); sync();
-    show.querySelector('.sw-btn.prev').addEventListener('click', () => swap(0, 'prev'));
-    show.querySelector('.sw-btn.next').addEventListener('click', () => swap(0, 'next'));
-    document.addEventListener('keydown', (e) => {
-      if (!single() || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'ArrowRight') swap(0, 'next'); else if (e.key === 'ArrowLeft') swap(0, 'prev');
-    });
-    let dragging = false, x0 = 0, dx = 0, t0 = 0;
-    show.addEventListener('pointerdown', (e) => {
-      if (!single() || e.target.closest('.sw-btn') || e.button > 0) return;
-      dragging = true; x0 = e.clientX; dx = 0; t0 = Date.now();
-      try { show.setPointerCapture(e.pointerId); } catch (err) {}
-      show.classList.add('dragging');
-    });
-    show.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      dx = e.clientX - x0;
-      shoeEl.style.setProperty('--dx', `${dx}px`); shoeEl.style.opacity = String(Math.max(.35, 1 - Math.abs(dx) / 320));
-    });
-    const end = () => {
-      if (!dragging) return;
-      dragging = false; show.classList.remove('dragging'); shoeEl.style.opacity = '';
-      const fast = Math.abs(dx) > 20 && Date.now() - t0 < 250;
-      if (dx < -70 || (fast && dx < 0)) swap(0, 'next');
-      else if (dx > 70 || (fast && dx > 0)) swap(0, 'prev');
-      else shoeEl.style.removeProperty('--dx');
-    };
-    show.addEventListener('pointerup', end);
-    show.addEventListener('pointercancel', () => { dx = 0; end(); });
-    show.addEventListener('dragstart', (e) => e.preventDefault());
-    // several pairs: ‹ › beside each one
+    let busy = false; // checkout doesn't swap colours any more: change a pair in the bag (Edit bag)
+    // remove a pair from the order
     document.getElementById('items').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-sw]'); if (btn) swap(+btn.dataset.sw, btn.dataset.dir);
       // remove a pair: its card slides out; the last pair out takes you back to the (empty) cart,
       // and if the pair the page is dressed in goes, the page re-dresses in the next one (typed details kept)
       const rm = e.target.closest('[data-rm]'); if (!rm || busy) return;
@@ -516,11 +422,14 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
 
   // Place Order: a wash of the shoe's colour and pattern with a tick, then on to the confirmation
   document.body.insertAdjacentHTML('beforeend', `<div class="wash" aria-hidden="true" style="--m:${sig.m};--mask:${sig.mask.replace(/"/g, '&quot;')}"><div class="w-pat"></div><div class="w-tick">✓</div></div>`);
+  const val = (id) => document.getElementById(id).value.trim();
   const place = document.getElementById('place'), wash = document.querySelector('.wash');
   // The site is a mock-up: no details are needed to place an order, only a size for every pair.
   place.addEventListener('click', (e) => {
     const need = vanzBag.missingSize();
     if (need >= 0) { e.preventDefault(); vanzBag.openChange(need); return; }
+    // the confirmation thanks you by name and shows the address you typed (nothing typed: a plain thank-you)
+    vanzBag.saveShip({ name: val('nm-in'), ad: val('ad'), ci: val('ci'), pc: val('pc') });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     place.classList.add('busy'); wash.classList.add('on');

@@ -35,7 +35,7 @@
   // ---- badge on the cart icons ----
   document.head.insertAdjacentHTML('beforeend', `<style>
     .bag-badge { position: absolute; top: -7px; right: -9px; z-index: 3; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px;
-      background: #c85c45; color: #fff; border: 2px solid #fff; box-sizing: content-box; display: flex; align-items: center; justify-content: center;
+      background: #b9533d; color: #fff; border: 2px solid #fff; box-sizing: content-box; display: flex; align-items: center; justify-content: center;
       font: 600 11px/1 'Inter', 'Source Sans 3', sans-serif; letter-spacing: 0; pointer-events: none; }
     .bag-badge[hidden] { display: none; }
     .bag-badge.pop { animation: bag-pop .45s cubic-bezier(.2,.9,.3,1.6); }
@@ -46,8 +46,8 @@
   </style>`);
 
   function targets() {
-    // aria-label starts with "Cart" (it becomes "Cart, 2 items" once the badge is shown)
-    return document.querySelectorAll('.header a[aria-label^="Cart"], .m-nav [aria-label^="Cart"], .drawer a.item[href$="bag.html"]');
+    // aria-label starts with "Bag" (it becomes "Bag, 2 items" once the badge is shown)
+    return document.querySelectorAll('.header a[aria-label^="Bag"], .m-nav [aria-label^="Bag"], .drawer a.item[href$="bag.html"]');
   }
   function render(pop) {
     const n = bag.count();
@@ -57,7 +57,7 @@
       if (!b) { b = document.createElement('span'); b.className = 'bag-badge'; t.append(b); }
       b.textContent = n > 9 ? '9+' : String(n);
       b.hidden = n === 0;
-      t.setAttribute('aria-label', n ? `Cart, ${n} item${n === 1 ? '' : 's'}` : 'Cart');
+      t.setAttribute('aria-label', n ? `Bag, ${n} item${n === 1 ? '' : 's'}` : 'Bag');
       if (pop && n) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
     });
     // mobile "Added to bag" sheet: View Bag (n)
@@ -70,8 +70,11 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
     let el;
-    if ((el = t.closest('.bag-btn[data-href]'))) return bag.add(shoeFrom(el.dataset.href));         // shop / search / related cards
-    if ((el = t.closest('.card .btn-sm'))) return bag.add(shoeFrom(el.closest('.card').href));        // home Local Favorites
+    // card "Add to Bag" buttons (shop, search, related, home Local Favourites): ask for a size right here, don't leave the page
+    if ((el = t.closest('.bag-btn[data-add], .card .btn-sm'))) {
+      e.preventDefault(); e.stopPropagation();
+      return bag.quickAdd(el.dataset.add || shoeFrom(el.closest('a').href));
+    }
     if ((el = t.closest('a.bag#bag'))) {                                                              // desktop product page
       const s = document.querySelector('.s-opt.sel');
       return bag.add(shoeFrom(location.href) || shoeFrom(el.href), s && s.textContent.trim());
@@ -106,6 +109,10 @@
 
   // ---- placing an order ----
   // Checkout's Place Order / Purchase links carry ?order=1. Arriving with that, the bag becomes the order and starts empty again.
+  // What was typed at checkout (name and address), for the confirmation; nothing typed is fine (it's a mock-up)
+  const SHIP = 'vanz-ship';
+  bag.saveShip = (d) => { try { sessionStorage.setItem(SHIP, JSON.stringify(d || {})); } catch (e) {} };
+  bag.shipTo = () => { try { return JSON.parse(sessionStorage.getItem(SHIP) || '{}') || {}; } catch (e) { return {}; } };
   const ORDER = 'vanz-order';
   bag.lastOrder = () => { try { return JSON.parse(localStorage.getItem(ORDER) || 'null'); } catch (e) { return null; } };
   if (/confirmation\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('order') === '1') {
@@ -217,6 +224,85 @@
     sync();
     requestAnimationFrame(() => { sc.classList.add('on'); ((asking && sc.querySelector('.chg-size')) || sc.querySelector('.chg-shoe[aria-pressed="true"]') || sc.querySelector('.chg-x')).focus(); });
   };
+  // keyboard: the card buttons sit inside the card link, so Enter / Space on them adds instead of opening the card
+  document.addEventListener('keydown', (e) => {
+    const el = e.target.closest && e.target.closest('.bag-btn[data-add], .card .btn-sm');
+    if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); e.stopPropagation();
+    bag.quickAdd(el.dataset.add || shoeFrom(el.closest('a').href));
+  }, true);
+
+  // ---- Quick add: "Add to Bag" from a card or a swipe asks for a size in place, adds the pair, then says so ----
+  // Same sheet as "Change this pair", so a pair never goes into the bag without a size and you never get sent to checkout.
+  const BAG_PAGE = ROOT === '../' ? 'bag.html' : 'cart.html';
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .qa-shoe { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .qa-shoe .t { position: relative; flex: 0 0 72px; height: 72px; border-radius: 12px; overflow: hidden; background: var(--bg); }
+    .qa-shoe .t img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); }
+    .qa-shoe b { display: block; font: 400 22px/1.15 'Jockey One', sans-serif; }
+    .qa-shoe span { font-size: 14px; color: #5f5f5f; }
+    .qa-done { text-align: center; padding: 6px 0 2px; }
+    .qa-done .tick { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; }
+    .qa-done .tick svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .qa-done h2 { margin: 0 0 6px; font: 400 28px/1.1 'Jockey One', sans-serif; }
+    .qa-done p { margin: 0 0 22px; font-size: 15px; color: #5f5f5f; }
+    .qa-acts { display: flex; gap: 10px; }
+    .qa-acts > * { flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; font: 600 15px/1 'Inter', sans-serif; text-decoration: none; cursor: pointer; }
+    .qa-acts .ghost { border: 1px solid #d4d4d4; background: #fff; color: #1e1e1e; }
+    .qa-acts .ghost:hover { border-color: #1e1e1e; }
+    .qa-acts .solid { border: 0; background: #1e1e1e; color: #fff; }
+    .qa-acts .solid:hover { background: #3a3a3a; }
+  </style>`);
+  bag.quickAdd = (id, onAdded) => {
+    if (!id || !window.VANZ_PRODUCTS) return;
+    const p = prod(id), sig = (window.VANZ_SIG || {})[norm(id)] || {};
+    let size = null;
+    try { size = localStorage.getItem('vanz-size'); } catch (e) {} // the size you picked last time, ready to go
+    if (!SIZES.includes(size)) size = null;
+    const back = document.activeElement, sheet = ROOT === '../';
+    const sc = document.createElement('div');
+    sc.className = 'chg-scrim' + (sheet ? ' sheet' : '');
+    sc.style.setProperty('--m', sig.m || '#1e1e1e');
+    sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="qa-h">
+      <div class="chg-head"><h2 id="qa-h">Pick your size</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
+      <div class="qa-shoe"><span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${norm(id) === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></span><p><b>${p.name}</b><span>$${p.price.toFixed(2)} · ${p.cat || ''}</span></p></div>
+      <p class="chg-lbl">Size <span>US men / women</span></p>
+      <div class="chg-sizes" role="group" aria-label="Size">${SIZES.map((z) => `<button type="button" class="chg-size" data-size="${z}" aria-pressed="false">${z}</button>`).join('')}</div>
+      <div class="chg-foot"><button type="button" class="chg-ok">Add to bag</button></div>
+    </div>`;
+    document.body.append(sc);
+    const dlg = sc.querySelector('.chg-dlg');
+    const sync = () => {
+      sc.querySelectorAll('.chg-size').forEach((b) => b.setAttribute('aria-pressed', b.dataset.size === size));
+      const ok = sc.querySelector('.chg-ok');
+      if (ok) { ok.disabled = !size; ok.textContent = size ? `Add to bag · $${p.price.toFixed(2)}` : 'Pick a size'; }
+    };
+    const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    sc.addEventListener('click', (e) => {
+      if (e.target === sc || e.target.closest('.chg-x') || e.target.closest('.qa-keep')) return close();
+      const z = e.target.closest('.chg-size');
+      if (z) { size = z.dataset.size; sync(); }
+      if (e.target.closest('.chg-ok') && size) {
+        bag.add(id, size);
+        try { localStorage.setItem('vanz-size', size); } catch (err) {}
+        const n = bag.count();
+        dlg.setAttribute('aria-labelledby', 'qa-done-h');
+        dlg.innerHTML = `<div class="qa-done" role="status">
+          <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 id="qa-done-h">Added to your bag</h2>
+          <p>${p.name} · ${size} · $${p.price.toFixed(2)}</p>
+          <div class="qa-acts"><button type="button" class="ghost qa-keep">Keep shopping</button><a class="solid" href="${BAG_PAGE}">View bag (${n})</a></div>
+        </div>`;
+        dlg.querySelector('.qa-keep').focus();
+        if (onAdded) onAdded(size);
+      }
+    });
+    document.addEventListener('keydown', onKey);
+    sync();
+    requestAnimationFrame(() => { sc.classList.add('on'); const f = sc.querySelector('.chg-size[aria-pressed="true"]') || sc.querySelector('.chg-size'); if (f) f.focus(); });
+  };
+
   document.addEventListener('click', (e) => {
     const c = e.target.closest('[data-change]');
     if (!c) return;

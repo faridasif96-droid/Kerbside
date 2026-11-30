@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
 <title>My Profile — Kerbside</title>
@@ -225,16 +225,16 @@
         <div class="m-box">
           <a class="active" href="profile.html" aria-current="page"><img src="assets/profile/user.svg" alt=""><span>My Profile</span><i class="arr" aria-hidden="true">›</i></a>
           <a href="#saved" id="menu-saved"><svg class="m-heart" viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg><span>Saved</span><em class="m-count" id="menu-count"></em><i class="arr" aria-hidden="true">›</i></a>
-          <a href="#"><img src="assets/profile/map-pin.svg" alt=""><span>Addresses</span><i class="arr" aria-hidden="true">›</i></a>
-          <a href="#"><img src="assets/profile/credit-card.svg" alt=""><span>Payments</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="help.html#account"><img src="assets/profile/map-pin.svg" alt=""><span>Addresses</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="help.html#account"><img src="assets/profile/credit-card.svg" alt=""><span>Payments</span><i class="arr" aria-hidden="true">›</i></a>
         </div>
         <p class="m-title">Orders</p>
         <div class="m-box">
-          <a href="#"><img src="assets/profile/package.svg" alt=""><span>My Orders</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="help.html#orders"><img src="assets/profile/package.svg" alt=""><span>My Orders</span><i class="arr" aria-hidden="true">›</i></a>
         </div>
         <p class="m-title">Support</p>
         <div class="m-box">
-          <a href="#"><img src="assets/profile/help-circle.svg" alt=""><span>Help Centre</span><i class="arr" aria-hidden="true">›</i></a>
+          <a href="help.html"><img src="assets/profile/help-circle.svg" alt=""><span>Help Centre</span><i class="arr" aria-hidden="true">›</i></a>
           <a href="about.html"><img src="assets/profile/user.svg" alt=""><span>About us</span><i class="arr" aria-hidden="true">›</i></a>
         </div>
         <a class="m-out" href="index.html"><img src="assets/profile/log-out.svg" alt=""><span>Log Out</span></a>
@@ -248,7 +248,7 @@
         <p>Keep your contact details and delivery address up to date.</p>
       </div>
       <section class="card pick" aria-labelledby="pick-h">
-        <div class="pick-head"><h2 id="pick-h">Your colour</h2><p>The site wears it: header, cart, shop and more</p></div>
+        <div class="pick-head"><h2 id="pick-h">Your colour</h2><p>The site wears it: header, bag, shop and more</p></div>
         <div class="swatches" id="fav" role="group" aria-label="Pick your colour"></div>
       </section>
       <div class="fields card">
@@ -386,9 +386,10 @@ document.addEventListener('DOMContentLoaded', function () {
       setTimeout(draw, 300);
     }
     if (add) {
-      vanzBag.add(add.dataset.add); // count shows on the cart icon
-      add.textContent = 'Added ✓'; add.classList.add('done');
-      setTimeout(() => { add.textContent = 'Add to Bag'; add.classList.remove('done'); }, 1400);
+      vanzBag.quickAdd(add.dataset.add, () => { // asks for a size first; the count shows on the cart icon
+        add.textContent = 'Added ✓'; add.classList.add('done');
+        setTimeout(() => { add.textContent = 'Add to Bag'; add.classList.remove('done'); }, 1400);
+      });
     }
   });
   window.addEventListener('storage', (e) => { if (e.key === 'vanz-saved') draw(); }); // hearts changed in another tab

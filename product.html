@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
 <title>Kerbside</title>
@@ -33,6 +33,7 @@
   .eyebrow { font-family: var(--f-jeju); font-size: 18px; line-height: normal; text-transform: uppercase; color: var(--c-eyebrow); }
   .t-row { display: flex; align-items: center; justify-content: space-between; }
   .t-row h1 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--c-title); white-space: nowrap; }
+  .s-guide { color: inherit; text-decoration: underline; text-underline-offset: 3px; } .s-guide:hover { color: var(--m, var(--ink)); }
   .rating { display: flex; align-items: center; gap: 8px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
   .stars { display: flex; gap: 2px; }
   .stars img { width: 16px; height: 16px; }
@@ -194,7 +195,7 @@
   @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
 
   /* ---------- Own design (like the mobile shoe page): pick a size first, sizes and Add to Bag in the shoe's colour,
-     and an "Added to bag" panel with Checkout / View Cart instead of jumping straight to checkout ---------- */
+     and an "Added to bag" panel with Checkout / View Bag instead of jumping straight to checkout ---------- */
   .sizes .s-head { display: flex; align-items: baseline; justify-content: space-between; }
   .sizes .s-head span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
   .s-opt { background: #fff; border: 1px solid #d1d1d1; padding: 15px; transition: background .25s, color .25s, border-color .25s, box-shadow .25s;
@@ -268,7 +269,7 @@
           <h1 id="title"></h1>
           <div class="rating">
             <div class="stars"><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star-half.svg" alt=""></div>
-            <span>4.5</span>
+            <span>4.5 out of 5</span>
           </div>
         </div>
         <p class="price" id="price"></p>
@@ -276,7 +277,7 @@
         <div class="cway" id="cway"></div>
       </div>
       <div class="sizes">
-        <div class="s-head"><h2>Select Size</h2><span>US men / women</span></div>
+        <div class="s-head"><h2>Select Size</h2><span>US men / women · <a class="s-guide" href="help.html#sizes">Size guide</a></span></div>
         <div class="s-grid" id="sizes"></div>
       </div>
       <div class="buy">
@@ -288,7 +289,7 @@
 
   <section class="block pdp-bg">
     <div class="block-in">
-      <h2>Product Details</h2>
+      <h2>Good to Know</h2>
       <div class="f-row" id="features"></div>
     </div>
   </section>
@@ -318,7 +319,7 @@
   const V = {
     white: {
       page: '#ffffff',
-      c: { eyebrow: '#6c6c6c', title: '#1e1e1e', price: '#7b7b7b', desc: '#6c6c6c', sel: '#b8b7b7', bag: '#e5e5e5', 'bag-text': '#000', 'det-title': '#1e1e1e', feat: '#f7f7f7', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#c85c45', ftitle: '#1e1e1e', tint: 'rgba(0,0,0,.078)' },
+      c: { eyebrow: '#6c6c6c', title: '#1e1e1e', price: '#7b7b7b', desc: '#6c6c6c', sel: '#b8b7b7', bag: '#e5e5e5', 'bag-text': '#000', 'det-title': '#1e1e1e', feat: '#f7f7f7', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#b9533d', ftitle: '#1e1e1e', tint: 'rgba(0,0,0,.078)' },
       ftext: ['#6c6c6c', '#6c6c6c', '#6c6c6c'], fw: [427, 403, 426],
       desc: 'Chalk-white canvas, cotton laces, and an ivory rubber sole. A clean low top that goes with your everyday rotation.',
       hero: { box: [94, 110, 420, 420, 0], center: [213.43, 197.43, 478.823, 7.45] },
@@ -342,7 +343,7 @@
     },
     'orange-blue': {
       page: '#faf4f2',
-      c: { eyebrow: '#cc4a1f', title: '#cc4a1f', price: '#137ea2', desc: '#b8431b', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#c85c45', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
+      c: { eyebrow: '#cc4a1f', title: '#cc4a1f', price: '#137ea2', desc: '#b8431b', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#b9533d', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
       ftext: ['#6c6c6c', '#137ea2', '#137ea2'], fw: [427, 400, 422],
       desc: 'Vibrant orange canvas pairs beautifully with a deep blue rubber sole. This high-top classic offers a pop of colour that truly makes a statement.',
       hero: { box: [74.92, 131, 420, 420, -5.48], raw: [16.28, -42, 449.46, 449.46, 0] },
@@ -480,7 +481,7 @@
   plate.insertAdjacentHTML('beforeend', `
     <button class="pn-btn prev" type="button"><span aria-hidden="true">‹</span><em></em></button>
     <button class="pn-btn next" type="button"><span aria-hidden="true">›</span><em></em></button>
-    <p class="pn-hint" aria-hidden="true">‹ Drag or swipe the shoe, or use ← → for more colours ›</p>`);
+    <p class="pn-hint" aria-hidden="true">Drag the shoe or use the arrow keys for more colours</p>`);
   const hint = plate.querySelector('.pn-hint');
   try { if (localStorage.getItem('vanz-swiped') === '1') hint.classList.add('gone'); } catch (e) {}
 
@@ -508,7 +509,7 @@
         <div class="a-meta"><p class="a-nm"></p><p class="a-sub" id="a-sub"></p><p class="a-pr" id="a-pr"></p></div>
         <span class="a-word" aria-hidden="true"></span></div>
       <a class="a-go" id="a-go" href="checkout.html">CHECKOUT</a>
-      <a class="a-view" id="a-view" href="cart.html">VIEW CART</a>
+      <a class="a-view" id="a-view" href="cart.html">VIEW BAG</a>
     </section>`);
   const panel = document.getElementById('added'), scrim = document.getElementById('added-scrim');
 
@@ -649,8 +650,8 @@
     const size = sg.querySelector('.s-opt.sel').textContent, n = vanzBag.count();
     const mine = vanzBag.items().filter((i) => i.id === p.id).reduce((t, i) => t + (i.qty || 1), 0);
     document.getElementById('a-sub').textContent = `Size: ${size}`;
-    document.getElementById('a-pr').textContent = money(p.price) + (mine > 1 ? ` · ${mine} in your cart` : '');
-    document.getElementById('a-view').textContent = `VIEW CART (${n})`;
+    document.getElementById('a-pr').textContent = money(p.price) + (mine > 1 ? ` · ${mine} in your bag` : '');
+    document.getElementById('a-view').textContent = `VIEW BAG (${n})`;
     document.body.classList.add('added-on'); panel.setAttribute('aria-hidden', 'false');
     setTimeout(() => document.getElementById('a-go').focus({ preventScroll: true }), 60);
   };
@@ -685,11 +686,8 @@
     heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', on);
   });
 
-  // Related products: Add to Bag on a card goes to that pair's checkout
-  document.getElementById('related').addEventListener('click', (e) => {
-    const b = e.target.closest('.bag-btn');
-    if (b) { e.preventDefault(); location.href = b.dataset.href; }
-  });
+  // Related products: Add to Bag on a card opens the size picker in place (js/bag.js quickAdd)
+
 
   // Fade the lower sections in as they scroll into view
   const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => es.forEach((e) => {

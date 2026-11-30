@@ -7,10 +7,10 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
-<title>Your Cart — Kerbside</title>
+<title>Your Bag — Kerbside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
   .p-row > .pick { flex: 1 1 0; min-width: 0; }
   .pick[hidden] { display: none; }
   /* a pair added without a size: the size line becomes the button that asks for one */
-  .need-size { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in srgb, var(--m, #c85c45) 82%, #000); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .need-size { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in srgb, var(--m, #b9533d) 82%, #000); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .need-size:hover { text-decoration-thickness: 2px; }
   .need-size:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; border-radius: 2px; }
   .pick { display: flex; flex-direction: column; gap: 10px; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .2s); }
@@ -185,7 +185,7 @@
   <div data-header="none"></div>
 
   <main class="cart">
-    <div class="c-head"><h1>Your Cart</h1><span id="c-count">0 items</span></div>
+    <div class="c-head"><h1>Your Bag</h1><span id="c-count">0 items</span></div>
     <hr class="divider">
     <div class="bag-wrap" id="bag-wrap" hidden>
       <div class="b-list" id="b-list"></div>
@@ -204,7 +204,7 @@
     <div class="empty" id="empty">
       <div class="e-icon"><img src="assets/cart/cart-40.svg" alt=""></div>
       <div class="e-msg">
-        <h2>Your cart is empty</h2>
+        <h2>Your bag is empty</h2>
         <p>A little room for your next favourite pair.<br>Explore canvas classics in fresh colours.</p>
       </div>
       <a class="continue" href="shop.html">CONTINUE SHOPPING</a>
@@ -298,7 +298,7 @@
           </div>
           <span class="b-price">${money(p.price * (it.qty || 1))}</span>
           <button class="b-heart" type="button" data-heart="${p.id}" aria-pressed="${saved().includes(p.id)}" aria-label="Save ${p.name} to favourites">${HEART}</button>
-          <button class="b-rm" data-rm="${i}" aria-label="Remove ${p.name} from your cart">${BIN}</button>
+          <button class="b-rm" data-rm="${i}" aria-label="Remove ${p.name} from your bag">${BIN}</button>
           <span class="b-word" aria-hidden="true">${s.word}</span>
         </div>`;
       }).join('');

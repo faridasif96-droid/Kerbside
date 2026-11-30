@@ -57,12 +57,12 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
   document.querySelectorAll('[data-nav]').forEach((el) => {
     const cur = el.dataset.nav, top = el.dataset.top || (screen.offsetHeight - 80);
     const item = (key, href, icon, left, label, cls = '') => cur === key
-      ? `<span class="${cls}" style="left:${left}px" aria-current="page" aria-label="${label}"><img src="${A}${icon}.svg" alt=""></span>`
-      : `<a class="${cls}" href="${href}" style="left:${left}px" aria-label="${label}"><img src="${A}${icon}.svg" alt=""></a>`;
+      ? `<span class="${cls}" style="left:${left}px" aria-current="page" aria-label="${label}"><img src="${A}${icon}.svg" alt=""><em class="n-lbl" aria-hidden="true">${label}</em></span>`
+      : `<a class="${cls}" href="${href}" style="left:${left}px" aria-label="${label}"><img src="${A}${icon}.svg" alt=""><em class="n-lbl" aria-hidden="true">${label}</em></a>`;
     el.outerHTML = `<nav class="m-nav" style="top:${top}px">
       ${item('home', 'index.html', 'nav-home', 29, 'Home')}
       ${item('search', 'search.html', 'nav-search', 135, 'Search')}
-      ${item('cart', 'bag.html', 'nav-cart', 241, 'Cart')}
+      ${item('cart', 'bag.html', 'nav-cart', 241, 'Bag')}
       ${item('profile', 'profile.html', 'nav-user', 347, 'Profile', 'n-me')}
     </nav>`;
   });
@@ -83,7 +83,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
         <div class="mf-motif" aria-hidden="true"><i></i></div>
         <a class="mf-logo logo" href="index.html">Kerbside</a>
         <p class="mf-tag">Canvas classics for every day. Find your colour, lace up, make the streets your own.</p>
-        <nav class="mf-links" aria-label="Footer"><a href="shop.html">Shop all</a><a href="../about.html">About</a><a href="#">Help</a><a href="../index.html">Desktop site</a></nav>
+        <nav class="mf-links" aria-label="Footer"><a href="shop.html">Shop all</a><a href="../about.html">About</a><a href="../help.html">Help</a><a href="../index.html">Desktop site</a></nav>
         <div class="mf-line"></div>
         <p class="mf-copy">© 2026 Kerbside Inc.</p><p class="mf-legal">Privacy · Terms</p>
       </footer>`);
@@ -198,17 +198,17 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
       <aside class="drawer" aria-label="Menu">
         <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color:#121212">Kerbside</p>
         <button class="d-close" type="button" aria-label="Close menu"></button>
-        <a class="d-me" href="profile.html"><span class="d-av" aria-hidden="true"><i></i><b>PN</b></span><span class="d-hi">Hi, Profile Name<small>Your colour: <em class="d-fav"></em></small></span></a>
+        <a class="d-me" href="profile.html"><span class="d-av" aria-hidden="true"><i></i><b>MC</b></span><span class="d-hi">Hi, Maya<small>Your colour: <em class="d-fav"></em></small></span></a>
         <a class="item" href="index.html" style="top:138px"><img src="${A}nav-home.svg" alt="" style="width:26.906px;height:26.906px"><span>Home</span></a>
         <a class="item" href="shop.html" style="top:214px"><img src="${A}nav-shop.svg" alt="" style="width:26px;height:26px"><span>Shop</span></a>
         <a class="item" href="search.html" style="top:290px"><img src="${A}nav-search.svg" alt="" style="width:24.216px;height:24.216px"><span>Search</span></a>
-        <a class="item" href="bag.html" style="top:366px"><img src="${A}nav-cart.svg" alt="" style="width:22.1px;height:22.1px"><span>Cart</span></a>
+        <a class="item" href="bag.html" style="top:366px"><img src="${A}nav-cart.svg" alt="" style="width:22.1px;height:22.1px"><span>Bag</span></a>
         <a class="item" href="profile.html" style="top:442px"><img src="${A}nav-user.svg" alt="" style="width:22.601px;height:22.601px"><span>Profile</span></a>
         <div class="d-foot">
           <div class="df-bar" aria-hidden="true"></div>
           <div class="d-motif" aria-hidden="true"><i></i></div>
           <p class="df-tag t jk">Find your next pair.</p>
-          <nav class="df-links" aria-label="More"><a href="../about.html">About</a><a href="#">Help</a><a href="../index.html">Desktop site</a></nav>
+          <nav class="df-links" aria-label="More"><a href="../about.html">About</a><a href="../help.html">Help</a><a href="../index.html">Desktop site</a></nav>
           <p class="df-copy">© 2026 Kerbside Inc.</p>
         </div>
       </aside>`);

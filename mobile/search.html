@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="../js/device.js" data-site="mobile"></script>
 <script src="../js/bag.js" defer></script>
 <title>Search — Kerbside</title>
@@ -235,12 +235,15 @@
         const fast = dx < -30 && Date.now() - t0 < 250;
         row.classList.remove('armed');
         if (dx <= -GO || fast) {
-          window.vanzBag && vanzBag.add(row.dataset.id);
+          set(0);
           try { localStorage.setItem('vanz-card-swiped', '1'); } catch (e) {}
-          tip.innerHTML = '<span aria-hidden="true">✓</span> Added to your bag — swipe another';
-          row.classList.add('added'); set(-MAX);
-          clearTimeout(done);
-          done = setTimeout(() => { set(0); setTimeout(() => row.classList.remove('added'), 350); }, 1100);
+          // the swipe opens the size sheet; once a size is picked and the pair added, the row says so
+          window.vanzBag && vanzBag.quickAdd(row.dataset.id, () => {
+            tip.innerHTML = '<span aria-hidden="true">✓</span> Added to your bag — swipe another';
+            row.classList.add('added'); set(-MAX);
+            clearTimeout(done);
+            done = setTimeout(() => { set(0); setTimeout(() => row.classList.remove('added'), 350); }, 1100);
+          });
         } else set(0);
       };
       slide.addEventListener('pointerup', end);

@@ -58,16 +58,14 @@ window.VANZ_SIG = {
         <div class="p-art">${p.art || `<img class="photo" style="background:${p.bg}" src="assets/shoes/${p.img}.png" alt="${p.name}">`}</div>
       </div>
       <div class="p-info"><p class="name">${p.name}</p><p class="cat">${p.cat}<span class="p-cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span></p><p class="price">$${p.price.toFixed(2)}</p></div>
-      <span class="bag-btn" data-href="checkout.html?shoe=${p.id}">Add to Bag</span>
+      <span class="bag-btn" data-add="${p.id}" role="button" tabindex="0" aria-label="Add ${p.name} to bag">Add to Bag</span>
     </a>`;
   };
   window.vanzCard = card; // also used for "Related Products" on product.html
   document.querySelectorAll('[data-product-grid]').forEach((el) => {
     const ps = window.VANZ_PRODUCTS;
     el.innerHTML = `<div class="grid-row">${ps.slice(0, 4).map(card).join('')}</div><div class="grid-row">${ps.slice(4).map((p, i) => card(p, i + 4)).join('')}</div>`;
-    el.addEventListener('click', (e) => {
-      const b = e.target.closest('.bag-btn');
-      if (b) { e.preventDefault(); location.href = b.dataset.href; }
-    });
+    // Add to Bag on a card opens the size picker in place (js/bag.js quickAdd)
+
   });
 })();

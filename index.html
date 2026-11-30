@@ -7,18 +7,18 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
 <title>Kerbside — Find Your Stride</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
 <style>
   :root {
     --ink: #1e1e1e;
-    --accent: #c85c45;
+    --accent: #b9533d;
     --sand: #f3f1ed;
     --line: #eaeaea;
     --muted: #6c6c6c;
@@ -186,6 +186,16 @@
   .cw-label.swap { animation: label-swap .5s ease; }
   @keyframes label-swap { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
   .cw-dots { display: flex; gap: 10px; align-items: center; }
+  /* pause / play for the auto-advancing hero (WCAG 2.2.2): sits at the end of the dots */
+  .cw-row { display: flex; align-items: center; gap: 14px; }
+  .cw-play { width: 32px; height: 32px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer;
+    background: rgba(255,255,255,.6); color: var(--h-title, var(--ink)); box-shadow: 0 0 0 1px rgba(0,0,0,.1); transition: background .2s, color .9s ease; }
+  .cw-play:hover { background: #fff; }
+  .cw-play:focus-visible { outline: 2px solid var(--h-title, var(--ink)); outline-offset: 3px; }
+  .cw-play svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .cw-play .i-play { fill: currentColor; stroke-width: 1.5; display: none; }
+  .cw-play[aria-pressed="true"] .i-pause { display: none; } .cw-play[aria-pressed="true"] .i-play { display: inline; }
+  @media (prefers-reduced-motion: reduce) { .cw-play { display: none; } } /* nothing auto-advances there */
   /* arrows sit on the circle's left and right edges (centre 300.5,349.5; radius 224.644 x 1.2) */
   .cw-arrow {
     position: absolute; top: 325.5px; z-index: 2;
@@ -413,7 +423,7 @@
     </nav>
     <div class="actions">
       <a href="search.html" aria-label="Search"><img src="assets/search.svg" alt=""></a>
-      <a href="cart.html" aria-label="Cart"><img src="assets/cart.svg" alt=""></a>
+      <a href="cart.html" aria-label="Bag"><img src="assets/cart.svg" alt=""></a>
       <a href="profile.html" aria-label="Account"><img src="assets/user.svg" alt=""></a>
     </div>
   </header>
@@ -443,7 +453,8 @@
     <button class="cw-arrow next" id="cw-next" type="button" aria-label="Next colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
     <div class="colorways" id="cw-nav" aria-label="Colourways">
       <p class="cw-label" id="cw-label" aria-live="polite"><strong>Chalk Low</strong><span>$34.99</span></p>
-      <div class="cw-dots" id="cw-dots"></div>
+      <div class="cw-row"><div class="cw-dots" id="cw-dots"></div>
+        <button class="cw-play" id="cw-play" type="button" aria-label="Pause the slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
     </div>
     </div>
   </section>
@@ -460,7 +471,7 @@
           <p class="cat">Men's Shoes</p>
           <p class="price">$34.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="link">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=red">
         <img class="img" src="assets/shoes/brick.png" alt="Brick Low">
@@ -469,7 +480,7 @@
           <p class="cat">Men's Shoes</p>
           <p class="price">$40.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="link">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=black">
         <img class="img" src="assets/shoes/ink.png" alt="Ink High">
@@ -478,7 +489,7 @@
           <p class="cat">Men's Shoes</p>
           <p class="price">$50.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="link">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=orange-blue">
         <img class="img" src="assets/shoes/coast.png" alt="Coast High">
@@ -487,7 +498,7 @@
           <p class="cat">Men's Shoes</p>
           <p class="price">$62.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="link">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
       </a>
     </div>
   </section>
@@ -523,7 +534,7 @@
         </span></div>
         <div class="why-text">
           <h3>Easy Returns</h3>
-          <p>Not quite right? Send unworn pairs back within 30 days.</p>
+          <p>Not quite right? Send unworn pairs back within 30&nbsp;days.</p>
         </div>
       </div>
       <div class="why-card">
@@ -537,7 +548,7 @@
         </span></div>
         <div class="why-text">
           <h3>Secure Checkout</h3>
-          <p>Pay with confidence. Your card details stay protected.</p>
+          <p>Pay with confidence. Your card details stay&nbsp;protected.</p>
         </div>
       </div>
     </div>
@@ -559,17 +570,17 @@
       </div>
       <div class="foot-col">
         <h4>Help</h4>
-        <a href="#">Support Center</a>
-        <a href="#">Order Tracking</a>
-        <a href="#">Shipping &amp; Returns</a>
-        <a href="#">Contact Us</a>
+        <a href="help.html">Support Center</a>
+        <a href="help.html#orders">Order Tracking</a>
+        <a href="help.html#returns">Shipping &amp; Returns</a>
+        <a href="help.html#contact">Contact Us</a>
       </div>
       <div class="foot-col">
         <h4>Follow Us</h4>
-        <a href="#">Instagram</a>
-        <a href="#">TikTok</a>
-        <a href="#">Facebook</a>
-        <a href="#">Pinterest</a>
+        <a href="help.html#follow">Instagram</a>
+        <a href="help.html#follow">TikTok</a>
+        <a href="help.html#follow">Facebook</a>
+        <a href="help.html#follow">Pinterest</a>
       </div>
     </div>
     <div class="foot-line"></div>
@@ -596,7 +607,7 @@
 /* Hero: colourway carousel + pointer parallax */
 (function () {
   const SHOES = [
-    { id: 'white',       name: 'Chalk Low',   price: '$34.99', img: 'chalk',   dot: '#efebe2', tint: 'rgba(93,93,93,.51)', bg: '#f3f1ed', title: '#1e1e1e', copy: '#4a4a4a', cta: '#000000', swoosh: '#c85c45' },
+    { id: 'white',       name: 'Chalk Low',   price: '$34.99', img: 'chalk',   dot: '#efebe2', tint: 'rgba(93,93,93,.51)', bg: '#f3f1ed', title: '#1e1e1e', copy: '#4a4a4a', cta: '#000000', swoosh: '#b9533d' },
     { id: 'red',         name: 'Brick Low',   price: '$40.99', img: 'brick',   dot: '#b5463a', tint: 'rgba(204,120,123,.62)', bg: '#f6e1dd', title: '#8f1616', copy: '#7a3a35', cta: '#bc2d2d', swoosh: '#bc2d2d' },
     { id: 'black',       name: 'Ink High',    price: '$50.99', img: 'ink',     dot: '#1e1e1e', tint: 'rgba(150,150,150,.55)', bg: '#e4e4e4', title: '#111111', copy: '#3a3a3a', cta: '#1e1e1e', swoosh: '#6c6c6c' },
     { id: 'orange-blue', name: 'Coast High',  price: '$62.99', img: 'coast',   dot: '#e8782e', tint: 'rgba(246,167,141,.66)', bg: '#fbe3d6', title: '#cc4a1f', copy: '#0f6585', cta: '#cc4a1f', swoosh: '#137ea2' },
@@ -654,7 +665,8 @@
     timer = setTimeout(() => show((cur + 1) % SHOES.length), ms);
   }
   function pause() { if (paused) return; paused = true; clearTimeout(timer); remaining -= Date.now() - started; hero.classList.add('paused'); }
-  function resume() { if (!paused) return; paused = false; hero.classList.remove('paused'); schedule(Math.max(remaining, 400)); }
+  let held = false; // the shopper pressed pause: hovering on and off doesn't restart it
+  function resume() { if (!paused || held) return; paused = false; hero.classList.remove('paused'); schedule(Math.max(remaining, 400)); }
 
   btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
   const step = (d) => show((cur + d + SHOES.length) % SHOES.length);
@@ -672,6 +684,14 @@
   const cwNav = document.getElementById('cw-nav');
   [cwNav, document.getElementById('cw-prev'), document.getElementById('cw-next')].forEach((el) => { el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', resume); });
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+  const play = document.getElementById('cw-play');
+  play.setAttribute('aria-pressed', 'false');
+  play.addEventListener('click', () => {
+    held = !held;
+    if (held) pause(); else resume();
+    play.setAttribute('aria-pressed', String(held));
+    play.setAttribute('aria-label', held ? 'Play the slideshow' : 'Pause the slideshow');
+  });
   setTimeout(() => schedule(DUR), 1300); // start once the intro has played
 
   // Pointer parallax (smoothed)
@@ -713,7 +733,7 @@
           <p class="cat">${p.cat}</p>
           <p class="price">$${p.price.toFixed(2)}</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="link">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
       </a>`).join('');
   })();
 
@@ -770,10 +790,8 @@
     document.querySelectorAll('.catalog .section-title, .catalog .row, .why .section-title, .why .row').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
 
-  document.querySelectorAll('.card .btn-sm').forEach((b) => b.addEventListener('click', (e) => {
-    e.preventDefault();
-    location.href = b.closest('.card').getAttribute('href').replace('product.html', 'checkout.html');
-  }));
+  // Add to Bag on a card opens the size picker in place (js/bag.js quickAdd)
+
 </script>
 </body>
 </html>

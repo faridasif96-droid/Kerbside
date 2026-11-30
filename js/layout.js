@@ -2,7 +2,15 @@
 // Usage: <div data-header="shop"></div> (home | shop | about | none)
 //        <div data-footer="jeju"></div> (sans | jeju | sm | inter)
 (function () {
-  const header = (active) => `
+  // checkout keeps its header quiet: the logo and a reassurance line, no browsing links to wander off through
+  const coHeader = () => `
+  <header class="header co-header">
+    <a class="logo" href="index.html">Kerbside</a>
+    <p class="co-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</p>
+  </header>
+  <style>.co-header .co-secure { display: flex; align-items: center; gap: 8px; margin-left: auto; font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: #4a4a4a; }
+    .co-header .co-secure svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }</style>`;
+  const header = (active) => active === 'checkout' ? coHeader() : `
   <header class="header">
     <a class="logo" href="index.html">Kerbside</a>
     <nav class="nav">
@@ -12,7 +20,7 @@
     </nav>
     <div class="actions">
       <a href="search.html" aria-label="Search"><img src="assets/search.svg" alt=""></a>
-      <a href="cart.html" aria-label="Cart"><img src="assets/cart.svg" alt=""></a>
+      <a href="cart.html" aria-label="Bag"><img src="assets/cart.svg" alt=""></a>
       <a href="profile.html" aria-label="Account"><img src="assets/user.svg" alt=""></a>
     </div>
   </header>`;
@@ -25,8 +33,8 @@
         <p>Canvas sneakers for skate days and city nights. Find your colour, lace up, and make the streets your own.</p>
       </div>
       <div class="foot-col"><h4>Shop</h4><a href="shop.html">Canvas Lows</a><a href="shop.html">Canvas Highs</a><a href="shop.html">Colour Edit</a><a href="shop.html">New Arrivals</a></div>
-      <div class="foot-col"><h4>Help</h4><a href="#">Support Center</a><a href="#">Order Tracking</a><a href="#">Shipping &amp; Returns</a><a href="#">Contact Us</a></div>
-      <div class="foot-col"><h4>Follow Us</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">Pinterest</a></div>
+      <div class="foot-col"><h4>Help</h4><a href="help.html">Support Center</a><a href="help.html#orders">Order Tracking</a><a href="help.html#returns">Shipping &amp; Returns</a><a href="help.html#contact">Contact Us</a></div>
+      <div class="foot-col"><h4>Follow Us</h4><a href="help.html#follow">Instagram</a><a href="help.html#follow">TikTok</a><a href="help.html#follow">Facebook</a><a href="help.html#follow">Pinterest</a></div>
     </div>
     <div class="foot-line"></div>
     <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy Policy · Terms of Service</p></div>
@@ -41,8 +49,8 @@
         <p>Canvas classics for everyday adventures. Find your colour, lace up, and make the streets your own.</p>
       </div>
       <div class="foot-col"><h4>SHOP</h4><a href="shop.html">All Shoes</a><a href="shop.html">New Arrivals</a><a href="shop.html">Trending Now</a></div>
-      <div class="foot-col"><h4>SUPPORT</h4><a href="#">Order Status</a><a href="#">Shipping &amp; Delivery</a><a href="#">Returns &amp; Exchanges</a></div>
-      <div class="foot-col"><h4>COMPANY</h4><a href="about.html">Our Story</a><a href="#">Careers</a><a href="#">Sustainability</a></div>
+      <div class="foot-col"><h4>SUPPORT</h4><a href="help.html#orders">Order Status</a><a href="help.html#shipping">Shipping &amp; Delivery</a><a href="help.html#returns">Returns &amp; Exchanges</a></div>
+      <div class="foot-col"><h4>COMPANY</h4><a href="about.html">Our Story</a><a href="help.html#contact">Careers</a><a href="about.html">Sustainability</a></div>
     </div>
     <div class="foot-line"></div>
     <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy Policy · Terms of Service</p></div>

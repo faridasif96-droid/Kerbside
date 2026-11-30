@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#c85c45">
+<meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
 <title>Shop — Kerbside</title>
@@ -89,7 +89,11 @@
   .sort span { color: var(--muted); }
   .sort b { font-weight: 400; color: var(--ink); min-width: 62px; }
   .sort img { transition: transform .25s; }
-  .sort[data-mode="2"] img { transform: rotate(180deg); }
+  /* a real menu (the chevron promises one): a native select, styled to match */
+  .sort { position: relative; }
+  .sort select { appearance: none; -webkit-appearance: none; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; padding: 0 22px 0 0; margin-right: -22px; outline: none; }
+  .sort img { pointer-events: none; }
+  .sort:focus-within { outline: 2px solid var(--acc); outline-offset: 2px; }
 
   /* one grid of four columns, so sorting can reorder every card */
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
@@ -132,7 +136,7 @@
       <button class="chip">High Tops</button>
       <button class="chip">Low Tops</button>
     </div>
-    <button class="sort" id="sort" type="button" data-mode="0" aria-label="Sort: Featured"><span>Sort by:</span> <b>Featured</b> <img src="assets/chevron-down.svg" alt=""></button>
+    <label class="sort" id="sort" data-mode="0"><span>Sort by:</span> <select id="sort-sel"><option value="0">Featured</option><option value="1">Price, low to high</option><option value="2">Price, high to low</option></select> <img src="assets/chevron-down.svg" alt=""></label>
   </div>
 
   <section class="grid" data-product-grid></section>
@@ -208,12 +212,10 @@
     const MODES = [['Featured', () => 0], ['Price ↑', (a, b) => a.price - b.price], ['Price ↓', (a, b) => b.price - a.price]];
     const NAMES = ['Featured', 'Price, low to high', 'Price, high to low'];
     let mode = 0;
-    const sortBtn = document.getElementById('sort');
-    sortBtn.addEventListener('click', () => {
-      mode = (mode + 1) % MODES.length;
-      sortBtn.querySelector('b').textContent = MODES[mode][0];
+    const sortBtn = document.getElementById('sort'), sortSel = document.getElementById('sort-sel');
+    sortSel.addEventListener('change', () => {
+      mode = +sortSel.value;
       sortBtn.dataset.mode = mode;
-      sortBtn.setAttribute('aria-label', `Sort: ${NAMES[mode]}`);
       const order = VANZ_PRODUCTS.map((p, i) => i).sort((a, b) => MODES[mode][1](VANZ_PRODUCTS[a], VANZ_PRODUCTS[b]) || a - b);
       order.forEach((idx, pos) => { cards[idx].style.order = pos; });
     });
