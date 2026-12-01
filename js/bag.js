@@ -70,12 +70,12 @@
   // (Browsers without relative colours keep white / the plain colour.)
   {
     const onFill = (v) => `color: #fff; color: oklch(from var(${v}, var(--accent, #1e1e1e)) clamp(0, (0.57 - l) * 1000, 1) 0 0) !important;`;
-    const M_FILLS = ['#go', '#buy', '.sheet .go', '.cta.ready', '.size.sel', '.s-tick', '.row .act', '.res .act', '.cell .act', '.card .yours',
+    const M_FILLS = ['#go', '.go-dock .go-face', '#buy', '.sheet .go', '.cta.ready', '.size.sel', '.s-tick', '.row .act', '.res .act', '.cell .act', '.card .yours',
       '.step.done', '.card-add', '.s-opt.sel', '.bag.ready', '.added .a-tick', '.added .a-go', '.place', '.co-sec.done h2 .n', '.trail li.done i',
       '.wash .w-tick', '.cont', '.cta.ready span', '.size.sel', '.wash b', '.track li.done i', '.pick .yours', '.p-card .yours', '.p-card:hover .bag-btn', '.card:hover .btn-sm',
       '.save.done', '.save:hover', '.qa-done .tick', '.m-trail li.done i'];
     const ACC_FILLS = ['.chip.active', '.chip[aria-pressed="true"]', '.continue:hover', '.b-go:hover', '.go-shop:hover', '.q-field button:hover'];
-    const M_TEXT = ['.chg', '.edit', '.s-head .edit', '.t-row span:last-child', '.added .a-pr', '.s-note.ask', '.heads .num b', '.b-chg:hover',
+    const M_TEXT = ['.chg', '.edit', '.s-head .edit', '.t-row span:last-child', '.added .a-pr', '.s-note.ask', '.conf-main:not(.themed) .heads .num b', '.b-chg:hover',
       '.co-sec h2 .n', '.trail li.now i', '.step', '.pick .nm b', '.drawer a.item.here span', '.drawer .d-hi em', '.fav p b', '.av span', '.avatar .ini'];
     document.head.insertAdjacentHTML('beforeend', `<style>
       ${M_FILLS.join(', ')} { ${onFill('--m')} }
@@ -216,6 +216,58 @@
   const SHIP = 'vanz-ship';
   bag.saveShip = (d) => { try { sessionStorage.setItem(SHIP, JSON.stringify(d || {})); } catch (e) {} };
   bag.shipTo = () => { try { return JSON.parse(sessionStorage.getItem(SHIP) || '{}') || {}; } catch (e) { return {}; } };
+  // ---- checking the checkout form ----
+  // The address is needed (the confirmation prints it). Card fields can stay blank (demo store), but what is typed must look right.
+  // bag.checkForm() marks each bad field (red edge, a line under it saying what to fix, aria-invalid), focuses the first and
+  // announces the count; it returns true when the order can go ahead. A field clears its message as soon as it's edited.
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .fld-err { margin: 0; color: #b3261e; font: 500 12.5px/1.3 'Source Sans 3', 'Inter', sans-serif; }
+    .fld-err::before { content: '! '; font-weight: 700; }
+    .field:has(input[aria-invalid="true"]) { border-color: #c4291f; box-shadow: 0 0 0 3px rgba(196,41,31,.12); }
+    .co-errs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>`);
+  const digits = (v) => v.replace(/\D/g, '');
+  const RULES = {
+    'nm-in': (v) => (v ? '' : 'Add the name to deliver to.'),
+    ad: (v) => (v ? '' : 'Add a street address.'),
+    ci: (v) => (v ? '' : 'Add a city.'),
+    pc: (v) => (!v ? 'Add a postal code.' : /^[A-Za-z0-9][A-Za-z0-9 -]{2,9}$/.test(v) ? '' : 'Check the postal code.'),
+    cn: (v) => (!v || /•/.test(v) || /^\d{13,19}$/.test(digits(v)) ? '' : 'Card numbers have 13 to 19 digits (or leave it blank).'),
+    ex: (v) => {
+      if (!v) return '';
+      const m = /^(\d{2}) \/ (\d{2})$/.exec(v); if (!m || +m[1] < 1 || +m[1] > 12) return 'Use MM / YY (or leave it blank).';
+      const now = new Date(), y = 2000 + +m[2];
+      return y < now.getFullYear() || (y === now.getFullYear() && +m[1] < now.getMonth() + 1) ? 'This card has expired.' : '';
+    },
+    cv: (v) => (!v || /^\d{3,4}$/.test(v) ? '' : 'CVV is 3 or 4 digits (or leave it blank).'),
+  };
+  const errFor = (inp) => {
+    let p = document.getElementById(inp.id + '-err'); if (p) return p;
+    const box = inp.closest('.fld, .field'); p = document.createElement('p');
+    p.className = 'fld-err'; p.id = inp.id + '-err';
+    if (box.classList.contains('field')) { // mobile: absolutely placed, so the line sits just under the field
+      p.classList.add('abs'); Object.assign(p.style, { left: box.style.left, width: box.style.width, top: (parseFloat(box.style.top) + box.offsetHeight + 3) + 'px' });
+      box.after(p);
+    } else box.append(p);
+    inp.setAttribute('aria-describedby', p.id);
+    inp.addEventListener('input', () => { if (inp.getAttribute('aria-invalid') === 'true') { inp.removeAttribute('aria-invalid'); p.hidden = true; } });
+    return p;
+  };
+  bag.checkForm = () => {
+    let first = null, n = 0;
+    Object.keys(RULES).forEach((id) => {
+      const inp = document.getElementById(id); if (!inp) return;
+      const msg = RULES[id](inp.value.trim());
+      if (msg) { const p = errFor(inp); p.textContent = msg; p.hidden = false; inp.setAttribute('aria-invalid', 'true'); n++; first = first || inp; }
+      else if (inp.getAttribute('aria-invalid') === 'true') { inp.removeAttribute('aria-invalid'); errFor(inp).hidden = true; }
+    });
+    let live = document.querySelector('.co-errs');
+    if (!live) { live = document.createElement('p'); live.className = 'co-errs'; live.setAttribute('role', 'alert'); document.body.append(live); }
+    live.textContent = n ? `${n === 1 ? 'One detail needs' : n + ' details need'} fixing before you place the order.` : '';
+    if (first) { first.focus({ preventScroll: true }); first.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    return !first;
+  };
+
   const ORDER = 'vanz-order';
   bag.lastOrder = () => { try { return JSON.parse(localStorage.getItem(ORDER) || 'null'); } catch (e) { return null; } };
   if (/confirmation\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('order') === '1') {

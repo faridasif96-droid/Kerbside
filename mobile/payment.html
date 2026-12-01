@@ -208,6 +208,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.addEventListener('vanzbag', () => { const b = vanzBag.items(); if (b.length === 1) document.getElementById('meta').textContent = `${b[0].size || 'Size still to choose'} · ${t.n} ${t.n === 1 ? 'pair' : 'pairs'}`; });
   buy.addEventListener('click', (e) => {
     e.preventDefault();
+    if (!vanzBag.checkForm()) return; // the delivery address is needed; card fields may stay blank (demo store)
     const need = vanzBag.missingSize();
     if (need >= 0) { vanzBag.openChange(need, () => buy.click()); return; } // once the size is saved, carry on placing the order
     const v = (id) => document.getElementById(id).value.trim();

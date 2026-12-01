@@ -271,6 +271,39 @@ document.addEventListener('DOMContentLoaded', function () {
     e.preventDefault();
     vanzBag.openChange(i);
   });
+  // While the Checkout button is still further down (under the tab bar), a copy rides just above the tab bar,
+  // so the screen's main action is always in reach. It steps aside once the real button scrolls into view.
+  {
+    const go = document.getElementById('go'), nav = scr.querySelector('.m-nav');
+    const dock = document.createElement('div');
+    dock.className = 'go-dock'; dock.hidden = true;
+    document.head.insertAdjacentHTML('beforeend', `<style>
+      .screen > .go-dock { position: sticky; bottom: 80px; height: 0; z-index: 6; }
+      .go-dock > a { position: absolute; left: 0; bottom: 0; width: 430px; height: auto; top: auto; padding: 12px 24px; box-sizing: border-box;
+        background: #fff; box-shadow: 0 -6px 18px rgba(0,0,0,.08); border-radius: 0; display: block; }
+      .go-dock > a::before { content: none; }
+      .go-dock .go-face { display: flex; align-items: center; justify-content: center; width: 326px; height: 53.645px; margin: 0 auto; border-radius: 10.895px;
+        background: var(--m); font-family: var(--f-sans); font-weight: 700; font-size: 19.808px; letter-spacing: .5942px; }
+    </style>`);
+    dock.innerHTML = '<a href="#" aria-label="Checkout"><span></span></a>';
+    const link = dock.firstChild, face = link.firstChild;
+    face.className = 'go-face';
+    if (nav) nav.before(dock);
+    link.addEventListener('click', (e) => { e.preventDefault(); go.click(); });
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const shown = getComputedStyle(go).display !== 'none' && go.offsetParent;
+      const navTop = nav ? nav.getBoundingClientRect().top : innerHeight;
+      dock.hidden = !shown || go.getBoundingClientRect().bottom <= navTop;
+      face.textContent = go.textContent; link.href = go.href;
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    ['scroll', 'resize'].forEach((ev) => window.addEventListener(ev, queue, { passive: true }));
+    document.addEventListener('vanzbag', () => setTimeout(check, 300));
+    [0, 800, 1600].forEach((ms) => setTimeout(queue, ms)); window.addEventListener('load', queue);
+    scr.addEventListener('animationend', queue); scr.addEventListener('transitionend', queue); // again as the entrance settles
+  }
   scr.addEventListener('click', (e) => {
     const q = e.target.closest('[data-d]'), rm = e.target.closest('[data-rm]'), h = e.target.closest('[data-heart]');
     if (q) { const i = +q.dataset.i; vanzBag.setQty(i, Math.max(1, (vanzBag.items()[i].qty || 1) + +q.dataset.d)); }

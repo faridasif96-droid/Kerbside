@@ -433,8 +433,9 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.body.insertAdjacentHTML('beforeend', `<div class="wash" aria-hidden="true" style="--m:${sig.m};--mask:${sig.mask.replace(/"/g, '&quot;')}"><div class="w-pat"></div><div class="w-tick">✓</div></div>`);
   const val = (id) => document.getElementById(id).value.trim();
   const place = document.getElementById('place'), wash = document.querySelector('.wash');
-  // The site is a mock-up: no details are needed to place an order, only a size for every pair.
+  // Every pair needs a size, and the delivery address must be filled in (card fields may stay blank: it's a demo store)
   place.addEventListener('click', (e) => {
+    if (!vanzBag.checkForm()) { e.preventDefault(); return; }
     const need = vanzBag.missingSize();
     if (need >= 0) { e.preventDefault(); vanzBag.openChange(need, () => place.click()); return; } // once the size is saved, carry on placing the order
     // the confirmation thanks you by name and shows the address you typed (nothing typed: a plain thank-you)
