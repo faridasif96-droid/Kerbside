@@ -149,6 +149,14 @@
   .conf-main:not(.themed) > .success, .conf-main:not(.themed) > .heads { visibility: hidden; }
   .band i { position: absolute; inset: 0; opacity: .12; background: var(--t-fg); -webkit-mask: var(--mask); mask: var(--mask); }
   .band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, var(--t-bg) 95%); }
+  /* the whole order page wears the colour (as the mobile confirmation does), not just a strip at the top: the pattern
+     covers the top and fades out, the colour carries on behind the white order card to the end of the page */
+  .band { bottom: 0; height: auto !important; }
+  .band::after { background: linear-gradient(transparent 0, transparent 260px, var(--t-bg) 620px); }
+  .band .b-word { top: 250px; bottom: auto; }
+  .find { margin-top: -28px; font-family: var(--f-jeju); font-size: 15px; color: var(--t-sub); }
+  .find a { color: var(--t-fg); text-decoration: underline; text-underline-offset: 3px; }
+  .conf-main:not(.themed) > .find { visibility: hidden; }
   .success { width: 104px; height: 100px; }
   .success .tick-svg { width: 104px; height: 100px; display: block; }
   .success .tick-svg path { fill: var(--t-icon); }
@@ -193,6 +201,7 @@
           <p id="addr">No address was entered. This is a demo order, so nothing will ship.</p>
         </div>
         <div class="totals">
+          <div><span>Subtotal:</span><span id="sub"></span></div>
           <div><span>Shipping:</span><span class="ship" id="ship"></span></div>
           <div><span>Tax:</span><span class="tax" id="tax"></span></div>
           <div class="total"><span>Total:</span><span id="total"></span></div>
@@ -200,6 +209,7 @@
       </div>
     </section>
     <a class="cont" href="shop.html">CONTINUE SHOPPING</a>
+    <p class="find">Find this order any time in <a href="profile.html">Profile → My orders</a></p>
   </main>
 
   <div data-footer="conf"></div>
@@ -252,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.getElementById('num').innerHTML = `Order Number: <b>#KB-2026-${order ? order.no : c.order}</b>`;
     // Thank the shopper by the name they typed at checkout, and show their address (nothing typed: a plain thank-you)
   const ship = (order && order.ship) || vanzBag.shipTo(), first = (ship.name || '').split(/\s+/)[0];
-  document.querySelector('.heads .thanks').textContent = `Thanks${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' new pairs are' : 'next pair is'} on its way.`;
+  document.querySelector('.heads .thanks').textContent = `Thanks${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' new pairs are on their way' : 'next pair is on its way'}.`;
   const lines = [ship.name, ship.ad, [ship.ci, ship.pc].filter(Boolean).join(' ')].filter(Boolean);
   if (lines.length) { const a = document.getElementById('addr'); a.textContent = ''; lines.forEach((l, i) => { if (i) a.append(document.createElement('br')); a.append(l); }); }
 
@@ -272,6 +282,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     const r = vanzProduct(it.id), s = VANZ_SIG[r.id];
     return `<div class="d-row"><span class="d-nm"><i style="--c:${r.id === 'white' ? '#e9e4d6' : s.cw[0][1]}"></i>${r.name} (Size ${it.size || vanzBag.defaultSize(r.id)})</span><span>${it.qty || 1} × ${money(r.price)}</span></div>`;
   }).join('');
+  document.getElementById('sub').textContent = money(t.sub);
   document.getElementById('ship').textContent = t.ship ? money(t.ship) : 'Free';
   document.getElementById('tax').textContent = money(t.tax);
   document.getElementById('total').textContent = money(t.total);
@@ -308,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   const eta = new Date(); eta.setDate(eta.getDate() + (t.ship ? 4 : 5));
   const etaTxt = eta.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   document.getElementById('track').innerHTML = `
-    <div class="t-head"><h2>ON ITS WAY</h2><span>Estimated delivery <b>${etaTxt}</b></span></div>
+    <div class="t-head"><h2>ON THE WAY</h2><span>Estimated delivery <b>${etaTxt}</b></span></div>
     <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((s, i) =>
       `<li class="${i === 0 ? 'done' : ''}"><i>${i === 0 ? '✓' : ''}</i>${s}</li>`).join('')}</ol>`;
 });

@@ -185,7 +185,7 @@
   <div data-header="none"></div>
 
   <main class="cart">
-    <div class="c-head"><h1>Your Bag</h1><span id="c-count">0 items</span></div>
+    <div class="c-head"><h1>Your Bag</h1><span id="c-count">0 pairs</span></div>
     <hr class="divider">
     <div class="bag-wrap" id="bag-wrap" hidden>
       <div class="b-list" id="b-list"></div>
@@ -264,7 +264,7 @@
       if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
     function draw() {
       const items = vanzBag.items(), n = vanzBag.count();
-      $('c-count').textContent = `${n} item${n === 1 ? '' : 's'}`;
+      $('c-count').textContent = `${n} pair${n === 1 ? '' : 's'}`;
       $('bag-wrap').hidden = !items.length;
       $('empty').hidden = !!items.length;
       document.querySelector('.picks-head h3').textContent = items.length ? 'Add another colour' : 'Start with a colour';

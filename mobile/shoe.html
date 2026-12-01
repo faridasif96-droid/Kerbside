@@ -31,6 +31,20 @@
   .cta.ready span { position: absolute; left: 64px; top: 8.5px; width: 254px; padding: 12px; border-radius: 8px; background: #000; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: #fff; text-align: center; transition: background .3s; }
   .cta.ready:hover span { background: #5c5c5c; }
   .picked { left: 24px; top: 827px; width: 382px; font-size: 12px; text-align: center; opacity: 0; transition: opacity .3s; }
+  /* Good to know, below the button (the screen grows to fit it) */
+  .screen { height: 1264px; }
+  .gtk { left: 24px; top: 868px; width: 382px; }
+  .gtk h2 { font-size: 24px; }
+  .gtk-from { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
+  .gtk-from b { font-weight: 600; color: #1e1e1e; }
+  .gtk ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--m-line); }
+  .gtk li { padding: 11px 0; border-bottom: 1px solid var(--m-line); font: 400 14px/1.4 var(--f-inter); color: #4a4a4a; }
+  .gtk li b { font-weight: 600; color: #1e1e1e; }
+  .gtk-guide { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 16px; border-radius: 10px; border: 1.5px solid #1e1e1e;
+    font: 600 15px/1 var(--f-inter); color: #1e1e1e; }
+  .gtk-guide:active { background: var(--m-soft); }
+  .sg-link { position: relative; color: #1e1e1e; text-decoration: underline; text-underline-offset: 3px; }
+  .sg-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 100%; min-width: 44px; height: 44px; transform: translate(-50%, -50%); }
   .has-size .picked { opacity: 1; }
 
   /* "Added to bag" sheet (Shop Page 3) */
@@ -169,11 +183,22 @@
   <button class="nav-arrow next" id="next" type="button"><span aria-hidden="true">›</span></button>
   <p class="swipe-hint t in6" id="swipe-hint" aria-hidden="true">‹ Swipe for more colours ›</p>
   <h2 class="t jk" style="left:24px;top:508px;width:220px;font-size:26px">Select size</h2>
-  <p class="t in muted rgt" style="left:228px;top:516px;width:178px;font-size:13px">US men / women</p>
+  <p class="t in muted rgt" style="left:188px;top:516px;width:218px;font-size:13px">US men / women · <a class="sg-link" href="../help.html#sizes" data-size-guide>Size guide</a></p>
   <div id="sizes"></div>
   <button class="cta idle" id="cta">Select a size to add to bag</button>
   <p class="picked t in5 muted" id="picked"></p>
-  <div data-nav="none" data-top="852"></div>
+  <!-- Good to know: where the colour came from, delivery, returns, sizing (as on the desktop page) -->
+  <section class="gtk" aria-labelledby="gtk-h">
+    <h2 class="t jk" id="gtk-h">Good to know</h2>
+    <p class="t in gtk-from" id="gtk-from"></p>
+    <ul>
+      <li><b>Free delivery</b> on orders of $50 or more</li>
+      <li><b>Free returns</b> within 30 days, unworn</li>
+      <li><b>Unisex sizes</b>, US men’s 6 to 8.5</li>
+    </ul>
+    <a class="gtk-guide" href="../help.html#sizes" data-size-guide>Open the size guide</a>
+  </section>
+  <div data-nav="none" data-top="1184"></div>
   <button data-burger></button>
 
   <div class="catcher" id="catcher" aria-hidden="true"></div>
@@ -211,6 +236,8 @@
     document.getElementById('nm').textContent = s.name;
     document.getElementById('eyebrow').textContent = s.cat.replace("'", '’');
     document.getElementById('pr').textContent = money(s.price);
+    { const g = mSig(s.id); // where this colour came from (the same line as on About)
+      document.getElementById('gtk-from').innerHTML = g && g.from ? `<b>Why ${g.word.charAt(0) + g.word.slice(1).toLowerCase()}?</b> ${g.from}` : ''; }
     plate.style.background = s.plate;
     document.getElementById('s-plate').style.background = s.plate;
     ['photo', 's-photo'].forEach((id) => { const im = document.getElementById(id); im.src = `../assets/shoes/${s.img}.png`; im.alt = s.name; });

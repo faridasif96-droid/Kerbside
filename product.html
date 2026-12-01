@@ -33,6 +33,8 @@
   .eyebrow { font-family: var(--f-jeju); font-size: 18px; line-height: normal; text-transform: uppercase; color: var(--c-eyebrow); }
   .t-row { display: flex; align-items: center; justify-content: space-between; }
   .t-row h1 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--c-title); white-space: nowrap; }
+  .from { margin-top: 10px; font-family: var(--f-jeju); font-size: 15px; line-height: 1.5; color: var(--c-desc, #4a4a4a); max-width: 520px; text-wrap: pretty; }
+  .from b { font-weight: 600; }
   .s-guide { color: inherit; text-decoration: underline; text-underline-offset: 3px; } .s-guide:hover { color: var(--m, var(--ink)); }
   .rating { display: flex; align-items: center; gap: 8px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
   .stars { display: flex; gap: 2px; }
@@ -274,10 +276,11 @@
         </div>
         <p class="price" id="price"></p>
         <p class="desc" id="desc"></p>
+        <p class="from" id="from"></p>
         <div class="cway" id="cway"></div>
       </div>
       <div class="sizes">
-        <div class="s-head"><h2>Select Size</h2><span>US men / women · <a class="s-guide" href="help.html#sizes">Size guide</a></span></div>
+        <div class="s-head"><h2>Select Size</h2><span>US men / women · <a class="s-guide" href="help.html#sizes" data-size-guide>Size guide</a></span></div>
         <div class="s-grid" id="sizes"></div>
       </div>
       <div class="buy">
@@ -392,6 +395,25 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let p, v, sig, nextP, prevP, saved = [];
 
+  // ---------- Readable text: each pair's palette tints the text and the panels behind it; where a pairing falls short of
+  // 4.5:1 (3:1 for big headings) the text is deepened (or lightened on a dark panel) just enough, keeping its hue. ----------
+  function readable() {
+    const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
+    const lum = ([r, g, b]) => [r, g, b].map((x) => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }).reduce((a, x, i) => a + x * [.2126, .7152, .0722][i], 0);
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+    const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length >= 3 && (c[3] === undefined || c[3] > .5)) return c.slice(0, 3); } return [255, 255, 255]; };
+    document.querySelectorAll('#pdp p, #pdp h1, #pdp h2, #pdp h3, #pdp span, #features p, #features h3').forEach((el) => {
+      if (!el.textContent.trim() || el.closest('.word, .bag, .s-opt, [aria-hidden="true"]')) return;
+      if (el.dataset.fixed) { el.style.removeProperty('color'); delete el.dataset.fixed; } // the previous pair's fix
+      const cs = getComputedStyle(el), big = parseFloat(cs.fontSize) >= 24, need = big ? 3 : 4.5;
+      let fg = rgb(cs.color).slice(0, 3); const bg = bgOf(el);
+      if (ratio(fg, bg) >= need) return;
+      const toward = lum(bg) > .2 ? 0 : 255; // dark text on light panels, light text on dark ones
+      for (let k = 0; k < 20 && ratio(fg, bg) < need; k++) fg = fg.map((x) => Math.round(x + (toward - x) * .12));
+      el.style.color = `rgb(${fg.join(',')})`; el.dataset.fixed = '1';
+    });
+  }
+
   // ---------- Everything that belongs to one pair. Switching pairs calls this again instead of loading a new page. ----------
   function render(id) {
     p = vanzProduct(id); v = V[p.id]; sig = SIG[p.id];
@@ -407,6 +429,8 @@
     document.getElementById('title').textContent = p.name;
     document.getElementById('price').textContent = money(p.price);
     document.getElementById('desc').textContent = v.desc;
+    // where this colour came from (the same line as on About)
+    document.getElementById('from').innerHTML = sig.from ? `<b>Why ${sig.word.charAt(0) + sig.word.slice(1).toLowerCase()}?</b> ${sig.from}` : '';
     document.getElementById('bag').href = `checkout.html?shoe=${p.id}`;
 
     // Hero image
@@ -462,6 +486,7 @@
 
     // Related products: the same card the Shop page uses (js/products.js → vanzCard)
     document.getElementById('related').innerHTML = v.related.map((rid, i) => vanzCard(vanzProduct(rid), i)).join('');
+    requestAnimationFrame(readable);
 
     // Banner section
     const bs = document.getElementById('banner-sec');

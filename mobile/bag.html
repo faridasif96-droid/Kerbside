@@ -132,10 +132,10 @@
   <div class="sum" style="left:24px;top:439px;width:382px;height:1px;background:var(--m-line)"></div>
   <h2 class="t jk sum" style="left:24px;top:463px;width:382px;font-size:27px">Order summary</h2>
   <p class="t in row-l sum" style="top:517px">Subtotal</p><p class="t in5 row-r sum" id="sub" style="top:517px"></p>
-  <p class="t in row-l sum" style="top:555px">Shipping &amp; handling</p><p class="t in5 row-r sum" id="ship" style="top:555px"></p>
+  <p class="t in row-l sum" style="top:555px">Shipping</p><p class="t in5 row-r sum" id="ship" style="top:555px"></p>
   <p class="t in row-l sum" style="top:593px">Estimated tax</p><p class="t in5 row-r sum" id="tax" style="top:593px"></p>
   <div class="sum" style="left:24px;top:637px;width:382px;height:1px;background:var(--m-line)"></div>
-  <p class="t jk sum" style="left:24px;top:658px;width:265px;font-size:22px">Estimated total</p>
+  <p class="t jk sum" style="left:24px;top:658px;width:265px;font-size:22px">Total</p>
   <p class="t jk rgt sum" id="total" style="left:292px;top:658px;width:114px;font-size:26px"></p>
   <p class="t in muted sum" id="s-note" style="left:24px;top:711px;width:382px;font-size:13px">Shipping and estimated tax included.</p>
   <a class="pill btn-black hover-brown sum" id="go" style="top:763.27px">Checkout</a>
@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // numbers that change give a small bump
     const set = (id, txt) => { const el = document.getElementById(id); if (el.textContent === txt) return; const had = el.textContent; el.textContent = txt;
       if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
-    set('count', `${t.n} item${t.n === 1 ? '' : 's'}`);
+    set('count', `${t.n} pair${t.n === 1 ? '' : 's'}`);
     // same nudge as the desktop cart
     document.getElementById('s-note').textContent = t.ship ? `Add ${money(50 - t.sub)} more for free delivery.` : 'Free delivery on orders $50+.';
     set('sub', money(t.sub)); set('ship', t.ship ? money(t.ship) : 'Free'); set('tax', money(t.tax)); set('total', money(t.total));

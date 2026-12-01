@@ -86,11 +86,12 @@
     <p class="abs in sub" id="meta" style="left:112px;top:50px;width:254px;font-size:14px;line-height:22px"></p>
     <div class="abs cw" id="cw" style="left:112px;top:82px"></div>
     <div class="abs" style="left:0;top:120px;width:366px;height:1px;background:var(--line)"></div>
-    <p class="abs in5" style="left:0;top:144px;width:180px;font-size:16px;line-height:28px">Total paid</p>
-    <p class="abs in6 rgt" id="total" style="left:202px;top:142px;width:164px;font-size:22px;line-height:30px"></p>
+    <p class="abs in5" style="left:0;top:134px;width:180px;font-size:16px;line-height:28px">Total paid</p>
+    <p class="abs in6 rgt" id="total" style="left:202px;top:132px;width:164px;font-size:22px;line-height:30px"></p>
+    <p class="abs in sub" id="brk" style="left:0;top:164px;width:366px;font-size:12px;line-height:16px"></p>
   </section>
   <div class="track up" id="track" style="--d:.22s"></div>
-  <a class="pill btn-black hover-brown up" style="--d:.26s" href="index.html">Return back to home</a>
+  <a class="pill btn-black hover-brown up" style="--d:.26s" href="shop.html">Continue shopping</a>
   <p class="in ctr sub up" style="--d:.3s;left:32px;top:870px;width:366px;font-size:14px;line-height:22px">Find this order any time in<br><a href="profile.html">Profile → My orders</a></p>
 </main>
 <script src="../js/products.js"></script>
@@ -132,14 +133,14 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     mDecorate(document.getElementById('ph'), s.id);
     im.classList.add('m-float');
     document.getElementById('nm').textContent = s.name;
-    document.getElementById('meta').textContent = `${it.size || 'M 6 / W 7.5'} · ${q} ${q === 1 ? 'item' : 'items'}`;
+    document.getElementById('meta').textContent = `${it.size || 'M 6 / W 7.5'} · ${q} ${q === 1 ? 'pair' : 'pairs'}`;
     const cw = document.getElementById('cw');
     cw.innerHTML = g.cw.map(([n, c]) => `<i style="background:${c}" title="${n}"></i>`).join('');
     cw.title = 'Colourway: ' + g.cw.map((x) => x[0]).join(' · ');
   } else {
     // several styles: a row per pair, then Total paid; everything below moves down to fit
     const sec = document.getElementById('ph').parentElement;
-    const ROW = 64, rowsH = items.length * ROW, divY = rowsH + 8, h = divY + 64;
+    const ROW = 64, rowsH = items.length * ROW, divY = rowsH + 8, h = divY + 78;
     sec.innerHTML = items.map((it, i) => {
       const r = sh(it), q = it.qty || 1;
       return `<div class="abs" style="left:0;top:${i * ROW}px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:${T.ph}"><img src="../assets/shoes/${r.img}.png" alt="${r.name.replace('&', '&amp;')}" style="width:52px;height:52px;object-fit:cover"></div>
@@ -149,7 +150,8 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     }).join('') + `
       <div class="abs" style="left:0;top:${divY}px;width:366px;height:1px;background:var(--line)"></div>
       <p class="abs in5" style="left:0;top:${divY + 24}px;width:180px;font-size:16px;line-height:28px">Total paid · ${t.n} pairs</p>
-      <p class="abs in6 rgt" id="total" style="left:202px;top:${divY + 22}px;width:164px;font-size:22px;line-height:30px">${money(t.total)}</p>`;
+      <p class="abs in6 rgt" id="total" style="left:202px;top:${divY + 22}px;width:164px;font-size:22px;line-height:30px">${money(t.total)}</p>
+      <p class="abs in sub" id="brk" style="left:0;top:${divY + 56}px;width:366px;font-size:12px;line-height:16px"></p>`;
     sec.style.height = h + 'px';
     const delta = h - 184;
     [document.getElementById('track'), scr.querySelector('.c-word'), scr.querySelector('.pill'), scr.querySelector('.pill + p'), scr.querySelector('.m-foot')].forEach((el) => {
@@ -157,9 +159,11 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     });
     scr.style.height = (scr.offsetHeight + delta) + 'px';
   }
+  // what the total is made of (the same rule as the bag and checkout)
+  document.getElementById('brk').textContent = `Subtotal ${money(t.sub)} · Shipping ${t.ship ? money(t.ship) : 'free'} · Tax ${money(t.tax)}`;
   // thank the shopper by the name they typed at checkout (nothing typed: a plain thank-you)
   { const first = (((order && order.ship) || vanzBag.shipTo()).name || '').split(/\s+/)[0];
-    document.querySelector('main h1 + p').textContent = `Thank you${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' pairs are' : 'pair is'} on its way.`; }
+    document.querySelector('main h1 + p').textContent = `Thank you${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' pairs are on their way' : 'pair is on its way'}.`; }
 
   // Order number: tap to copy
   const ord = document.getElementById('ord'), num = ord.querySelector('b').textContent;
@@ -176,7 +180,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   // On its way: four stops, the first done, estimated delivery (shipping is free here, so 5 days)
   const eta = new Date(); eta.setDate(eta.getDate() + 5);
   document.getElementById('track').innerHTML = `
-    <div class="t-head"><strong>ON ITS WAY</strong><span>Arrives <b>${eta.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></span></div>
+    <div class="t-head"><strong>ON THE WAY</strong><span>Arrives <b>${eta.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></span></div>
     <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((t, i) => `<li class="${i === 0 ? 'done' : ''}"><i>${i === 0 ? '✓' : ''}</i>${t}</li>`).join('')}</ol>`;
 });
 </script>

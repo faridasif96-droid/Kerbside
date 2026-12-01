@@ -63,6 +63,65 @@
     @media (prefers-reduced-motion: reduce) { .undo-toast { transition: none; } }
   </style>`);
 
+  // ---- readable text on the shoe colours, on every page ----
+  // Buttons and badges filled with a shoe's colour used white text, which can't be read on the light ones (Sun's gold,
+  // Rose's pink: about 2.4:1 and 3.9:1). The text now turns ink when the fill is too light for white (lightness over 0.57,
+  // where white drops under 4.5:1). And the colour used as text on a light background is deepened when it's too light.
+  // (Browsers without relative colours keep white / the plain colour.)
+  {
+    const onFill = (v) => `color: #fff; color: oklch(from var(${v}, var(--accent, #1e1e1e)) clamp(0, (0.57 - l) * 1000, 1) 0 0) !important;`;
+    const M_FILLS = ['#go', '#buy', '.sheet .go', '.cta.ready', '.size.sel', '.s-tick', '.row .act', '.res .act', '.cell .act', '.card .yours',
+      '.step.done', '.card-add', '.s-opt.sel', '.bag.ready', '.added .a-tick', '.added .a-go', '.place', '.co-sec.done h2 .n', '.trail li.done i',
+      '.wash .w-tick', '.cont', '.cta.ready span', '.size.sel', '.wash b', '.track li.done i', '.pick .yours', '.p-card .yours', '.p-card:hover .bag-btn', '.card:hover .btn-sm',
+      '.save.done', '.save:hover', '.qa-done .tick', '.m-trail li.done i'];
+    const ACC_FILLS = ['.chip.active', '.chip[aria-pressed="true"]', '.continue:hover', '.b-go:hover', '.go-shop:hover', '.q-field button:hover'];
+    const M_TEXT = ['.chg', '.edit', '.s-head .edit', '.t-row span:last-child', '.added .a-pr', '.s-note.ask', '.heads .num b', '.b-chg:hover',
+      '.co-sec h2 .n', '.trail li.now i', '.step', '.pick .nm b', '.drawer a.item.here span', '.drawer .d-hi em', '.fav p b', '.av span', '.avatar .ini'];
+    document.head.insertAdjacentHTML('beforeend', `<style>
+      ${M_FILLS.join(', ')} { ${onFill('--m')} }
+      ${ACC_FILLS.join(', ')} { ${onFill('--acc')} }
+      .hero-cta, .hero .cta { ${onFill('--h-cta')} }
+      ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) min(l, 0.5) c h) !important; }
+    </style>`);
+  }
+
+  // ---- Size guide, in place: any [data-size-guide] link opens it over the page (its href to Help stays as the fallback) ----
+  const GUIDE = [['6', '7.5', '24.1'], ['6.5', '8', '24.5'], ['7', '8.5', '25.0'], ['7.5', '9', '25.4'], ['8', '9.5', '25.8'], ['8.5', '10', '26.2']];
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .sg-intro { margin: -4px 0 16px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
+    .sg-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .sg-table th, .sg-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #ececec; }
+    .sg-table th { font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #5f5f5f; }
+    .sg-table tr.mine td { font-weight: 600; background: #f6f6f4; }
+    .sg-foot { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #4a4a4a; }
+    .sg-foot a { color: #1e1e1e; text-decoration: underline; text-underline-offset: 3px; }
+  </style>`);
+  bag.sizeGuide = () => {
+    const back = document.activeElement, sheet = ROOT === '../';
+    let last = null; try { last = localStorage.getItem('vanz-size'); } catch (e) {}
+    const sc = document.createElement('div');
+    sc.className = 'chg-scrim' + (sheet ? ' bsheet' : '');
+    sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="sg-h">
+      <div class="chg-head"><h2 id="sg-h">Size guide</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
+      <p class="sg-intro">Every pair is unisex and fits true to size. Measure your foot from heel to longest toe and match it below.</p>
+      <table class="sg-table"><thead><tr><th scope="col">US men</th><th scope="col">US women</th><th scope="col">Foot length</th></tr></thead>
+        <tbody>${GUIDE.map(([m, w, cm]) => `<tr${last === `M ${m} / W ${w}` ? ' class="mine"' : ''}><td>${m}</td><td>${w}</td><td>${cm} cm</td></tr>`).join('')}</tbody></table>
+      <p class="sg-foot">Between two sizes? Take the larger one; exchanges are free. This demo store stocks US men’s 6 to 8.5. <a href="${ROOT}help.html#sizes">More on sizing</a></p>
+    </div>`;
+    document.body.append(sc);
+    const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    sc.addEventListener('click', (e) => { if (e.target === sc || e.target.closest('.chg-x')) close(); });
+    document.addEventListener('keydown', onKey);
+    bag.trapFocus(sc);
+    requestAnimationFrame(() => { sc.classList.add('on'); sc.querySelector('.chg-x').focus(); });
+  };
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-size-guide]');
+    if (!g) return;
+    e.preventDefault(); e.stopPropagation(); bag.sizeGuide();
+  }, true);
+
   // ---- keep Tab inside an open dialog (size picker, change pair) ----
   bag.trapFocus = (box) => box.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
@@ -101,7 +160,7 @@
       if (!b) { b = document.createElement('span'); b.className = 'bag-badge'; t.append(b); }
       b.textContent = n > 9 ? '9+' : String(n);
       b.hidden = n === 0;
-      t.setAttribute('aria-label', n ? `Bag, ${n} item${n === 1 ? '' : 's'}` : 'Bag');
+      t.setAttribute('aria-label', n ? `Bag, ${n} pair${n === 1 ? '' : 's'}` : 'Bag');
       if (pop && n) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
     });
     // mobile "Added to bag" sheet: View Bag (n)
@@ -197,6 +256,8 @@
     .chg-head h2 { margin: 0; font: 400 28px/1.1 'Jockey One', sans-serif; }
     .chg-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f5f5f5; font-size: 24px; line-height: 1; cursor: pointer; color: #6c6c6c; }
     .chg-x:hover { background: #eaeaea; color: #1e1e1e; }
+    .chg-dlg [hidden] { display: none !important; } /* asking only for a size: the shoe grid stays out of the way */
+    .chg-why { margin: -6px 0 18px; font-size: 15px; line-height: 1.45; color: #4a4a4a; }
     .chg-lbl { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #6c6c6c; }
     .chg-lbl span { font-weight: 400; text-transform: none; letter-spacing: 0; }
     .chg-shoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
@@ -220,13 +281,13 @@
     .chg-ok:hover { background: #a44b39; }
     .chg-ok:disabled { background: #d4d4d4; color: #6c6c6c; cursor: not-allowed; }
     /* phones: a bottom sheet */
-    .chg-scrim.sheet { align-items: flex-end; padding: 0; }
-    .chg-scrim.sheet .chg-dlg { width: min(430px, 100%); border-radius: 22px 22px 0 0; padding: 14px 20px 22px; max-height: 92vh; transform: translateY(100%); }
-    .chg-scrim.sheet.on .chg-dlg { transform: none; }
-    .chg-scrim.sheet .chg-dlg::before { content: ''; display: block; width: 44px; height: 4px; margin: 0 auto 14px; border-radius: 2px; background: #d1d1d1; }
-    .chg-scrim.sheet .chg-head h2 { font-size: 26px; }
-    .chg-scrim.sheet .chg-sizes { grid-template-columns: repeat(2, 1fr); }
-    .chg-scrim.sheet .chg-ok { flex: 1; }
+    .chg-scrim.bsheet { align-items: flex-end; padding: 0; }
+    .chg-scrim.bsheet .chg-dlg { width: min(430px, 100%); border-radius: 22px 22px 0 0; padding: 14px 20px 22px; max-height: 92vh; transform: translateY(100%); }
+    .chg-scrim.bsheet.on .chg-dlg { transform: none; }
+    .chg-scrim.bsheet .chg-dlg::before { content: ''; display: block; width: 44px; height: 4px; margin: 0 auto 14px; border-radius: 2px; background: #d1d1d1; }
+    .chg-scrim.bsheet .chg-head h2 { font-size: 26px; }
+    .chg-scrim.bsheet .chg-sizes { grid-template-columns: repeat(2, 1fr); }
+    .chg-scrim.bsheet .chg-ok { flex: 1; }
     @media (prefers-reduced-motion: reduce) { .chg-scrim, .chg-dlg { transition: none !important; } }
   </style>`);
   // onDone runs after a size is saved (checkout uses it to carry on placing the order)
@@ -234,12 +295,14 @@
     const it = read()[i]; if (!it || !window.VANZ_PRODUCTS) return;
     let pick = it.id, size = it.size || null;
     const asking = !it.size; // a pair added without a size: the sheet's job is to get one
+    const placing = asking && !!onDone; // opened by Place order: say why, and say that saving carries on with the order
     const back = document.activeElement;
     const sheet = /\/mobile\//.test(location.pathname);
     const sc = document.createElement('div');
-    sc.className = 'chg-scrim' + (sheet ? ' sheet' : '');
+    sc.className = 'chg-scrim' + (sheet ? ' bsheet' : '');
     sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="chg-h">
-      <div class="chg-head"><h2 id="chg-h">${asking ? `Choose a size for ${prod(it.id).name}` : 'Change this pair'}</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
+      <div class="chg-head"><h2 id="chg-h">${placing ? 'One more thing: your size' : asking ? `Choose a size for ${prod(it.id).name}` : 'Change this pair'}</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
+      ${placing ? `<p class="chg-why">${prod(it.id).name} needs a size before we can send it. Pick one and your order goes through.</p>` : ''}
       ${asking ? `<div class="qa-shoe"><span class="t" style="--bg:${prod(it.id).bg}"><img src="${ROOT}assets/shoes/${norm(it.id) === 'yellow' ? 'sun-pdp' : prod(it.id).img}.png" alt=""></span><p><b>${prod(it.id).name}</b><span>$${prod(it.id).price.toFixed(2)}</span></p></div>` : ''}
       <p class="chg-lbl"${asking ? ' hidden' : ''}>Shoe</p>
       <div class="chg-shoes" role="group" aria-label="Shoe"${asking ? ' hidden' : ''}>${VANZ_PRODUCTS.map((p) => `<button type="button" class="chg-shoe" data-id="${p.id}" aria-pressed="false">
@@ -259,7 +322,7 @@
       const same = pick === it.id && size === it.size;
       const ok = sc.querySelector('.chg-ok');
       ok.disabled = !size;
-      ok.textContent = !size ? 'Pick a size' : asking ? 'Save size' : same ? 'Keep this pair' : 'Update bag';
+      ok.textContent = !size ? 'Pick a size' : placing ? 'Save & place order' : asking ? 'Save size' : same ? 'Keep this pair' : 'Update bag';
     };
     const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -317,7 +380,7 @@
     if (!SIZES.includes(size)) size = null;
     const back = document.activeElement, sheet = ROOT === '../';
     const sc = document.createElement('div');
-    sc.className = 'chg-scrim' + (sheet ? ' sheet' : '');
+    sc.className = 'chg-scrim' + (sheet ? ' bsheet' : '');
     sc.style.setProperty('--m', sig.m || '#1e1e1e');
     sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="qa-h">
       <div class="chg-head"><h2 id="qa-h">Pick your size</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
@@ -393,7 +456,7 @@
     .card-heart.ch-mr { right: 4px; top: 4px; width: 24px; height: 24px; }   .card-heart.ch-mr svg { width: 13px; height: 13px; }
     @media (prefers-reduced-motion: reduce) { .card-heart.pop svg { animation: none; } }
     .card-add { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border: 0; padding: 0; border-radius: 50%;
-      display: grid; place-items: center; background: var(--mt, var(--m, #1e1e1e)); color: #fff; /* --mt: the colour's darker text shade (Sun's yellow is too light under white) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
+      display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; /* text turns ink on light colours (see "readable text" above) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
     .card-add::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     .card-add:active { transform: scale(.92); }
     .card-add:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 3px; }

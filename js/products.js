@@ -46,6 +46,17 @@ window.VANZ_SIG = {
     mask: sigSvg(80, 80, `<path d='M20 14c6-8 16-6 16 2s-10 12-16 6M60 54c-6 8-16 6-16-2s10-12 16-6'/><circle cx='62' cy='18' r='1.4' fill='black' stroke='none'/><circle cx='16' cy='60' r='1.4' fill='black' stroke='none'/>`),
     cw: [['Upper', '#e3a4a1'], ['Laces', '#ffffff'], ['Sole', '#eee4cc']] },
 };
+// Where each colour came from: something you can see from the kerb (About, and each pair's page)
+Object.entries({
+  white: 'The hopscotch grid chalked on the pavement outside the school gates.',
+  red: 'The warm wall everyone leans on while they wait for the bus.',
+  black: 'A gig poster pasted over last week’s, the ink still wet.',
+  'orange-blue': 'The strip of sea at the end of the road when the tide is in.',
+  yellow: 'Four o’clock light on warm tarmac.',
+  green: 'The park gates, and the long way round through them.',
+  purple: 'The sky over the bus stop, just after the streetlights come on.',
+  pink: 'Roses over somebody’s front fence, every June.',
+}).forEach(([id, from]) => { if (window.VANZ_SIG[id]) window.VANZ_SIG[id].from = from; });
 
 (function () {
   // Each card carries its shoe's signature: pattern + hover word on the image, colourway dots, accent colour (--m)

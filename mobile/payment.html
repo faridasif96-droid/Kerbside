@@ -56,12 +56,23 @@
   .rm:hover, .rm:focus-visible { background: #fdf1f0; color: #d0352b; outline: none; }
   .rm:active { transform: scale(.92); }
   .leaving { transition: opacity .25s ease, transform .25s ease; opacity: 0; transform: translateX(30px); }
+  /* where you are: Bag ✓ → Details → Confirmed (the same steps as the desktop checkout) */
+  .m-trail { left: 24px; top: 76px; width: 382px; display: flex; align-items: center; list-style: none; margin: 0; padding: 0; font: 500 13px/1 var(--f-inter); color: var(--m-muted); }
+  .m-trail li { display: flex; align-items: center; gap: 6px; }
+  .m-trail li + li::before { content: ''; width: 28px; height: 2px; margin: 0 10px; border-radius: 1px; background: var(--m-line); }
+  .m-trail li.done + li::before { background: var(--m); }
+  .m-trail a { display: flex; align-items: center; gap: 6px; color: inherit; }
+  .m-trail i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--f-inter); font-style: normal;
+    box-shadow: inset 0 0 0 1.5px var(--m-line); background: #fff; }
+  .m-trail li.done i { background: var(--m); box-shadow: none; color: #fff; }
+  .m-trail li.now { color: #1e1e1e; } .m-trail li.now i { box-shadow: inset 0 0 0 1.5px var(--m); color: #1e1e1e; }
 </style>
 </head>
 <body>
 <main class="screen" id="scr">
   <a class="back" id="back" href="bag.html">‹  Back</a>
   <p class="t logo ctr" style="left:308px;top:15px;width:120px;font-size:42px;line-height:1.25">Kerbside</p>
+  <ol class="m-trail" aria-label="Checkout progress"><li class="done"><a href="bag.html"><i aria-hidden="true">✓</i>Bag</a></li><li class="now" aria-current="step"><i aria-hidden="true">2</i>Details</li><li><i aria-hidden="true">3</i>Confirmed</li></ol>
   <h1 class="t jk" style="left:24px;top:107px;width:382px;font-size:36px">Delivery &amp; payment</h1>
   <div style="left:24px;top:166px;width:382px;height:90px;border-radius:12px;overflow:hidden;background:#fff">
     <div class="abs" id="plate" style="left:12px;top:10px;width:70px;height:70px;border-radius:8px"></div>
@@ -88,7 +99,7 @@
 
     <span class="abs step" id="st2" data-n="2" aria-hidden="true" style="left:24px;top:596px"></span>
     <h2 class="abs t jk" style="left:60px;top:594px;width:346px;font-size:25px">Payment details</h2>
-    <label class="abs lbl" for="cn" style="left:24px;top:634px;width:382px">Card number</label>
+    <label class="abs lbl" for="cn" style="left:24px;top:634px;width:382px">Card number · not needed, this is a demo store</label>
     <div class="abs field" style="left:24px;top:656px;width:382px"><input id="cn" placeholder="0000  0000  0000  0000" inputmode="numeric" autocomplete="cc-number"></div>
     <label class="abs lbl" for="ex" style="left:24px;top:722px;width:185px">Expiry date</label>
     <div class="abs field" style="left:24px;top:744px;width:185px"><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
@@ -110,7 +121,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (deferred)
   const p = new URLSearchParams(location.search), scr = document.getElementById('scr');
-  vanzBag.seed(p.get('shoe') || 'white', p.get('size'), p.get('qty'));
+  // nothing in the bag and no pair named in the link: nothing to pay for, so show the (empty) bag instead of inventing a pair
+  if (!vanzBag.items().length && !p.get('shoe')) { location.replace('bag.html'); return; }
+  if (p.get('shoe')) vanzBag.seed(p.get('shoe'), p.get('size'), p.get('qty'));
   const toM = (id) => (id === 'orange-blue' ? 'orange' : id);
   const items = vanzBag.items(), t = vanzBag.totals('mobile');
   const sh = (it) => M_SHOES[toM(it.id)] || M_SHOES.white;
@@ -135,7 +148,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.getElementById('nm').textContent = items.length > 1 ? `${t.n} pairs` : s.name;
   document.getElementById('meta').textContent = items.length > 1
     ? items.map((it) => sh(it).name + ((it.qty || 1) > 1 ? ` ×${it.qty}` : '')).join(', ')
-    : `${items[0].size || 'Size still to choose'} · ${t.n} ${t.n === 1 ? 'item' : 'items'}`;
+    : `${items[0].size || 'Size still to choose'} · ${t.n} ${t.n === 1 ? 'pair' : 'pairs'}`;
   Object.assign(document.getElementById('meta').style, { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' });
   document.getElementById('sum').textContent = money(t.total);
   document.getElementById('total').textContent = money(t.total);
@@ -192,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   buy.href = `confirmation.html?shoe=${s.id}&order=1`; // js/bag.js turns the bag into the order there
   // The site is a mock-up: no details are needed to buy, only a size for every pair
   // a size chosen here updates the summary line
-  document.addEventListener('vanzbag', () => { const b = vanzBag.items(); if (b.length === 1) document.getElementById('meta').textContent = `${b[0].size || 'Size still to choose'} · ${t.n} ${t.n === 1 ? 'item' : 'items'}`; });
+  document.addEventListener('vanzbag', () => { const b = vanzBag.items(); if (b.length === 1) document.getElementById('meta').textContent = `${b[0].size || 'Size still to choose'} · ${t.n} ${t.n === 1 ? 'pair' : 'pairs'}`; });
   buy.addEventListener('click', (e) => {
     e.preventDefault();
     const need = vanzBag.missingSize();

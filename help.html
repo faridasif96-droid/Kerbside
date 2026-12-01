@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- works on phones too (css/narrow.css) -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -26,6 +26,7 @@
     transition: box-shadow .2s, color .2s; }
   .h-jump a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
   .h-jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (min-width: 761px) { .h-jump { display: none; } } /* on wide screens the contents list beside the text does this job */
 
   .h-body { padding: 80px 80px 120px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 80px; align-items: start; }
   .h-toc { position: sticky; top: 112px; display: flex; flex-direction: column; gap: 4px; }
@@ -50,6 +51,8 @@
   .h-sizes td { color: var(--ink); }
   ::selection { background: color-mix(in srgb, var(--accent) 22%, #fff); }
 </style>
+<!-- after the page's own styles, so the phone layout wins below 760px -->
+<link href="css/narrow.css" rel="stylesheet">
 </head>
 <body>
 <div class="page">

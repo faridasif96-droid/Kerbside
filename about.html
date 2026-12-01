@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1440">
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- works on phones too (css/narrow.css); there is no mobile twin -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -28,6 +28,27 @@
   .story-text h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--ink); }
   .story-text .paras { display: flex; flex-direction: column; gap: 18px; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: var(--muted); }
 
+  /* the eight colours and where each came from: an editorial list, each row in its shoe's colour and pattern */
+  .colours { background: var(--sand); padding: 100px 80px; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: start; }
+  .col-head { position: sticky; top: 130px; display: flex; flex-direction: column; gap: 18px; }
+  .col-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: 1.02; color: var(--ink); }
+  .col-head p { font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
+  .col-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ddd8cf; }
+  .col-list li { border-bottom: 1px solid #ddd8cf; }
+  .col-list a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 22px 8px; border-radius: 14px;
+    transition: background .25s; }
+  .col-list a:hover, .col-list a:focus-visible { background: color-mix(in srgb, var(--m) 9%, transparent); outline: none; }
+  .col-list a:focus-visible { box-shadow: inset 0 0 0 2px var(--m); }
+  .c-dot { position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--c); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .c-dot i { position: absolute; inset: 0; background: var(--m); opacity: .35; -webkit-mask: var(--mask); mask: var(--mask); }
+  .col-list li:first-child .c-dot i { background: #8f8a7c; } /* chalk's pattern needs a darker line to show */
+  .c-txt { display: flex; flex-direction: column; gap: 4px; }
+  .c-txt b { font-family: var(--f-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); }
+  .c-txt span { font-family: var(--f-jeju); font-size: 17px; line-height: 1.5; color: #4a4a4a; text-wrap: pretty; }
+  .c-go { font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: oklch(from var(--m) min(l, 0.5) c h); white-space: nowrap; opacity: .0; transform: translateX(-6px);
+    transition: opacity .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
+  .col-list a:hover .c-go, .col-list a:focus-visible .c-go { opacity: 1; transform: none; }
+  @media (hover: none) { .c-go { opacity: 1; transform: none; } }
   .values { background: var(--grey-bg); padding: 100px 80px; display: flex; flex-direction: column; gap: 56px; }
   .values h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--ink); text-align: center; }
   .v-row { display: flex; gap: 24px; align-items: flex-start; }
@@ -123,6 +144,8 @@
   .pa-name.on { opacity: .95; }
   @media (prefers-reduced-motion: reduce) { .a-hero > h1::after { animation: none; transform: none; } }
 </style>
+<!-- after the page's own styles, so the phone layout wins below 760px -->
+<link href="css/narrow.css" rel="stylesheet">
 </head>
 <body>
 <div class="page">
@@ -131,7 +154,7 @@
   <section class="a-hero">
     <div class="drift" id="drift" aria-hidden="true"></div>
     <h1>ABOUT KERBSIDE</h1>
-    <p>For the long way home and the next spot on your map. Canvas classics with a little more character.</p>
+    <p>Named for the kerb: the edge of the street where you sit, wait, watch and meet. Canvas shoes in eight colours, each one taken from something you can see from there.</p>
   </section>
 
   <section class="story">
@@ -139,39 +162,19 @@
     <div class="story-text">
       <h2>OUR STORY</h2>
       <div class="paras">
-        <p>A good pair goes everywhere: the skatepark, the record shop, the last train home. Kerbside is a place for people who see sneakers as part of their everyday story. We bring together easy canvas shapes and colours that feel distinctly yours.</p>
-        <p>Our edit keeps things simple: low tops, high tops, and plenty of personality. From chalk white to deep violet, each pair is made to work with what you already wear. Pick a colour, lace up, and take the long way.</p>
+        <p>Kerbside started on one. Sitting outside a skatepark, waiting for a friend who was always late, we noticed that everyone walking past wore shoes in the same three colours. The street around them didn't look like that at all.</p>
+        <p>So we took our colours from it. From chalk white on the pavement to deep violet in the sky over the bus stop, with six more in between. One easy canvas shape, low or high, in a colour you can point at and say: that one's mine.</p>
       </div>
       <div class="palette" id="palette"></div>
     </div>
   </section>
 
-  <section class="values">
-    <h2>WHAT MOVES US</h2>
-    <div class="v-row">
-      <div class="v-card">
-        <div class="v-icon">
-          <svg viewBox="0 0 28 28" fill="none" stroke="#b9533d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <g transform="translate(1.15 1.15)">
-              <path d="M10.85 0.85L13.91 3.46L17.92 3.78L18.24 7.79L20.85 10.85L18.24 13.91L17.92 17.92L13.91 18.24L10.85 20.85L7.79 18.24L3.78 17.92L3.46 13.91L0.85 10.85L3.46 7.79L3.78 3.78L7.79 3.46L10.85 0.85Z"/>
-              <path d="M6.85 10.85L9.55 13.55L14.85 8.15"/>
-            </g>
-          </svg>
-        </div>
-        <h3>THE DETAILS MATTER</h3>
-        <p>Textured canvas, neat stitching, and rubber soles. Simple details that make a pair feel right from the first lace-up.</p>
-      </div>
-      <div class="v-card">
-        <div class="v-icon"><img src="assets/about/users-round.svg" alt=""></div>
-        <h3>YOUR KIND OF PEOPLE</h3>
-        <p>For skaters, music lovers, and curious city wanderers. Different routes, shared ground, and room for everyone.</p>
-      </div>
-      <div class="v-card">
-        <div class="v-icon"><img src="assets/about/infinity.svg" alt=""></div>
-        <h3>LESS TREND. MORE YOU.</h3>
-        <p>A familiar shape. A colour that feels like you. Easy pairs to reach for long after this season has moved on.</p>
-      </div>
+  <section class="colours" aria-labelledby="col-h">
+    <div class="col-head">
+      <h2 id="col-h">EIGHT COLOURS, ONE STREET</h2>
+      <p>Every pair is named after something you can see from the kerb. Here's where each colour came from.</p>
     </div>
+    <ol class="col-list" id="col-list"></ol>
   </section>
 
   <section class="cta-band">
@@ -198,13 +201,10 @@
   document.getElementById('palette').innerHTML = P.map((p) =>
     `<a href="product.html?shoe=${p.id}" style="--c:${S[p.id].cw[0][1]};--m:${S[p.id].m}"><i></i>${S[p.id].word.charAt(0) + S[p.id].word.slice(1).toLowerCase()}</a>`).join('');
 
-  // Values: one signature pattern per card
-  ['white', 'orange-blue', 'purple'].forEach((id, i) => {
-    const c = document.querySelectorAll('.v-card')[i];
-    c.style.setProperty('--m', S[id].m);
-    c.style.setProperty('--mask', S[id].mask);
-    c.insertAdjacentHTML('afterbegin', '<div class="v-motif" aria-hidden="true"><i></i></div>');
-  });
+  // The eight colours, and where on the street each one came from (lines live in js/products.js)
+  const FROM = Object.fromEntries(P.map((p) => [p.id, S[p.id].from]));
+  document.getElementById('col-list').innerHTML = P.map((p) => `<li style="--m:${S[p.id].m};--c:${S[p.id].cw[0][1]};--mask:${S[p.id].mask.replace(/"/g, '&quot;')}">
+    <a href="product.html?shoe=${p.id}"><span class="c-dot" aria-hidden="true"><i></i></span><span class="c-txt"><b>${S[p.id].word.charAt(0) + S[p.id].word.slice(1).toLowerCase()}</b><span>${FROM[p.id]}</span></span><span class="c-go">${p.name} <span aria-hidden="true">→</span></span></a></li>`).join('');
 
   // CTA: a looping parade of all eight pairs
   const shoes = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}"><img src="assets/shoes/${p.img}.png" alt=""></a>`).join('');
@@ -243,8 +243,6 @@
     a.addEventListener('mouseleave', hide); a.addEventListener('blur', hide);
   });
 
-  // Values: 01 / 02 / 03
-  document.querySelectorAll('.v-card').forEach((c, i) => c.insertAdjacentHTML('beforeend', `<span class="v-num" aria-hidden="true">0${i + 1}</span>`));
 
   // Parade: the hovered pair names itself under the shoes
   const paName = document.getElementById('pa-name');
@@ -257,7 +255,7 @@
   // Fade sections in as they scroll into view
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-    document.querySelectorAll('.story-img, .story-text, .values h2, .v-card, .cta-band h2, .cta-band .btn-pill').forEach((el, i) => {
+    document.querySelectorAll('.story-img, .story-text, .col-head, .col-list li, .cta-band h2, .cta-band .btn-pill').forEach((el, i) => {
       el.classList.add('reveal'); io.observe(el);
     });
   }

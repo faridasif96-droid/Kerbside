@@ -91,7 +91,27 @@
 
   /* ---------- Hero (the desktop "Find your stride" hero, recomposed for the phone) ----------
      The page colours follow the shoe on show; swipe the shoe left or right (or tap the dots) to change it. */
-  .screen { height: 1443px; }
+  .screen { height: 1840px; } /* was 1443; grown for "Named for the kerb" below Trending */
+  /* ---------- Named for the kerb + pick your colour ---------- */
+  .kerb { left: 24px; top: 1372px; width: 382px; padding: 24px 20px 20px; border-radius: 18px; background: #f3f1ed; overflow: hidden; }
+  .kerb::before { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; opacity: .12; pointer-events: none;
+    background: var(--acc, #b9533d); -webkit-mask: var(--kmask, linear-gradient(transparent, transparent)); mask: var(--kmask, linear-gradient(transparent, transparent)); }
+  .kerb > * { position: relative; }
+  .kerb h2 { font-size: 30px; line-height: 1.05; }
+  .kerb > p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
+  .kerb-link { display: inline-block; margin-top: 12px; padding: 6px 0; font: 600 15px/1.2 var(--f-inter); color: #1e1e1e; text-decoration: underline;
+    text-decoration-color: var(--acc, #b9533d); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .kerb .pick { margin-top: 14px; padding-top: 16px; border-top: 1px solid #ddd8cf; }
+  .kerb .pick-h { font: 600 14px/1.3 var(--f-inter); color: #1e1e1e; }
+  .kerb .pick-dots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
+  .kerb .pick-dot { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 0; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+  .kerb .pick-dot i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #f3f1ed, 0 0 0 4px transparent; transition: box-shadow .2s, transform .2s; }
+  .kerb .pick-dot span { font: 500 12px/1 var(--f-inter); color: #4a4a4a; }
+  .kerb .pick-dot:active i { transform: scale(.92); }
+  .kerb .pick-dot[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #f3f1ed, 0 0 0 5px var(--m); }
+  .kerb .pick-dot[aria-pressed="true"] span { color: #1e1e1e; font-weight: 700; }
+  .kerb .pick-note { min-height: 20px; margin-top: 6px; font: 400 13px/1.4 var(--f-inter); color: #4a4a4a; }
+  .promise { left: 24px; top: 1720px; width: 382px; text-align: center; font-size: 13px; color: #4a4a4a; }
   .hero { left: 0; top: 232px; width: 430px; height: 500px; overflow: hidden; /* edge to edge */
     background-color: var(--h-bg, #f3f1ed); transition: background-color .8s ease; }
   .hero > * { position: absolute; }
@@ -115,7 +135,36 @@
 
   /* the circle: tint + texture + the shoe's pattern and outlined name */
   .hero .disc { left: 90px; top: 86px; width: 250px; height: 250px; border-radius: 50%; overflow: hidden; animation: hd-in .9s cubic-bezier(.07,.97,.58,1) both; }
-  @keyframes hd-in { from { transform: translateY(60px) rotate(-90deg) scale(.85); opacity: 0; } }
+  @keyframes hd-in { from { transform: translateY(60px) scale(.85); opacity: 0; } } /* rises into place (it used to spin; now the shoe makes the entrance) */
+
+  /* ---------- The skate-in (drawn by js/skate.js, as on the desktop home page) ----------
+     The pair on show rides in on a board in its own colour: speed streaks, a trick, a landing with dust, a shadow on the
+     ground. First visit: a kickflip. Tap the shoe: the next trick. Dots and auto-advance: a quick roll-in. Swipes stay as they are.
+     These are just the parts; the motion is in js/skate.js. */
+  .hero .m-board { position: absolute; width: 290px; height: 58px; overflow: visible; pointer-events: none; z-index: 0; opacity: 0;
+    filter: drop-shadow(0 8px 6px rgba(0,0,0,.2)); }
+  .m-board .deck { fill: none; stroke: var(--deck, #2a2a2a); stroke-width: 13; stroke-linecap: round; }
+  .m-board .grip { fill: none; stroke: #1e1e1e; stroke-width: 4; stroke-linecap: round; }
+  .m-board .deck-edge { fill: none; stroke: #b98648; stroke-width: 7; stroke-linecap: round; }
+  .m-board .truck { fill: #7d7d7d; stroke: #2a2a2a; stroke-width: 1.5; }
+  .m-board .wheel circle { fill: #f4f0e6; stroke: #2a2a2a; stroke-width: 4; }
+  .m-board .wheel path { stroke: #2a2a2a; stroke-width: 3; stroke-linecap: round; }
+  .m-board .wheel { transform-box: fill-box; transform-origin: center; }
+  .m-board .streaks { opacity: 0; }
+  .hero.skating .slide.on img { animation: none; } /* the shoe's idle float waits while it rides, so it stays on the board */
+  .m-board .streaks path { stroke: rgba(30,30,30,.32); stroke-width: 5; stroke-linecap: round; }
+  /* the board's shadow on the ground */
+  .hero .m-shadow { position: absolute; height: 14px; border-radius: 50%; pointer-events: none; opacity: 0; z-index: 0;
+    background: radial-gradient(closest-side, rgba(0,0,0,.34), rgba(0,0,0,.14) 60%, rgba(0,0,0,0)); }
+  /* a puff of dust where the shoe lands */
+  .hero .m-dust { position: absolute; width: 200px; height: 34px; pointer-events: none; z-index: 2; }
+  .m-dust i { position: absolute; top: 2px; width: 46px; height: 28px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(closest-side, rgba(250,246,236,.95), rgba(250,246,236,.5) 55%, rgba(250,246,236,0)); }
+  .m-dust i:nth-child(1) { left: 0; } .m-dust i:nth-child(2) { left: 77px; top: 8px; } .m-dust i:nth-child(3) { right: 0; }
+  /* sparks off the back truck when it grinds the rim */
+  .hero .m-sparks { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .m-sparks i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #fff3c4; opacity: 0;
+    box-shadow: 0 0 7px 3px rgba(255,176,32,.9), 0 0 2px 1px #ffd25a; }
   .hero .disc .tint { position: absolute; inset: 0; background: var(--h-tint, rgba(93,93,93,.51)); transition: background-color .8s ease; }
   .hero .disc .tex { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18; }
   .hero .disc .motif { position: absolute; inset: 0; opacity: .35; transition: opacity .35s;
@@ -183,7 +232,7 @@
   <p class="t logo" style="left:24px;top:14px;width:170px;font-size:54px">Kerbside</p>
   <div class="echo" id="echo" aria-hidden="true"></div>
   <h1 class="t jk" style="left:24px;top:100px;width:382px;font-size:36px">Home</h1>
-  <a class="search" href="search.html"><img src="../assets/m/search-sm.svg" alt=""><span class="t in muted">Search shoes, brands and styles</span></a>
+  <a class="search" href="search.html"><img src="../assets/m/search-sm.svg" alt=""><span class="t in muted">Search shoes, colours and styles</span></a>
   <section class="hero" id="hero" aria-label="Find your stride">
     <img class="bg" src="../assets/hero-bg.jpg" alt="">
     <h2 class="ttl" aria-label="Find your stride">
@@ -192,8 +241,20 @@
       <span class="w"><span class="m"><span>STRIDE</span></span><svg class="swoosh" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 C 70 6, 150 4, 294 14"/></svg></span>
     </h2>
     <div class="disc" id="disc" aria-hidden="true"><div class="tint"></div><img class="tex" src="../assets/depth-shape.jpg" alt=""><div class="motif"><i></i></div><div class="word" id="h-word"></div></div>
-    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Shoes — swipe left or right"><div class="track" id="track"></div></div>
-    <p class="hint" id="hint" aria-hidden="true">‹ swipe ›</p>
+    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Shoes — swipe left or right, tap or press Enter to watch it skate in"><div class="track" id="track"></div>
+      <div class="m-shadow" id="m-shadow" aria-hidden="true"></div>
+      <svg class="m-board" id="m-board" viewBox="0 0 320 64" aria-hidden="true">
+        <g class="streaks"><path d="M-150 20 H-34 M-112 38 H-26 M-182 54 H-66"/></g>
+        <path class="deck-edge" d="M12 21 C 22 37, 34 39, 52 39 L 268 39 C 286 39, 298 37, 308 21"/>
+        <path class="deck" d="M12 14 C 22 30, 34 32, 52 32 L 268 32 C 286 32, 298 30, 308 14"/>
+        <path class="grip" d="M15 7 C 25 23, 36 25, 52 25 L 268 25 C 284 25, 295 23, 305 7"/>
+        <path class="truck" d="M64 41 h40 l-8 11 h-24 z M216 41 h40 l-8 11 h-24 z"/>
+        <g transform="translate(84 58)"><g class="wheel"><circle r="13"/><path d="M0 -8 V8 M-8 0 H8"/></g></g>
+        <g transform="translate(236 58)"><g class="wheel"><circle r="13"/><path d="M0 -8 V8 M-8 0 H8"/></g></g>
+      </svg>
+      <div class="m-dust" id="m-dust" aria-hidden="true"><i data-dx="-38"></i><i data-dx="0"></i><i data-dx="38"></i></div>
+      <div class="m-sparks" id="m-sparks" aria-hidden="true"></div></div>
+    <p class="hint" id="hint" aria-hidden="true">‹ swipe · tap to skate ›</p>
     <p class="label" id="h-label" aria-live="polite"></p>
     <div class="dots" id="h-dots" role="group" aria-label="Choose a colour"></div>
     <a class="cta" id="h-cta" href="shoe.html">View this pair <span aria-hidden="true">→</span></a>
@@ -202,10 +263,23 @@
   <p class="t in muted rgt" style="left:300px;top:764px;width:106px;font-size:14px">4 styles</p>
   <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Tap + or swipe a pair left to add it to your bag</p>
   <div id="cards"></div>
-  <div data-nav="home" data-top="1363"></div>
+  <!-- the story in two lines, and your colour (the same as the desktop home page) -->
+  <section class="kerb" aria-labelledby="kerb-h">
+    <h2 class="t jk" id="kerb-h">Named for the kerb.</h2>
+    <p class="t in">The edge of the street where you sit, wait, watch and meet. Every colour is taken from something you can see from there.</p>
+    <a class="kerb-link" href="../about.html">Where each colour came from <span aria-hidden="true">→</span></a>
+    <div class="pick" role="group" aria-labelledby="pick-h">
+      <p class="pick-h" id="pick-h">Pick your colour. The whole site wears it.</p>
+      <div class="pick-dots" id="pick-dots"></div>
+      <p class="pick-note" id="pick-note" aria-live="polite"></p>
+    </div>
+  </section>
+  <p class="promise t in">Free delivery over $50 · Free returns within 30 days</p>
+  <div data-nav="home" data-top="1760"></div>
 </main>
 <script src="../js/products.js"></script>
 <script src="../js/m.js"></script>
+<script src="../js/skate.js"></script>
 <script>
   const PLATES = Object.fromEntries(Object.entries(M_SHOES).map(([k, v]) => [k, v.plate]));
   // Trending: four pairs picked at random on every visit, never exactly the same four as last time
@@ -341,7 +415,16 @@
     // pause / play for the auto-advancing hero (WCAG 2.2.2), at the end of the dots
     dots.insertAdjacentHTML('beforeend', `<button type="button" class="h-play" id="h-play" aria-pressed="false" aria-label="Pause the slideshow"><b aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></b></button>`);
 
-    let cur = -1, timer = 0, paused = false;
+    let cur = -1, timer = 0, paused = false, boardTilt = -6;
+    // the skate engine (js/skate.js); measurements are in the stage's own pixels (430 × 270, the circle centred at 215, 135)
+    const sk = window.KerbSkate && !reduce ? KerbSkate({
+      shoe: () => document.querySelector('#track .slide.on img'),
+      board: document.getElementById('m-board'), shadow: document.getElementById('m-shadow'),
+      dust: [...document.querySelectorAll('#m-dust i')], sparks: document.getElementById('m-sparks'),
+      shoeOrigin: [215, 135], circle: { cx: 215, cy: 135, r: 125 }, far: 520, unit: .7, shoeScale: 1.1, perspective: 500,
+      host: hero, get boardBase() { return boardTilt; },
+    }) : null;
+    let booted = false, swiping = false;
     function show(n, animate = true) {
       n = (n + SHOES.length) % SHOES.length;
       const t = SHOES[n], s = M_SHOES[t.id], g = mSig(t.id);
@@ -355,8 +438,14 @@
       label.innerHTML = `<strong>${s.name}</strong><span>${money(s.price)}</span>`;
       label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap');
       cta.href = `shoe.html?shoe=${t.id}`; cta.setAttribute('aria-label', `View ${s.name}`);
+      const changed = n !== cur;
       cur = n;
       schedule();
+      // a new colour from the dots, the arrow keys or auto-advance rolls in on its own board (a swipe moves the row as it always did)
+      if (sk && booted && changed && !swiping) {
+        track.style.transition = 'none'; void track.offsetWidth; requestAnimationFrame(() => { track.style.transition = ''; });
+        placeBoard(n); sk.play('roll');
+      }
     }
     function schedule() {
       clearTimeout(timer);
@@ -400,10 +489,12 @@
       if (!dragging) return;
       dragging = false; stage.classList.remove('dragging');
       const fast = Math.abs(dx) > 20 && Date.now() - t0 < 250;
+      swiping = true;
       if (dx < -50 || (fast && dx < 0)) show(cur + 1);
       else if (dx > 50 || (fast && dx > 0)) show(cur - 1);
-      else if (Math.abs(dx) < 6) location.href = cta.href; // a tap opens the pair
+      else if (Math.abs(dx) < 6) { if (sk) ride(cur); else location.href = cta.href; } // a tap: the next trick (the button below opens the pair)
       else show(cur, false);
+      swiping = false;
       if (Math.abs(dx) >= 6) hint.classList.add('gone');
       setTimeout(resume, 2500);
     };
@@ -416,7 +507,7 @@
     stage.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { show(cur + 1); hint.classList.add('gone'); }
       else if (e.key === 'ArrowLeft') { show(cur - 1); hint.classList.add('gone'); }
-      else if (e.key === 'Enter') location.href = cta.href;
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (sk) ride(cur); else location.href = cta.href; } // the next trick
     });
     btns.forEach((b, i) => b.addEventListener('click', () => { show(i); hint.classList.add('gone'); }));
     document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
@@ -431,6 +522,61 @@
     try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
     const start = Math.max(0, SHOES.findIndex((t) => t.id === mFromDesk(fav || '')));
     track.style.transition = 'none'; show(start, false); void track.offsetWidth; track.style.transition = '';
+
+    // The entrance: the pair on show skates in on a board. First visit: a kickflip; each tap: the next trick.
+    if (sk && !document.documentElement.classList.contains('hero-played')) ride(start, 'kickflip', { delay: 250 });
+    booted = true;
+
+    // The board goes under the pair's sole: each photo sits a little differently (where the sole ends, as a share of its height)
+    function placeBoard(n) {
+      const slide = document.querySelectorAll('#track .slide')[n]; if (!slide) return;
+      const img = slide.querySelector('img'), k = img.getAttribute('src').split('/').pop().replace('.png', '');
+      const SOLE = { chalk: .729, brick: .659, ink: .744, coast: .730, sun: .664, forest: .688, violet: .721, rose: .765 };
+      // how much each sole leans (degrees): the board tilts the same way, on top of the photo's -6deg, so it sits flush heel to toe
+      const TILT = { chalk: -1.1, brick: -1.4, ink: -1.1, coast: .4, sun: -2, forest: -.6, violet: -1.3, rose: -1.1 };
+      boardTilt = -6 + (TILT[k] || 0);
+      const ID = { chalk: 'white', brick: 'red', ink: 'black', coast: 'orange', sun: 'yellow', forest: 'green', violet: 'purple', rose: 'pink' }[k];
+      const board = document.getElementById('m-board'), dust = document.getElementById('m-dust'), sh = document.getElementById('m-shadow');
+      // the photo: 270px square, centred in its 320px box at left 55, scaled 1.1 about its centre, tilted -6deg
+      const soleY = 135 + ((SOLE[k] || .72) * 270 - 135) * 1.1;
+      board.style.left = (215 - 145) + 'px';
+      board.style.top = (soleY - 22) + 'px'; // the deck's top edge meets the sole (its -6deg lean comes from the engine)
+      const g = mSig(ID); // the deck takes the shoe's own colour (its upper)
+      if (g) board.style.setProperty('--deck', ID === 'white' ? '#e2dccd' : g.cw[0][1]);
+      dust.style.left = (215 - 100) + 'px'; dust.style.top = (soleY - 20) + 'px'; // puffs up where the sole lands
+      // the shadow lies on the ground line, under where the wheels come to rest
+      sh.style.left = (215 - 115) + 'px'; sh.style.width = '230px'; sh.style.top = (soleY - 22 + 58 * (71 / 64) - 7) + 'px';
+    }
+    // a full trick: the slideshow holds still until it's done
+    const TRICKS = ['heelflip', 'shoveit', 'manual', 'grind', 'kickflip'];
+    let trickN = 0;
+    function ride(n, trick, opts) {
+      if (!sk) return;
+      placeBoard(n); pause();
+      sk.play(trick || TRICKS[trickN++ % TRICKS.length], opts).then(() => resume());
+    }
+  })();
+
+  // Pick your colour: the same choice as Profile → Your colour (vanz-fav, desktop ids); the story card takes it on at once
+  (function () {
+    const box = document.getElementById('pick-dots'), note = document.getElementById('pick-note'), kerb = document.querySelector('.kerb');
+    if (!box || !window.VANZ_PRODUCTS) return;
+    let fav = null; try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+    const name = (id) => VANZ_SIG[id].word.charAt(0) + VANZ_SIG[id].word.slice(1).toLowerCase();
+    box.innerHTML = VANZ_PRODUCTS.map((p) => `<button type="button" class="pick-dot" data-id="${p.id}" aria-pressed="${p.id === fav}" style="--c:${p.id === 'white' ? '#e9e4d6' : VANZ_SIG[p.id].cw[0][1]};--m:${VANZ_SIG[p.id].m}"><i aria-hidden="true"></i><span>${name(p.id)}</span></button>`).join('');
+    const apply = (id, said) => {
+      const g = VANZ_SIG[id]; if (!g) return;
+      box.querySelectorAll('.pick-dot').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+      kerb.style.setProperty('--acc', g.m); kerb.style.setProperty('--kmask', g.mask);
+      if (said) note.textContent = `${name(id)} it is. The bag, shop and profile wear it too.`;
+    };
+    if (VANZ_SIG[fav]) apply(fav, false);
+    else kerb.style.setProperty('--kmask', VANZ_SIG.red.mask); // no colour picked yet: Brick's pattern, in the Kerbside orange
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('.pick-dot'); if (!b) return;
+      try { localStorage.setItem('vanz-fav', b.dataset.id); } catch (err) {}
+      apply(b.dataset.id, true);
+    });
   })();
 </script>
 </body>

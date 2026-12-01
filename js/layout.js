@@ -33,7 +33,7 @@
         <p>Canvas sneakers for skate days and city nights. Find your colour, lace up, and make the streets your own.</p>
       </div>
       <div class="foot-col"><h4>Shop</h4><a href="shop.html?f=low">Canvas Lows</a><a href="shop.html?f=high">Canvas Highs</a><a href="shop.html">Colour Edit</a><a href="shop.html">New Arrivals</a></div>
-      <div class="foot-col"><h4>Help</h4><a href="help.html">Support Center</a><a href="help.html#orders">Order Tracking</a><a href="help.html#returns">Shipping &amp; Returns</a><a href="help.html#contact">Contact Us</a></div>
+      <div class="foot-col"><h4>Help</h4><a href="help.html">Help Centre</a><a href="help.html#orders">Order Tracking</a><a href="help.html#returns">Shipping &amp; Returns</a><a href="help.html#contact">Contact Us</a></div>
       <div class="foot-col"><h4>Follow Us</h4><a href="help.html#follow">Instagram</a><a href="help.html#follow">TikTok</a><a href="help.html#follow">Facebook</a><a href="help.html#follow">Pinterest</a></div>
     </div>
     <div class="foot-line"></div>

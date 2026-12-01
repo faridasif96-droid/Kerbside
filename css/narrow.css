@@ -1,0 +1,59 @@
+/* Phones and narrow windows for the pages that have no mobile twin (About, Help).
+   Those pages use width=device-width, so below 760px they reflow into one column instead of showing a
+   shrunken 1440px page. Above 760px nothing here applies and the desktop design is unchanged. */
+@media (max-width: 760px) {
+  html { overflow-x: clip; }
+  .page { min-width: 0; }
+
+  /* header: logo and the three icons; the text links live in the footer */
+  .header { height: 64px; padding: 0 16px; }
+  .header .logo { font-size: 34px; }
+  .header .nav { display: none; }
+  .header .actions { gap: 18px; }
+  .header .actions a, .header .actions img { width: 26px; height: 26px; }
+
+  /* footer: stacked */
+  .footer { padding: 48px 16px 32px; gap: 32px; }
+  .foot-top { flex-direction: column; gap: 28px; }
+  .foot-brand { width: auto; }
+  .foot-brand .logo { font-size: 48px; }
+  .foot-col { white-space: normal; gap: 12px; }
+  .foot-col a { padding: 4px 0; } /* bigger tap targets */
+  .foot-bottom { flex-wrap: wrap; gap: 10px 16px; white-space: normal; }
+
+  /* ---------- About ---------- */
+  .a-hero { padding: 44px 16px; gap: 16px; }
+  .a-hero h1 { font-size: 46px; }
+  .a-hero p { width: auto; font-size: 18px; }
+  .drift span { font-size: 96px; }
+  .story { flex-direction: column; padding: 48px 16px; gap: 32px; }
+  .story-img { flex: none; width: 100%; height: 300px; border-radius: 18px; }
+  .story-text h2 { font-size: 38px; }
+  .story-text .paras { font-size: 17px; }
+  .peek { display: none; }
+  .colours { grid-template-columns: 1fr; padding: 56px 16px; gap: 28px; }
+  .col-head { position: static; }
+  .col-head h2 { font-size: 38px; }
+  .col-list a { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 18px 4px; }
+  .c-dot { width: 52px; height: 52px; }
+  .c-txt b { font-size: 26px; }
+  .c-txt span { font-size: 16px; }
+  .c-go { grid-column: 2; opacity: 1; transform: none; font-size: 14px; margin-top: -6px; }
+  .cta-band { padding: 48px 16px; gap: 24px; }
+  .cta-band h2 { font-size: 34px; }
+  .parade a { width: 96px; height: 84px; }
+
+  /* ---------- Help ---------- */
+  .h-hero { padding: 40px 16px 36px; gap: 14px; }
+  .h-hero h1 { font-size: 48px; }
+  .h-hero p { width: auto; font-size: 17px; }
+  .h-jump a { padding: 10px 14px; font-size: 14px; }
+  .h-body { grid-template-columns: 1fr; padding: 40px 16px 64px; gap: 0; }
+  .h-toc { display: none; } /* the topic chips above do the same job on a phone */
+  .h-secs { gap: 48px; }
+  .h-sec { scroll-margin-top: 80px; }
+  .h-sec h2 { font-size: 32px; }
+  .h-sec p, .h-sec li { font-size: 16px; }
+  .h-sizes { font-size: 15px; }
+  .h-sizes th, .h-sizes td { padding: 10px 8px; }
+}

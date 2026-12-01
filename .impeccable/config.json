@@ -17,6 +17,27 @@
         ],
         "createdAt": "2026-12-01T03:52:28.792Z",
         "reason": "Agent: the only match is .hero-cta::after 'shine', a decorative light sweep on the hero button (existing design, now moved with transform instead of left for scroll performance); no content scrolls on index.html"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "mobile/confirmation.html",
+          "mobile/payment.html",
+          "mobile/shoe.html"
+        ],
+        "createdAt": "2026-12-01T04:09:32.514Z",
+        "reason": "Agent: the flagged <img id=photo|s-photo> are filled by script on load (src set in each page's render); a URL scan of the rendered pages reports no broken images"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html",
+          "mobile/index.html"
+        ],
+        "createdAt": "2026-12-01T08:56:06.022Z",
+        "reason": "Agent: the only matches are the grind sparks (#ffb020 glow on .sparks i / .m-sparks i) in the home hero skate animation; a glow is what makes a spark read as a spark (literal light), not a decorative halo"
       }
     ]
   }

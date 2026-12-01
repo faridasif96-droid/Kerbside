@@ -58,6 +58,7 @@
   @keyframes bar-in { to { transform: none; } }
   .swatch-row { display: flex; align-items: center; gap: 16px; margin-top: 8px; min-height: 26px; }
   .swatch-row .swatches { margin-top: 0; }
+  .sw-lbl { font: 500 14px/1.2 var(--f-sans); color: var(--muted); white-space: nowrap; } /* says the dots open a pair (they are links, not filters) */
   .sw-name { font: 600 14px/1.2 'Inter', sans-serif; color: var(--c); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
   .sw-name span { color: var(--muted); font-weight: 500; }
   .sw-name.on { opacity: 1; transform: none; }
@@ -125,7 +126,7 @@
     <div class="echo" id="echo" aria-hidden="true"></div>
     <h1>Find Your Pair</h1>
     <p>Everyday canvas. Eight fresh colours. Find the low or high top that feels like you.</p>
-    <div class="swatch-row"><div class="swatches" id="swatches"></div><p class="sw-name" id="sw-name" aria-hidden="true"></p></div>
+    <div class="swatch-row"><span class="sw-lbl" id="sw-lbl">Jump to a colour</span><div class="swatches" id="swatches" role="group" aria-labelledby="sw-lbl"></div><p class="sw-name" id="sw-name" aria-hidden="true"></p></div>
   </section>
 
   <div class="filter-bar">

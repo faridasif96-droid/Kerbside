@@ -142,6 +142,7 @@
   .items .item .nm a:hover { color: var(--m); }
 
   .items .item { position: relative; }
+  .co-demo { margin: -6px 0 2px; font-family: var(--f-ui); font-size: 14px; line-height: 1.45; color: var(--muted); }
   .co, .summary { --muted: #5c5c5c; } /* grey text stays readable (5.6:1) on the grey checkout panels */
   .count { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--muted); margin-top: -16px; }
   /* several pairs: they line up in the showcase */
@@ -245,6 +246,7 @@
       <hr>
       <div class="co-sec">
         <h2><span class="n">2</span>Payment details</h2>
+        <p class="co-demo">Kerbside is a demo store: no card is needed and nothing is charged, so you can leave these blank.</p>
         <div class="fld"><label for="cn">Card number</label><input id="cn" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"></div>
         <div class="row">
           <div class="fld"><label for="ex">Expiry date</label><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
@@ -290,7 +292,13 @@
   };
   // The page wears the first pair in the bag (js/bag.js); with an empty bag, the ?shoe in the link
   window.CO_ID = new URLSearchParams(location.search).get('shoe') || 'white';
-  try { const b = JSON.parse(localStorage.getItem('vanz-bag') || '[]'); if (b.length) CO_ID = b[0].id; } catch (e) {}
+  try {
+    const b = JSON.parse(localStorage.getItem('vanz-bag') || '[]');
+    if (b.length) CO_ID = b[0].id;
+    // nothing in the bag and no pair named in the link: there's nothing to check out, so show the (empty) bag
+    // instead of inventing a pair (this also covers pressing Back after an order was placed)
+    else if (!new URLSearchParams(location.search).get('shoe')) location.replace('cart.html');
+  } catch (e) {}
   if (!CO[CO_ID]) CO_ID = 'white';
   if (CO[CO_ID].layout.startsWith('b')) document.getElementById('footer-slot').dataset.footer = 'sans';
 </script>
@@ -301,7 +309,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (deferred)
   const q = new URLSearchParams(location.search);
-  vanzBag.seed(q.get('shoe') || CO_ID, q.get('size'), q.get('qty'));
+  if (q.get('shoe')) vanzBag.seed(q.get('shoe'), q.get('size'), q.get('qty')); // only a link that names a pair fills an empty bag
   const id = CO_ID, c = CO[id], p = vanzProduct(id);
   const co = document.getElementById('co');
   co.className = 'co ' + c.layout;
@@ -332,7 +340,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
         <span class="i-word" aria-hidden="true">${s.word}</span>
       </div>`;
     }).join('');
-    document.querySelector('.summary .count').textContent = `${t.n} item${t.n === 1 ? '' : 's'}`;
+    document.querySelector('.summary .count').textContent = `${t.n} pair${t.n === 1 ? '' : 's'}`;
     set('sub', money(t.sub));
     set('ship', t.ship ? money(t.ship) : 'Free ($0.00)');
     set('tax', money(t.tax));
