@@ -10,6 +10,11 @@
 <meta name="theme-color" content="#b9533d">
 <script src="../js/device.js" data-site="mobile"></script>
 <script src="../js/bag.js" defer></script>
+<script>
+  // The hero's entrance plays once per visit: the first time Home opens in this tab. Coming back to Home
+  // (Back button, a link, a reload) shows it already in place. Set before the CSS so nothing flashes.
+  try { if (sessionStorage.getItem('vanz-hero-played-m')) document.documentElement.classList.add('hero-played'); else sessionStorage.setItem('vanz-hero-played-m', '1'); } catch (e) {}
+</script>
 <title>Home — Kerbside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,6 +107,11 @@
   .hero .swoosh path { fill: none; stroke: var(--h-swoosh, #b9533d); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420;
     transition: stroke .8s ease; animation: hw-draw .9s cubic-bezier(.6,0,.2,1) .8s forwards; }
   @keyframes hw-draw { to { stroke-dashoffset: 0; } }
+  .hero.offscreen .bg, .hero.offscreen .slide.on img { animation-play-state: paused; } /* resting while scrolled past */
+  /* returning to Home in the same visit: the entrance is skipped; the ambient float and drift carry on */
+  .hero-played .hero .ttl .m > span { animation: none; transform: none; }
+  .hero-played .hero .swoosh path { animation: none; stroke-dashoffset: 0; }
+  .hero-played .hero .disc { animation: none; }
 
   /* the circle: tint + texture + the shoe's pattern and outlined name */
   .hero .disc { left: 90px; top: 86px; width: 250px; height: 250px; border-radius: 50%; overflow: hidden; animation: hd-in .9s cubic-bezier(.07,.97,.58,1) both; }
@@ -410,6 +420,11 @@
     });
     btns.forEach((b, i) => b.addEventListener('click', () => { show(i); hint.classList.add('gone'); }));
     document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+    // scrolled past the hero: its endless animations and the carousel rest, so scrolling stays smooth
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+      hero.classList.toggle('offscreen', !e.isIntersecting);
+      if (e.isIntersecting) resume(); else pause();
+    }).observe(hero);
 
     // start on your profile colour's pair if you have one
     let fav = null;

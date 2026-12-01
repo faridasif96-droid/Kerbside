@@ -8,6 +8,15 @@
         "value": "inter",
         "createdAt": "2026-11-28T22:44:43.472Z",
         "reason": "Claude: Inter is the body face specified in the owner's Figma design this site was built from; brand choice, not a defect"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T03:52:28.792Z",
+        "reason": "Agent: the only match is .hero-cta::after 'shine', a decorative light sweep on the hero button (existing design, now moved with transform instead of left for scroll performance); no content scrolls on index.html"
       }
     ]
   }

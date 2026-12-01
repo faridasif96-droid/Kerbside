@@ -10,6 +10,11 @@
 <meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
+<script>
+  // The hero's entrance plays once per visit: the first time Home opens in this tab. Coming back to Home
+  // (Back button, a link, a reload) shows it already in place. Set before the CSS so nothing flashes.
+  try { if (sessionStorage.getItem('vanz-hero-played')) document.documentElement.classList.add('hero-played'); else sessionStorage.setItem('vanz-hero-played', '1'); } catch (e) {}
+</script>
 <title>Kerbside — Find Your Stride</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +176,12 @@
     background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
     transform: skewX(-20deg); animation: shine 5s ease-in-out 2.4s infinite;
   }
-  @keyframes shine { 0% { left: -40%; } 22%, 100% { left: 130%; } }
+  /* moved with transform (runs on the GPU) instead of `left`, which re-laid-out the page every frame; 170% of the
+     button = 567% of the 30%-wide streak */
+  @keyframes shine { 0% { transform: translateX(0) skewX(-20deg); } 22%, 100% { transform: translateX(567%) skewX(-20deg); } }
+  /* the hero's endless motion (photo drift, shoe float, shine, colour timer) stops while the hero is scrolled out of view */
+  .hero-bg-drift, .shoe-stage .float { will-change: transform; }
+  .hero.offscreen .hero-bg-drift, .hero.offscreen .shoe-stage .float, .hero.offscreen .hero-cta::after { animation-play-state: paused; }
 
   /* colourway picker under the circle */
   .colorways {
@@ -255,6 +265,12 @@
     .cw-dot.is-active::after { animation: none; }
     .shoe-stage .shoe { transition: opacity .3s; transform: none; }
   }
+  /* returning to Home in the same visit: the entrance is skipped (everything starts in its final place); the
+     ambient loops (float, drift, shine) and the colour carousel carry on as normal */
+  .hero-played .depth-shape { animation: none; }
+  .hero-played .hero-title .m > span, .hero-played .hero-copy, .hero-played .hero-cta, .hero-played .colorways, .hero-played .cw-arrow { animation-name: none; opacity: 1; transform: none; }
+  .hero-played .colorways { transform: translateX(-50%); }
+  .hero-played .swoosh path { animation: none; stroke-dashoffset: 0; }
 
   /* ---------- Catalog ---------- */
   .catalog { background: #fff; padding: 80px; display: flex; flex-direction: column; gap: 40px; }
@@ -264,7 +280,8 @@
     position: relative; flex: 1 0 0; min-width: 1px;
     display: flex; flex-direction: column; gap: 16px; padding: 24px;
     border-radius: 20px;
-    filter: drop-shadow(0 4px 2px rgba(0,0,0,.25)) drop-shadow(0 10px 12px rgba(0,0,0,.05));
+    /* a plain box-shadow (same look as the old drop-shadow filters, which were repainted on every frame while the cards slid in on scroll) */
+    box-shadow: 0 4px 2px rgba(0,0,0,.25), 0 10px 12px rgba(0,0,0,.05);
     transition: transform .25s ease;
     overflow: hidden;
   }
@@ -350,10 +367,10 @@
   .card:hover .price { color: var(--m); }
   .card:hover .btn-sm { background: var(--m); }
   /* same hover as the shop cards: a tint of the shoe's colour, a thin outline in it, a lift, and the name in its colour */
-  .card { transition: transform .25s ease, filter .3s; }
+  .card { transition: transform .25s ease, box-shadow .3s; }
   .card::before { transition: background .3s; }
   .card::after { transition: box-shadow .3s; }
-  .card:hover { filter: drop-shadow(0 4px 2px rgba(0,0,0,.2)) drop-shadow(0 14px 30px rgba(0,0,0,.08)); }
+  .card:hover { box-shadow: 0 4px 2px rgba(0,0,0,.2), 0 14px 30px rgba(0,0,0,.08); }
   .card:hover::before { background: color-mix(in srgb, var(--m) var(--hv, 9%), #fff); }
   .card:hover::after { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) var(--ring, 30%), transparent); }
   .card .name { transition: color .25s; }
@@ -685,6 +702,11 @@
   const cwNav = document.getElementById('cw-nav');
   [cwNav, document.getElementById('cw-prev'), document.getElementById('cw-next')].forEach((el) => { el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', resume); });
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+  // scrolled past the hero: its endless animations and the colour carousel rest, so scrolling stays smooth
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+    hero.classList.toggle('offscreen', !e.isIntersecting);
+    if (e.isIntersecting) resume(); else pause();
+  }).observe(hero);
   const play = document.getElementById('cw-play');
   play.setAttribute('aria-pressed', 'false');
   play.addEventListener('click', () => {
@@ -693,7 +715,7 @@
     play.setAttribute('aria-pressed', String(held));
     play.setAttribute('aria-label', held ? 'Play the slideshow' : 'Pause the slideshow');
   });
-  setTimeout(() => schedule(DUR), 1300); // start once the intro has played
+  setTimeout(() => schedule(DUR), document.documentElement.classList.contains('hero-played') ? 0 : 1300); // start once the intro has played (none on a return)
 
   // Pointer parallax (smoothed)
   if (!reduce) {
