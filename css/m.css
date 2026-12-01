@@ -254,7 +254,7 @@ img { display: block; }
 
 /* drawer, more: a Saved row of hearted pairs, and the drawer fitted to the visible screen */
 .drawer .d-head span { margin-left: 6px; font-family: var(--f-inter); font-size: 12px; font-weight: 600; color: var(--m-muted); }
-.drawer .d-saved { position: absolute; left: 24px; top: 562px; display: flex; gap: 10px; }
+.drawer .d-saved { position: absolute; left: 24px; top: 418px; display: flex; gap: 10px; }
 .drawer .d-saved a { position: relative; width: 52px; height: 52px; border-radius: 12px; overflow: hidden;
   opacity: 0; transform: translateX(-16px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
 .drawer-open .drawer .d-saved a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 45ms + 120ms); }

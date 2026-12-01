@@ -2,10 +2,30 @@
 // Load with defer in <head>:  <script src="js/bag.js" defer></script>
 (function () {
   const KEY = 'vanz-bag';
+  // the UI font each site actually loads: Inter on mobile, Source Sans 3 on desktop (Inter isn't loaded there, so it fell back to Arial)
+  const UI = /\/mobile\//.test(location.pathname) ? "'Inter', sans-serif" : "'Source Sans 3', sans-serif";
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
   const write = (b) => { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) {} };
   const norm = (id) => (id === 'orange' ? 'orange-blue' : id); // mobile "orange" = desktop "orange-blue"
   const shoeFrom = (url) => { try { return new URL(url, location.href).searchParams.get('shoe'); } catch (e) { return null; } };
+
+  // ---- Page entrances play once per visit ----
+  // The first page you open arrives with its full entrance (header drop, cards rising, fades). After that, pages open
+  // ready: one-off CSS entrance animations jump to their end. Endless loops, the home hero's own once-per-visit ride,
+  // anything you set off yourself, and the order-confirmed celebration all play as before.
+  (function () {
+    let seen = false;
+    try { seen = sessionStorage.getItem('kb-seen') === '1'; sessionStorage.setItem('kb-seen', '1'); } catch (e) {}
+    if (!seen || /confirmation\.html$/.test(location.pathname) || !document.getAnimations) return;
+    const settle = () => document.getAnimations().forEach((a) => {
+      if (typeof CSSAnimation === 'undefined' || !(a instanceof CSSAnimation)) return;
+      const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+      if (!t || !isFinite(t.endTime) || t.endTime > 2500 || a.playState === 'finished') return; // loops and timers (carousel progress) stay
+      try { a.finish(); } catch (e) {}
+    });
+    settle();
+    document.addEventListener('DOMContentLoaded', () => { setTimeout(settle, 0); requestAnimationFrame(settle); });
+  })();
 
   const bag = window.vanzBag = {
     items: read,
@@ -54,11 +74,11 @@
   }
   document.head.insertAdjacentHTML('beforeend', `<style>
     .undo-toast { position: fixed; left: 50%; bottom: 28px; z-index: 1100; display: flex; align-items: center; gap: 18px; padding: 12px 12px 12px 20px;
-      border-radius: 14px; background: #1e1e1e; color: #fff; font: 500 15px/1.2 'Inter', 'Source Sans 3', sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      border-radius: 14px; background: #1e1e1e; color: #fff; font: 500 15px/1.2 ${UI}; box-shadow: 0 10px 30px rgba(0,0,0,.25);
       transform: translate(-50%, 20px); opacity: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
     .undo-toast.on { transform: translate(-50%, 0); opacity: 1; }
     .undo-toast.m { bottom: 100px; } /* above the mobile bottom nav */
-    .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: #fff; color: #1e1e1e; font: 600 14px/1 'Inter', 'Source Sans 3', sans-serif; cursor: pointer; }
+    .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: #fff; color: #1e1e1e; font: 600 14px/1 ${UI}; cursor: pointer; }
     .undo-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .undo-toast { transition: none; } }
   </style>`);
@@ -133,18 +153,18 @@
   });
 
   // ---- the signed-in demo account (the profile pages show the same person); checkout starts filled in with it ----
-  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291' };
+  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291', em: 'maya.chen@example.com' };
 
   // ---- badge on the cart icons ----
   document.head.insertAdjacentHTML('beforeend', `<style>
     .bag-badge { position: absolute; top: -7px; right: -9px; z-index: 3; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px;
       background: #b9533d; color: #fff; border: 2px solid #fff; box-sizing: content-box; display: flex; align-items: center; justify-content: center;
-      font: 600 11px/1 'Inter', 'Source Sans 3', sans-serif; letter-spacing: 0; pointer-events: none; }
+      font: 600 11px/1 ${UI}; letter-spacing: 0; pointer-events: none; }
     .bag-badge[hidden] { display: none; }
     .bag-badge.pop { animation: bag-pop .45s cubic-bezier(.2,.9,.3,1.6); }
     @keyframes bag-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
     .m-nav .bag-badge { top: -6px; right: -10px; left: auto; width: auto; height: 19px; } /* beats ".m-nav span" icon sizing */
-    .drawer .bag-badge, .drawer a.item .bag-badge { top: 9px; right: auto; left: 30px; width: auto; height: 19px; font: 600 11px/1 'Inter', 'Source Sans 3', sans-serif; color: #fff; } /* beats ".drawer a.item span" label sizing */
+    .drawer .bag-badge, .drawer a.item .bag-badge { top: 9px; right: auto; left: 30px; width: auto; height: 19px; font: 600 11px/1 ${UI}; color: #fff; } /* beats ".drawer a.item span" label sizing */
     @media (prefers-reduced-motion: reduce) { .bag-badge.pop { animation: none; } }
   </style>`);
 
@@ -163,9 +183,9 @@
       t.setAttribute('aria-label', n ? `Bag, ${n} pair${n === 1 ? '' : 's'}` : 'Bag');
       if (pop && n) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
     });
-    // mobile "Added to bag" sheet: View Bag (n)
+    // mobile "Added to bag" sheet: View bag (n)
     const vb = document.getElementById('view');
-    if (vb && /^View Bag/.test(vb.textContent.trim())) vb.textContent = `View Bag (${Math.max(n, 1)})`;
+    if (vb && /^View bag/.test(vb.textContent.trim())) vb.textContent = `View bag (${Math.max(n, 1)})`;
     document.dispatchEvent(new CustomEvent('vanzbag', { detail: { count: n } })); // Cart pages re-draw their lists
   }
 
@@ -173,7 +193,7 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
     let el;
-    // card "Add to Bag" buttons (shop, search, related, home Local Favourites): ask for a size right here, don't leave the page
+    // card "Add to bag" buttons (shop, search, related, home Local Favourites): ask for a size right here, don't leave the page
     if ((el = t.closest('.bag-btn[data-add], .card .btn-sm'))) {
       e.preventDefault(); e.stopPropagation();
       return bag.quickAdd(el.dataset.add || shoeFrom(el.closest('a').href));
@@ -221,7 +241,7 @@
   // bag.checkForm() marks each bad field (red edge, a line under it saying what to fix, aria-invalid), focuses the first and
   // announces the count; it returns true when the order can go ahead. A field clears its message as soon as it's edited.
   document.head.insertAdjacentHTML('beforeend', `<style>
-    .fld-err { margin: 0; color: #b3261e; font: 500 12.5px/1.3 'Source Sans 3', 'Inter', sans-serif; }
+    .fld-err { margin: 0; color: #b3261e; font: 500 12.5px/1.3 ${UI}; }
     .fld-err::before { content: '! '; font-weight: 700; }
     .field:has(input[aria-invalid="true"]) { border-color: #c4291f; box-shadow: 0 0 0 3px rgba(196,41,31,.12); }
     .co-errs { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -232,10 +252,12 @@
     ad: (v) => (v ? '' : 'Add a street address.'),
     ci: (v) => (v ? '' : 'Add a city.'),
     pc: (v) => (!v ? 'Add a postal code.' : /^[A-Za-z0-9][A-Za-z0-9 -]{2,9}$/.test(v) ? '' : 'Check the postal code.'),
+    em: (v) => (!v ? 'Add an email for your receipt.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Check the email address (like name@example.com).'),
     cn: (v) => (!v || /•/.test(v) || /^\d{13,19}$/.test(digits(v)) ? '' : 'Card numbers have 13 to 19 digits (or leave it blank).'),
     ex: (v) => {
       if (!v) return '';
-      const m = /^(\d{2}) \/ (\d{2})$/.exec(v); if (!m || +m[1] < 1 || +m[1] > 12) return 'Use MM / YY (or leave it blank).';
+      const m = /^(\d{2}) \/ (\d{2})$/.exec(v); if (!m) return 'Use MM / YY (or leave it blank).';
+      if (+m[1] < 1 || +m[1] > 12) return 'The month goes from 01 to 12.';
       const now = new Date(), y = 2000 + +m[2];
       return y < now.getFullYear() || (y === now.getFullYear() && +m[1] < now.getMonth() + 1) ? 'This card has expired.' : '';
     },
@@ -299,7 +321,7 @@
   const ROOT = /\/mobile\//.test(location.pathname) ? '../' : '';
   document.head.insertAdjacentHTML('beforeend', `<style>
     .chg-scrim { position: fixed; inset: 0; z-index: 1000; background: rgba(20,20,20,.45); display: flex; align-items: center; justify-content: center; padding: 24px;
-      opacity: 0; transition: opacity .2s ease; font-family: 'Inter', 'Source Sans 3', sans-serif; color: #1e1e1e; }
+      opacity: 0; transition: opacity .2s ease; font-family: ${UI}; color: #1e1e1e; }
     .chg-scrim.on { opacity: 1; }
     .chg-dlg { width: min(600px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: #fff; border-radius: 20px; padding: 28px;
       box-shadow: 0 24px 60px rgba(0,0,0,.25); transform: translateY(16px) scale(.98); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
@@ -321,15 +343,15 @@
     .chg-shoe:hover .t { box-shadow: 0 0 0 2px #d4d4d4; }
     .chg-shoe[aria-pressed="true"] .t { box-shadow: 0 0 0 3px #1e1e1e; }
     .chg-shoe[aria-pressed="true"] .t::after { content: '✓'; position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: #1e1e1e; color: #fff;
-      font: 700 12px/22px 'Inter', sans-serif; text-align: center; }
+      font: 700 12px/22px ${UI}; text-align: center; }
     .chg-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
-    .chg-size { text-align: center; height: 44px; border: 1px solid #d4d4d4; border-radius: 10px; background: #fff; font: 500 14px/1 'Inter', sans-serif; color: #1e1e1e; cursor: pointer; transition: border-color .15s; }
+    .chg-size { text-align: center; height: 44px; border: 1px solid #d4d4d4; border-radius: 10px; background: #fff; font: 500 14px/1 ${UI}; color: #1e1e1e; cursor: pointer; transition: border-color .15s; }
     .chg-size:hover { border-color: #1e1e1e; }
     .chg-size[aria-pressed="true"] { background: #1e1e1e; border-color: #1e1e1e; color: #fff; font-weight: 600; }
     .chg-foot { display: flex; align-items: center; gap: 16px; }
     .chg-foot .sum { flex: 1; font-size: 14px; color: #6c6c6c; }
     .chg-foot .sum b { display: block; font: 400 22px/1.2 'Jockey One', sans-serif; color: #1e1e1e; }
-    .chg-ok { height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #1e1e1e; color: #fff; font: 600 15px/1 'Inter', sans-serif; cursor: pointer; transition: background .2s; }
+    .chg-ok { height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #1e1e1e; color: #fff; font: 600 15px/1 ${UI}; cursor: pointer; transition: background .2s; }
     .chg-ok:hover { background: #a44b39; }
     .chg-ok:disabled { background: #d4d4d4; color: #6c6c6c; cursor: not-allowed; }
     /* phones: a bottom sheet */
@@ -403,7 +425,7 @@
     bag.quickAdd(el.dataset.add || shoeFrom(el.closest('a').href));
   }, true);
 
-  // ---- Quick add: "Add to Bag" from a card or a swipe asks for a size in place, adds the pair, then says so ----
+  // ---- Quick add: "Add to bag" from a card or a swipe asks for a size in place, adds the pair, then says so ----
   // Same sheet as "Change this pair", so a pair never goes into the bag without a size and you never get sent to checkout.
   const BAG_PAGE = ROOT === '../' ? 'bag.html' : 'cart.html';
   document.head.insertAdjacentHTML('beforeend', `<style>
@@ -418,12 +440,34 @@
     .qa-done h2 { margin: 0 0 6px; font: 400 28px/1.1 'Jockey One', sans-serif; }
     .qa-done p { margin: 0 0 22px; font-size: 15px; color: #5f5f5f; }
     .qa-acts { display: flex; gap: 10px; }
-    .qa-acts > * { flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; font: 600 15px/1 'Inter', sans-serif; text-decoration: none; cursor: pointer; }
+    .qa-acts > * { flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; font: 600 15px/1 ${UI}; text-decoration: none; cursor: pointer; }
     .qa-acts .ghost { border: 1px solid #d4d4d4; background: #fff; color: #1e1e1e; }
     .qa-acts .ghost:hover { border-color: #1e1e1e; }
     .qa-acts .solid { border: 0; background: #1e1e1e; color: #fff; }
     .qa-acts .solid:hover { background: #3a3a3a; }
   </style>`);
+  // The one "Added to your bag" confirmation, wherever a pair is added (shop and home cards, the product page, profile)
+  const doneHTML = (p, size) => `<div class="qa-done" role="status">
+      <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 id="qa-done-h">Added to your bag</h2>
+      <p>${p.name} · ${size} · $${p.price.toFixed(2)}</p>
+      <div class="qa-acts"><button type="button" class="ghost qa-keep">Keep shopping</button><a class="solid" href="${BAG_PAGE}">View bag (${bag.count()})</a></div>
+    </div>`;
+  // a pair that's already in the bag (the product page adds it itself): just say so
+  bag.showAdded = (id, size, onClose) => {
+    const p = prod(id), sig = (window.VANZ_SIG || {})[norm(id)] || {};
+    const back = document.activeElement, sc = document.createElement('div');
+    sc.className = 'chg-scrim' + (ROOT === '../' ? ' bsheet' : '');
+    sc.style.setProperty('--m', sig.m || '#1e1e1e');
+    sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="qa-done-h">${doneHTML(p, size)}</div>`;
+    document.body.append(sc);
+    const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus({ preventScroll: true }); if (onClose) onClose(); };
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } };
+    sc.addEventListener('click', (e) => { if (e.target === sc || e.target.closest('.qa-keep')) close(); });
+    document.addEventListener('keydown', onKey);
+    bag.trapFocus(sc);
+    requestAnimationFrame(() => { sc.classList.add('on'); sc.querySelector('.qa-keep').focus(); });
+  };
   bag.quickAdd = (id, onAdded) => {
     if (!id || !window.VANZ_PRODUCTS) return;
     const p = prod(id), sig = (window.VANZ_SIG || {})[norm(id)] || {};
@@ -457,14 +501,8 @@
       if (e.target.closest('.chg-ok') && size) {
         bag.add(id, size);
         try { localStorage.setItem('vanz-size', size); } catch (err) {}
-        const n = bag.count();
         dlg.setAttribute('aria-labelledby', 'qa-done-h');
-        dlg.innerHTML = `<div class="qa-done" role="status">
-          <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-          <h2 id="qa-done-h">Added to your bag</h2>
-          <p>${p.name} · ${size} · $${p.price.toFixed(2)}</p>
-          <div class="qa-acts"><button type="button" class="ghost qa-keep">Keep shopping</button><a class="solid" href="${BAG_PAGE}">View bag (${n})</a></div>
-        </div>`;
+        dlg.innerHTML = doneHTML(p, size);
         dlg.querySelector('.qa-keep').focus();
         if (onAdded) onAdded(size);
       }

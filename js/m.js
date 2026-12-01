@@ -63,9 +63,9 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
       : `<a class="${cls}" href="${href}" style="left:${left}px" aria-label="${label}"><img src="${A}${icon}.svg" alt=""><em class="n-lbl" aria-hidden="true">${label}</em></a>`;
     el.outerHTML = `<nav class="m-nav" style="top:${top}px">
       ${item('home', 'index.html', 'nav-home', 22, 'Home')}
-      ${item('shop', 'shop.html', 'nav-shop', 108, 'Shop')}
+      ${item('shop', 'shop.html', 'nav-store', 108, 'Shop')}
       ${item('search', 'search.html', 'nav-search', 194, 'Search')}
-      ${item('cart', 'bag.html', 'nav-cart', 280, 'Bag')}
+      ${item('cart', 'bag.html', 'nav-shop', 280, 'Bag')}
       ${item('profile', 'profile.html', 'nav-user', 366, 'Profile', 'n-me')}
     </nav>`;
   });
@@ -202,16 +202,14 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
         <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color:#121212">Kerbside</p>
         <button class="d-close" type="button" aria-label="Close menu"></button>
         <a class="d-me" href="profile.html"><span class="d-av" aria-hidden="true"><i></i><b>MC</b></span><span class="d-hi">Hi, Maya<small>Your colour: <em class="d-fav"></em></small></span></a>
-        <a class="item" href="index.html" style="top:138px"><img src="${A}nav-home.svg" alt="" style="width:26.906px;height:26.906px"><span>Home</span></a>
-        <a class="item" href="shop.html" style="top:214px"><img src="${A}nav-shop.svg" alt="" style="width:26px;height:26px"><span>Shop</span></a>
-        <a class="item" href="search.html" style="top:290px"><img src="${A}nav-search.svg" alt="" style="width:24.216px;height:24.216px"><span>Search</span></a>
-        <a class="item" href="bag.html" style="top:366px"><img src="${A}nav-cart.svg" alt="" style="width:22.1px;height:22.1px"><span>Bag</span></a>
-        <a class="item" href="profile.html" style="top:442px"><img src="${A}nav-user.svg" alt="" style="width:22.601px;height:22.601px"><span>Profile</span></a>
+        <!-- the tab bar already has Home, Shop, Search, Bag and Profile: the menu holds only what it doesn't -->
+        <a class="item" href="../about.html" style="top:138px"><img src="${A}nav-about.svg" alt="" style="width:24px;height:24px"><span>About Kerbside</span></a>
+        <a class="item" href="../help.html" style="top:214px"><img src="${A}nav-help.svg" alt="" style="width:24px;height:24px"><span>Help &amp; sizing</span></a>
+        <a class="item" href="../index.html" style="top:290px"><img src="${A}nav-desktop.svg" alt="" style="width:24px;height:24px"><span>Desktop site</span></a>
         <div class="d-foot">
           <div class="df-bar" aria-hidden="true"></div>
           <div class="d-motif" aria-hidden="true"><i></i></div>
           <p class="df-tag t jk">Find your next pair.</p>
-          <nav class="df-links" aria-label="More"><a href="../about.html">About</a><a href="../help.html">Help</a><a href="../index.html">Desktop site</a></nav>
           <p class="df-copy">© 2026 Kerbside Inc.</p>
         </div>
       </aside>`);
@@ -251,7 +249,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     try { hearts = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) {}
     const savedIds = hearts.map(mFromDesk).filter((id) => window.M_SHOES && M_SHOES[id]);
     if (savedIds.length) {
-      drawer.insertAdjacentHTML('beforeend', `<p class="abs t jk d-head" style="left:24px;top:528px;width:238px;font-size:18px">Saved <span>${savedIds.length}</span></p>
+      drawer.insertAdjacentHTML('beforeend', `<p class="abs t jk d-head" style="left:24px;top:384px;width:238px;font-size:18px">Saved <span>${savedIds.length}</span></p>
         <div class="d-saved">${savedIds.slice(0, 4).map((id, i) => `<a href="shoe.html?shoe=${id}" aria-label="${M_SHOES[id].name} (saved)" data-id="${id}"
           style="background:${M_SHOES[id].plate};--i:${i + 5}"><img src="../assets/shoes/${M_SHOES[id].img}.png" alt=""></a>`).join('')}</div>`);
       drawer.querySelectorAll('.d-saved a').forEach((el) => mDecorate(el, el.dataset.id));

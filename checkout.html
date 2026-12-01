@@ -153,7 +153,7 @@
 
   /* ---------- Own design (like the mobile payment page): a soft page in the shoe's colour, each step on its own card,
      a trail from cart to confirmation that fills as you go, every pair on a soft card with its name in outline and a bin,
-     PLACE ORDER carrying the total, a mailing-list tick, and numbers that bump when they change ---------- */
+     Place order carrying the total, a mailing-list tick, and numbers that bump when they change ---------- */
   .co { background: color-mix(in srgb, var(--m) 5%, #f7f7f4); }
   .co-left { height: auto !important; gap: 24px; }
   .co-left > hr { display: none; }
@@ -242,6 +242,7 @@
           <div class="fld"><label for="ci">City</label><input id="ci" placeholder="City" autocomplete="address-level2"></div>
           <div class="fld"><label for="pc">Postal code</label><input id="pc" placeholder="Postal code" autocomplete="postal-code" maxlength="10"></div>
         </div>
+        <div class="fld"><label for="em">Email · for your receipt</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></div>
       </div>
       <hr>
       <div class="co-sec">
@@ -252,7 +253,7 @@
           <div class="fld"><label for="ex">Expiry date</label><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
           <div class="fld"><label for="cv">CVV</label><input id="cv" placeholder="3–4 digits" inputmode="numeric" autocomplete="cc-csc"></div>
         </div>
-        <label class="mail"><input type="checkbox" id="mail"><span class="box" aria-hidden="true"></span>Join our mailing list (optional)</label>
+        <label class="mail"><input type="checkbox" id="mail"><span class="box" aria-hidden="true"></span>Email me when new colours drop (optional)</label>
       </div>
     </form>
 
@@ -269,7 +270,7 @@
         <hr>
         <div class="t-row"><span>Total</span><span id="total"></span></div>
       </div>
-      <a class="place" id="place" href="confirmation.html">PLACE ORDER</a>
+      <a class="place" id="place" href="confirmation.html">Place order</a>
       <p class="s-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="note">Secure checkout</span></p>
     </aside>
   </main>
@@ -336,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
           <span class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([nm, col]) => `<i style="background:${col}" title="${nm}"></i>`).join('')}</span>
           <p class="sub">Size: ${it.size || `<button type="button" class="need-size" data-change="${idx}" aria-label="Choose a size for ${r.name}">Choose size</button>`} · Qty: ${n}</p></div>
         <p class="pr">${money(r.price * n)}</p>
-        <button class="i-rm" type="button" data-rm="${idx}" aria-label="Remove ${r.name} from your order" title="Remove">${BIN}</button>
+        <a class="i-rm" href="cart.html" aria-label="Remove ${r.name} (opens your bag)" title="Remove in your bag">${BIN}</a>
         <span class="i-word" aria-hidden="true">${s.word}</span>
       </div>`;
     }).join('');
@@ -345,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     set('ship', t.ship ? money(t.ship) : 'Free ($0.00)');
     set('tax', money(t.tax));
     set('total', money(t.total));
-    document.getElementById('place').textContent = `PLACE ORDER · ${money(t.total)}`;
+    document.getElementById('place').textContent = `Place order · ${money(t.total)}`;
     document.getElementById('note').textContent = `Secure checkout · ${t.ship ? money(t.ship) + ' shipping' : 'Free shipping'} · Includes ${money(t.tax)} tax`;
     // the showcase: one shoe, or the pairs side by side
     const show = document.getElementById('show'), ids = [...new Set(items.map((i) => i.id))];
@@ -380,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
       const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
       if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
       // otherwise start from the signed-in account's address (Maya's, as on the profile); it can be changed
-      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
+      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
     } catch (e) {}
     let busy = false; // checkout doesn't swap colours any more: change a pair in the bag (Edit bag)
     // remove a pair from the order
@@ -439,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     const need = vanzBag.missingSize();
     if (need >= 0) { e.preventDefault(); vanzBag.openChange(need, () => place.click()); return; } // once the size is saved, carry on placing the order
     // the confirmation thanks you by name and shows the address you typed (nothing typed: a plain thank-you)
-    vanzBag.saveShip({ name: val('nm-in'), ad: val('ad'), ci: val('ci'), pc: val('pc') });
+    vanzBag.saveShip({ name: val('nm-in'), ad: val('ad'), ci: val('ci'), pc: val('pc'), em: val('em') });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     place.classList.add('busy'); wash.classList.add('on');

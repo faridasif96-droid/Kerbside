@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <button type="button" class="sv-heart" data-unsave="${id}" aria-label="Remove ${p.name} from saved" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></button>
         <a class="sv-name" href="product.html?shoe=${id}"><span>${p.name}</span><b>$${p.price.toFixed(2)}</b></a>
         <p class="sv-cat">${p.cat}</p>
-        <button type="button" class="sv-add" data-add="${id}">Add to Bag</button>
+        <button type="button" class="sv-add" data-add="${id}">Add to bag</button>
       </div>`;
     }).join('');
   }
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (add) {
       vanzBag.quickAdd(add.dataset.add, () => { // asks for a size first; the count shows on the cart icon
         add.textContent = 'Added ✓'; add.classList.add('done');
-        setTimeout(() => { add.textContent = 'Add to Bag'; add.classList.remove('done'); }, 1400);
+        setTimeout(() => { add.textContent = 'Add to bag'; add.classList.remove('done'); }, 1400);
       });
     }
   });

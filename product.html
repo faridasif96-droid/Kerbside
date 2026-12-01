@@ -196,8 +196,8 @@
   @keyframes h-fill { 40% { transform: scale(1.25); } }
   @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
 
-  /* ---------- Own design (like the mobile shoe page): pick a size first, sizes and Add to Bag in the shoe's colour,
-     and an "Added to bag" panel with Checkout / View Bag instead of jumping straight to checkout ---------- */
+  /* ---------- Own design (like the mobile shoe page): pick a size first, sizes and Add to bag in the shoe's colour,
+     and an "Added to bag" panel with Checkout / View bag instead of jumping straight to checkout ---------- */
   .sizes .s-head { display: flex; align-items: baseline; justify-content: space-between; }
   .sizes .s-head span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
   .s-opt { background: #fff; border: 1px solid #d1d1d1; padding: 15px; transition: background .25s, color .25s, border-color .25s, box-shadow .25s;
@@ -216,37 +216,7 @@
   .bag.ready:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
   .bag:focus-visible, .heart:focus-visible { outline: 2px solid var(--m); outline-offset: 3px; }
 
-  .added-scrim { position: fixed; inset: 0; z-index: 900; background: rgba(18,18,18,.38); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-  .added { position: fixed; z-index: 901; top: 96px; right: 40px; width: 420px; padding: 28px; border-radius: 24px; background: #fff;
-    box-shadow: 0 24px 60px rgba(0,0,0,.22); visibility: hidden; opacity: 0; transform: translateX(40px);
-    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s linear .35s; }
-  .added-on .added-scrim { opacity: 1; pointer-events: auto; }
-  .added-on .added { visibility: visible; opacity: 1; transform: none; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-  .added .a-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-  .added .a-tick { width: 30px; height: 30px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center;
-    font: 600 15px/1 'Inter', sans-serif; transform: scale(0); }
-  .added-on .added .a-tick { transform: none; transition: transform .45s cubic-bezier(.2,.9,.3,1.6) .15s; }
-  .added h2 { flex: 1; font-family: var(--f-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); outline: none; }
-  .added .a-x { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: -8px -8px 0 0;
-    font: 300 30px/1 'Inter', sans-serif; color: var(--muted); padding-bottom: 3px; transition: background .2s, color .2s; }
-  .added .a-x:hover, .added .a-x:focus-visible { background: #f3f3f1; color: var(--ink); outline: none; }
-  .added .a-item { position: relative; display: flex; gap: 16px; align-items: center; padding: 12px; border-radius: 16px; overflow: hidden;
-    background: color-mix(in srgb, var(--m) 6%, #f7f7f4); margin-bottom: 20px; }
-  .added .a-thumb { width: 96px; height: 96px; border-radius: 12px; background: #fff; flex-shrink: 0; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-  .added .a-thumb img { width: 90%; height: 90%; object-fit: contain; transform: rotate(-6deg); }
-  .added .a-meta { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; }
-  .added .a-nm { font-family: var(--f-display); font-size: 22px; line-height: 1.1; color: var(--ink); }
-  .added .a-sub { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
-  .added .a-pr { font-family: var(--f-display); font-size: 18px; color: var(--m); }
-  .added .a-word { position: absolute; right: -6px; bottom: -14px; font-family: var(--f-display); font-size: 76px; line-height: 1; white-space: nowrap;
-    color: transparent; -webkit-text-stroke: 1px var(--m); opacity: .16; pointer-events: none; }
-  .added .a-go, .added .a-view { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 12px; font-family: var(--f-jeju); font-size: 16px; letter-spacing: .5px; }
-  .added .a-go { background: var(--m); color: #fff; margin-bottom: 10px; transition: filter .2s, box-shadow .2s; }
-  .added .a-go:hover { filter: brightness(1.12); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
-  .added .a-view { border: 1px solid #d1d1d1; color: var(--ink); transition: border-color .2s; }
-  .added .a-view:hover { border-color: var(--m); }
-  .added .a-go:focus-visible, .added .a-view:focus-visible { outline: 2px solid var(--m); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .s-opt, .s-grid.nudge, .bag.ready { animation: none; } .added, .added-scrim, .added .a-tick { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .s-opt, .s-grid.nudge, .bag.ready { animation: none; } }
   /* ---------- Switching pairs happens right here on the page (no reload, so the screen never blanks):
      the shoe slides out, the text and colours glide to the new pair, and the new shoe slides in ---------- */
   #pdp, .pdp-bg, .plate, .tint { transition: background-color .45s ease; }
@@ -284,7 +254,7 @@
         <div class="s-grid" id="sizes"></div>
       </div>
       <div class="buy">
-        <a class="bag" id="bag" href="checkout.html">ADD TO BAG</a>
+        <a class="bag" id="bag" href="checkout.html">Add to bag</a>
         <button class="heart" id="heart" aria-label="Save to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z"/></svg></button>
       </div>
     </div>
@@ -466,16 +436,9 @@
     try { saved = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) { saved = []; }
     heart.classList.toggle('on', saved.includes(p.id)); heart.setAttribute('aria-pressed', saved.includes(p.id));
 
-    // Sizes / Add to Bag (a picked size stays picked)
+    // Sizes / Add to bag (a picked size stays picked)
     root.style.setProperty('--m', sig.m);
     drawBag();
-
-    // "Added to bag" panel
-    panel.style.setProperty('--m', sig.m);
-    panel.querySelector('.a-thumb').style.background = p.bg || '#fff';
-    panel.querySelector('.a-thumb img').src = `assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png`;
-    panel.querySelector('.a-nm').textContent = p.name;
-    panel.querySelector('.a-word').textContent = sig.word;
 
     // Product details
     document.getElementById('features').innerHTML = FEATS.map(([t, d], i) => `
@@ -512,7 +475,7 @@
 
   const SIZES = ['M 6 / W 7.5', 'M 6.5 / W 8', 'M 7 / W 8.5', 'M 7.5 / W 9', 'M 8 / W 9.5', 'M 8.5 / W 10'];
   const sg = document.getElementById('sizes');
-  // like the mobile shoe page: nothing is picked until you choose, and Add to Bag waits for a size
+  // like the mobile shoe page: nothing is picked until you choose, and Add to bag waits for a size
   sg.innerHTML = SIZES.map((s, i) => `<button class="s-opt" type="button" aria-pressed="false" style="--d:${.32 + i * .04}s">${s}</button>`).join('');
   sg.insertAdjacentHTML('afterend', '<p class="s-note" id="s-note" aria-live="polite"></p>');
   const sNote = document.getElementById('s-note'), bagBtn = document.getElementById('bag');
@@ -520,23 +483,10 @@
   function drawBag() {
     const on = ready();
     bagBtn.classList.toggle('ready', on); bagBtn.classList.toggle('idle', !on);
-    bagBtn.textContent = on ? `ADD TO BAG · ${money(p.price)}` : 'SELECT A SIZE TO ADD TO BAG';
+    bagBtn.textContent = on ? `Add to bag · ${money(p.price)}` : 'Select a size to add to bag';
     bagBtn.setAttribute('aria-disabled', String(!on));
     if (!on) sNote.textContent = '';
   }
-
-  document.body.insertAdjacentHTML('beforeend', `
-    <div class="added-scrim" id="added-scrim" aria-hidden="true"></div>
-    <section class="added" id="added" role="dialog" aria-modal="true" aria-labelledby="a-title" aria-hidden="true">
-      <div class="a-head"><span class="a-tick" aria-hidden="true">✓</span><h2 id="a-title" tabindex="-1">Added to bag</h2>
-        <button class="a-x" id="a-x" type="button" aria-label="Close and keep shopping"><span aria-hidden="true">×</span></button></div>
-      <div class="a-item"><div class="a-thumb"><img src="" alt=""></div>
-        <div class="a-meta"><p class="a-nm"></p><p class="a-sub" id="a-sub"></p><p class="a-pr" id="a-pr"></p></div>
-        <span class="a-word" aria-hidden="true"></span></div>
-      <a class="a-go" id="a-go" href="checkout.html">CHECKOUT</a>
-      <a class="a-view" id="a-view" href="cart.html">VIEW BAG</a>
-    </section>`);
-  const panel = document.getElementById('added'), scrim = document.getElementById('added-scrim');
 
   document.getElementById('cway').insertAdjacentHTML('afterend', `<div class="others"><b>Other colours</b><div class="o-dots"></div><p class="o-name" aria-hidden="true"></p></div>`);
   const heart = document.getElementById('heart');
@@ -659,10 +609,10 @@
     sg.querySelectorAll('.s-opt').forEach((o) => { o.classList.remove('sel'); o.setAttribute('aria-pressed', 'false'); });
     void b.offsetWidth; b.classList.add('sel'); b.setAttribute('aria-pressed', 'true');
     sNote.classList.remove('ask'); sNote.innerHTML = `Selected: <b>${b.textContent}</b>`;
-    if (!was) drawBag(); else bagBtn.textContent = `ADD TO BAG · ${money(p.price)}`;
+    if (!was) drawBag(); else bagBtn.textContent = `Add to bag · ${money(p.price)}`;
   });
 
-  // Add to Bag: with no size yet, the sizes give a little shake (and nothing is added — this runs before js/bag.js's own listener);
+  // Add to bag: with no size yet, the sizes give a little shake (and nothing is added — this runs before js/bag.js's own listener);
   // with a size, the pair goes in the bag and the "Added to bag" panel opens instead of jumping to checkout
   window.addEventListener('click', (e) => {
     if (!e.target.closest('#bag') || ready()) return;
@@ -671,37 +621,13 @@
     sNote.classList.add('ask'); sNote.textContent = 'Pick a size first';
     sg.querySelector('.s-opt').focus({ preventScroll: true });
   }, true);
-  const openAdded = () => {
-    const size = sg.querySelector('.s-opt.sel').textContent, n = vanzBag.count();
-    const mine = vanzBag.items().filter((i) => i.id === p.id).reduce((t, i) => t + (i.qty || 1), 0);
-    document.getElementById('a-sub').textContent = `Size: ${size}`;
-    document.getElementById('a-pr').textContent = money(p.price) + (mine > 1 ? ` · ${mine} in your bag` : '');
-    document.getElementById('a-view').textContent = `VIEW BAG (${n})`;
-    document.body.classList.add('added-on'); panel.setAttribute('aria-hidden', 'false');
-    setTimeout(() => document.getElementById('a-go').focus({ preventScroll: true }), 60);
-  };
-  const closeAdded = () => {
-    if (!document.body.classList.contains('added-on')) return;
-    document.body.classList.remove('added-on'); panel.setAttribute('aria-hidden', 'true');
-    bagBtn.focus({ preventScroll: true });
-  };
+  // the same "Added to your bag" confirmation as the shop and home cards (js/bag.js)
   bagBtn.addEventListener('click', (e) => {
     if (!ready() || e.metaKey || e.ctrlKey || e.shiftKey) return; // js/bag.js has already put the pair in the bag
-    e.preventDefault(); openAdded();
+    e.preventDefault(); vanzBag.showAdded(p.id, sg.querySelector('.s-opt.sel').textContent);
   });
-  document.getElementById('a-x').addEventListener('click', closeAdded);
-  scrim.addEventListener('click', closeAdded);
-  document.addEventListener('keydown', (e) => {
-    if (!document.body.classList.contains('added-on')) return;
-    if (e.key === 'Escape') { e.preventDefault(); closeAdded(); }
-    else if (e.key === 'Tab') { // keep focus inside the panel
-      const f = [...panel.querySelectorAll('button, a')], i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-    }
-    if (/^Arrow(Left|Right)$/.test(e.key)) e.stopImmediatePropagation(); // no pair-swiping behind the panel
-  }, true);
-  window.addEventListener('pageshow', (e) => { if (e.persisted) closeAdded(); }); // back from checkout / cart
+  // no pair-swiping behind an open dialog
+  document.addEventListener('keydown', (e) => { if (/^Arrow(Left|Right)$/.test(e.key) && document.querySelector('.chg-scrim')) e.stopImmediatePropagation(); }, true);
 
   // Heart: remembers saved pairs in this browser
   heart.addEventListener('click', () => {
@@ -711,7 +637,7 @@
     heart.classList.toggle('on', on); heart.setAttribute('aria-pressed', on);
   });
 
-  // Related products: Add to Bag on a card opens the size picker in place (js/bag.js quickAdd)
+  // Related products: Add to bag on a card opens the size picker in place (js/bag.js quickAdd)
 
 
   // Fade the lower sections in as they scroll into view

@@ -533,7 +533,7 @@
         <div class="tint" id="tint"></div>
         <img class="tex" src="assets/depth-shape.jpg" alt="">
         <div class="h-sig" id="h-sig" aria-hidden="true"><div class="h-motif"><i></i></div><div class="h-word" id="h-word"></div></div>
-        <a class="shoe-stage" id="stage" href="product.html?shoe=white" role="button" aria-label="Chalk Low: watch it skate in again">
+        <a class="shoe-stage" id="stage" href="product.html?shoe=white" aria-label="View Chalk Low">
           <div class="parallax">
             <!-- the skate-in (js/skate.js): the shoe rides in on this board in its own colour, does a trick, lands with a puff of
                  dust; the board's shadow sits on the ground; sparks fly when it grinds the rim -->
@@ -578,7 +578,7 @@
           <p class="cat">Unisex · Low top</p>
           <p class="price">$34.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=red">
         <img class="img" src="assets/shoes/brick.png" alt="Brick Low">
@@ -587,7 +587,7 @@
           <p class="cat">Unisex · Low top</p>
           <p class="price">$40.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=black">
         <img class="img" src="assets/shoes/ink.png" alt="Ink High">
@@ -596,7 +596,7 @@
           <p class="cat">Unisex · High top</p>
           <p class="price">$50.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=orange-blue">
         <img class="img" src="assets/shoes/coast.png" alt="Coast High">
@@ -605,7 +605,7 @@
           <p class="cat">Unisex · High top</p>
           <p class="price">$62.99</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
     </div>
   </section>
@@ -731,7 +731,7 @@
     shoeOrigin: [224.644, 224.644], circle: { cx: 224.644, cy: 224.644, r: 224.644 }, far: 820, unit: 1,
     host: stage, get boardBase() { return boardTilt; },
   }) : null;
-  let booted = false; // the first show() (setting up) doesn't ride; colour changes after that do
+  let booted = false; // set once the first ride has been started
   const hSig = document.getElementById('h-sig'), hWord = document.getElementById('h-word');
   function applySig(id, animate) {
     const g = window.VANZ_SIG && VANZ_SIG[id]; if (!g) return;
@@ -759,14 +759,17 @@
     const s = SHOES[n];
     tint.style.backgroundColor = s.tint;
     applyTheme(s, true);
-    stage.href = `product.html?shoe=${s.id}`; stage.setAttribute('aria-label', `${s.name}: watch it skate in again`);
+    stage.href = `product.html?shoe=${s.id}`; stage.setAttribute('aria-label', `View ${s.name}`);
     document.getElementById('hero-cta').href = stage.href; // the button opens the pair on show (same as mobile)
     label.innerHTML = `<strong>${s.name}</strong><span>${s.price}</span>`;
     label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap');
     cur = n;
     schedule(DUR);
-    // a new colour rolls in on its own board (a quick roll-in with a hop)
-    if (sk && booted) { placeBoard(); replaying = false; sk.play('roll'); }
+    // changing colour mid-ride ends the ride: from here on it's just the carousel
+    if (sk && booted && replaying) {
+      sk.stop(); replaying = false;
+      if (!['stage', 'cw-nav', 'cw-prev', 'cw-next'].some((i) => { const el = document.getElementById(i); return el && el.matches(':hover'); })) resume();
+    }
   }
   function schedule(ms) {
     clearTimeout(timer);
@@ -792,22 +795,13 @@
     show((cur + (e.key === 'ArrowRight' ? 1 : SHOES.length - 1)) % SHOES.length);
   });
   stage.addEventListener('mouseenter', pause); stage.addEventListener('mouseleave', resume);
-  // Click the shoe: it skates in again, on a board in its colour. (The "View this pair" button opens the pair; a
-  // Ctrl/Cmd/Shift or middle click on the shoe still opens it too.)
-  stage.setAttribute('title', 'Click for another trick');
-  // a full trick: the colours hold still until it's done
+  // The skate-in plays once, on the first visit; after that the colours just move through the carousel.
+  // (Clicking the shoe opens the pair.) The colours hold still until the ride is done.
   function ride(trick, opts) {
     if (!sk) return;
     placeBoard(); pause(); replaying = true;
     sk.play(trick, opts).then(() => { replaying = false; if (!stage.matches(':hover')) resume(); });
   }
-  const TRICKS = ['heelflip', 'shoveit', 'manual', 'grind', 'kickflip'];
-  let trickN = 0;
-  stage.addEventListener('click', (e) => {
-    if (!sk || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
-    e.preventDefault();
-    ride(TRICKS[trickN++ % TRICKS.length]);
-  });
   const cwNav = document.getElementById('cw-nav');
   [cwNav, document.getElementById('cw-prev'), document.getElementById('cw-next')].forEach((el) => { el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', resume); });
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
@@ -868,7 +862,7 @@
           <p class="cat">${p.cat}</p>
           <p class="price">$${p.price.toFixed(2)}</p>
         </div>
-        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
+        <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>`).join('');
   })();
 
@@ -941,7 +935,7 @@
     document.querySelectorAll('.catalog .section-title, .catalog .row, .kerb-photo, .kerb-text').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
 
-  // Add to Bag on a card opens the size picker in place (js/bag.js quickAdd)
+  // Add to bag on a card opens the size picker in place (js/bag.js quickAdd)
 
 </script>
 </body>
