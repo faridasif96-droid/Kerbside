@@ -278,8 +278,10 @@
       // "Add another colour" leaves out the pairs already in the bag
       const inBag = new Set(items.map((it) => it.id));
       document.querySelectorAll('#picks .pick').forEach((el) => { el.hidden = inBag.has(new URL(el.href).searchParams.get('shoe')); });
-      if (!items.length) return;
-      const list = $('b-list'), rows = [...list.querySelectorAll('.b-item')];
+      const list = $('b-list');
+      // empty: clear the old rows too, so an Undo draws a fresh card rather than reusing the one that slid out
+      if (!items.length) { list.innerHTML = ''; return; }
+      const rows = [...list.querySelectorAll('.b-item')];
       // quantity change only: update the numbers in place so the rows, text and shoes stay still
       if (rows.length === items.length && rows.every((r, i) => r.dataset.id === items[i].id && r.dataset.size === (items[i].size || ''))) {
         rows.forEach((r, i) => {
