@@ -126,8 +126,9 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     const S = window.VANZ_SIG || {}, acc = S[fav] || S.red;
     if (acc) {
       screen.style.setProperty('--h-acc', acc.m); screen.style.setProperty('--h-mask', acc.mask);
-      // the profile colour's pattern, faintly, in the top-right corner (not on the confirmation, which has its own)
-      if (!screen.querySelector('.bg-motif')) screen.insertAdjacentHTML('afterbegin', '<div class="h-motif" aria-hidden="true"><i></i></div>');
+      // the profile colour's pattern, faintly, in the top-right corner (not on the confirmation, which has its own,
+      // nor on the bag and checkout, which stay plain so the pairs and the total lead)
+      if (!screen.querySelector('.bg-motif') && !/\/(bag|payment)\.html$/.test(location.pathname)) screen.insertAdjacentHTML('afterbegin', '<div class="h-motif" aria-hidden="true"><i></i></div>');
     }
     const logo = screen.querySelector(':scope > p.logo');
     if (logo) { logo.classList.add('h-logo');

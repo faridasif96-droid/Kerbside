@@ -178,6 +178,8 @@
   .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); display: inline-block; }
   @keyframes bump { 40% { transform: scale(1.14); color: var(--lead); } }
   @media (prefers-reduced-motion: reduce) { .bump, .b-heart[aria-pressed="true"] svg { animation: none; } .b-item { transition: none; } }
+  /* quieter: no ghost colour word behind every line (the colour already shows in the photo and the price) */
+  .b-item .b-word { display: none; }
 </style>
 </head>
 <body>

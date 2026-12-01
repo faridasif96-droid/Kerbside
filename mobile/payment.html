@@ -90,6 +90,7 @@
   <form id="form" onsubmit="event.preventDefault()">
     <span class="abs step" id="st1" data-n="1" aria-hidden="true" style="left:24px;top:287px"></span>
     <h2 class="abs t jk" style="left:60px;top:285px;width:346px;font-size:25px">Delivery address</h2>
+    <p class="abs t in muted rgt" style="left:206px;top:292px;width:200px;font-size:12px">Demo store · all optional</p>
     <label class="abs lbl" for="nm-in" style="left:24px;top:326px;width:382px">Full name</label>
     <div class="abs field" style="left:24px;top:348px;width:382px"><input id="nm-in" placeholder="First and last name" autocomplete="name"></div>
     <label class="abs lbl" for="ad" style="left:24px;top:414px;width:382px">Street address</label>
@@ -103,7 +104,7 @@
 
     <span class="abs step" id="st2" data-n="2" aria-hidden="true" style="left:24px;top:684px"></span>
     <h2 class="abs t jk" style="left:60px;top:682px;width:346px;font-size:25px">Payment details</h2>
-    <label class="abs lbl" for="cn" style="left:24px;top:722px;width:382px">Card number · not needed, this is a demo store</label>
+    <label class="abs lbl" for="cn" style="left:24px;top:722px;width:382px">Card number · optional</label>
     <div class="abs field" style="left:24px;top:744px;width:382px"><input id="cn" placeholder="0000  0000  0000  0000" inputmode="numeric" autocomplete="cc-number"></div>
     <label class="abs lbl" for="ex" style="left:24px;top:810px;width:185px">Expiry date</label>
     <div class="abs field" style="left:24px;top:832px;width:185px"><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
@@ -213,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.addEventListener('vanzbag', () => { const b = vanzBag.items(); if (b.length === 1) document.getElementById('meta').textContent = `${b[0].size || 'Size still to choose'} · ${t.n} ${t.n === 1 ? 'pair' : 'pairs'}`; });
   buy.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!vanzBag.checkForm()) return; // the delivery address is needed; card fields may stay blank (demo store)
+
     const need = vanzBag.missingSize();
     if (need >= 0) { vanzBag.openChange(need, () => buy.click()); return; } // once the size is saved, carry on placing the order
     const v = (id) => document.getElementById(id).value.trim();

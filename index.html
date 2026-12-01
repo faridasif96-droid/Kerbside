@@ -227,8 +227,11 @@
   @keyframes fade-in { to { opacity: 1; } }
   .cw-label { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; line-height: normal; }
   .cw-label strong { font-family: var(--f-display); font-weight: 400; font-size: 22px; color: var(--h-label, var(--h-title, var(--ink))); transition: color .9s ease; }
-  .cw-label span { font-family: var(--f-display); font-size: 18px; color: var(--h-copy, var(--muted)); transition: color .9s ease;
-    color: oklch(from var(--h-swoosh, var(--accent)) min(l, 0.5) c h); } /* the price, deepened so it reads on the tinted hero (the swoosh colours are light) */
+  /* the price: the theme's swoosh colour deepened so it reads on the tinted hero (all 8 pass AA, 4.6:1 or more);
+     browsers without relative colours use the first line, the theme's text colour */
+  .cw-label span { font-family: var(--f-display); font-size: 18px; transition: color .9s ease;
+    color: var(--h-copy, var(--muted));
+    color: oklch(from var(--h-swoosh, var(--accent)) min(l, 0.5) c h); }
   .cw-label.swap { animation: label-swap .5s ease; }
   @keyframes label-swap { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
   .cw-dots { display: flex; gap: 10px; align-items: center; }

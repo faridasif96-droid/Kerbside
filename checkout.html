@@ -220,6 +220,8 @@
 
   .back-btn { padding: 9.565px 8.29px; }
   .back-btn img { width: 30.94px; height: 28.87px; margin: -2.062px; }
+  /* quieter: no ghost colour word behind every line; the one showcase above keeps the colour */
+  .items .item .i-word { display: none; }
 </style>
 </head>
 <body>
@@ -235,6 +237,7 @@
         <li data-step="all"><i>2</i>Details</li>
         <li><i>3</i>Confirmed</li>
       </ol>
+      <p class="co-demo co-note">Kerbside is a demo store: every field here is optional and nothing is charged. Place your order whenever you like.</p>
       <div class="co-sec">
         <h2><span class="n">1</span>Delivery address</h2>
         <!-- the same fields, labels and order as the mobile checkout (mobile/payment.html) -->
@@ -249,7 +252,6 @@
       <hr>
       <div class="co-sec">
         <h2><span class="n">2</span>Payment details</h2>
-        <p class="co-demo">Kerbside is a demo store: no card is needed and nothing is charged, so you can leave these blank.</p>
         <div class="fld"><label for="cn">Card number</label><input id="cn" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"></div>
         <div class="row">
           <div class="fld"><label for="ex">Expiry date</label><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
@@ -437,9 +439,9 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.body.insertAdjacentHTML('beforeend', `<div class="wash" aria-hidden="true" style="--m:${sig.m};--mask:${sig.mask.replace(/"/g, '&quot;')}"><div class="w-pat"></div><div class="w-tick">✓</div></div>`);
   const val = (id) => document.getElementById(id).value.trim();
   const place = document.getElementById('place'), wash = document.querySelector('.wash');
-  // Every pair needs a size, and the delivery address must be filled in (card fields may stay blank: it's a demo store)
+  // Nothing has to be filled in (demo store); the only thing asked for is a size, for a pair that doesn't have one yet
   place.addEventListener('click', (e) => {
-    if (!vanzBag.checkForm()) { e.preventDefault(); return; }
+
     const need = vanzBag.missingSize();
     if (need >= 0) { e.preventDefault(); vanzBag.openChange(need, () => place.click()); return; } // once the size is saved, carry on placing the order
     // the confirmation thanks you by name and shows the address you typed (nothing typed: a plain thank-you)
