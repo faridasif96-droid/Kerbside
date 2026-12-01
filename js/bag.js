@@ -234,8 +234,17 @@
   // Checkout's Place Order / Purchase links carry ?order=1. Arriving with that, the bag becomes the order and starts empty again.
   // What was typed at checkout (name and address), for the confirmation; nothing typed is fine (it's a mock-up)
   const SHIP = 'vanz-ship';
-  bag.saveShip = (d) => { try { sessionStorage.setItem(SHIP, JSON.stringify(d || {})); } catch (e) {} };
-  bag.shipTo = () => { try { return JSON.parse(sessionStorage.getItem(SHIP) || '{}') || {}; } catch (e) { return {}; } };
+  // anything left blank at checkout comes from the signed-in account (Maya's saved details), so every order has
+  // a name, an address and a receipt email, like a real store's
+  bag.saveShip = (d) => {
+    const pf = bag.profile, o = Object.assign({}, d);
+    const hasAddr = o.ad || o.ci || o.pc;
+    ['name', 'em'].forEach((k) => { if (!o[k]) o[k] = pf[k]; });
+    if (!hasAddr) ['ad', 'ci', 'pc'].forEach((k) => { o[k] = pf[k]; });
+    try { sessionStorage.setItem(SHIP, JSON.stringify(o)); } catch (e) {}
+  };
+  // (nothing saved yet, e.g. a confirmation opened straight from a link: the account's details)
+  bag.shipTo = () => { let s = null; try { s = JSON.parse(sessionStorage.getItem(SHIP) || 'null'); } catch (e) {} return s && Object.keys(s).length ? s : Object.assign({}, bag.profile); };
   // (Checkout asks for nothing: Kerbside is a demo store, so every field is optional and Place order always goes through.)
 
   const ORDER = 'vanz-order';

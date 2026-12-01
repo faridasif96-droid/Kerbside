@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   }
   // what the total is made of (the same rule as the bag and checkout)
   document.getElementById('brk').textContent = `Subtotal ${money(t.sub)} · Shipping ${t.ship ? money(t.ship) : 'free'} · Tax ${money(t.tax)}`;
-  // thank the shopper by the name they typed at checkout (nothing typed: a plain thank-you)
+  // thank the shopper by name (blanks at checkout were filled from the account, so there's always one)
   { const first = (((order && order.ship) || vanzBag.shipTo()).name || '').split(/\s+/)[0];
     document.querySelector('main h1 + p').textContent = `Thanks${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' new pairs are on their way' : 'next pair is on its way'}.`; }
   // where the pairs are going (and where the receipt went), under the total, as on the desktop confirmation
@@ -172,7 +172,8 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
       const h0 = parseFloat(sec.style.height) || sec.offsetHeight, add = ship.em ? 62 : 42;
       const p2 = document.createElement('p'); p2.className = 'abs in sub';
       p2.style.cssText = `left:0;top:${h0 + 14}px;width:366px;font-size:13px;line-height:20px`;
-      const b = document.createElement('b'); b.className = 'in5'; b.textContent = 'Delivering to '; p2.append(b, addr);
+      const b = document.createElement('b'); b.className = 'in5';
+      b.textContent = 'Delivering to '; p2.append(b, addr);
       if (ship.em) { p2.append(document.createElement('br'), `Receipt sent to ${ship.em}`); }
       sec.append(p2); sec.style.height = (h0 + add) + 'px';
       [document.getElementById('track'), scr.querySelector('.c-word'), scr.querySelector('.pill'), scr.querySelector('.pill + p'), scr.querySelector('.m-foot')].forEach((el) => {
