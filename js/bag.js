@@ -127,11 +127,15 @@
       <table class="sg-table"><thead><tr><th scope="col">US men</th><th scope="col">US women</th><th scope="col">Foot length</th></tr></thead>
         <tbody>${GUIDE.map(([m, w, cm]) => `<tr${last === `M ${m} / W ${w}` ? ' class="mine"' : ''}><td>${m}</td><td>${w}</td><td>${cm} cm</td></tr>`).join('')}</tbody></table>
       <p class="sg-foot">Between two sizes? Take the larger one; exchanges are free. Every colour comes in US men’s 6 to 8.5. <a href="${ROOT}help.html#sizes">More on sizing</a></p>
+      <p class="sg-foot">Size not here? <button type="button" class="sg-wait">Tell us yours</button> and we’ll let you know when it lands.</p>
     </div>`;
     document.body.append(sc);
     const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
-    sc.addEventListener('click', (e) => { if (e.target === sc || e.target.closest('.chg-x')) close(); });
+    sc.addEventListener('click', (e) => {
+      if (e.target === sc || e.target.closest('.chg-x')) close();
+      else if (e.target.closest('.sg-wait')) { close(); setTimeout(() => bag.sizeWaitlist(), 260); }
+    });
     document.addEventListener('keydown', onKey);
     bag.trapFocus(sc);
     requestAnimationFrame(() => { sc.classList.add('on'); sc.querySelector('.chg-x').focus(); });
@@ -140,6 +144,59 @@
     const g = e.target.closest('[data-size-guide]');
     if (!g) return;
     e.preventDefault(); e.stopPropagation(); bag.sizeGuide();
+  }, true);
+
+  // ---- "Tell us your size": the range stops at M 8.5, so a shopper outside it can ask for theirs ----
+  // Any [data-size-wait] link (or the size guide's "Tell us yours") opens it. The request is kept in this browser.
+  const WAIT_SIZES = ['M 5 / W 6.5', 'M 5.5 / W 7', 'M 9 / W 10.5', 'M 9.5 / W 11', 'M 10 / W 11.5', 'M 10.5 / W 12', 'M 11 / W 12.5', 'M 12 / W 13.5'];
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .sg-wait { padding: 0; border: 0; background: none; color: #1e1e1e; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .sw-intro { margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
+    .sw-email { display: flex; flex-direction: column; gap: 6px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #6c6c6c; }
+    .sw-email input { height: 46px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 10px; font: 400 15px/1 ${UI}; color: #1e1e1e; letter-spacing: 0; text-transform: none; }
+    .sw-email input:focus { outline: 2px solid #1e1e1e; outline-offset: 1px; }
+  </style>`);
+  bag.sizeWaitlist = () => {
+    const sid = shoeFrom(location.href), p = sid ? prod(sid) : null, name = p && p.name ? p.name : 'your colour';
+    const back = document.activeElement, sc = document.createElement('div');
+    sc.className = 'chg-scrim' + (ROOT === '../' ? ' bsheet' : '');
+    let size = null;
+    sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="sw-h">
+      <div class="chg-head"><h2 id="sw-h">Tell us your size</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
+      <p class="sw-intro">We make US men’s 6 to 8.5 for now. Pick yours and we’ll email you when it lands in ${name}.</p>
+      <p class="chg-lbl">Your size <span>US men / women</span></p>
+      <div class="chg-sizes" role="group" aria-label="Your size">${WAIT_SIZES.map((z) => `<button type="button" class="chg-size" data-size="${z}" aria-pressed="false">${z}</button>`).join('')}</div>
+      <label class="sw-email">Email<input type="email" id="sw-em" autocomplete="email" value="${bag.profile.em}"></label>
+      <div class="chg-foot"><button type="button" class="chg-ok" disabled>Pick your size</button></div>
+    </div>`;
+    document.body.append(sc);
+    const dlg = sc.querySelector('.chg-dlg'), ok = sc.querySelector('.chg-ok');
+    const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    sc.addEventListener('click', (e) => {
+      if (e.target === sc || e.target.closest('.chg-x') || e.target.closest('.sw-done')) return close();
+      const z = e.target.closest('.chg-size');
+      if (z) { size = z.dataset.size; sc.querySelectorAll('.chg-size').forEach((b) => b.setAttribute('aria-pressed', b === z)); ok.disabled = false; ok.textContent = `Notify me about ${size.split(' / ')[0]}`; }
+      if (e.target.closest('.chg-ok') && size) {
+        const em = (sc.querySelector('#sw-em').value || '').trim() || bag.profile.em;
+        try { const w = JSON.parse(localStorage.getItem('vanz-wait') || '[]'); w.push({ id: sid, size, em, at: Date.now() }); localStorage.setItem('vanz-wait', JSON.stringify(w)); } catch (err) {}
+        dlg.setAttribute('aria-labelledby', 'sw-done-h');
+        dlg.innerHTML = `<div class="qa-done" role="status">
+          <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 id="sw-done-h">You’re on the list</h2>
+          <p>We’ll email ${em.replace(/</g, '&lt;')} when ${size} lands in ${name}.</p>
+          <div class="qa-acts"><button type="button" class="solid sw-done">Done</button></div>
+        </div>`;
+        dlg.querySelector('.sw-done').focus();
+      }
+    });
+    document.addEventListener('keydown', onKey);
+    bag.trapFocus(sc);
+    requestAnimationFrame(() => { sc.classList.add('on'); const f = sc.querySelector('.chg-size') || sc.querySelector('button'); if (f) f.focus(); });
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-size-wait]')) return;
+    e.preventDefault(); e.stopPropagation(); bag.sizeWaitlist();
   }, true);
 
   // ---- keep Tab inside an open dialog (size picker, change pair) ----
