@@ -170,8 +170,8 @@
   .heads .thanks { color: var(--t-fg); opacity: .9; }
   /* Continue shopping wears the theme's own ink (like the heading) with the band colour as its label, so it stands out
      on every colour: the shoe colour itself vanished on matching bands (Ink on near-black, Forest on green, Sun's hover) */
-  .conf-main.themed .cont { background: var(--t-fg) !important; color: var(--t-bg) !important; filter: none; box-shadow: none; }
-  .conf-main.themed .cont:hover { background: color-mix(in srgb, var(--t-fg) 91%, var(--t-bg)) !important; filter: none; transform: translateY(-2px);
+  .conf-main.themed .cont { background: var(--t-btn, var(--t-fg)) !important; color: var(--t-btnfg, var(--t-bg)) !important; filter: none; box-shadow: none; }
+  .conf-main.themed .cont:hover { background: var(--t-btnhover, color-mix(in srgb, var(--t-fg) 91%, var(--t-bg))) !important; filter: none; transform: translateY(-2px);
     box-shadow: 0 10px 22px color-mix(in srgb, var(--t-fg) 22%, transparent); }
   .conf-main.themed .cont:focus-visible { outline: 2px solid var(--t-fg); outline-offset: 3px; }
   /* the card lifts off the band: white, with a soft shadow */
@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     white:  { bg: '#ecebe6', fg: '#1b1b1b', sub: '#626262', icon: '#1b1b1b' },
     red:    { bg: '#602b2f', fg: '#ffffff', sub: '#ffe9e9', icon: '#ffffff' },
     black:  { bg: '#141414', fg: '#ffffff', sub: '#c8c8c8', icon: '#ffffff' },
-    'orange-blue': { bg: '#ed794b', fg: '#082c3e', sub: '#152e39', icon: '#082c3e' },
+    'orange-blue': { bg: '#ed794b', fg: '#082c3e', sub: '#152e39', icon: '#082c3e', btn: '#137ea2', btnfg: '#ffffff', btnhover: '#0f6585' }, // the button wears Coast's blue, like its other buttons
     yellow: { bg: '#e9b949', fg: '#3b2a05', sub: '#5a4511', icon: '#3b2a05' },
     green:  { bg: '#2f5d3a', fg: '#ffffff', sub: '#d7ecd5', icon: '#ffffff' },
     purple: { bg: '#4b2f63', fg: '#ffffff', sub: '#e6dcf1', icon: '#ffffff' },

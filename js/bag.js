@@ -101,6 +101,7 @@
       ${M_FILLS.join(', ')} { ${onFill('--m')} }
       ${ACC_FILLS.join(', ')} { ${onFill('--acc')} }
       .hero-cta, .hero .cta { ${onFill('--h-cta')} }
+      .b-go { ${onFill('--lead')} } /* the bag page's Checkout: dark text on light colours (Sun, Rose), like their other buttons */
       ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) min(l, 0.5) c h) !important; }
     </style>`);
   }
