@@ -90,6 +90,8 @@
   // (Browsers without relative colours keep white / the plain colour.)
   {
     const onFill = (v) => `color: #fff; color: oklch(from var(${v}, var(--accent, #1e1e1e)) clamp(0, (0.57 - l) * 1000, 1) 0 0) !important;`;
+    // the colour, deepened to a lightness where white text reads (4.5:1 or more); colours already that deep stay as they are
+    const deep = (v) => `oklch(from var(${v}, var(--accent, #1e1e1e)) min(l, 0.5) c h)`;
     const M_FILLS = ['#go', '.go-dock .go-face', '.bsheet .qa-acts .solid', '#buy', '.sheet .go', '.cta.ready', '.size.sel', '.s-tick', '.row .act', '.res .act', '.cell .act', '.card .yours',
       '.step.done', '.card-add', '.s-opt.sel', '.bag.ready', '.added .a-tick', '.added .a-go', '.place', '.co-sec.done h2 .n', '.trail li.done i',
       '.wash .w-tick', '.cont', '.cta.ready span', '.size.sel', '.wash b', '.track li.done i', '.pick .yours', '.p-card .yours', '.p-card:hover .bag-btn', '.card:hover .btn-sm',
@@ -102,6 +104,13 @@
       ${ACC_FILLS.join(', ')} { ${onFill('--acc')} }
       .hero-cta, .hero .cta { ${onFill('--h-cta')} }
       .b-go { ${onFill('--lead')} } /* the bag page's Checkout: dark text on light colours (Sun, Rose), like their other buttons */
+      /* Hovered or selected: the colour deepens just enough for white text and the text turns white, so light colours
+         (Sun, Rose) visibly change state; darker colours already sit below that depth and keep their look. */
+      .s-opt.sel, .size.sel { background: ${deep('--m')} !important; border-color: ${deep('--m')} !important; color: #fff !important; }
+      .bag.ready:hover, .place:hover, .cta.ready:hover, #go:hover, #buy:hover, .sheet .go:hover, .card-add:hover, .added .a-go:hover,
+      .bsheet .qa-acts .solid:hover, .go-dock a:hover .go-face { background: ${deep('--m')} !important; color: #fff !important; }
+      .cta.ready:hover span { background: transparent !important; color: #fff !important; }
+      .b-go:hover { background: ${deep('--lead')} !important; color: #fff !important; }
       ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) min(l, 0.5) c h) !important; }
     </style>`);
   }
