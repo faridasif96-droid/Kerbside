@@ -102,4 +102,48 @@
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ft.classList.add('f-in'); io.disconnect(); } }, { threshold: .2 });
     io.observe(ft);
   } else ft.classList.add('f-static');
+
+  // ---- Keyboard shortcuts (every desktop page): / search · S shop · B bag · H home · ? this list ----
+  // Ignored while typing in a field or with Ctrl / Cmd / Alt held, so they never get in the way.
+  const KEYS = [['/', 'Search'], ['S', 'Shop all pairs'], ['B', 'Your bag'], ['H', 'Home'], ['← →', 'Next / previous colour (home and product pages)'], ['?', 'Show these shortcuts']];
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .f-keys { margin-left: 18px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .f-keys:hover, .f-keys:focus-visible { color: #fff; outline: none; }
+    .kb-scrim { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(20,20,20,.45); }
+    .kb-dlg { width: 380px; padding: 24px 26px 22px; border-radius: 20px; background: #fff; color: #1e1e1e; font: 400 15px/1.4 'Source Sans 3', sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+    .kb-dlg h2 { margin: 0 0 14px; font: 400 26px/1.1 'Jockey One', sans-serif; }
+    .kb-dlg dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0; }
+    .kb-dlg dt { justify-self: start; min-width: 28px; padding: 3px 8px; border-radius: 7px; background: #f1f0ec; box-shadow: inset 0 -2px 0 #dcdad3; font-weight: 700; text-align: center; }
+    .kb-dlg dd { margin: 0; align-self: center; color: #4a4a4a; }
+    .kb-dlg .kb-x { margin-top: 18px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: #1e1e1e; color: #fff; font: 600 15px/1 'Source Sans 3', sans-serif; cursor: pointer; }
+  </style>`);
+  let kbOpen = null;
+  const kbClose = () => { if (!kbOpen) return; const back = kbOpen.back; kbOpen.remove(); kbOpen = null; if (back && back.focus) back.focus(); };
+  const kbShow = () => {
+    if (kbOpen) return kbClose();
+    const sc = document.createElement('div'); sc.className = 'kb-scrim';
+    sc.innerHTML = `<div class="kb-dlg" role="dialog" aria-modal="true" aria-labelledby="kb-h"><h2 id="kb-h">Keyboard shortcuts</h2>
+      <dl>${KEYS.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl><button type="button" class="kb-x">Got it</button></div>`;
+    sc.back = document.activeElement; document.body.append(sc); kbOpen = sc;
+    sc.addEventListener('click', (e) => { if (e.target === sc || e.target.closest('.kb-x')) kbClose(); });
+    sc.querySelector('.kb-x').focus();
+  };
+  const bottom = ft.querySelector('.foot-bottom p:last-child');
+  if (bottom) {
+    bottom.insertAdjacentHTML('beforeend', '<button type="button" class="f-keys" aria-keyshortcuts="?">Keyboard shortcuts</button>');
+    bottom.querySelector('.f-keys').addEventListener('click', kbShow);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (kbOpen && (e.key === 'Escape' || e.key === 'Tab')) { e.preventDefault(); if (e.key === 'Escape') kbClose(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const el = document.activeElement;
+    if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+    if (document.querySelector('.chg-scrim')) return; // a size or bag dialog is open
+    const go = (url) => { e.preventDefault(); location.href = url; };
+    if (e.key === '?') { e.preventDefault(); kbShow(); }
+    else if (e.key === '/') { const q = document.querySelector('.q-field input, input[type="search"]'); if (q) { e.preventDefault(); q.focus(); } else go('search.html'); }
+    else if (e.key === 's' || e.key === 'S') go('shop.html');
+    else if (e.key === 'b' || e.key === 'B') go('cart.html');
+    else if (e.key === 'h' || e.key === 'H') go('index.html');
+  });
 })();

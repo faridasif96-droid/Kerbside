@@ -169,13 +169,13 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     const addr = [ship.name, ship.ad, [ship.ci, ship.pc].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     const sec = scr.querySelector('main > section');
     if (addr && sec) {
-      const h0 = parseFloat(sec.style.height) || sec.offsetHeight, add = ship.em ? 62 : 42;
+      const h0 = parseFloat(sec.style.height) || sec.offsetHeight; let add = 0;
       const p2 = document.createElement('p'); p2.className = 'abs in sub';
       p2.style.cssText = `left:0;top:${h0 + 14}px;width:366px;font-size:13px;line-height:20px`;
       const b = document.createElement('b'); b.className = 'in5';
       b.textContent = 'Delivering to '; p2.append(b, addr);
       if (ship.em) { p2.append(document.createElement('br'), `Receipt sent to ${ship.em}`); }
-      sec.append(p2); sec.style.height = (h0 + add) + 'px';
+      sec.append(p2); add = Math.ceil(p2.offsetHeight) + 22; sec.style.height = (h0 + add) + 'px'; // as tall as the lines really are (a long address wraps)
       [document.getElementById('track'), scr.querySelector('.c-word'), scr.querySelector('.pill'), scr.querySelector('.pill + p'), scr.querySelector('.m-foot')].forEach((el) => {
         if (el) el.style.top = (parseFloat(getComputedStyle(el).top) + add) + 'px';
       });
@@ -199,6 +199,23 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.getElementById('track').innerHTML = `
     <div class="t-head"><strong>ON THE WAY</strong><span>Arrives <b>${eta.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></span></div>
     <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((t, i) => `<li class="${i === 0 ? 'done' : ''}"><i>${i === 0 ? '✓' : ''}</i>${t}</li>`).join('')}</ol>`;
+
+  // A placed order can be bought again or cancelled (with Undo): a row under "Find this order…", the footer moves down
+  if (order) {
+    const find = scr.querySelector('.pill + p'), add = 60;
+    const row = document.createElement('div');
+    row.className = 'abs'; row.style.cssText = `left:24px;width:382px;top:${parseFloat(getComputedStyle(find).top) + find.offsetHeight + 14}px;color:var(--fg)`;
+    find.after(row);
+    const foot = scr.querySelector('.m-foot'); if (foot) foot.style.top = (parseFloat(getComputedStyle(foot).top) + add) + 'px';
+    scr.style.height = (scr.offsetHeight + add) + 'px';
+    const h1 = scr.querySelector('main > h1, h1'), thanks = document.querySelector('main h1 + p'), track = document.getElementById('track');
+    const was = { h1: h1.textContent, thanks: thanks.textContent, track: track.innerHTML };
+    vanzBag.orderActions(row, order, (off) => {
+      h1.textContent = off ? 'Order cancelled' : was.h1;
+      thanks.textContent = off ? 'Nothing will ship. Changed your mind? Undo it below.' : was.thanks;
+      track.innerHTML = off ? '<div class="t-head"><strong>CANCELLED</strong><span>Nothing will ship</span></div>' : was.track;
+    });
+  }
 });
 </script>
 </body>

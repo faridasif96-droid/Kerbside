@@ -154,6 +154,7 @@
   .band { bottom: 0; height: auto !important; }
   .band::after { background: linear-gradient(transparent 0, transparent 260px, var(--t-bg) 620px); }
   .band .b-word { top: 250px; bottom: auto; }
+  .o-acts { margin-top: -20px; color: var(--t-fg); } /* Buy again · Cancel order, on the themed band */
   .find { margin-top: -28px; font-family: var(--f-jeju); font-size: 15px; color: var(--t-sub); }
   .find a { color: var(--t-fg); text-decoration: underline; text-underline-offset: 3px; }
   .conf-main:not(.themed) > .find { visibility: hidden; }
@@ -322,6 +323,18 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     <div class="t-head"><h2>ON THE WAY</h2><span>Estimated delivery <b>${etaTxt}</b></span></div>
     <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((s, i) =>
       `<li class="${i === 0 ? 'done' : ''}"><i>${i === 0 ? '✓' : ''}</i>${s}</li>`).join('')}</ol>`;
+
+  // A placed order can be bought again or cancelled (with Undo); a cancelled one says so everywhere on the page
+  if (order) {
+    document.querySelector('.find').insertAdjacentHTML('afterend', '<div class="o-acts" id="o-acts"></div>');
+    const h1 = document.querySelector('.heads h1'), thanks = document.querySelector('.heads .thanks'), track = document.getElementById('track');
+    const was = { h1: h1.textContent, thanks: thanks.textContent, track: track.innerHTML };
+    vanzBag.orderActions(document.getElementById('o-acts'), order, (off) => {
+      h1.textContent = off ? 'ORDER CANCELLED' : was.h1;
+      thanks.textContent = off ? 'Your order is cancelled, so nothing will ship. Changed your mind? Undo it below.' : was.thanks;
+      track.innerHTML = off ? '<div class="t-head"><h2>CANCELLED</h2><span>Nothing will ship</span></div>' : was.track;
+    });
+  }
 });
 </script>
 </body>

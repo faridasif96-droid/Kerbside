@@ -256,6 +256,43 @@
     }
   }
 
+  // ---- After the order: Buy again, or Cancel (with Undo) ----
+  // bag.orderActions(host, order, apply) draws the buttons into host; apply(cancelled) lets the page update its
+  // headline and tracker. Cancelling is remembered on the order, so Profile → My orders reopens it cancelled.
+  bag.setCancelled = (on) => { const o = bag.lastOrder(); if (!o) return; o.cancelled = !!on; try { localStorage.setItem(ORDER, JSON.stringify(o)); } catch (e) {} };
+  bag.reorder = (items) => (items || []).forEach((it) => { for (let k = 0; k < (it.qty || 1); k++) bag.add(it.id, it.size); });
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .oa-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font: 600 15px/1.2 ${UI}; }
+    .oa-row .oa-btn { height: 44px; padding: 0 20px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; transition: background .2s; }
+    .oa-row .oa-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+    .oa-row .oa-link { min-height: 44px; padding: 0 6px; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; opacity: .9; }
+    .oa-row .oa-ask { flex-basis: 100%; text-align: center; font-weight: 500; }
+    .oa-row button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .oa-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>`);
+  bag.orderActions = (host, order, apply) => {
+    if (!host || !order) return;
+    host.classList.add('oa-row');
+    const live = document.createElement('p'); live.className = 'oa-live'; live.setAttribute('role', 'status'); document.body.append(live);
+    const draw = () => {
+      host.innerHTML = order.cancelled
+        ? '<button type="button" class="oa-btn oa-undo">Undo cancel</button><button type="button" class="oa-link oa-again">Put these back in my bag</button>'
+        : '<button type="button" class="oa-btn oa-again">Buy again</button><button type="button" class="oa-link oa-cancel">Cancel order</button>';
+      apply(!!order.cancelled);
+    };
+    host.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('oa-again')) { bag.reorder(order.items); location.href = BAG_PAGE; }
+      else if (b.classList.contains('oa-cancel')) {
+        host.innerHTML = '<span class="oa-ask">Cancel this order? Nothing has shipped yet.</span><button type="button" class="oa-btn oa-yes">Yes, cancel it</button><button type="button" class="oa-link oa-no">Keep my order</button>';
+        host.querySelector('.oa-no').focus();
+      } else if (b.classList.contains('oa-yes')) { order.cancelled = true; bag.setCancelled(true); draw(); live.textContent = 'Your order is cancelled.'; host.querySelector('button').focus(); }
+      else if (b.classList.contains('oa-no')) { draw(); host.querySelector('.oa-cancel').focus(); }
+      else if (b.classList.contains('oa-undo')) { order.cancelled = false; bag.setCancelled(false); draw(); live.textContent = 'Your order is back on.'; host.querySelector('button').focus(); }
+    });
+    draw();
+  };
+
   // ---- Profile → My orders: opens your last order, or says there isn't one yet (and goes to the shop) ----
   document.querySelectorAll('a[data-my-orders]').forEach((a) => {
     const o = bag.lastOrder();
