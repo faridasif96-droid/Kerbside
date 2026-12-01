@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
-<title>Your Bag — Kerbside</title>
+<title>Your bag — Kerbside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@
   .continue:hover { background: var(--acc); box-shadow: 0 10px 22px color-mix(in srgb, var(--acc) 28%, transparent); }
   /* your colour's tile is marked in the picks */
   .pick .yours { position: absolute; left: 10px; top: 10px; z-index: 1; padding: 4px 9px; border-radius: 100px; background: var(--m); color: #fff;
-    font: 600 10px/1.2 'Inter', sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+    font: 700 11px/1.2 var(--f-ui, 'Source Sans 3', sans-serif); letter-spacing: .5px; text-transform: uppercase; }
   .pick.mine .tile { box-shadow: inset 0 0 0 2px var(--m); }
   @media (prefers-reduced-motion: reduce) { .e-orbit { animation: none; } }
 
@@ -185,15 +185,15 @@
   <div data-header="none"></div>
 
   <main class="cart">
-    <div class="c-head"><h1>Your Bag</h1><span id="c-count">0 pairs</span></div>
+    <div class="c-head"><h1>Your bag</h1><span id="c-count">0 pairs</span></div>
     <hr class="divider">
     <div class="bag-wrap" id="bag-wrap" hidden>
       <div class="b-list" id="b-list"></div>
       <aside class="b-sum">
-        <h2>Order Summary</h2>
+        <h2>Order summary</h2>
         <div class="row"><span>Subtotal</span><span id="s-sub"></span></div>
         <div class="row"><span>Shipping</span><span id="s-ship"></span></div>
-        <div class="row"><span>Estimated Tax</span><span id="s-tax"></span></div>
+        <div class="row"><span>Estimated tax</span><span id="s-tax"></span></div>
         <hr>
         <div class="row total"><span>Total</span><span id="s-total"></span></div>
         <p class="note" id="s-note"></p>
@@ -207,7 +207,7 @@
         <h2>Your bag is empty</h2>
         <p>A little room for your next favourite pair.<br>Explore canvas classics in fresh colours.</p>
       </div>
-      <a class="continue" href="shop.html">CONTINUE SHOPPING</a>
+      <a class="continue" href="shop.html">Continue shopping</a>
     </div>
     <section class="picks" aria-label="Start with a colour">
       <div class="picks-head"><h3>Start with a colour</h3><a href="shop.html">See all shoes →</a></div>
@@ -311,7 +311,7 @@
       // the page wears the first pair's colour: title bar, summary accents, and CHECKOUT (which now shows the total)
       const lead = VANZ_SIG[vanzProduct(items[0].id).id];
       document.querySelector('.cart').style.setProperty('--lead', lead.m === '#1e1e1e' ? '#1e1e1e' : lead.m);
-      $('b-go').textContent = `CHECKOUT · ${money(t.total)}`;
+      $('b-go').textContent = `Checkout · ${money(t.total)}`;
       $('s-note').textContent = t.ship ? `Add ${money(50 - t.sub)} more for free delivery.` : 'Free delivery on orders $50+.';
       $('b-go').href = 'checkout.html'; // checkout lists the whole bag
     }

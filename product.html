@@ -116,16 +116,16 @@
   .plate img { -webkit-user-drag: none; }
   .pn-btn { position: absolute; top: 50%; z-index: 5; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: rgba(255,255,255,.85);
     box-shadow: 0 4px 14px rgba(0,0,0,.1); display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font: 400 34px/1 'Inter', sans-serif; color: #1e1e1e; padding-bottom: 4px; transition: background .2s, transform .2s; }
+    font: 400 34px/1 'Source Sans 3', sans-serif; color: #1e1e1e; padding-bottom: 4px; transition: background .2s, transform .2s; }
   .pn-btn.prev { left: 20px; } .pn-btn.next { right: 20px; }
   .pn-btn:hover, .pn-btn:focus-visible { background: #fff; transform: scale(1.06); outline: none; }
   .pn-btn:focus-visible { outline: 2px solid var(--m, var(--ink)); outline-offset: 3px; }
-  .pn-btn em { position: absolute; top: 60px; white-space: nowrap; font: 600 12px/1 'Inter', sans-serif; font-style: normal; color: #1e1e1e;
+  .pn-btn em { position: absolute; top: 60px; white-space: nowrap; font: 600 12px/1 'Source Sans 3', sans-serif; font-style: normal; color: #1e1e1e;
     background: #fff; padding: 6px 10px; border-radius: 100px; box-shadow: 0 4px 12px rgba(0,0,0,.08); opacity: 0; transform: translateY(-4px);
     transition: opacity .2s, transform .2s; pointer-events: none; }
   .pn-btn.prev em { left: 0; } .pn-btn.next em { right: 0; }
   .pn-btn:hover em, .pn-btn:focus-visible em { opacity: 1; transform: none; }
-  .pn-hint { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 5; text-align: center; font: 600 12px/1 'Inter', sans-serif; letter-spacing: .3px;
+  .pn-hint { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 5; text-align: center; font: 600 12px/1 'Source Sans 3', sans-serif; letter-spacing: .3px;
     color: rgba(30,30,30,.6); pointer-events: none; transition: opacity .4s; }
   .pn-hint.gone { opacity: 0; }
   #hero-img .float { position: absolute; inset: 0; animation: shoe-in 1s cubic-bezier(.2,.8,.2,1) both, float 5.5s ease-in-out 1.1s infinite; }
@@ -145,7 +145,7 @@
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
   .cway { display: flex; align-items: center; gap: 18px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
-  .cway b { font-weight: 400; color: var(--c-title); text-transform: uppercase; letter-spacing: .5px; }
+  .cway b { font-weight: 400; color: var(--c-label, var(--c-title)); text-transform: uppercase; letter-spacing: .5px; }
   .cway span { display: flex; align-items: center; gap: 7px; }
   .cway i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
 
@@ -166,21 +166,23 @@
   /* ---------- More signature ---------- */
   /* "Other colours": all eight pairs as dots, this one ringed; hover names the pair */
   .others { display: flex; align-items: center; gap: 14px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
-  .others b { font-weight: 400; color: var(--c-title); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+  .others b { font-weight: 400; color: var(--c-label, var(--c-title)); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
   .others .o-dots { display: flex; gap: 8px; }
   .others a, .others span.cur { width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent;
     transition: transform .2s, box-shadow .2s; }
   .others span.cur { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
   .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
   .others a:focus-visible { outline: 2px solid var(--m, var(--ink)); outline-offset: 3px; }
-  .others .o-name { font: 600 13px/1.2 'Inter', sans-serif; color: var(--oc); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .others .o-name { font: 600 13px/1.2 'Source Sans 3', sans-serif; color: var(--oc); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
   .others .o-name span { color: var(--muted); font-weight: 500; }
   .others .o-name.on { opacity: 1; transform: none; }
   /* sizes pop when picked and the choice is read back under the grid */
   .s-opt.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
   @keyframes s-pick { 40% { transform: scale(1.04); } }
+  .p-help { margin: -6px 0 0; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
+  .p-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .p-help a:hover { color: var(--m, var(--ink)); }
   .s-note { min-height: 18px; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
-  .s-note b { font-weight: 400; color: var(--c-title); }
+  .s-note b { font-weight: 400; color: var(--c-label, var(--c-title)); }
   /* the heart pops and remembers (saved pairs are kept in this browser) */
   .heart { transition: background .2s, border-color .2s; }
   @keyframes h-pop { 40% { transform: scale(1.35); } }
@@ -228,7 +230,7 @@
 </head>
 <body>
 <div class="page" id="pdp">
-  <div data-header="none"></div>
+  <div data-header="shop"></div>
 
   <a class="back-btn" href="shop.html" aria-label="Back to shop" onclick="if(history.length>1&&document.referrer){history.back();return false}"><img src="assets/pdp/back.svg" alt=""></a>
 
@@ -250,9 +252,10 @@
         <div class="cway" id="cway"></div>
       </div>
       <div class="sizes">
-        <div class="s-head"><h2>Select Size</h2><span>US men / women · <a class="s-guide" href="help.html#sizes" data-size-guide>Size guide</a></span></div>
+        <div class="s-head"><h2>Select a size</h2><span>US men / women · <a class="s-guide" href="help.html#sizes" data-size-guide>Size guide</a></span></div>
         <div class="s-grid" id="sizes"></div>
       </div>
+      <p class="p-help">Not sure about the fit? <a href="help.html#sizes">Sizing help</a> · <a href="help.html#returns">Returns</a></p>
       <div class="buy">
         <a class="bag" id="bag" href="checkout.html">Add to bag</a>
         <button class="heart" id="heart" aria-label="Save to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z"/></svg></button>
@@ -262,14 +265,14 @@
 
   <section class="block pdp-bg">
     <div class="block-in">
-      <h2>Good to Know</h2>
+      <h2>Good to know</h2>
       <div class="f-row" id="features"></div>
     </div>
   </section>
 
   <section class="block related pdp-bg">
     <div class="block-in">
-      <h2>Related Products</h2>
+      <h2>Related products</h2>
       <div class="r-row" id="related"></div>
     </div>
   </section>
@@ -316,7 +319,7 @@
     },
     'orange-blue': {
       page: '#faf4f2',
-      c: { eyebrow: '#cc4a1f', title: '#cc4a1f', price: '#137ea2', desc: '#b8431b', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#b9533d', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
+      c: { eyebrow: '#b8431b', title: '#cc4a1f', label: '#b8431b', price: '#0f6f8f', desc: '#b8431b', sel: '#f6a78d', bag: '#cc4a1f', 'bag-text': '#fff', 'det-title': '#cc4a1f', feat: '#f6a78d', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#b9533d', ftitle: '#cc4a1f', tint: 'rgba(204,74,31,.08)' },
       ftext: ['#6c6c6c', '#137ea2', '#137ea2'], fw: [427, 400, 422],
       desc: 'Vibrant orange canvas pairs beautifully with a deep blue rubber sole. This high-top classic offers a pop of colour that truly makes a statement.',
       hero: { box: [74.92, 131, 420, 420, -5.48], raw: [16.28, -42, 449.46, 449.46, 0] },
@@ -324,7 +327,7 @@
     },
     yellow: {
       page: '#fefdf2',
-      c: { eyebrow: '#6c6c6c', title: '#d29f41', price: '#9a7939', desc: '#8a6414', sel: '#ce9c42', bag: '#c58e34', 'bag-text': '#fff', 'det-title': '#87641f', feat: '#edd9a9', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#9a7939', ftitle: '#8b6c32', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(253,243,174,.16)' },
+      c: { eyebrow: '#6c6c6c', title: '#d29f41', label: '#87641f', price: '#9a7939', desc: '#8a6414', sel: '#ce9c42', bag: '#c58e34', 'bag-text': '#fff', 'det-title': '#87641f', feat: '#edd9a9', 'ficon-bg': 'rgba(200,92,69,.08)', ficon: '#9a7939', ftitle: '#8b6c32', tint: 'rgba(200,92,69,.08)', 'sec-bg': 'rgba(253,243,174,.16)' },
       ftext: ['#b37605', '#b37605', '#b37605'], fw: [427, 400, 421],
       desc: 'Sunflower canvas with white laces and an ivory rubber sole. An easy low top for a brighter everyday rotation.',
       hero: { photo: 'sun-pdp', rect: [0, 0, 520, 450] },

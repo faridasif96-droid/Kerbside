@@ -17,7 +17,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
 <link href="css/vanz.css" rel="stylesheet">
 <style>
-  .main { padding: 64px 80px 80px; display: flex; gap: 64px; align-items: flex-start; font-family: 'Inter', sans-serif; line-height: 1.21; } /* Inter 'normal' as Figma measures it */
+  .main { padding: 64px 80px 80px; display: flex; gap: 64px; align-items: flex-start; font-family: 'Source Sans 3', sans-serif; line-height: 1.21; } /* Inter 'normal' as Figma measures it */
 
   .sidebar { width: 280px; flex-shrink: 0; border-right: 1px solid var(--line); padding-right: 31px; display: flex; flex-direction: column; gap: 32px; }
   .brief { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
@@ -47,7 +47,7 @@
   .field label { font-size: 14px; font-weight: 600; color: var(--ink); }
   .field input {
     width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
-    font: 400 16px/1.21 'Inter', sans-serif; color: var(--ink); outline: none; transition: border-color .2s;
+    font: 400 16px/1.21 'Source Sans 3', sans-serif; color: var(--ink); outline: none; transition: border-color .2s;
   }
   .field input:focus { border-color: var(--accent); }
   .fields hr { border: 0; border-top: 1px solid var(--line); height: 0; }
@@ -55,7 +55,7 @@
   .addr h2 { line-height: normal; font-family: var(--f-display); font-weight: 400; font-size: 28px; color: var(--ink); }
   .save {
     align-self: flex-start; background: var(--ink); color: #fff; padding: 16px 48px; border-radius: 100px;
-    font: 600 16px/1.21 'Inter', sans-serif; transition: background .2s;
+    font: 600 16px/1.21 'Source Sans 3', sans-serif; transition: background .2s;
   }
   .save:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
 
@@ -128,7 +128,7 @@
   .sv-name { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.21; color: var(--ink); }
   .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: var(--accent); }
   .sv-cat { font-size: 13px; line-height: 1.21; color: var(--muted); margin-top: -6px; }
-  .sv-add { height: 38px; border-radius: 8px; background: #000; color: #fff; font: 600 13px/1 'Inter', sans-serif; transition: background .2s; }
+  .sv-add { height: 38px; border-radius: 8px; background: #000; color: #fff; font: 600 13px/1 'Source Sans 3', sans-serif; transition: background .2s; }
   .sv-add:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
   .sv-add.done { background: #02946b; }
   .sv-empty { display: flex; align-items: center; gap: 16px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 14px; }
@@ -192,12 +192,12 @@
   .pick-head { display: flex; align-items: baseline; justify-content: space-between; }
   .pick-head p { font-size: 14px; color: var(--muted); }
   .swatches { display: flex; justify-content: space-between; }
-  .swatches button { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.2 'Inter', sans-serif; color: var(--muted); cursor: pointer; }
+  .swatches button { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.2 'Source Sans 3', sans-serif; color: var(--muted); cursor: pointer; }
   .swatches button i { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--c);
     box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
   .swatches button:hover i { transform: scale(1.08); }
   .swatches button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--c-ring, var(--c)); }
-  .swatches button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Inter', sans-serif; color: var(--tick, #fff); }
+  .swatches button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Source Sans 3', sans-serif; color: var(--tick, #fff); }
   .swatches button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
   .swatches button:focus-visible { outline: none; } .swatches button:focus-visible i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
   .swatches button:active i { transform: scale(.92); }
@@ -223,7 +223,7 @@
       <nav class="menu">
         <p class="m-title">Account</p>
         <div class="m-box">
-          <a class="active" href="profile.html" aria-current="page"><img src="assets/profile/user.svg" alt=""><span>My Profile</span><i class="arr" aria-hidden="true">›</i></a>
+          <a class="active" href="profile.html" aria-current="page"><img src="assets/profile/user.svg" alt=""><span>My profile</span><i class="arr" aria-hidden="true">›</i></a>
           <a href="#saved" id="menu-saved"><svg class="m-heart" viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg><span>Saved</span><em class="m-count" id="menu-count"></em><i class="arr" aria-hidden="true">›</i></a>
           <a href="help.html#account"><img src="assets/profile/map-pin.svg" alt=""><span>Addresses</span><i class="arr" aria-hidden="true">›</i></a>
           <a href="help.html#account"><img src="assets/profile/credit-card.svg" alt=""><span>Payments</span><i class="arr" aria-hidden="true">›</i></a>
@@ -244,7 +244,7 @@
     <form class="content" onsubmit="event.preventDefault()">
       <div class="t-block">
         <span class="echo" id="echo" aria-hidden="true"></span>
-        <h1>My Profile</h1>
+        <h1>My profile</h1>
         <p>Keep your contact details and delivery address up to date.</p>
       </div>
       <section class="card pick" aria-labelledby="pick-h">
@@ -252,19 +252,19 @@
         <div class="swatches" id="fav" role="group" aria-label="Pick your colour"></div>
       </section>
       <div class="fields card">
-        <h2>Contact Details</h2>
+        <h2>Contact details</h2>
         <div class="f-row">
-          <div class="field"><label for="fn">First Name</label><input id="fn" value="Maya"></div>
-          <div class="field"><label for="ln">Last Name</label><input id="ln" value="Chen"></div>
+          <div class="field"><label for="fn">First name</label><input id="fn" value="Maya"></div>
+          <div class="field"><label for="ln">Last name</label><input id="ln" value="Chen"></div>
         </div>
         <div class="f-row">
-          <div class="field"><label for="em">Email Address</label><input id="em" type="email" value="maya@kerbside.example"></div>
-          <div class="field"><label for="ph">Phone Number</label><input id="ph" type="tel" value="+1 (310) 555-0148"></div>
+          <div class="field"><label for="em">Email address</label><input id="em" type="email" value="maya@kerbside.example"></div>
+          <div class="field"><label for="ph">Phone number</label><input id="ph" type="tel" value="+1 (310) 555-0148"></div>
         </div>
         <hr>
         <div class="addr">
-          <h2>Default Shipping Address</h2>
-          <div class="field"><label for="st">Street Address</label><input id="st" value="824 Rose Avenue"></div>
+          <h2>Default shipping address</h2>
+          <div class="field"><label for="st">Street address</label><input id="st" value="824 Rose Avenue"></div>
           <div class="f-row">
             <div class="field"><label for="ci">City</label><input id="ci" value="Venice"></div>
             <div class="field"><label for="sp">State / Province</label><input id="sp" value="California"></div>
@@ -272,7 +272,7 @@
           </div>
         </div>
       </div>
-      <button class="save" type="submit">SAVE CHANGES</button>
+      <button class="save" type="submit">Save changes</button>
 
       <section class="saved card" id="saved" aria-labelledby="saved-h">
         <div class="sv-head"><h2 id="saved-h">Saved Pairs</h2><span class="sv-count" id="sv-count"></span><a class="sv-all" href="shop.html">Browse all shoes →</a></div>
@@ -346,8 +346,8 @@
   });
   form.addEventListener('submit', () => {
     save.classList.remove('dirty');
-    save.textContent = 'SAVED ✓'; save.classList.add('done');
-    setTimeout(() => { save.textContent = 'SAVE CHANGES'; save.classList.remove('done'); }, 1800);
+    save.textContent = 'Saved ✓'; save.classList.add('done');
+    setTimeout(() => { save.textContent = 'Save changes'; save.classList.remove('done'); }, 1800);
   });
 })();
 </script>

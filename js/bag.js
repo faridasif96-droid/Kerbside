@@ -153,7 +153,7 @@
   });
 
   // ---- the signed-in demo account (the profile pages show the same person); checkout starts filled in with it ----
-  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291', em: 'maya.chen@example.com' };
+  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291', em: 'maya@kerbside.example' };
 
   // ---- badge on the cart icons ----
   document.head.insertAdjacentHTML('beforeend', `<style>

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#b9533d">
 <script src="../js/device.js" data-site="mobile"></script>
 <script src="../js/bag.js" defer></script>
-<title>Your Bag — Kerbside</title>
+<title>Your bag — Kerbside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
@@ -117,7 +117,7 @@
 <main class="screen" id="scr">
   <a class="back" id="back" href="index.html">‹  Back</a>
   <p class="t logo ctr" style="left:308px;top:15px;width:120px;font-size:42px;line-height:1.25">Kerbside</p>
-  <h1 class="t jk" style="left:24px;top:95px;width:382px;font-size:36px">Your Bag</h1>
+  <h1 class="t jk" style="left:24px;top:95px;width:382px;font-size:36px">Your bag</h1>
   <p class="t in muted" style="left:24px;top:151px;width:382px;font-size:15px" id="count">1 item</p>
   <div id="items"></div>
   <div class="e-disc empty-only" aria-hidden="true"><i></i></div>
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
       scr.querySelectorAll('.gen').forEach((el) => el.remove());
       [foot, nav].forEach((el) => { if (el && !isNaN(el.dataset.top0)) el.style.top = (+el.dataset.top0 + EMPTY_DELTA) + 'px'; });
       scr.style.height = (BASE_H + EMPTY_DELTA) + 'px';
-      document.title = 'Your Bag — Kerbside';
+      document.title = 'Your bag — Kerbside';
       return;
     }
     const t = vanzBag.totals('mobile'), multi = items.length > 1;
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const g = mSig(toM(items[0].id));
       scr.style.setProperty('--m', g.m);
     }
-    document.title = multi ? `Your Bag · ${t.n} pairs — Kerbside` : `Your Bag · ${(M_SHOES[toM(items[0].id)] || M_SHOES.white).name} — Kerbside`;
+    document.title = multi ? `Your bag · ${t.n} pairs — Kerbside` : `Your bag · ${(M_SHOES[toM(items[0].id)] || M_SHOES.white).name} — Kerbside`;
     // numbers that change give a small bump
     const set = (id, txt) => { const el = document.getElementById(id); if (el.textContent === txt) return; const had = el.textContent; el.textContent = txt;
       if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };

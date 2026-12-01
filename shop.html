@@ -59,13 +59,13 @@
   .swatch-row { display: flex; align-items: center; gap: 16px; margin-top: 8px; min-height: 26px; }
   .swatch-row .swatches { margin-top: 0; }
   .sw-lbl { font: 500 14px/1.2 var(--f-sans); color: var(--muted); white-space: nowrap; } /* says the dots open a pair (they are links, not filters) */
-  .sw-name { font: 600 14px/1.2 'Inter', sans-serif; color: var(--c); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .sw-name { font: 600 14px/1.2 'Source Sans 3', sans-serif; color: var(--c); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
   .sw-name span { color: var(--muted); font-weight: 500; }
   .sw-name.on { opacity: 1; transform: none; }
   .chip { transition: background .25s, color .25s, transform .15s; }
   .chip:active { transform: scale(.96); }
   .chip.active { background: var(--acc, var(--accent)); }
-  .filters .count { margin-left: 8px; font: 500 14px/1.2 'Inter', sans-serif; color: var(--muted); white-space: nowrap; }
+  .filters .count { margin-left: 8px; font: 500 14px/1.2 'Source Sans 3', sans-serif; color: var(--muted); white-space: nowrap; }
   .filters .count b { color: var(--ink); font-weight: 600; }
   .p-card { transition: opacity .35s, filter .35s; }
   .p-card.miss { opacity: .28; filter: grayscale(.9); }
@@ -113,7 +113,7 @@
   .p-card.mine { box-shadow: inset 0 0 0 2px var(--m); }
   .p-card.mine:hover { box-shadow: inset 0 0 0 2px var(--m), 0 14px 30px rgba(0,0,0,.06); }
   .p-card .yours { position: absolute; left: 26px; top: 26px; z-index: 2; padding: 5px 10px; border-radius: 100px; background: var(--m); color: #fff;
-    font: 700 11px/1.2 'Inter', sans-serif; letter-spacing: .5px; text-transform: uppercase; }
+    font: 700 11px/1.2 'Source Sans 3', sans-serif; letter-spacing: .5px; text-transform: uppercase; }
   @media (prefers-reduced-motion: reduce) { .echo, .filters .count.bump { animation: none; } }
 </style>
 </head>
@@ -124,7 +124,7 @@
 
   <section class="title-sec">
     <div class="echo" id="echo" aria-hidden="true"></div>
-    <h1>Find Your Pair</h1>
+    <h1>Find your pair</h1>
     <p>Everyday canvas. Eight fresh colours. Find the low or high top that feels like you.</p>
     <div class="swatch-row"><span class="sw-lbl" id="sw-lbl">Jump to a colour</span><div class="swatches" id="swatches" role="group" aria-labelledby="sw-lbl"></div><p class="sw-name" id="sw-name" aria-hidden="true"></p></div>
   </section>
@@ -132,8 +132,8 @@
   <div class="filter-bar">
     <div class="filters">
       <button class="chip active">All</button>
-      <button class="chip">High Tops</button>
-      <button class="chip">Low Tops</button>
+      <button class="chip">High tops</button>
+      <button class="chip">Low tops</button>
     </div>
     <label class="sort" id="sort" data-mode="0"><span>Sort by:</span> <select id="sort-sel"><option value="0">Featured</option><option value="1">Price, low to high</option><option value="2">Price, high to low</option></select> <img src="assets/chevron-down.svg" alt=""></label>
   </div>
@@ -177,8 +177,8 @@
     // filter chips: matching pairs stay, the rest step back; the count follows
     const TESTS = {
       "All": () => true,
-      'High Tops': (p) => / High$/.test(p.name),
-      'Low Tops': (p) => / Low$/.test(p.name),
+      'High tops': (p) => / High$/.test(p.name),
+      'Low tops': (p) => / Low$/.test(p.name),
     };
     const chips = [...document.querySelectorAll('.filters .chip')], cards = [...document.querySelectorAll('.p-card')];
     document.querySelector('.filters').insertAdjacentHTML('beforeend', `<span class="count" aria-live="polite"></span>`);

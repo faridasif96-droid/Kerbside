@@ -59,8 +59,9 @@
   ft.insertAdjacentHTML('afterbegin', `<div class="f-bar" aria-hidden="true">${P.map((p, i) => `<i style="background:${upper(p)};--i:${i}"></i>`).join('')}</div>` +
     (acc ? '<div class="f-motif" aria-hidden="true"><i></i></div>' : ''));
 
-  const brand = ft.querySelector('.foot-brand');
-  if (brand && P.length) {
+  // (not on Home: the colours are already picked there, in the hero and in "Pick your colour")
+  const brand = ft.querySelector('.foot-brand'), home = /(^|\/)(index\.html)?$/.test(location.pathname);
+  if (brand && P.length && !home) {
     brand.insertAdjacentHTML('beforeend', `<div class="f-dots">${P.map((p) =>
       `<a href="product.html?shoe=${p.id}" title="${p.name}" aria-label="${p.name}" style="--c:${upper(p)}"></a>`).join('')}</div>`);
   }

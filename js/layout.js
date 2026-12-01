@@ -14,9 +14,9 @@
   <header class="header">
     <a class="logo" href="index.html">Kerbside</a>
     <nav class="nav">
-      <a ${active === 'home' ? 'class="active" ' : ''}href="index.html">Home</a>
-      <a ${active === 'shop' ? 'class="active" ' : ''}href="shop.html">Shop</a>
-      <a ${active === 'about' ? 'class="active" ' : ''}href="about.html">About</a>
+      <a ${active === 'home' ? 'class="active" aria-current="page" ' : ''}href="index.html">Home</a>
+      <a ${active === 'shop' ? 'class="active" aria-current="page" ' : ''}href="shop.html">Shop</a>
+      <a ${active === 'about' ? 'class="active" aria-current="page" ' : ''}href="about.html">About</a>
     </nav>
     <div class="actions">
       <a href="search.html" aria-label="Search"><img src="assets/search.svg" alt=""></a>
@@ -49,8 +49,8 @@
         <p>Canvas classics for everyday adventures. Find your colour, lace up, and make the streets your own.</p>
       </div>
       <div class="foot-col"><h4>SHOP</h4><a href="shop.html">All Shoes</a><a href="shop.html">New Arrivals</a><a href="shop.html">Trending Now</a></div>
-      <div class="foot-col"><h4>SUPPORT</h4><a href="help.html#orders">Order Status</a><a href="help.html#shipping">Shipping &amp; Delivery</a><a href="help.html#returns">Returns &amp; Exchanges</a></div>
-      <div class="foot-col"><h4>COMPANY</h4><a href="about.html">Our Story</a><a href="help.html#contact">Careers</a><a href="about.html">Sustainability</a></div>
+      <div class="foot-col"><h4>SUPPORT</h4><a href="help.html#orders">Order status</a><a href="help.html#shipping">Shipping &amp; delivery</a><a href="help.html#returns">Returns &amp; exchanges</a></div>
+      <div class="foot-col"><h4>COMPANY</h4><a href="about.html">Our story</a><a href="help.html#contact">Careers</a><a href="about.html">Sustainability</a></div>
     </div>
     <div class="foot-line"></div>
     <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy Policy · Terms of Service</p></div>
