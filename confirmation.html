@@ -168,6 +168,12 @@
   .heads .num b:hover { border-bottom-color: var(--t-fg); }
   .heads .num .copied { color: var(--t-fg); }
   .heads .thanks { color: var(--t-fg); opacity: .9; }
+  /* Continue shopping wears the theme's own ink (like the heading) with the band colour as its label, so it stands out
+     on every colour: the shoe colour itself vanished on matching bands (Ink on near-black, Forest on green, Sun's hover) */
+  .conf-main.themed .cont { background: var(--t-fg) !important; color: var(--t-bg) !important; filter: none; box-shadow: none; }
+  .conf-main.themed .cont:hover { background: color-mix(in srgb, var(--t-fg) 91%, var(--t-bg)) !important; filter: none; transform: translateY(-2px);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--t-fg) 22%, transparent); }
+  .conf-main.themed .cont:focus-visible { outline: 2px solid var(--t-fg); outline-offset: 3px; }
   /* the card lifts off the band: white, with a soft shadow */
   .card { background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); }
   .card .show { background: color-mix(in srgb, var(--m) 9%, #fff); }
