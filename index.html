@@ -635,17 +635,17 @@
       </div>
       <div class="foot-col">
         <h4>Shop</h4>
-        <a href="shop.html?f=low">Canvas Lows</a>
-        <a href="shop.html?f=high">Canvas Highs</a>
-        <a href="shop.html">Colour Edit</a>
-        <a href="shop.html">New Arrivals</a>
+        <a href="shop.html?f=low">Canvas lows</a>
+        <a href="shop.html?f=high">Canvas highs</a>
+        <a href="shop.html">Colour edit</a>
+        <a href="shop.html">New arrivals</a>
       </div>
       <div class="foot-col">
         <h4>Help</h4>
-        <a href="help.html">Help Centre</a>
-        <a href="help.html#orders">Order Tracking</a>
-        <a href="help.html#returns">Shipping &amp; Returns</a>
-        <a href="help.html#contact">Contact Us</a>
+        <a href="help.html">Help centre</a>
+        <a href="help.html#orders">Order tracking</a>
+        <a href="help.html#returns">Shipping &amp; returns</a>
+        <a href="help.html#contact">Contact us</a>
       </div>
       <div class="foot-col">
         <h4>Follow us</h4>
@@ -658,7 +658,7 @@
     <div class="foot-line"></div>
     <div class="foot-bottom">
       <p>© 2026 Kerbside Inc. All rights reserved.</p>
-      <p>Privacy Policy · Terms of Service</p>
+      <p>Privacy policy · Terms of service</p>
     </div>
   </footer>
 
@@ -819,8 +819,10 @@
     play.setAttribute('aria-label', held ? 'Play the slideshow' : 'Pause the slideshow');
   });
   setTimeout(() => schedule(DUR), document.documentElement.classList.contains('hero-played') ? 0 : 1300); // start once the intro has played (none on a return)
-  // the first visit opens with a kickflip; after that, colour changes roll in
+  // the first visit opens with a kickflip and the colours cycle on their own; coming back, the hero holds still
+  // (the play button starts it again; the dots, arrows and keys still change colour)
   if (sk && !document.documentElement.classList.contains('hero-played')) ride('kickflip', { delay: 250 });
+  if (document.documentElement.classList.contains('hero-played') && !reduce) play.click();
   booted = true;
 
   // Pointer parallax (smoothed)

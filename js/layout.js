@@ -32,12 +32,12 @@
         <div class="logo">Kerbside</div>
         <p>Canvas sneakers for skate days and city nights. Find your colour, lace up, and make the streets your own.</p>
       </div>
-      <div class="foot-col"><h4>Shop</h4><a href="shop.html?f=low">Canvas Lows</a><a href="shop.html?f=high">Canvas Highs</a><a href="shop.html">Colour Edit</a><a href="shop.html">New Arrivals</a></div>
-      <div class="foot-col"><h4>Help</h4><a href="help.html">Help Centre</a><a href="help.html#orders">Order Tracking</a><a href="help.html#returns">Shipping &amp; Returns</a><a href="help.html#contact">Contact Us</a></div>
-      <div class="foot-col"><h4>Follow Us</h4><a href="help.html#follow">Instagram</a><a href="help.html#follow">TikTok</a><a href="help.html#follow">Facebook</a><a href="help.html#follow">Pinterest</a></div>
+      <div class="foot-col"><h4>Shop</h4><a href="shop.html?f=low">Canvas lows</a><a href="shop.html?f=high">Canvas highs</a><a href="shop.html">Colour edit</a><a href="shop.html">New arrivals</a></div>
+      <div class="foot-col"><h4>Help</h4><a href="help.html">Help centre</a><a href="help.html#orders">Order tracking</a><a href="help.html#returns">Shipping &amp; returns</a><a href="help.html#contact">Contact us</a></div>
+      <div class="foot-col"><h4>Follow us</h4><a href="help.html#follow">Instagram</a><a href="help.html#follow">TikTok</a><a href="help.html#follow">Facebook</a><a href="help.html#follow">Pinterest</a></div>
     </div>
     <div class="foot-line"></div>
-    <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy Policy · Terms of Service</p></div>
+    <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy policy · Terms of service</p></div>
   </footer>`;
 
   // Confirmation pages use their own footer copy and sizes
@@ -48,12 +48,12 @@
         <div class="logo">Kerbside</div>
         <p>Canvas classics for everyday adventures. Find your colour, lace up, and make the streets your own.</p>
       </div>
-      <div class="foot-col"><h4>SHOP</h4><a href="shop.html">All Shoes</a><a href="shop.html">New Arrivals</a><a href="shop.html">Trending Now</a></div>
+      <div class="foot-col"><h4>SHOP</h4><a href="shop.html">All shoes</a><a href="shop.html">New arrivals</a><a href="shop.html">Trending now</a></div>
       <div class="foot-col"><h4>SUPPORT</h4><a href="help.html#orders">Order status</a><a href="help.html#shipping">Shipping &amp; delivery</a><a href="help.html#returns">Returns &amp; exchanges</a></div>
       <div class="foot-col"><h4>COMPANY</h4><a href="about.html">Our story</a><a href="help.html#contact">Careers</a><a href="about.html">Sustainability</a></div>
     </div>
     <div class="foot-line"></div>
-    <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy Policy · Terms of Service</p></div>
+    <div class="foot-bottom"><p>© 2026 Kerbside Inc. All rights reserved.</p><p>Privacy policy · Terms of service</p></div>
   </footer>`;
 
   document.querySelectorAll('[data-footer="conf"]').forEach((el) => { el.outerHTML = confFooter(); });

@@ -90,7 +90,7 @@
   // (Browsers without relative colours keep white / the plain colour.)
   {
     const onFill = (v) => `color: #fff; color: oklch(from var(${v}, var(--accent, #1e1e1e)) clamp(0, (0.57 - l) * 1000, 1) 0 0) !important;`;
-    const M_FILLS = ['#go', '.go-dock .go-face', '#buy', '.sheet .go', '.cta.ready', '.size.sel', '.s-tick', '.row .act', '.res .act', '.cell .act', '.card .yours',
+    const M_FILLS = ['#go', '.go-dock .go-face', '.bsheet .qa-acts .solid', '#buy', '.sheet .go', '.cta.ready', '.size.sel', '.s-tick', '.row .act', '.res .act', '.cell .act', '.card .yours',
       '.step.done', '.card-add', '.s-opt.sel', '.bag.ready', '.added .a-tick', '.added .a-go', '.place', '.co-sec.done h2 .n', '.trail li.done i',
       '.wash .w-tick', '.cont', '.cta.ready span', '.size.sel', '.wash b', '.track li.done i', '.pick .yours', '.p-card .yours', '.p-card:hover .bag-btn', '.card:hover .btn-sm',
       '.save.done', '.save:hover', '.qa-done .tick', '.m-trail li.done i'];
@@ -362,6 +362,10 @@
     .chg-scrim.bsheet .chg-head h2 { font-size: 26px; }
     .chg-scrim.bsheet .chg-sizes { grid-template-columns: repeat(2, 1fr); }
     .chg-scrim.bsheet .chg-ok { flex: 1; }
+    /* on the phone the confirmation matches the shoe page's sheet: View bag on top in the shoe's colour, Keep shopping below */
+    .chg-scrim.bsheet .qa-acts { flex-direction: column-reverse; }
+    .chg-scrim.bsheet .qa-acts > * { flex: none; height: 54px; }
+    .chg-scrim.bsheet .qa-acts .solid { background: var(--m, #1e1e1e); }
     @media (prefers-reduced-motion: reduce) { .chg-scrim, .chg-dlg { transition: none !important; } }
   </style>`);
   // onDone runs after a size is saved (checkout uses it to carry on placing the order)

@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.getElementById('brk').textContent = `Subtotal ${money(t.sub)} · Shipping ${t.ship ? money(t.ship) : 'free'} · Tax ${money(t.tax)}`;
   // thank the shopper by the name they typed at checkout (nothing typed: a plain thank-you)
   { const first = (((order && order.ship) || vanzBag.shipTo()).name || '').split(/\s+/)[0];
-    document.querySelector('main h1 + p').textContent = `Thank you${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' pairs are on their way' : 'pair is on its way'}.`; }
+    document.querySelector('main h1 + p').textContent = `Thanks${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' new pairs are on their way' : 'next pair is on its way'}.`; }
   // where the pairs are going (and where the receipt went), under the total, as on the desktop confirmation
   { const ship = (order && order.ship) || vanzBag.shipTo();
     const addr = [ship.name, ship.ad, [ship.ci, ship.pc].filter(Boolean).join(' ')].filter(Boolean).join(', ');

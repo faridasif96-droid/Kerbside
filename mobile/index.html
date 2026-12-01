@@ -522,6 +522,8 @@
 
     // The entrance: on the first visit the pair on show skates in on a board (a kickflip). That's the only ride.
     if (sk && !document.documentElement.classList.contains('hero-played')) ride(start, 'kickflip', { delay: 250 });
+    // coming back, the hero holds still (the play button starts it again; swipes and dots still change colour)
+    if (document.documentElement.classList.contains('hero-played') && !matchMedia('(prefers-reduced-motion: reduce)').matches) play.click();
     booted = true;
 
     // The board goes under the pair's sole: each photo sits a little differently (where the sole ends, as a share of its height)

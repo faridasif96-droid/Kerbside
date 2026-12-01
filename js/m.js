@@ -11,9 +11,12 @@ window.M_SHOES = {
 };
 // desktop product id → mobile shoe id (only Coast differs)
 window.mFromDesk = (id) => (id === 'orange-blue' ? 'orange' : id);
+// The pair a page's ?shoe= names. Desktop ids work too (a shared desktop link: orange-blue → Coast).
+// An id that isn't a Kerbside pair falls back to Chalk Low and is flagged (.missing), so the page can say so.
 window.mShoe = () => {
-  const id = new URLSearchParams(location.search).get('shoe');
-  return Object.assign({ id: M_SHOES[id] ? id : 'white' }, M_SHOES[M_SHOES[id] ? id : 'white']);
+  const raw = new URLSearchParams(location.search).get('shoe'), id = raw && mFromDesk(raw);
+  const ok = !!(id && M_SHOES[id]);
+  return Object.assign({ id: ok ? id : 'white', missing: !!raw && !ok }, M_SHOES[ok ? id : 'white']);
 };
 window.money = (n) => '$' + n.toFixed(2);
 

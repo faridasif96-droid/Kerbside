@@ -35,7 +35,7 @@
   .screen { height: 1264px; }
   .gtk { left: 24px; top: 868px; width: 382px; }
   .gtk h2 { font-size: 24px; }
-  .gtk-from { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
+  .gtk-from.t { margin-top: 8px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
   .gtk-from b { font-weight: 600; color: #1e1e1e; }
   .gtk ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--m-line); }
   .gtk li { padding: 11px 0; border-bottom: 1px solid var(--m-line); font: 400 14px/1.4 var(--f-inter); color: #4a4a4a; }
@@ -223,6 +223,15 @@
 (function () {
   let s = mShoe();
   const scr = document.getElementById('scr');
+  // a link to a pair that isn't in the range: say so (instead of quietly showing Chalk Low)
+  if (s.missing) {
+    const n = document.createElement('p');
+    n.setAttribute('role', 'status');
+    n.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);z-index:50;width:min(382px,calc(100% - 32px));box-sizing:border-box;margin:0;padding:12px 16px;border-radius:14px;background:#1e1e1e;color:#fff;font:500 14px/1.4 var(--f-inter);box-shadow:0 10px 30px rgba(0,0,0,.25)';
+    n.innerHTML = 'We couldn’t find that pair, so here’s Chalk Low. <a href="shop.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">See all 8 colours</a>';
+    document.body.append(n);
+    setTimeout(() => n.remove(), 8000);
+  }
   const plate = document.getElementById('plate'), photo = document.getElementById('photo');
   const others = document.getElementById('others'), oName = document.getElementById('o-name');
   const heart = document.getElementById('heart');

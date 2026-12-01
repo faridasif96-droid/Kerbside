@@ -33,12 +33,12 @@
     .footer .logo:hover .h-l { animation: f-hop .45s cubic-bezier(.2,.9,.3,1.4) calc(var(--i) * 55ms); }
     @keyframes f-hop { 40% { transform: translateY(-9px) rotate(-4deg); } }
     .footer .f-dots { position: relative; }
-    .footer .f-name { position: absolute; left: 0; top: calc(100% + 10px); white-space: nowrap; font: 600 13px/1.2 'Inter', sans-serif; color: var(--c, #fff);
+    .footer .f-name { position: absolute; left: 0; top: calc(100% + 10px); white-space: nowrap; font: 600 13px/1.2 'Source Sans 3', sans-serif; color: var(--c, #fff);
       opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
     .footer .f-name span { color: var(--foot-muted, #a4a4a4); font-weight: 500; }
     .footer .f-name.on { opacity: 1; transform: none; }
     .footer .f-top { position: absolute; left: 50%; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--ink, #121212);
-      box-shadow: inset 0 0 0 1px #3a3a3a; color: #fff; font: 400 18px/44px 'Inter', sans-serif; text-align: center; z-index: 2; cursor: pointer;
+      box-shadow: inset 0 0 0 1px #3a3a3a; color: #fff; font: 400 18px/44px 'Source Sans 3', sans-serif; text-align: center; z-index: 2; cursor: pointer;
       transition: box-shadow .25s, color .25s, transform .25s cubic-bezier(.2,.9,.3,1.4); }
     .footer .f-top:hover, .footer .f-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--f-acc); color: var(--f-acc); transform: translateY(-4px); outline: none; }
     .footer .f-bar i { transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 60ms); }
