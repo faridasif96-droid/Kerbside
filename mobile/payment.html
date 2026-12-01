@@ -172,9 +172,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   }
   // Each section's number turns into a tick once all its fields are filled
   // start from the signed-in account's address (Maya's, as on the profile); it can be changed
-  { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em], ['cn', pf.card && pf.card.cn], ['ex', pf.card && pf.card.ex], ['cv', pf.card && pf.card.cv]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; });
-      // the saved card: clicking into any card field starts a new card (the masked saved one clears)
-      ['cn', 'ex', 'cv'].forEach((id) => document.getElementById(id).addEventListener('focus', () => { const c = document.getElementById('cn'); if (/•/.test(c.value)) ['cn', 'ex', 'cv'].forEach((x) => { document.getElementById(x).value = ''; }); })); }
+  { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
   const steps = [['st1', ['nm-in', 'ad', 'ci', 'pc', 'em']], ['st2', ['cn', 'ex', 'cv']]];
   const mark = () => steps.forEach(([st, ids]) =>
     document.getElementById(st).classList.toggle('done', ids.every((id) => document.getElementById(id).value.trim())));
@@ -184,6 +182,22 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   fmt('cn', (v) => v.replace(/\D/g, '').slice(0, 19).replace(/(.{4})(?=.)/g, '$1  '));
   fmt('ex', (v) => { const d = v.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d; });
   fmt('cv', (v) => v.replace(/\D/g, '').slice(0, 4));
+  // The saved card (js/bag.js): a summary line in the card number's place. While it shows, the expiry/CVV row is
+  // hidden and everything under it moves up; "Use a different card" opens the fields, "Use my saved card" goes back.
+  { const lab = (id) => document.querySelector(`label[for="${id}"]`), fld = (id) => document.getElementById(id).closest('.field');
+    const cnF = fld('cn'), hide = [cnF, lab('ex'), fld('ex'), lab('cv'), fld('cv')];
+    const D = parseFloat(fld('ex').style.top) - parseFloat(cnF.style.top), cut = parseFloat(lab('ex').style.top);
+    const movers = [...scr.querySelectorAll(':scope > *, #form > *')].filter((el) => !hide.includes(el) && el.id !== 'flash' && parseFloat(getComputedStyle(el).top) >= cut);
+    const base = new Map(movers.map((el) => [el, parseFloat(getComputedStyle(el).top)])), H = scr.offsetHeight;
+    vanzBag.savedCard({ before: cnF, hide,
+      place: (box) => { box.classList.add('abs'); Object.assign(box.style, { left: cnF.style.left, top: cnF.style.top, width: cnF.style.width }); },
+      back: (b) => { b.classList.add('abs'); Object.assign(b.style, { left: '406px', top: (parseFloat(lab('cn').style.top) - 9) + 'px', transform: 'translateX(-100%)' }); cnF.after(b); },
+      onToggle: (use) => {
+        movers.forEach((el) => { el.style.top = (base.get(el) - (use ? D : 0)) + 'px'; });
+        scr.style.height = (H - (use ? D : 0)) + 'px';
+        lab('cn').textContent = use ? 'Saved card' : 'Card number';
+        mark();
+      } }); }
   // "Edit" in the summary card goes back to the bag
   document.getElementById('edit').href = 'bag.html';
   // Remove: one pair → it slides out of the summary, leaves the bag, and you're taken back to the (now empty) bag;

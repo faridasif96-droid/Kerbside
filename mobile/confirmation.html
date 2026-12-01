@@ -209,11 +209,17 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     const foot = scr.querySelector('.m-foot'); if (foot) foot.style.top = (parseFloat(getComputedStyle(foot).top) + add) + 'px';
     scr.style.height = (scr.offsetHeight + add) + 'px';
     const h1 = scr.querySelector('main > h1, h1'), thanks = document.querySelector('main h1 + p'), track = document.getElementById('track');
-    const was = { h1: h1.textContent, thanks: thanks.textContent, track: track.innerHTML };
+    const sec = scr.querySelector('main > section'), ps = [...sec.querySelectorAll('p')];
+    const paid = ps.find((p) => /^Total paid/.test(p.textContent)), deliv = ps.find((p) => /^Delivering to/.test(p.textContent));
+    const was = { h1: h1.textContent, thanks: thanks.textContent, track: track.innerHTML, paid: paid && paid.textContent, deliv: deliv && deliv.innerHTML, title: document.title };
     vanzBag.orderActions(row, order, (off) => {
       h1.textContent = off ? 'Order cancelled' : was.h1;
-      thanks.textContent = off ? 'Nothing will ship. Changed your mind? Undo it below.' : was.thanks;
+      thanks.textContent = off ? 'Nothing will ship and you weren’t charged.' : was.thanks; // one line: the order number sits right under it
       track.innerHTML = off ? '<div class="t-head"><strong>CANCELLED</strong><span>Nothing will ship</span></div>' : was.track;
+      // a cancelled order isn't going anywhere, wasn't paid for, and sends no receipt
+      if (paid) paid.textContent = off ? was.paid.replace(/^Total paid/, 'Not charged') : was.paid;
+      if (deliv) deliv.innerHTML = off ? was.deliv.replace('Delivering to ', 'Was going to ').replace(/<br>\s*Receipt sent to[^<]*/i, '') : was.deliv;
+      document.title = off ? 'Order cancelled — Kerbside' : was.title;
     });
   }
 });

@@ -40,23 +40,7 @@
     <div class="foot-bottom"><p>© 2026 Kerbside Inc. A design demo: no orders are processed and nothing is charged.</p><p>Privacy policy · Terms of service</p></div>
   </footer>`;
 
-  // Confirmation pages use their own footer copy and sizes
-  const confFooter = () => `
-  <footer class="footer conf">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <div class="logo">Kerbside</div>
-        <p>Canvas classics for everyday adventures. Find your colour, lace up, and make the streets your own.</p>
-      </div>
-      <div class="foot-col"><h4>SHOP</h4><a href="shop.html">All shoes</a><a href="shop.html">New arrivals</a><a href="shop.html">Trending now</a></div>
-      <div class="foot-col"><h4>SUPPORT</h4><a href="help.html#orders">Order status</a><a href="help.html#shipping">Shipping &amp; delivery</a><a href="help.html#returns">Returns &amp; exchanges</a></div>
-      <div class="foot-col"><h4>COMPANY</h4><a href="about.html">Our story</a><a href="help.html#contact">Careers</a><a href="about.html">Sustainability</a></div>
-    </div>
-    <div class="foot-line"></div>
-    <div class="foot-bottom"><p>© 2026 Kerbside Inc. A design demo: no orders are processed and nothing is charged.</p><p>Privacy policy · Terms of service</p></div>
-  </footer>`;
-
-  document.querySelectorAll('[data-footer="conf"]').forEach((el) => { el.outerHTML = confFooter(); });
+  // (the confirmation uses the same footer as every page; its "conf" class only adjusts sizes)
   document.querySelectorAll('[data-header]').forEach((el) => { el.outerHTML = header(el.dataset.header); });
   document.querySelectorAll('[data-footer]').forEach((el) => { el.outerHTML = footer(el.dataset.footer); });
 

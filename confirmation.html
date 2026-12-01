@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#b9533d">
 <script src="js/device.js" data-site="desktop"></script>
 <script src="js/bag.js" defer></script>
-<title>Order Confirmed — Kerbside</title>
+<title>Order confirmed — Kerbside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
@@ -328,11 +328,17 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   if (order) {
     document.querySelector('.find').insertAdjacentHTML('afterend', '<div class="o-acts" id="o-acts"></div>');
     const h1 = document.querySelector('.heads h1'), thanks = document.querySelector('.heads .thanks'), track = document.getElementById('track');
-    const was = { h1: h1.textContent, thanks: thanks.textContent, track: track.innerHTML };
+    const addr = document.getElementById('addr'), addrH = document.querySelector('.addr h3'), totL = document.querySelector('.totals .total span');
+    const was = { h1: h1.textContent, thanks: thanks.textContent, track: track.innerHTML, addr: addr.innerHTML, addrH: addrH.textContent, totL: totL.textContent, title: document.title };
     vanzBag.orderActions(document.getElementById('o-acts'), order, (off) => {
       h1.textContent = off ? 'ORDER CANCELLED' : was.h1;
-      thanks.textContent = off ? 'Your order is cancelled, so nothing will ship. Changed your mind? Undo it below.' : was.thanks;
+      thanks.textContent = off ? 'Your order is cancelled: nothing will ship and you weren’t charged. Changed your mind? Undo it below.' : was.thanks;
       track.innerHTML = off ? '<div class="t-head"><h2>CANCELLED</h2><span>Nothing will ship</span></div>' : was.track;
+      // a cancelled order isn't going anywhere, wasn't paid for, and sends no receipt
+      addrH.textContent = off ? 'WAS GOING TO' : was.addrH;
+      addr.innerHTML = off ? was.addr.replace(/<br>\s*Receipt sent to[^<]*/i, '') : was.addr;
+      totL.textContent = off ? 'Not charged:' : was.totL;
+      document.title = off ? 'Order cancelled — Kerbside' : was.title;
     });
   }
 });

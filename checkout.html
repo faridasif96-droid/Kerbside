@@ -386,9 +386,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
       const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
       if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
       // otherwise start from the signed-in account's address (Maya's, as on the profile); it can be changed
-      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em], ['cn', pf.card && pf.card.cn], ['ex', pf.card && pf.card.ex], ['cv', pf.card && pf.card.cv]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; });
-      // the saved card: clicking into any card field starts a new card (the masked saved one clears)
-      ['cn', 'ex', 'cv'].forEach((id) => document.getElementById(id).addEventListener('focus', () => { const c = document.getElementById('cn'); if (/•/.test(c.value)) ['cn', 'ex', 'cv'].forEach((x) => { document.getElementById(x).value = ''; }); })); }
+      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
     } catch (e) {}
     let busy = false; // checkout doesn't swap colours any more: change a pair in the bag (Edit bag)
     // remove a pair from the order
@@ -424,6 +422,9 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
       li.classList.toggle('done', d); li.classList.toggle('now', !d && !now); if (!d) now = true; });
   };
   document.querySelector('.co-left').addEventListener('input', mark); mark();
+  // the saved card (js/bag.js): a summary line; "Use a different card" opens the card fields, "Use my saved card" goes back
+  { const cnF = document.getElementById('cn').closest('.fld'), row = document.getElementById('ex').closest('.row');
+    vanzBag.savedCard({ before: cnF, hide: [cnF, row], back: (b) => row.after(b), onToggle: mark }); }
   // Expiry tidies itself as MM / YY, CVV keeps to digits (the saved dots stay until you type)
   const ex = document.getElementById('ex'), cv = document.getElementById('cv');
   ex.addEventListener('input', () => { const d = ex.value.replace(/\D/g, '').slice(0, 4); ex.value = d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d; mark(); });

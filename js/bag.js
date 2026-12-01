@@ -256,6 +256,41 @@
     }
   }
 
+  // ---- The saved card at checkout: a summary line, like a real store's ----
+  // "Visa •••• 4242 · Expires 08/29 · Use a different card". The card fields stay hidden (holding the masked saved
+  // values, so the section counts as filled) until a different card is chosen; "Use my saved card" brings it back.
+  // Nothing is erased by clicking or tabbing: only the explicit button switches.
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .saved-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; min-height: 52px; padding: 8px 8px 8px 16px;
+      border-radius: 10px; background: #f7f7f5; box-shadow: inset 0 0 0 1px #dcdcd8; font: 500 15px/1.3 ${UI}; color: #1e1e1e; }
+    .saved-card b { font-weight: 700; letter-spacing: .3px; }
+    .saved-card .sc-btn, .sc-back { min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: #1e1e1e; font: 600 14px/1 ${UI};
+      text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+    .saved-card .sc-btn:hover, .sc-back:hover { background: rgba(0,0,0,.05); }
+    .saved-card .sc-btn:focus-visible, .sc-back:focus-visible { outline: 2px solid #1e1e1e; outline-offset: 2px; }
+    .sc-back { padding: 0; min-height: 32px; font-size: 13px; }
+  </style>`);
+  bag.savedCard = ({ before, hide, back, place, onToggle }) => {
+    const c = bag.profile.card; if (!c || !before) return null;
+    const ids = ['cn', 'ex', 'cv'], inp = ids.map((id) => document.getElementById(id));
+    const box = document.createElement('div'); box.className = 'saved-card';
+    box.innerHTML = `<span style="white-space:nowrap"><b>VISA</b> •••• ${c.cn.slice(-4)} · Exp ${c.ex.replace(/\s/g, '')}</span><button type="button" class="sc-btn">Use a different card</button>`;
+    before.before(box); if (place) place(box);
+    const b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'sc-back'; b2.textContent = 'Use my saved card';
+    if (back) back(b2);
+    const set = (use, focus) => {
+      // (display, not the hidden attribute: the pages' own display rules would override hidden)
+      box.style.display = use ? '' : 'none'; b2.style.display = use ? 'none' : ''; hide.forEach((el) => { el.style.display = use ? 'none' : ''; });
+      inp.forEach((el, i) => { el.value = use ? c[ids[i]] : ''; });
+      if (onToggle) onToggle(use);
+      if (focus) (use ? box.querySelector('.sc-btn') : inp[0]).focus();
+    };
+    box.querySelector('.sc-btn').addEventListener('click', () => set(false, true));
+    b2.addEventListener('click', () => set(true, true));
+    set(true, false);
+    return { set };
+  };
+
   // ---- After the order: Buy again, or Cancel (with Undo) ----
   // bag.orderActions(host, order, apply) draws the buttons into host; apply(cancelled) lets the page update its
   // headline and tracker. Cancelling is remembered on the order, so Profile → My orders reopens it cancelled.
