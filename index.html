@@ -15,7 +15,7 @@
   // (Back button, a link, a reload) shows it already in place. Set before the CSS so nothing flashes.
   try { if (sessionStorage.getItem('vanz-hero-played')) document.documentElement.classList.add('hero-played'); else sessionStorage.setItem('vanz-hero-played', '1'); } catch (e) {}
 </script>
-<title>Kerbside — Find Your Stride</title>
+<title>Kerbside — Find your stride</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
@@ -226,8 +226,8 @@
   }
   @keyframes fade-in { to { opacity: 1; } }
   .cw-label { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; line-height: normal; }
-  .cw-label strong { font-family: var(--f-display); font-weight: 400; font-size: 22px; color: var(--h-title, var(--ink)); transition: color .9s ease; }
-  .cw-label span { font-family: var(--f-display); font-size: 18px; color: var(--h-swoosh, var(--accent)); transition: color .9s ease;
+  .cw-label strong { font-family: var(--f-display); font-weight: 400; font-size: 22px; color: var(--h-label, var(--h-title, var(--ink))); transition: color .9s ease; }
+  .cw-label span { font-family: var(--f-display); font-size: 18px; color: var(--h-copy, var(--muted)); transition: color .9s ease;
     color: oklch(from var(--h-swoosh, var(--accent)) min(l, 0.5) c h); } /* the price, deepened so it reads on the tinted hero (the swoosh colours are light) */
   .cw-label.swap { animation: label-swap .5s ease; }
   @keyframes label-swap { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
@@ -683,11 +683,11 @@
     { id: 'white',       name: 'Chalk Low',   price: '$34.99', img: 'chalk',   dot: '#efebe2', tint: 'rgba(93,93,93,.51)', bg: '#f3f1ed', title: '#1e1e1e', copy: '#4a4a4a', cta: '#000000', swoosh: '#b9533d' },
     { id: 'red',         name: 'Brick Low',   price: '$40.99', img: 'brick',   dot: '#b5463a', tint: 'rgba(204,120,123,.62)', bg: '#f6e1dd', title: '#8f1616', copy: '#7a3a35', cta: '#bc2d2d', swoosh: '#bc2d2d' },
     { id: 'black',       name: 'Ink High',    price: '$50.99', img: 'ink',     dot: '#1e1e1e', tint: 'rgba(150,150,150,.55)', bg: '#e4e4e4', title: '#111111', copy: '#3a3a3a', cta: '#1e1e1e', swoosh: '#6c6c6c' },
-    { id: 'orange-blue', name: 'Coast High',  price: '$62.99', img: 'coast',   dot: '#e8782e', tint: 'rgba(246,167,141,.66)', bg: '#fbe3d6', title: '#cc4a1f', copy: '#0f6585', cta: '#cc4a1f', swoosh: '#137ea2' },
-    { id: 'yellow',      name: 'Sun Low',     price: '$38.99', img: 'sun-pdp', dot: '#e2a926', tint: 'rgba(240,214,110,.6)', bg: '#fbefc4', title: '#b37605', copy: '#7a5d22', cta: '#b37a1c', swoosh: '#d29f41' },
+    { id: 'orange-blue', name: 'Coast High',  price: '$62.99', img: 'coast',   dot: '#e8782e', tint: 'rgba(246,167,141,.66)', bg: '#fbe3d6', title: '#cc4a1f', label: '#a63c18', copy: '#0f6585', cta: '#cc4a1f', swoosh: '#137ea2' },
+    { id: 'yellow',      name: 'Sun Low',     price: '$38.99', img: 'sun-pdp', dot: '#e2a926', tint: 'rgba(240,214,110,.6)', bg: '#fbefc4', title: '#b37605', label: '#7d5c1c', copy: '#7a5d22', cta: '#b37a1c', swoosh: '#d29f41' },
     { id: 'green',       name: 'Forest Low',  price: '$42.99', img: 'forest',  dot: '#2f5d3a', tint: 'rgba(150,200,140,.6)', bg: '#dcecd8', title: '#316736', copy: '#265228', cta: '#316736', swoosh: '#68aa6e' },
     { id: 'purple',      name: 'Violet High', price: '$55.99', img: 'violet',  dot: '#5b3a8c', tint: 'rgba(190,165,225,.62)', bg: '#e7def4', title: '#5b3a8c', copy: '#482f56', cta: '#725284', swoosh: '#9b75b1' },
-    { id: 'pink',        name: 'Rose High',   price: '$65.99', img: 'rose',    dot: '#e3a3ae', tint: 'rgba(240,180,195,.62)', bg: '#f8dfe5', title: '#b0605c', copy: '#825e5d', cta: '#b56f6b', swoosh: '#cc8b88' },
+    { id: 'pink',        name: 'Rose High',   price: '$65.99', img: 'rose',    dot: '#e3a3ae', tint: 'rgba(240,180,195,.62)', bg: '#f8dfe5', title: '#b0605c', label: '#8f4a47', copy: '#76504f', cta: '#b56f6b', swoosh: '#cc8b88' },
   ];
   const DUR = 4000;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -743,6 +743,7 @@
     hero.style.setProperty('--h-bg', s.bg);
     hero.style.setProperty('--h-title', s.title);
     hero.style.setProperty('--h-copy', s.copy);
+    hero.style.setProperty('--h-label', s.label || s.title); // the small name under the shoe: darker on the light themes so it reads (AA)
     hero.style.setProperty('--h-cta', s.cta);
     hero.style.setProperty('--h-swoosh', s.swoosh);
   }
