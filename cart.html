@@ -18,11 +18,10 @@
 <link href="css/vanz.css" rel="stylesheet">
 <style>
   .cart { padding: 64px 80px 80px; display: flex; flex-direction: column; gap: 32px; }
-  /* back: to the page you came from on this site, else the shop */
-  .c-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -28px 0 -20px; padding: 0 16px 0 12px;
-    border: 1px solid var(--line); border-radius: 100px; font-family: var(--f-jeju); font-size: 16px; line-height: 1; color: var(--ink); transition: background .2s, border-color .2s; }
-  .c-back:hover { background: #f5f5f5; border-color: #cfcfcf; }
-  .c-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* back: the same round arrow as checkout, to the page you came from on this site, else the shop */
+  .back-btn { padding: 9.565px 8.29px; }
+  .back-btn img { width: 30.94px; height: 28.87px; margin: -2.062px; }
+  .cart { padding-top: 80px; }
   .c-head { display: flex; gap: 16px; align-items: baseline; white-space: nowrap; line-height: normal; }
   .c-head h1 { font-family: var(--f-display); font-weight: 400; font-size: 48px; color: var(--ink); }
   .c-head span { font-family: var(--f-jeju); font-size: 16px; color: var(--muted); }
@@ -190,9 +189,9 @@
 <body>
 <div class="page">
   <div data-header="none"></div>
+  <a class="back-btn" id="c-back" href="shop.html" aria-label="Back to shop"><img src="assets/pdp/back.svg" alt=""></a>
 
   <main class="cart">
-    <a class="c-back" id="c-back" href="shop.html"><span aria-hidden="true">←</span> Back</a>
     <div class="c-head"><h1>Your bag</h1><span id="c-count">0 pairs</span></div>
     <hr class="divider">
     <div class="bag-wrap" id="bag-wrap" hidden>
@@ -351,6 +350,7 @@
   try { const r = new URL(document.referrer); if (r.origin === location.origin && !/\/(cart|checkout)\.html$/.test(r.pathname)) from = r; } catch (e) {}
   if (!from) return;
   a.href = from.pathname + from.search;
+  a.setAttribute('aria-label', /product\.html$/.test(from.pathname) ? 'Back to product' : 'Back');
   a.addEventListener('click', (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } });
 })();
 </script>
