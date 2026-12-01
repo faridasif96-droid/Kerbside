@@ -18,7 +18,7 @@
 <link href="css/vanz.css" rel="stylesheet">
 <style>
   /* About tells the brand's story first: where the name comes from, how it started, what it stands for and the street
-     culture behind it. The colours get one compact section near the end, and a still row of the eight pairs closes it. */
+     culture behind it. A still row of the eight pairs closes it. */
   .about { --acc: var(--accent); }
   .about ::selection { background: color-mix(in srgb, var(--acc) 28%, #fff); color: var(--ink); }
 
@@ -84,24 +84,6 @@
   .kerb .k-text { display: flex; flex-direction: column; gap: 18px; font-family: var(--f-jeju); font-size: 18px; line-height: 1.65; color: #d6d6d6; max-width: 52ch; }
   .kerb h2 { font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: .5px; color: #fff; }
 
-  /* the colours: one compact grid, each tile linking to its pair */
-  .colours { padding: 112px 80px; background: var(--sand); }
-  .col-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 44px; }
-  .col-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); }
-  .col-head p { max-width: 52ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
-  .col-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .col-grid a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px; border-radius: 18px; background: #fff;
-    box-shadow: inset 0 0 0 1px #e6e3dc; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-  .col-grid a:hover, .col-grid a:focus-visible { transform: translateY(-3px); box-shadow: inset 0 0 0 1.5px var(--m), 0 12px 26px rgba(0,0,0,.07); outline: none; }
-  .c-top { display: flex; align-items: center; gap: 12px; }
-  .c-top .c-shoe { margin-left: auto; width: 76px; height: 52px; object-fit: contain; transform: rotate(-6deg); filter: drop-shadow(0 6px 5px rgba(0,0,0,.14));
-    transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-  .col-grid a:hover .c-shoe, .col-grid a:focus-visible .c-shoe { transform: rotate(-10deg) translateY(-4px) scale(1.06); }
-  .c-dot { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
-  .c-top b { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--ink); }
-  .col-grid span.c-from { font-family: var(--f-jeju); font-size: 15px; line-height: 1.5; color: #4a4a4a; text-wrap: pretty; }
-  .col-grid span.c-go { margin-top: auto; padding-top: 4px; font: 600 14px/1.2 var(--f-sans); color: oklch(from var(--m) min(l, 0.5) c h); }
-
   /* close: the eight pairs standing still, and the way to the shop */
   .cta-band { padding: 96px 80px 104px; display: flex; flex-direction: column; align-items: center; gap: 30px; text-align: center; }
   .pairs { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
@@ -127,7 +109,7 @@
 
   /* the page's links show where focus is */
   .about a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-  @media (prefers-reduced-motion: reduce) { .story-img img, .col-grid a, .c-shoe, .pairs a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .story-img img, .pairs a { transition: none; } }
 </style>
 <!-- after the page's own styles, so the phone layout wins below 760px -->
 <link href="css/narrow.css" rel="stylesheet">
@@ -135,6 +117,7 @@
 <body>
 <div class="page about">
   <div data-header="about"></div>
+  <main id="main">
 
   <section class="a-hero">
     <span class="ghost" aria-hidden="true">KERB</span>
@@ -180,20 +163,13 @@
     </div>
   </section>
 
-  <section class="colours" aria-labelledby="col-h">
-    <div class="col-head">
-      <h2 id="col-h">EIGHT COLOURS, ONE STREET</h2>
-      <p>Every pair is named after something you can see from the kerb. Pick the one that feels like yours.</p>
-    </div>
-    <ul class="col-grid" id="col-grid"></ul>
-  </section>
-
   <section class="cta-band" aria-labelledby="cta-h">
     <div class="pairs" id="pairs"></div>
     <h2 id="cta-h">FIND YOUR COLOUR</h2>
     <p id="cta-p">Eight colours, low or high. Pick the one you’d point at from the kerb.</p>
     <div class="cta-acts"><a class="btn-pill" id="cta-go" href="shop.html">Shop now</a><a class="more" id="cta-more" href="shop.html" hidden>See all eight</a></div>
   </section>
+  </main>
 
   <div data-footer="sans"></div>
 </div>
@@ -217,11 +193,6 @@
   // the kerb panel's top edge: the eight colours in a strip
   const up = (p) => (p.id === 'white' ? '#e9e4d6' : S[p.id].cw[0][1]);
   document.querySelector('#kerb .k-bar').innerHTML = P.map((p) => `<i style="background:${up(p)}"></i>`).join('');
-
-  // the eight colours, compact: dot, name, where it came from, and a link to the pair
-  document.getElementById('col-grid').innerHTML = P.map((p) => `<li style="--m:${S[p.id].m};--c:${up(p)}">
-    <a href="product.html?shoe=${p.id}"><span class="c-top"><span class="c-dot" aria-hidden="true"></span><b>${title(S[p.id].word)}</b><img class="c-shoe" src="assets/shoes/${p.img}.png" alt="" loading="lazy"></span>
-    <span class="c-from">${S[p.id].from || ''}</span><span class="c-go">${p.name} <span aria-hidden="true">→</span></span></a></li>`).join('');
 
   // the closing row: all eight pairs, still
   document.getElementById('pairs').innerHTML = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}" title="${p.name}"><img src="assets/shoes/${p.img}.png" alt="" loading="lazy"></a>`).join('');

@@ -5,10 +5,12 @@
   html { overflow-x: clip; }
   .page { min-width: 0; }
 
-  /* header: logo and the three icons; the text links live in the footer */
-  .header { height: 64px; padding: 0 16px; }
-  .header .logo { font-size: 34px; }
-  .header .nav { display: none; }
+  /* header: logo and the three icons on top, then Home / Shop / About as a row of tabs, so these pages
+     keep their main navigation on a phone */
+  .header { height: auto; padding: 0 16px; flex-wrap: wrap; }
+  .header .logo { font-size: 34px; line-height: 60px; height: 60px; }
+  .header .nav { order: 3; width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; gap: 28px; border-top: 1px solid var(--line); }
+  .header .nav a { width: auto; height: 44px; display: flex; align-items: center; font-size: 16px; }
   .header .actions { gap: 18px; }
   .header .actions a, .header .actions img { width: 26px; height: 26px; }
 
@@ -19,7 +21,7 @@
   .foot-brand .logo { font-size: 48px; }
   .foot-col { white-space: normal; gap: 12px; }
   .foot-col a { padding: 4px 0; } /* bigger tap targets */
-  .foot-bottom { flex-wrap: wrap; gap: 10px 16px; white-space: normal; }
+  .foot-bottom { flex-wrap: wrap; gap: 10px 16px; white-space: normal; line-height: 1.5; } /* the copyright line wraps on a phone: give it room */
 
   /* ---------- About (story first) ---------- */
   .a-hero { padding: 56px 16px 8px; gap: 16px; }
@@ -29,7 +31,6 @@
   .street .road { gap: 30px; } .street .road i { flex-basis: 30px; }
   .street .pair.p1 { --h: 136px; right: 6%; }
   .street .pair.p2 { --h: 114px; right: calc(6% + 110px); }
-  .c-top .c-shoe { width: 56px; height: 40px; }
   .cta-acts { gap: 14px; }
   .a-hero .ghost { font-size: 150px; }
   .a-hero h1 { font-size: 46px; }
@@ -37,7 +38,7 @@
   .story { grid-template-columns: 1fr; padding: 48px 16px; gap: 28px; }
   .story-img { height: 300px; border-radius: 18px; }
   .story-img img { object-position: 50% 34%; } /* the wider phone crop keeps the skater clear of the top edge */
-  .story-text h2, .believe h2, .col-head h2 { font-size: 38px; }
+  .story-text h2, .believe h2 { font-size: 38px; }
   .story-text .lede { font-size: 19px; }
   .story-text .paras { font-size: 17px; }
   .believe { padding: 56px 16px; }
@@ -48,14 +49,6 @@
   .kerb { grid-template-columns: 1fr; padding: 64px 16px 56px; gap: 28px; }
   .kerb blockquote { font-size: 40px; }
   .kerb .k-text { font-size: 16px; }
-  .colours { padding: 56px 16px; }
-  .col-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
-  .col-head p { font-size: 16px; }
-  .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .col-grid a { padding: 16px; border-radius: 14px; }
-  .c-top b { font-size: 22px; }
-  .c-dot { width: 28px; height: 28px; }
-  .col-grid span.c-from { font-size: 14px; }
   .cta-band { padding: 56px 16px 64px; gap: 22px; }
   .pairs { gap: 8px; }
   .pairs a { width: 76px; height: 66px; }

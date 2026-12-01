@@ -349,7 +349,7 @@
   .skip-link { position: fixed; left: 16px; top: -64px; z-index: 2000; padding: 12px 18px; border-radius: 10px; background: #1e1e1e; color: #fff;
     font: 600 15px/1 var(--f-sans); transition: top .2s; }
   .skip-link:focus { top: 16px; outline: 2px solid #fff; outline-offset: 2px; }
-  #hero:focus { outline: none; }
+  #main:focus { outline: none; }
   /* ---------- Delivery and returns: one quiet line under the cards (was a row of three badge cards) ---------- */
   .promise { margin-top: -32px; padding: 0 80px 72px; text-align: center; font-family: var(--f-sans); font-size: 16px; line-height: 1.5; color: #4a4a4a; }
   .promise span { margin: 0 10px; color: #b5b5b5; }
@@ -504,7 +504,7 @@
 </style>
 </head>
 <body>
-<a class="skip-link" href="#hero">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="page">
 
   <!-- Header -->
@@ -522,8 +522,9 @@
     </div>
   </header>
 
+  <main id="main" tabindex="-1">
   <!-- Hero -->
-  <section class="hero" id="hero" tabindex="-1">
+  <section class="hero" id="hero">
     <div class="hero-bg-drift"><img class="hero-bg" src="assets/hero-bg.jpg" alt=""></div>
     <div class="hero-inner">
     <h1 class="hero-title" aria-label="Find your stride">
@@ -629,6 +630,7 @@
       </div>
     </div>
   </section>
+  </main>
   <!-- Footer -->
   <footer class="footer">
     <div class="foot-top">
