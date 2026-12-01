@@ -21,27 +21,46 @@
   .foot-col a { padding: 4px 0; } /* bigger tap targets */
   .foot-bottom { flex-wrap: wrap; gap: 10px 16px; white-space: normal; }
 
-  /* ---------- About ---------- */
-  .a-hero { padding: 44px 16px; gap: 16px; }
+  /* ---------- About (story first) ---------- */
+  .a-hero { padding: 56px 16px 8px; gap: 16px; }
+  .street { height: 150px; --kerb-top: 48px; }
+  .street .stones { height: 30px; bottom: 18px; }
+  .street .road { height: 18px; }
+  .street .road { gap: 30px; } .street .road i { flex-basis: 30px; }
+  .street .pair.p1 { --h: 136px; right: 6%; }
+  .street .pair.p2 { --h: 114px; right: calc(6% + 110px); }
+  .c-top .c-shoe { width: 56px; height: 40px; }
+  .cta-acts { gap: 14px; }
+  .a-hero .ghost { font-size: 150px; }
   .a-hero h1 { font-size: 46px; }
-  .a-hero p { width: auto; font-size: 18px; }
-  .drift span { font-size: 96px; }
-  .story { flex-direction: column; padding: 48px 16px; gap: 32px; }
-  .story-img { flex: none; width: 100%; height: 300px; border-radius: 18px; }
-  .story-text h2 { font-size: 38px; }
+  .a-hero p { font-size: 18px; }
+  .story { grid-template-columns: 1fr; padding: 48px 16px; gap: 28px; }
+  .story-img { height: 300px; border-radius: 18px; }
+  .story-img img { object-position: 50% 34%; } /* the wider phone crop keeps the skater clear of the top edge */
+  .story-text h2, .believe h2, .col-head h2 { font-size: 38px; }
+  .story-text .lede { font-size: 19px; }
   .story-text .paras { font-size: 17px; }
-  .peek { display: none; }
-  .colours { grid-template-columns: 1fr; padding: 56px 16px; gap: 28px; }
-  .col-head { position: static; }
-  .col-head h2 { font-size: 38px; }
-  .col-list a { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 18px 4px; }
-  .c-dot { width: 52px; height: 52px; }
-  .c-txt b { font-size: 26px; }
-  .c-txt span { font-size: 16px; }
-  .c-go { grid-column: 2; opacity: 1; transform: none; font-size: 14px; margin-top: -6px; }
-  .cta-band { padding: 48px 16px; gap: 24px; }
-  .cta-band h2 { font-size: 34px; }
-  .parade a { width: 96px; height: 84px; }
+  .believe { padding: 56px 16px; }
+  .believe h2 { margin-bottom: 28px; }
+  .b-list li { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  .b-list b { font-size: 28px; }
+  .b-list p { font-size: 16px; }
+  .kerb { grid-template-columns: 1fr; padding: 64px 16px 56px; gap: 28px; }
+  .kerb blockquote { font-size: 40px; }
+  .kerb .k-text { font-size: 16px; }
+  .colours { padding: 56px 16px; }
+  .col-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+  .col-head p { font-size: 16px; }
+  .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .col-grid a { padding: 16px; border-radius: 14px; }
+  .c-top b { font-size: 22px; }
+  .c-dot { width: 28px; height: 28px; }
+  .col-grid span.c-from { font-size: 14px; }
+  .cta-band { padding: 56px 16px 64px; gap: 22px; }
+  .pairs { gap: 8px; }
+  .pairs a { width: 76px; height: 66px; }
+  .cta-band h2 { font-size: 40px; }
+  .cta-band p { font-size: 16px; }
 
   /* ---------- Help ---------- */
   .h-hero { padding: 40px 16px 36px; gap: 14px; }

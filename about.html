@@ -17,171 +17,182 @@
 <link href="https://cdn.jsdelivr.net/npm/@noonnu/jeju-gothic@0.1.0/index.css" rel="stylesheet">
 <link href="css/vanz.css" rel="stylesheet">
 <style>
-  .a-hero { background: var(--grey-bg); padding: 62px 80px 61px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-  .a-hero h1 { font-family: var(--f-display); font-weight: 400; font-size: 72px; line-height: 1.1; color: var(--ink); }
-  .a-hero p { width: 720px; font-family: var(--f-jeju); font-size: 22px; line-height: 1.5; color: var(--muted); }
+  /* About tells the brand's story first: where the name comes from, how it started, what it stands for and the street
+     culture behind it. The colours get one compact section near the end, and a still row of the eight pairs closes it. */
+  .about { --acc: var(--accent); }
+  .about ::selection { background: color-mix(in srgb, var(--acc) 28%, #fff); color: var(--ink); }
 
-  .story { padding: 120px 80px; display: flex; gap: 80px; align-items: center; }
-  .story-img { flex: 1 0 0; min-width: 1px; height: 480px; border-radius: 24px; overflow: hidden; background: var(--grey-bg); }
-  .story-img img { width: 100%; height: 100%; object-fit: cover; }
-  .story-text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 28px; }
-  .story-text h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--ink); }
-  .story-text .paras { display: flex; flex-direction: column; gap: 18px; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: var(--muted); }
-
-  /* the eight colours and where each came from: an editorial list, each row in its shoe's colour and pattern */
-  .colours { background: var(--sand); padding: 100px 80px; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: start; }
-  .col-head { position: sticky; top: 130px; display: flex; flex-direction: column; gap: 18px; }
-  .col-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: 1.02; color: var(--ink); }
-  .col-head p { font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
-  .col-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #ddd8cf; }
-  .col-list li { border-bottom: 1px solid #ddd8cf; }
-  .col-list a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 22px 8px; border-radius: 14px;
-    transition: background .25s; }
-  .col-list a:hover, .col-list a:focus-visible { background: color-mix(in srgb, var(--m) 9%, transparent); outline: none; }
-  .col-list a:focus-visible { box-shadow: inset 0 0 0 2px var(--m); }
-  .c-dot { position: relative; width: 64px; height: 64px; border-radius: 50%; background: var(--c); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
-  .c-dot i { position: absolute; inset: 0; background: var(--m); opacity: .35; -webkit-mask: var(--mask); mask: var(--mask); }
-  .col-list li:first-child .c-dot i { background: #8f8a7c; } /* chalk's pattern needs a darker line to show */
-  .c-txt { display: flex; flex-direction: column; gap: 4px; }
-  .c-txt b { font-family: var(--f-display); font-weight: 400; font-size: 30px; line-height: 1; color: var(--ink); }
-  .c-txt span { font-family: var(--f-jeju); font-size: 17px; line-height: 1.5; color: #4a4a4a; text-wrap: pretty; }
-  .c-go { font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: oklch(from var(--m) min(l, 0.5) c h); white-space: nowrap; opacity: .0; transform: translateX(-6px);
-    transition: opacity .25s, transform .25s cubic-bezier(.2,.8,.2,1); }
-  .col-list a:hover .c-go, .col-list a:focus-visible .c-go { opacity: 1; transform: none; }
-  @media (hover: none) { .c-go { opacity: 1; transform: none; } }
-  .values { background: var(--grey-bg); padding: 100px 80px; display: flex; flex-direction: column; gap: 56px; }
-  .values h2 { font-family: var(--f-display); font-weight: 400; font-size: 48px; line-height: normal; color: var(--ink); text-align: center; }
-  .v-row { display: flex; gap: 24px; align-items: flex-start; }
-  .v-card {
-    flex: 1 0 0; min-width: 1px; background: #fff; border: 1px solid var(--line); border-radius: 20px;
-    padding: 35px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;
+  /* hero: the title, then the page's one authored moment: a kerb drawn along the bottom, its stones settling into
+     place once, with a pair of shoes (yours, if you've picked a colour) sitting on the edge */
+  .a-hero { position: relative; overflow: hidden; background: var(--sand); padding: 96px 80px 0; display: flex; flex-direction: column; align-items: center;
+    gap: 22px; text-align: center; --acc: var(--accent); }
+  .a-hero .ghost { position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%); font-family: var(--f-display); font-size: 300px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px var(--acc); opacity: .12; white-space: nowrap; pointer-events: none; user-select: none; }
+  .a-hero h1, .a-hero p { position: relative; }
+  .a-hero { padding-bottom: 8px; }
+  .street { position: relative; height: 200px; margin-top: -1px; background: var(--sand); overflow: hidden; } /* (-1px: no hairline seam under the hero) */
+  .street .stones { position: absolute; left: 0; right: 0; bottom: 24px; height: 40px; display: flex; gap: 3px; background: #b4ad9f; }
+  .street .stones i { flex: 1; background: linear-gradient(#e9e5dc, #d4cfc3); box-shadow: inset 0 3px 0 #f4f1ea, inset 0 -2px 0 #c4beb1;
+    transform-origin: 50% 100%; }
+  .street .road { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: linear-gradient(#3b3b3b, #2a2a2a); }
+  .street .road { display: flex; align-items: center; gap: 46px; padding-left: 20px; overflow: hidden; }
+  .street .road i { flex: 0 0 46px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.32); } /* lane markings */
+  /* each shoe sits with its sole on the stones: the photos have space under the sole, so the box drops by that much
+     (--sole is where the sole ends, as a share of the photo's height; set per shoe in the script) */
+  .street { --kerb-top: 64px; }
+  .street .pair { position: absolute; width: var(--h); height: var(--h); bottom: calc(var(--kerb-top) - (1 - var(--sole, .72)) * var(--h)); }
+  .street .pair img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 4px rgba(0,0,0,.2)); }
+  .street .pair.p1 { --h: 210px; right: 12%; transform: rotate(-2deg); }
+  .street .pair.p2 { --h: 176px; right: calc(12% + 168px); transform: rotate(2deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .street .stones i { animation: stone-in .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 35ms + .15s); }
+    .street .pair { animation: pair-in .6s cubic-bezier(.2,.8,.2,1) both .75s; }
+    .street .pair.p2 { animation-delay: .85s; }
   }
-  .v-icon { background: var(--grey-bg); border-radius: 100px; padding: 16px; display: flex; }
-  .v-icon svg, .v-icon img { width: 28px; height: 28px; display: block; }
-  .v-card h3 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: normal; color: var(--ink); }
-  .v-card p { font-family: var(--f-jeju); font-size: 16px; line-height: 1.5; color: var(--muted); }
+  @keyframes stone-in { from { transform: scaleY(0); } }
+  @keyframes pair-in { from { opacity: 0; translate: 0 -18px; } }
+  .a-hero h1 { font-family: var(--f-display); font-weight: 400; font-size: 84px; line-height: 1; color: var(--ink); text-wrap: balance; }
+  .a-hero h1::after { content: ''; display: block; width: 64px; height: 4px; margin: 16px auto 0; border-radius: 2px; background: var(--acc); }
+  .a-hero p { max-width: 640px; font-family: var(--f-jeju); font-size: 22px; line-height: 1.5; color: #4a4a4a; text-wrap: pretty; }
 
-  .cta-band { background: var(--accent); padding: 80px; display: flex; flex-direction: column; align-items: center; gap: 32px; }
-  .cta-band h2 { font-family: var(--f-display); font-weight: 400; font-size: 54px; line-height: normal; color: #fff; text-align: center; }
-  .cta-band .btn-pill { background: var(--ink); padding: 18px 48px; border-radius: 100px; font-family: var(--f-jeju); font-size: 18px; line-height: normal; }
+  /* how it started: photo + the origin story */
+  .story { padding: 120px 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+  .story-img { height: 540px; border-radius: 24px; overflow: hidden; background: var(--grey-bg); }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); } /* framed on the skater */
+  .story-img:hover img { transform: scale(1.03); }
+  .story-text { display: flex; flex-direction: column; gap: 26px; }
+  .story-text h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); }
+  .story-text .paras { display: flex; flex-direction: column; gap: 18px; max-width: 60ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.65; color: #4a4a4a; }
+  .story-text .lede { font-size: 22px; line-height: 1.5; color: var(--ink); }
+
+  /* what we believe: three statements as an editorial list (big line on the left, the why on the right) */
+  .believe { padding: 112px 80px; background: var(--grey-bg); }
+  .believe h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); margin-bottom: 48px; }
+  .b-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #dcdcd8; }
+  .b-list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; padding: 36px 0; border-bottom: 1px solid #dcdcd8; align-items: baseline; }
+  .b-list b { font-family: var(--f-display); font-weight: 400; font-size: 38px; line-height: 1.08; color: var(--ink); text-wrap: balance; }
+  .b-list b em { font-style: normal; color: oklch(from var(--acc) min(l, 0.5) c h); }
+  .b-list p { max-width: 58ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
+
+  /* from the kerb: the culture, as one bold dark panel with a pull line */
+  .kerb { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 120px 80px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 72px; align-items: end; }
+  .kerb .k-bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; display: flex; } /* the colourway strip, as on the header and footer */
+  .kerb .k-bar i { flex: 1; }
+  .kerb blockquote { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 68px; line-height: 1.02; text-wrap: balance; }
+  .kerb blockquote span { color: var(--acc-light, #e7a07f); }
+  .kerb .k-text { display: flex; flex-direction: column; gap: 18px; font-family: var(--f-jeju); font-size: 18px; line-height: 1.65; color: #d6d6d6; max-width: 52ch; }
+  .kerb h2 { font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: .5px; color: #fff; }
+
+  /* the colours: one compact grid, each tile linking to its pair */
+  .colours { padding: 112px 80px; background: var(--sand); }
+  .col-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 44px; }
+  .col-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); }
+  .col-head p { max-width: 52ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
+  .col-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .col-grid a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px; border-radius: 18px; background: #fff;
+    box-shadow: inset 0 0 0 1px #e6e3dc; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+  .col-grid a:hover, .col-grid a:focus-visible { transform: translateY(-3px); box-shadow: inset 0 0 0 1.5px var(--m), 0 12px 26px rgba(0,0,0,.07); outline: none; }
+  .c-top { display: flex; align-items: center; gap: 12px; }
+  .c-top .c-shoe { margin-left: auto; width: 76px; height: 52px; object-fit: contain; transform: rotate(-6deg); filter: drop-shadow(0 6px 5px rgba(0,0,0,.14));
+    transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .col-grid a:hover .c-shoe, .col-grid a:focus-visible .c-shoe { transform: rotate(-10deg) translateY(-4px) scale(1.06); }
+  .c-dot { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .c-top b { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: 1; color: var(--ink); }
+  .col-grid span.c-from { font-family: var(--f-jeju); font-size: 15px; line-height: 1.5; color: #4a4a4a; text-wrap: pretty; }
+  .col-grid span.c-go { margin-top: auto; padding-top: 4px; font: 600 14px/1.2 var(--f-sans); color: oklch(from var(--m) min(l, 0.5) c h); }
+
+  /* close: the eight pairs standing still, and the way to the shop */
+  .cta-band { padding: 96px 80px 104px; display: flex; flex-direction: column; align-items: center; gap: 30px; text-align: center; }
+  .pairs { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+  .pairs a { width: 112px; height: 96px; border-radius: 16px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .pairs a:nth-child(odd) { transform: rotate(-6deg); } .pairs a:nth-child(even) { transform: rotate(5deg) translateY(6px); }
+  .pairs a:hover, .pairs a:focus-visible { transform: translateY(-6px) scale(1.08); outline: none; }
+  .pairs a:focus-visible img { filter: drop-shadow(0 0 0 #000) drop-shadow(0 10px 10px rgba(0,0,0,.2)); }
+  .pairs img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.16)); }
+  .cta-band h2 { font-family: var(--f-display); font-weight: 400; font-size: 60px; line-height: 1; color: var(--ink); }
+  .cta-band p { font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: #4a4a4a; }
+  .cta-band .btn-pill { background: var(--ink); color: #fff; padding: 18px 48px; border-radius: 100px; font-family: var(--f-jeju); font-size: 18px; line-height: normal;
+    transition: background .2s, transform .2s; }
   .cta-band .btn-pill:hover { background: #000; transform: translateY(-2px); }
+  .cta-band .btn-pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .cta-acts { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; }
+  .cta-acts .more { font-family: var(--f-jeju); font-size: 17px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 10px 2px; }
+  .cta-acts .more:hover { color: oklch(from var(--acc) min(l, 0.45) c h); }
+  .pairs a.yours { transform: translateY(-10px) scale(1.12); }
+  .pairs a.yours::after { content: ''; display: block; width: 6px; height: 6px; margin: 6px auto 0; border-radius: 50%; background: var(--acc); }
 
-  /* ---------- Presentation: the eight shoe signatures woven through the page (data in js/products.js) ---------- */
-  /* hero: the shoe names drift slowly behind the title as outlined words */
-  .a-hero { position: relative; overflow: hidden; }
-  .a-hero > h1, .a-hero > p { position: relative; z-index: 1; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
-  .a-hero > p { animation-delay: .1s; }
-  .drift { position: absolute; left: 0; top: 50%; display: flex; gap: 56px; transform: translateY(-50%); white-space: nowrap; pointer-events: none;
-    animation: drift 60s linear infinite; }
-  .drift span { font-family: var(--f-display); font-size: 150px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .16; }
-  @keyframes drift { to { transform: translate(-50%, -50%); } }
+  /* the story signs off in the wordmark's lettering */
+  .story-text .sign { font-family: 'Jolly Lodger', var(--f-display); font-size: 30px; line-height: 1; color: oklch(from var(--acc) min(l, 0.45) c h); }
 
-  /* story: colour palette under the copy */
-  .story-img img { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
-  .story-img:hover img { transform: scale(1.04); }
-  .palette { display: flex; gap: 10px; flex-wrap: wrap; }
-  .palette a { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 100px; background: var(--grey-bg);
-    font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--ink); white-space: nowrap; transition: background .2s, color .2s, transform .2s; }
-  .palette a i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
-  .palette a:hover { background: color-mix(in srgb, var(--m) 12%, #fff); color: var(--m); transform: translateY(-2px); }
-
-  /* values: each card wears one shoe's pattern in its corner */
-  .v-card { position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
-  .v-card > * { position: relative; }
-  .v-card .v-motif { position: absolute; right: -40px; top: -40px; width: 220px; height: 220px; opacity: .14;
-    -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%); transition: opacity .3s; }
-  .v-card .v-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
-  .v-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,.07); border-color: color-mix(in srgb, var(--m) 35%, #fff); }
-  .v-card:hover .v-motif { opacity: .26; }
-  .v-icon { background: color-mix(in srgb, var(--m) 10%, #fff); transition: transform .3s; }
-  .v-card:hover .v-icon { transform: rotate(-8deg) scale(1.06); }
-
-  /* CTA: the eight pairs roll past above the heading */
-  .cta-band { overflow: hidden; }
-  .parade { width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-  .parade-track { display: flex; gap: 48px; width: max-content; animation: drift-x 40s linear infinite; }
-  .parade a { width: 120px; height: 104px; flex-shrink: 0; transition: transform .3s; }
-  .parade a:nth-child(odd) { transform: rotate(-6deg); } .parade a:nth-child(even) { transform: rotate(5deg) translateY(6px); }
-  .parade a:hover { transform: translateY(-6px) scale(1.08); }
-  .parade img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.18)); }
-  .parade:hover .parade-track { animation-play-state: paused; }
-  @keyframes drift-x { to { transform: translateX(-50%); } }
-
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-  @media (prefers-reduced-motion: reduce) {
-    .drift, .parade-track, .a-hero > h1, .a-hero > p { animation: none; }
-    .reveal { opacity: 1; transform: none; }
-  }
-
-  /* ---------- More signature ---------- */
-  /* hero: a bar in your colour under the title, and your colour's name drifts a little stronger */
-  .a-hero { --acc: var(--accent); }
-  .a-hero > h1::after { content: ''; display: block; width: 56px; height: 4px; margin: 10px auto 0; border-radius: 2px; background: var(--acc);
-    transform: scaleX(0); animation: bar-in .6s cubic-bezier(.2,.8,.2,1) .5s forwards; }
-  @keyframes bar-in { to { transform: none; } }
-  .drift span.mine { opacity: .32; -webkit-text-stroke-width: 1.6px; }
-  /* story: the colours named in the copy are underlined in their shoe colour; hovering a palette chip
-     floats that pair over the photo */
-  .story-text .hl { color: var(--ink); background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 2px no-repeat; transition: background-size .3s; text-decoration: none; }
-  .story-text .hl:hover { background-size: 100% 100%; color: #fff; }
-  .story-img { position: relative; }
-  .peek { position: absolute; right: 22px; bottom: 22px; width: 190px; padding: 14px 14px 12px; border-radius: 18px; background: rgba(255,255,255,.92);
-    box-shadow: 0 14px 30px rgba(0,0,0,.14); opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
-  .peek.on { opacity: 1; transform: none; }
-  .peek .pk-img { height: 104px; border-radius: 12px; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  .peek img { width: 118%; height: auto; transform: rotate(-6deg); }
-  .peek p { margin-top: 10px; font-family: var(--f-display); font-size: 18px; line-height: 1.1; color: var(--m); }
-  .peek span { display: block; margin-top: 2px; font: 500 12px/1.2 'Source Sans 3', sans-serif; color: var(--muted); }
-  /* values: numbered in each card's colour */
-  .v-card .v-num { position: absolute; right: 28px; top: 26px; font-family: var(--f-display); font-size: 40px; line-height: 1; color: transparent;
-    -webkit-text-stroke: 1.2px var(--m); opacity: .55; transition: opacity .3s, transform .3s; }
-  .v-card:hover .v-num { opacity: .9; transform: translateY(-3px); }
-  /* CTA: the pair you hover in the parade names itself under the heading */
-  .cta-band { position: relative; }
-  .pa-name { height: 20px; margin-top: -18px; font: 600 15px/20px 'Source Sans 3', sans-serif; color: #fff; opacity: 0; transition: opacity .2s; }
-  .pa-name.on { opacity: .95; }
-  @media (prefers-reduced-motion: reduce) { .a-hero > h1::after { animation: none; transform: none; } }
+  /* the page's links show where focus is */
+  .about a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { .story-img img, .col-grid a, .c-shoe, .pairs a { transition: none; } }
 </style>
 <!-- after the page's own styles, so the phone layout wins below 760px -->
 <link href="css/narrow.css" rel="stylesheet">
 </head>
 <body>
-<div class="page">
+<div class="page about">
   <div data-header="about"></div>
 
   <section class="a-hero">
-    <div class="drift" id="drift" aria-hidden="true"></div>
-    <h1>ABOUT KERBSIDE</h1>
-    <p>Named for the kerb: the edge of the street where you sit, wait, watch and meet. Canvas shoes in eight colours, each one taken from something you can see from there.</p>
+    <span class="ghost" aria-hidden="true">KERB</span>
+    <h1>MADE FOR THE KERB</h1>
+    <p>The kerb is the edge of the street: where you sit, wait, watch and meet. Kerbside makes canvas shoes for the people who spend their days there.</p>
+  </section>
+  <div class="street" aria-hidden="true">
+    <a class="pair p2" tabindex="-1"><img src="assets/shoes/chalk.png" alt=""></a>
+    <a class="pair p1" tabindex="-1"><img src="assets/shoes/brick.png" alt=""></a>
+    <div class="stones" id="stones"></div>
+    <div class="road" id="road"></div>
+  </div>
+
+  <section class="story" aria-labelledby="story-h">
+    <div class="story-img"><img src="assets/about/sunset-bowl.jpg" alt="A skater carving along the lip of a concrete bowl at sunset" loading="lazy" width="1600" height="2000"></div>
+    <div class="story-text">
+      <h2 id="story-h">HOW IT STARTED</h2>
+      <div class="paras">
+        <p class="lede">Kerbside started on a kerb, outside a skatepark, waiting for a friend who was always late.</p>
+        <p>Sitting there long enough, you notice things. The skaters came and went in the same few colours of shoe, while the street around them was full of colour: chalked pavement, brick walls, painted railings, the evening sky over the bus stop.</p>
+        <p>So we made the shoe we wanted to wear there. One simple canvas shape, low or high, built to be skated in and lived in, in colours taken from the street itself.</p>
+      </div>
+      <p class="sign">See you on the kerb.</p>
+    </div>
   </section>
 
-  <section class="story">
-    <div class="story-img"><img src="assets/about/story.jpg" alt="Skater kickflipping in a sunny skatepark wearing white canvas sneakers"></div>
-    <div class="story-text">
-      <h2>OUR STORY</h2>
-      <div class="paras">
-        <p>Kerbside started on one. Sitting outside a skatepark, waiting for a friend who was always late, we noticed that everyone walking past wore shoes in the same three colours. The street around them didn't look like that at all.</p>
-        <p>So we took our colours from it. From chalk white on the pavement to deep violet in the sky over the bus stop, with six more in between. One easy canvas shape, low or high, in a colour you can point at and say: that one's mine.</p>
-      </div>
-      <div class="palette" id="palette"></div>
+  <section class="believe" aria-labelledby="believe-h">
+    <h2 id="believe-h">WHAT WE BELIEVE</h2>
+    <ol class="b-list">
+      <li><b>One shape, <em>done properly.</em></b><p>No seasonal gimmicks. A classic canvas upper, cotton laces and a rubber sole, made well enough to keep wearing.</p></li>
+      <li><b>Made to be <em>skated in.</em></b><p>A flat, grippy sole you can feel the board through, and canvas that wears in rather than out. Scuffs are part of the story.</p></li>
+      <li><b>The street <em>picks the colour.</em></b><p>Every colour comes from something you can see from the kerb, so your pair feels like it belongs where you wear it.</p></li>
+    </ol>
+  </section>
+
+  <section class="kerb" aria-labelledby="kerb-h" id="kerb">
+    <div class="k-bar" aria-hidden="true"></div>
+    <blockquote>Every skater’s first trick happens on a <span>kerb.</span></blockquote>
+    <div class="k-text">
+      <h2 id="kerb-h">FROM THE KERB</h2>
+      <p>Before the ramps and the parks, there’s the kerb outside your house. It’s where you learn to ollie, where friends meet up, and where the day starts and ends.</p>
+      <p>Kerbside is a nod to that place and the people who make it theirs: skaters, walkers, waiters-for-buses and watchers of the street.</p>
     </div>
   </section>
 
   <section class="colours" aria-labelledby="col-h">
     <div class="col-head">
       <h2 id="col-h">EIGHT COLOURS, ONE STREET</h2>
-      <p>Every pair is named after something you can see from the kerb. Here's where each colour came from.</p>
+      <p>Every pair is named after something you can see from the kerb. Pick the one that feels like yours.</p>
     </div>
-    <ol class="col-list" id="col-list"></ol>
+    <ul class="col-grid" id="col-grid"></ul>
   </section>
 
-  <section class="cta-band">
-    <div class="parade" id="parade"></div>
-    <p class="pa-name" id="pa-name" aria-hidden="true"></p>
-    <h2>FIND YOUR EVERYDAY PAIR</h2>
-    <a class="btn-pill" href="shop.html">Shop now</a>
+  <section class="cta-band" aria-labelledby="cta-h">
+    <div class="pairs" id="pairs"></div>
+    <h2 id="cta-h">FIND YOUR COLOUR</h2>
+    <p id="cta-p">Eight colours, low or high. Pick the one you’d point at from the kerb.</p>
+    <div class="cta-acts"><a class="btn-pill" id="cta-go" href="shop.html">Shop now</a><a class="more" id="cta-more" href="shop.html" hidden>See all eight</a></div>
   </section>
 
   <div data-footer="sans"></div>
@@ -193,71 +204,49 @@
 <script>
 (function () {
   const P = VANZ_PRODUCTS, S = VANZ_SIG;
-  // Hero: the eight names, twice over so the drift loops seamlessly
-  const words = P.map((p) => `<span style="--m:${S[p.id].m}">${S[p.id].word}</span>`).join('');
-  document.getElementById('drift').innerHTML = words + words;
+  const title = (w) => w.charAt(0) + w.slice(1).toLowerCase();
 
-  // Story: the palette, chalk white to deep violet
-  document.getElementById('palette').innerHTML = P.map((p) =>
-    `<a href="product.html?shoe=${p.id}" style="--c:${S[p.id].cw[0][1]};--m:${S[p.id].m}"><i></i>${S[p.id].word.charAt(0) + S[p.id].word.slice(1).toLowerCase()}</a>`).join('');
-
-  // The eight colours, and where on the street each one came from (lines live in js/products.js)
-  const FROM = Object.fromEntries(P.map((p) => [p.id, S[p.id].from]));
-  document.getElementById('col-list').innerHTML = P.map((p) => `<li style="--m:${S[p.id].m};--c:${S[p.id].cw[0][1]};--mask:${S[p.id].mask.replace(/"/g, '&quot;')}">
-    <a href="product.html?shoe=${p.id}"><span class="c-dot" aria-hidden="true"><i></i></span><span class="c-txt"><b>${S[p.id].word.charAt(0) + S[p.id].word.slice(1).toLowerCase()}</b><span>${FROM[p.id]}</span></span><span class="c-go">${p.name} <span aria-hidden="true">→</span></span></a></li>`).join('');
-
-  // CTA: a looping parade of all eight pairs
-  const shoes = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}"><img src="assets/shoes/${p.img}.png" alt=""></a>`).join('');
-  document.getElementById('parade').innerHTML = `<div class="parade-track">${shoes}${shoes}</div>`;
-
-  // Your colour: the hero bar, and its name drifts a little stronger
+  // Your colour (Profile / Pick your colour) tints the accents: the hero word and bar, the belief highlights, the kerb line
   let fav = null;
   try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
+  const acc = S[fav] ? S[fav].m : null;
+  if (acc) document.querySelector('.about').style.setProperty('--acc', acc);
+  document.querySelector('.a-hero').style.setProperty('--acc', acc || 'var(--accent)');
+  document.querySelector('.believe').style.setProperty('--acc', acc || 'var(--accent)');
+
+  // the kerb panel's top edge: the eight colours in a strip
+  const up = (p) => (p.id === 'white' ? '#e9e4d6' : S[p.id].cw[0][1]);
+  document.querySelector('#kerb .k-bar').innerHTML = P.map((p) => `<i style="background:${up(p)}"></i>`).join('');
+
+  // the eight colours, compact: dot, name, where it came from, and a link to the pair
+  document.getElementById('col-grid').innerHTML = P.map((p) => `<li style="--m:${S[p.id].m};--c:${up(p)}">
+    <a href="product.html?shoe=${p.id}"><span class="c-top"><span class="c-dot" aria-hidden="true"></span><b>${title(S[p.id].word)}</b><img class="c-shoe" src="assets/shoes/${p.img}.png" alt="" loading="lazy"></span>
+    <span class="c-from">${S[p.id].from || ''}</span><span class="c-go">${p.name} <span aria-hidden="true">→</span></span></a></li>`).join('');
+
+  // the closing row: all eight pairs, still
+  document.getElementById('pairs').innerHTML = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}" title="${p.name}"><img src="assets/shoes/${p.img}.png" alt="" loading="lazy"></a>`).join('');
+
+  // The kerb in the hero: a row of stones (they settle into place once), and a pair sitting on the edge:
+  // your colour if you have one (with the next colour beside it), else Brick and Chalk
+  document.getElementById('stones').innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
+  document.getElementById('road').innerHTML = '<i></i>'.repeat(20);
+  const at = Math.max(0, P.findIndex((p) => p.id === fav)), first = S[fav] ? P[at] : P.find((p) => p.id === 'red'), second = S[fav] ? P[(at + 1) % P.length] : P[0];
+  // where each photo's sole ends (share of its height), as measured for the home page's skateboard
+  const SOLE = { chalk: .729, brick: .659, ink: .744, coast: .730, sun: .664, forest: .688, violet: .721, rose: .765 };
+  [['.p1', first], ['.p2', second]].forEach(([sel, p]) => {
+    const a = document.querySelector('.street ' + sel);
+    a.href = `product.html?shoe=${p.id}`; a.querySelector('img').src = `assets/shoes/${p.img}.png`;
+    a.style.setProperty('--sole', SOLE[p.img] || .72);
+  });
+
+  // The close speaks to you if you've picked a colour: your pair first, and the rest one link away
   if (S[fav]) {
-    document.querySelector('.a-hero').style.setProperty('--acc', S[fav].m);
-    document.querySelectorAll('#drift span').forEach((sp) => { if (sp.textContent === S[fav].word) sp.classList.add('mine'); });
-  }
-
-  // Story copy: "chalk white" and "deep violet" link to their pairs, underlined in their colour
-  const paras = document.querySelectorAll('.story-text .paras p');
-  const p2 = paras[paras.length - 1];
-  p2.innerHTML = p2.innerHTML
-    .replace('chalk white', `<a class="hl" href="product.html?shoe=white" style="--m:#b9b1a0">chalk white</a>`)
-    .replace('deep violet', `<a class="hl" href="product.html?shoe=purple" style="--m:${S.purple.m}">deep violet</a>`);
-
-  // Palette chips float their pair over the photo
-  const sImg = document.querySelector('.story-img');
-  sImg.insertAdjacentHTML('beforeend', '<div class="peek" aria-hidden="true"><div class="pk-img"><img alt=""></div><p></p><span></span></div>');
-  const peek = sImg.querySelector('.peek');
-  document.querySelectorAll('#palette a').forEach((a, i) => {
-    const p = P[i];
-    const show = () => {
-      peek.style.setProperty('--bg', p.bg); peek.style.setProperty('--m', p.id === 'white' ? '#8f8a7c' : S[p.id].m);
-      peek.querySelector('img').src = `assets/shoes/${p.img}.png`;
-      peek.querySelector('p').textContent = p.name;
-      peek.querySelector('span').textContent = `${p.cat} · $${p.price.toFixed(2)}`;
-      peek.classList.add('on');
-    };
-    const hide = () => peek.classList.remove('on');
-    a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
-    a.addEventListener('mouseleave', hide); a.addEventListener('blur', hide);
-  });
-
-
-  // Parade: the hovered pair names itself under the shoes
-  const paName = document.getElementById('pa-name');
-  document.querySelectorAll('.parade a').forEach((a, i) => {
-    const p = P[i % P.length];
-    a.addEventListener('mouseenter', () => { paName.textContent = `${p.name} · $${p.price.toFixed(2)}`; paName.classList.add('on'); });
-    a.addEventListener('mouseleave', () => paName.classList.remove('on'));
-  });
-
-  // Fade sections in as they scroll into view
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-    document.querySelectorAll('.story-img, .story-text, .col-head, .col-list li, .cta-band h2, .cta-band .btn-pill').forEach((el, i) => {
-      el.classList.add('reveal'); io.observe(el);
-    });
+    const mine = P[at];
+    document.getElementById('cta-h').textContent = `YOURS IS ${S[fav].word}`;
+    document.getElementById('cta-p').textContent = `${mine.name} is waiting for you on the kerb. Or pick another colour; there are seven more.`;
+    const go = document.getElementById('cta-go'); go.href = `product.html?shoe=${mine.id}`; go.textContent = `Shop ${mine.name}`;
+    document.getElementById('cta-more').hidden = false;
+    const yours = document.querySelector(`#pairs a[href$="=${mine.id}"]`); if (yours) yours.classList.add('yours');
   }
 })();
 </script>
