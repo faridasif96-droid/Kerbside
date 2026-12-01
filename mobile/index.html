@@ -27,6 +27,9 @@
   .card .plate img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .card:hover .plate img { transform: translateY(-4px) rotate(-5deg) scale(1.05); }
   .card:hover .chev { transform: translateX(4px); color: var(--m); }
+  /* the "+" add button takes the arrow's place on the right (the whole card still opens the pair) */
+  .card .chev { display: none; }
+  .row .card .card-add { top: 38px; bottom: auto; right: 16px; }
   .card .nm { transition: color .25s; }
   .card:hover .nm { color: var(--m); }
   .card .cw { position: absolute; left: 130px; top: 92px; display: flex; gap: 4px; }
@@ -187,7 +190,7 @@
   </section>
   <h2 class="t jk" style="left:24px;top:756px;width:270px;font-size:28px">Trending</h2>
   <p class="t in muted rgt" style="left:300px;top:764px;width:106px;font-size:14px">4 styles</p>
-  <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Swipe a pair left to add it to your bag</p>
+  <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Tap + or swipe a pair left to add it to your bag</p>
   <div id="cards"></div>
   <div data-nav="home" data-top="1363"></div>
 </main>

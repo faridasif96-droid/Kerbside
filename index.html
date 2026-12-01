@@ -448,7 +448,7 @@
       </div>
     </div>
     <p class="hero-copy">Canvas classics for skate days, late nights, and everything between. Find your colour. Make it your everyday pair.</p>
-    <a class="hero-cta" href="shop.html"><span class="lbl">Cruise around</span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="hero-cta" id="hero-cta" href="product.html?shoe=white"><span class="lbl">View this pair</span><span class="arr" aria-hidden="true">→</span></a>
     <button class="cw-arrow prev" id="cw-prev" type="button" aria-label="Previous colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
     <button class="cw-arrow next" id="cw-next" type="button" aria-label="Next colourway"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
     <div class="colorways" id="cw-nav" aria-label="Colourways">
@@ -468,7 +468,7 @@
         <img class="img" src="assets/shoes/chalk.png" alt="Chalk Low">
         <div class="info">
           <p class="name">Chalk Low</p>
-          <p class="cat">Men's Shoes</p>
+          <p class="cat">Unisex · Low top</p>
           <p class="price">$34.99</p>
         </div>
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
@@ -477,7 +477,7 @@
         <img class="img" src="assets/shoes/brick.png" alt="Brick Low">
         <div class="info">
           <p class="name">Brick Low</p>
-          <p class="cat">Men's Shoes</p>
+          <p class="cat">Unisex · Low top</p>
           <p class="price">$40.99</p>
         </div>
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
@@ -486,7 +486,7 @@
         <img class="img" src="assets/shoes/ink.png" alt="Ink High">
         <div class="info">
           <p class="name">Ink High</p>
-          <p class="cat">Men's Shoes</p>
+          <p class="cat">Unisex · Low top</p>
           <p class="price">$50.99</p>
         </div>
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
@@ -495,7 +495,7 @@
         <img class="img" src="assets/shoes/coast.png" alt="Coast High">
         <div class="info">
           <p class="name">Coast High</p>
-          <p class="cat">Men's Shoes</p>
+          <p class="cat">Unisex · Low top</p>
           <p class="price">$62.99</p>
         </div>
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to Bag</span></div>
@@ -563,8 +563,8 @@
       </div>
       <div class="foot-col">
         <h4>Shop</h4>
-        <a href="shop.html">Canvas Lows</a>
-        <a href="shop.html">Canvas Highs</a>
+        <a href="shop.html?f=low">Canvas Lows</a>
+        <a href="shop.html?f=high">Canvas Highs</a>
         <a href="shop.html">Colour Edit</a>
         <a href="shop.html">New Arrivals</a>
       </div>
@@ -653,6 +653,7 @@
     tint.style.backgroundColor = s.tint;
     applyTheme(s, true);
     stage.href = `product.html?shoe=${s.id}`; stage.setAttribute('aria-label', `View ${s.name}`);
+    document.getElementById('hero-cta').href = stage.href; // the button opens the pair on show (same as mobile)
     label.innerHTML = `<strong>${s.name}</strong><span>${s.price}</span>`;
     label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap');
     cur = n;

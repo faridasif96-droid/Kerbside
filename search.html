@@ -77,7 +77,12 @@
 
   /* live results: matches stay bright, the rest step back */
   .p-card { transition: border-color .2s, transform .2s, opacity .35s, filter .35s; }
-  .grid.filtering .p-card.miss { opacity: .28; filter: grayscale(.85); }
+  .grid.filtering .p-card.miss { opacity: .28; filter: grayscale(.85); pointer-events: none; } /* stepped back: not clickable */
+  /* nothing matched: say so where you are looking (above the cards), and hide the cards */
+  .s-empty { width: 1280px; margin: 0 auto 8px; padding: 28px 32px; border-radius: 16px; background: var(--grey-bg); text-align: center; font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: #4a4a4a; }
+  .s-empty b { color: var(--ink); font-weight: 400; }
+  .s-empty button { margin: 0 4px; padding: 0; border: 0; background: none; font: inherit; color: var(--acc, var(--accent)); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .grid.empty { display: none !important; } /* beats the grid's own display rule */
   .grid.filtering .p-card.hit { border-color: var(--m); }
   .count, .r-foot { transition: color .3s; }
   .r-foot b { font-weight: 400; color: var(--ink); }
@@ -170,7 +175,7 @@
 
   <section class="results">
     <div class="r-bar">
-      <p class="count">8 results</p>
+      <p class="count" aria-live="polite">8 results</p>
       <button class="sort" id="sort" type="button" data-mode="0" aria-label="Sort: Relevance"><span>Sort by:</span> <b>Relevance</b> <img src="assets/chevron-down.svg" alt=""></button>
     </div>
     <div class="grid" data-product-grid></div>
@@ -227,10 +232,18 @@
     document.querySelectorAll('.sugg').forEach((a) => a.classList.toggle('on', a.dataset.q === q.toLowerCase().trim()));
     document.querySelectorAll('#sdots button').forEach((b) => b.setAttribute('aria-pressed', q.trim().toLowerCase() === b.dataset.w.toLowerCase()));
     if (typeof sortNow === 'function') sortNow();
+    cards.forEach((c) => c.toggleAttribute('aria-hidden', words.length > 0 && c.classList.contains('miss')));
+    const none = words.length > 0 && n === 0, safe = q.trim().replace(/[<>&]/g, '');
+    grid.classList.toggle('empty', none); empty.hidden = !none;
+    if (none) empty.innerHTML = `No pairs match “<b>${safe}</b>”. Try a colour or a style:<button type="button" data-try="green">green</button><button type="button" data-try="high tops">high tops</button><button type="button" data-try="">show all 8</button>`;
     if (!words.length) { count.textContent = '8 results'; foot.textContent = 'Showing all 8 results'; return; }
     count.textContent = `${n} result${n === 1 ? '' : 's'}`;
     foot.innerHTML = n ? `Showing <b>${n}</b> of 8 for “${q.trim().replace(/[<>&]/g, '')}”` : `No pairs match “${q.trim().replace(/[<>&]/g, '')}” yet. Try a colour, like <b>green</b>.`;
   }
+  // the no-results message sits above the cards, with one-tap suggestions
+  const empty = document.createElement('div'); empty.className = 's-empty'; empty.setAttribute('role', 'status'); empty.hidden = true;
+  grid.before(empty);
+  empty.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) { input.value = b.dataset.try; run(input.value); } });
   input.addEventListener('input', () => run(input.value));
   document.querySelector('.q-field').addEventListener('submit', () => {
     run(input.value);

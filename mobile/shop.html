@@ -101,9 +101,9 @@
   <div class="chips" id="chips" role="group" aria-label="Filter shoes"></div>
   <p class="t in muted count" id="count" aria-live="polite"></p>
   <button type="button" class="sort" id="sort"><span>Sort:</span> <b>Featured</b></button>
-  <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Swipe a pair left to add it to your bag</p>
+  <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Tap + or swipe a pair left to add it to your bag</p>
   <div class="grid" id="grid"></div>
-  <div data-nav="none" data-top="1408"></div>
+  <div data-nav="shop" data-top="1408"></div>
 </main>
 <script src="../js/products.js"></script>
 <script src="../js/m.js"></script>
@@ -141,8 +141,6 @@
   // filter chips: matching pairs stay, the rest step back; the count follows
   const TESTS = {
     All: () => true,
-    "Men's": (p) => p.cat.startsWith('Men'),
-    "Women's": (p) => p.cat.startsWith('Women'),
     'High tops': (p) => / High$/.test(p.name),
     'Low tops': (p) => / Low$/.test(p.name),
   };

@@ -91,7 +91,7 @@
   </section>
   <div class="track up" id="track" style="--d:.22s"></div>
   <a class="pill btn-black hover-brown up" style="--d:.26s" href="index.html">Return back to home</a>
-  <p class="in ctr sub up" style="--d:.3s;left:32px;top:870px;width:366px;font-size:14px;line-height:22px">View your order in<br><a href="profile.html">Profile → My orders</a></p>
+  <p class="in ctr sub up" style="--d:.3s;left:32px;top:870px;width:366px;font-size:14px;line-height:22px">Find this order any time in<br><a href="profile.html">Profile → My orders</a></p>
 </main>
 <script src="../js/products.js"></script>
 <script src="../js/m.js"></script>
@@ -99,7 +99,7 @@
 document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (deferred), which saves the order
   const p = new URLSearchParams(location.search), toM = (id) => (id === 'orange-blue' ? 'orange' : id);
   // The order placed at Purchase (?order=1), else the single pair named in the link
-  const order = p.get('order') === '1' ? vanzBag.lastOrder() : null;
+  const order = p.get('order') === '1' || p.get('view') === 'last' ? vanzBag.lastOrder() : null; // ?view=last: Profile → My orders
   const items = order && order.items.length ? order.items : [{ id: p.get('shoe') || 'white', size: p.get('size'), qty: +p.get('qty') || 1 }];
   const sh = (it) => M_SHOES[toM(it.id)] || M_SHOES.white;
   const s = Object.assign({ id: M_SHOES[toM(items[0].id)] ? toM(items[0].id) : 'white' }, sh(items[0]));
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   scr.style.setProperty('--mask', g.mask);
   document.getElementById('word').textContent = g.word;
   const single = !multi && t.n === 1;
-  document.getElementById('ord').innerHTML = `Order <b>#VN-2026-${single || !order ? { white: 98125, red: 98126, black: 98127, orange: 98128, yellow: 98129, green: 98130, purple: 98131, pink: 98132 }[s.id] : order.no}</b>`;
+  document.getElementById('ord').innerHTML = `Order <b>#KB-2026-${order ? order.no : { white: 98125, red: 98126, black: 98127, orange: 98128, yellow: 98129, green: 98130, purple: 98131, pink: 98132 }[s.id]}</b>`;
   document.getElementById('total').textContent = money(t.total);
   if (!multi) {
     // one style: the Figma receipt
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     scr.style.height = (scr.offsetHeight + delta) + 'px';
   }
   // thank the shopper by the name they typed at checkout (nothing typed: a plain thank-you)
-  { const first = (vanzBag.shipTo().name || '').split(/\s+/)[0];
+  { const first = (((order && order.ship) || vanzBag.shipTo()).name || '').split(/\s+/)[0];
     document.querySelector('main h1 + p').textContent = `Thank you${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' pairs are' : 'pair is'} on its way.`; }
 
   // Order number: tap to copy
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   const eta = new Date(); eta.setDate(eta.getDate() + 5);
   document.getElementById('track').innerHTML = `
     <div class="t-head"><strong>ON ITS WAY</strong><span>Arrives <b>${eta.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</b></span></div>
-    <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((t, i) => `<li class="${i === 0 ? 'done' : i === 1 ? 'next' : ''}"><i>${i === 0 ? '✓' : ''}</i>${t}</li>`).join('')}</ol>`;
+    <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((t, i) => `<li class="${i === 0 ? 'done' : ''}"><i>${i === 0 ? '✓' : ''}</i>${t}</li>`).join('')}</ol>`;
 });
 </script>
 </body>

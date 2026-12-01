@@ -131,8 +131,6 @@
   <div class="filter-bar">
     <div class="filters">
       <button class="chip active">All</button>
-      <button class="chip">Men's</button>
-      <button class="chip">Women's</button>
       <button class="chip">High Tops</button>
       <button class="chip">Low Tops</button>
     </div>
@@ -178,8 +176,6 @@
     // filter chips: matching pairs stay, the rest step back; the count follows
     const TESTS = {
       "All": () => true,
-      "Men's": (p) => p.cat.startsWith('Men'),
-      "Women's": (p) => p.cat.startsWith('Women'),
       'High Tops': (p) => / High$/.test(p.name),
       'Low Tops': (p) => / Low$/.test(p.name),
     };
@@ -196,7 +192,9 @@
         if (had) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } }
     };
     chips.forEach((b) => b.addEventListener('click', () => apply(b)));
-    apply(chips[0]);
+    // ?f=low / ?f=high (footer "Canvas Lows" / "Canvas Highs") opens with that filter on
+    const f = new URLSearchParams(location.search).get('f');
+    apply(chips.find((b) => f && b.textContent.trim().toLowerCase().startsWith(f)) || chips[0]);
 
     // your colour's name, faintly behind the title (Brick when no colour is chosen)
     document.getElementById('echo').textContent = (VANZ_SIG[fav] || VANZ_SIG.red).word;

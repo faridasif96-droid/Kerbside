@@ -229,12 +229,11 @@
       <h1>Checkout</h1>
       <ol class="trail" aria-label="Checkout progress">
         <li class="done"><i>1</i><a href="cart.html">Bag</a></li>
-        <li data-step="0"><i>2</i>Delivery</li>
-        <li data-step="1"><i>3</i>Payment</li>
-        <li><i>4</i>Confirmed</li>
+        <li data-step="all"><i>2</i>Details</li>
+        <li><i>3</i>Confirmed</li>
       </ol>
       <div class="co-sec">
-        <h2><span class="n">2</span>Delivery address</h2>
+        <h2><span class="n">1</span>Delivery address</h2>
         <!-- the same fields, labels and order as the mobile checkout (mobile/payment.html) -->
         <div class="fld"><label for="nm-in">Full name</label><input id="nm-in" placeholder="First and last name" autocomplete="name"></div>
         <div class="fld"><label for="ad">Street address</label><input id="ad" placeholder="Address and apartment" autocomplete="street-address"></div>
@@ -245,14 +244,14 @@
       </div>
       <hr>
       <div class="co-sec">
-        <h2><span class="n">3</span>Payment details</h2>
+        <h2><span class="n">2</span>Payment details</h2>
         <div class="fld"><label for="cn">Card number</label><input id="cn" placeholder="0000 0000 0000 0000" inputmode="numeric" autocomplete="cc-number"></div>
         <div class="row">
           <div class="fld"><label for="ex">Expiry date</label><input id="ex" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp"></div>
           <div class="fld"><label for="cv">CVV</label><input id="cv" placeholder="3–4 digits" inputmode="numeric" autocomplete="cc-csc"></div>
         </div>
+        <label class="mail"><input type="checkbox" id="mail"><span class="box" aria-hidden="true"></span>Join our mailing list (optional)</label>
       </div>
-      <label class="mail"><input type="checkbox" id="mail"><span class="box" aria-hidden="true"></span>Join our mailing list (optional)</label>
     </form>
 
     <aside class="summary">
@@ -372,6 +371,8 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     try {
       const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
       if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
+      // otherwise start from the signed-in account's address (Maya's, as on the profile); it can be changed
+      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
     } catch (e) {}
     let busy = false; // checkout doesn't swap colours any more: change a pair in the bag (Edit bag)
     // remove a pair from the order
@@ -403,7 +404,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     secs.forEach((s) => s.classList.toggle('done', [...s.querySelectorAll('input')].every((i) => i.value.trim())));
     // the trail fills up to the first step still to do
     let now = false;
-    trail.forEach((li) => { const d = secs[+li.dataset.step].classList.contains('done');
+    trail.forEach((li) => { const d = li.dataset.step === 'all' ? secs.every((s) => s.classList.contains('done')) : secs[+li.dataset.step].classList.contains('done');
       li.classList.toggle('done', d); li.classList.toggle('now', !d && !now); if (!d) now = true; });
   };
   document.querySelector('.co-left').addEventListener('input', mark); mark();
@@ -427,7 +428,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   // The site is a mock-up: no details are needed to place an order, only a size for every pair.
   place.addEventListener('click', (e) => {
     const need = vanzBag.missingSize();
-    if (need >= 0) { e.preventDefault(); vanzBag.openChange(need); return; }
+    if (need >= 0) { e.preventDefault(); vanzBag.openChange(need, () => place.click()); return; } // once the size is saved, carry on placing the order
     // the confirmation thanks you by name and shows the address you typed (nothing typed: a plain thank-you)
     vanzBag.saveShip({ name: val('nm-in'), ad: val('ad'), ci: val('ci'), pc: val('pc') });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || e.metaKey || e.ctrlKey || e.shiftKey) return;

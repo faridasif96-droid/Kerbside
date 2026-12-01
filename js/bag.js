@@ -19,7 +19,10 @@
     remove(id) { write(read().filter((i) => i.id !== norm(id))); render(); },
     // edit by position (used by the Cart pages)
     setQty(i, q) { const b = read(); if (!b[i]) return; if (q < 1) b.splice(i, 1); else b[i].qty = Math.min(q, 9); write(b); render(); },
-    removeAt(i) { const b = read(); b.splice(i, 1); write(b); render(); },
+    removeAt(i) {
+      const b = read(), gone = b.splice(i, 1)[0]; write(b); render();
+      if (gone && /\/(cart|bag)\.html$/.test(location.pathname)) undoToast(i, gone); // the bag pages offer Undo
+    },
     // swap the pair at position i for another shoe / size, keeping its quantity (merges if that pair is already in the bag)
     replaceAt(i, id, size) {
       const b = read(); if (!b[i]) return;
@@ -31,6 +34,47 @@
     },
     clear() { write([]); render(); },
   };
+
+  // ---- "Removed … · Undo": a removed pair can be put back for a few seconds ----
+  let toastT = 0;
+  function undoToast(i, gone) {
+    const name = ((window.VANZ_PRODUCTS || []).find((p) => p.id === gone.id) || {}).name || 'Pair';
+    document.querySelectorAll('.undo-toast').forEach((t) => t.remove());
+    const t = document.createElement('div');
+    t.className = 'undo-toast' + (/\/mobile\//.test(location.pathname) ? ' m' : '');
+    t.setAttribute('role', 'status');
+    t.innerHTML = `<span>Removed ${name}</span><button type="button">Undo</button>`;
+    document.body.append(t);
+    requestAnimationFrame(() => t.classList.add('on'));
+    const hide = () => { t.classList.remove('on'); setTimeout(() => t.remove(), 250); };
+    t.querySelector('button').addEventListener('click', () => {
+      const b = read(); b.splice(Math.min(i, b.length), 0, gone); write(b); render(); hide();
+    });
+    clearTimeout(toastT); toastT = setTimeout(hide, 6000);
+  }
+  document.head.insertAdjacentHTML('beforeend', `<style>
+    .undo-toast { position: fixed; left: 50%; bottom: 28px; z-index: 1100; display: flex; align-items: center; gap: 18px; padding: 12px 12px 12px 20px;
+      border-radius: 14px; background: #1e1e1e; color: #fff; font: 500 15px/1.2 'Inter', 'Source Sans 3', sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      transform: translate(-50%, 20px); opacity: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+    .undo-toast.on { transform: translate(-50%, 0); opacity: 1; }
+    .undo-toast.m { bottom: 100px; } /* above the mobile bottom nav */
+    .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: #fff; color: #1e1e1e; font: 600 14px/1 'Inter', 'Source Sans 3', sans-serif; cursor: pointer; }
+    .undo-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .undo-toast { transition: none; } }
+  </style>`);
+
+  // ---- keep Tab inside an open dialog (size picker, change pair) ----
+  bag.trapFocus = (box) => box.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = [...box.querySelectorAll('button:not([disabled]), a[href], input, [tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // ---- the signed-in demo account (the profile pages show the same person); checkout starts filled in with it ----
+  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291' };
 
   // ---- badge on the cart icons ----
   document.head.insertAdjacentHTML('beforeend', `<style>
@@ -118,10 +162,18 @@
   if (/confirmation\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('order') === '1') {
     const items = read();
     if (items.length) {
-      try { localStorage.setItem(ORDER, JSON.stringify({ items, no: 98133 + Math.floor(Math.random() * 1800), at: Date.now() })); } catch (e) {}
+      try { localStorage.setItem(ORDER, JSON.stringify({ items, no: 98133 + Math.floor(Math.random() * 1800), at: Date.now(), ship: bag.shipTo() })); } catch (e) {}
       write([]);
     }
   }
+
+  // ---- Profile → My orders: opens your last order, or says there isn't one yet (and goes to the shop) ----
+  document.querySelectorAll('a[data-my-orders]').forEach((a) => {
+    const o = bag.lastOrder();
+    if (o && o.items && o.items.length) { a.href = `confirmation.html?view=last&shoe=${o.items[0].id}`; return; }
+    a.href = 'shop.html';
+    const lbl = a.querySelector('span'); if (lbl) lbl.textContent += ' · none yet';
+  });
 
   // ---- no unlabeled colourway dots ----
   // The three little dots (upper · laces · sole) on cards, bag/checkout rows and confirmations confused people, so they're hidden
@@ -177,7 +229,8 @@
     .chg-scrim.sheet .chg-ok { flex: 1; }
     @media (prefers-reduced-motion: reduce) { .chg-scrim, .chg-dlg { transition: none !important; } }
   </style>`);
-  bag.openChange = (i) => {
+  // onDone runs after a size is saved (checkout uses it to carry on placing the order)
+  bag.openChange = (i, onDone) => {
     const it = read()[i]; if (!it || !window.VANZ_PRODUCTS) return;
     let pick = it.id, size = it.size || null;
     const asking = !it.size; // a pair added without a size: the sheet's job is to get one
@@ -187,8 +240,9 @@
     sc.className = 'chg-scrim' + (sheet ? ' sheet' : '');
     sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="chg-h">
       <div class="chg-head"><h2 id="chg-h">${asking ? `Choose a size for ${prod(it.id).name}` : 'Change this pair'}</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
-      <p class="chg-lbl">Shoe</p>
-      <div class="chg-shoes" role="group" aria-label="Shoe">${VANZ_PRODUCTS.map((p) => `<button type="button" class="chg-shoe" data-id="${p.id}" aria-pressed="false">
+      ${asking ? `<div class="qa-shoe"><span class="t" style="--bg:${prod(it.id).bg}"><img src="${ROOT}assets/shoes/${norm(it.id) === 'yellow' ? 'sun-pdp' : prod(it.id).img}.png" alt=""></span><p><b>${prod(it.id).name}</b><span>$${prod(it.id).price.toFixed(2)}</span></p></div>` : ''}
+      <p class="chg-lbl"${asking ? ' hidden' : ''}>Shoe</p>
+      <div class="chg-shoes" role="group" aria-label="Shoe"${asking ? ' hidden' : ''}>${VANZ_PRODUCTS.map((p) => `<button type="button" class="chg-shoe" data-id="${p.id}" aria-pressed="false">
         <span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></span><span class="n">${p.name}</span><span class="p">$${p.price.toFixed(2)}</span></button>`).join('')}</div>
       <p class="chg-lbl">Size <span>US men / women</span></p>
       <div class="chg-sizes" role="group" aria-label="Size">${SIZES.map((z) => `<button type="button" class="chg-size" data-size="${z}" aria-pressed="false">${z}</button>`).join('')}</div>
@@ -218,9 +272,11 @@
         if (!size) return;
         if (pick !== it.id || size !== it.size) bag.replaceAt(i, pick, size);
         close();
+        if (onDone) setTimeout(onDone, 260);
       }
     });
     document.addEventListener('keydown', onKey);
+    bag.trapFocus(sc);
     sync();
     requestAnimationFrame(() => { sc.classList.add('on'); ((asking && sc.querySelector('.chg-size')) || sc.querySelector('.chg-shoe[aria-pressed="true"]') || sc.querySelector('.chg-x')).focus(); });
   };
@@ -299,6 +355,7 @@
       }
     });
     document.addEventListener('keydown', onKey);
+    bag.trapFocus(sc);
     sync();
     requestAnimationFrame(() => { sc.classList.add('on'); const f = sc.querySelector('.chg-size[aria-pressed="true"]') || sc.querySelector('.chg-size'); if (f) f.focus(); });
   };
@@ -335,6 +392,12 @@
     .card-heart.ch-ms { right: 8px; top: 8px; width: 30px; height: 30px; }   .card-heart.ch-ms svg { width: 16px; height: 16px; }
     .card-heart.ch-mr { right: 4px; top: 4px; width: 24px; height: 24px; }   .card-heart.ch-mr svg { width: 13px; height: 13px; }
     @media (prefers-reduced-motion: reduce) { .card-heart.pop svg { animation: none; } }
+    .card-add { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border: 0; padding: 0; border-radius: 50%;
+      display: grid; place-items: center; background: var(--mt, var(--m, #1e1e1e)); color: #fff; /* --mt: the colour's darker text shade (Sun's yellow is too light under white) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
+    .card-add::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+    .card-add:active { transform: scale(.92); }
+    .card-add:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 3px; }
+    .card-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
   </style>`);
   const heartBtn = (id, cls) => id ? `<button type="button" class="card-heart ${cls}" data-save="${norm(id)}" aria-pressed="false" aria-label="Save to favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_D}"/></svg></button>` : '';
   function syncHearts() {
@@ -352,6 +415,14 @@
     document.querySelectorAll('.p-card').forEach((c) => put(c.querySelector('.p-img'), shoeFrom(c.href), 'ch-d'));               // shop, search, related
     document.querySelectorAll('.catalog .card').forEach((c) => put(c.querySelector('.pic') || c, shoeFrom(c.href), 'ch-d'));    // home Local Favorites
     if (mobile) {
+      // a visible "+" on every mobile card (swiping left still works as the shortcut), so adding never depends on a hidden gesture
+      const plus = (host, id) => {
+        if (!host || !id || host.querySelector(':scope > .card-add')) return;
+        const p = prod(id);
+        host.insertAdjacentHTML('beforeend', `<button type="button" class="card-add bag-btn" data-add="${id}" aria-label="Add ${p.name || 'this pair'} to bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`);
+      };
+      document.querySelectorAll('a.card[data-id]').forEach((c) => plus(c, c.dataset.id));
+      // (search rows have their own "+ Add" button in place of View; the photo and name still open the pair)
       const page = location.pathname.split('/').pop();
       document.querySelectorAll('a.card[data-id]').forEach((c) => put(c, c.dataset.id, page === 'shop.html' ? 'ch-ms' : 'ch-mi')); // Trending / Shop
       document.querySelectorAll('.res[data-id]').forEach((r) => put(r.querySelector('.th'), r.dataset.id, 'ch-mr'));                      // Search

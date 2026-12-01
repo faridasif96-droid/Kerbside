@@ -222,8 +222,8 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     purple: { order: 98131, size: WOMEN_SIZE, ship: 'Free',  shipC: GREEN,     tax: '$4.48', total: '$60.47', women: true },
     pink:   { order: 98132, size: WOMEN_SIZE, ship: 'Free',  shipC: GREEN,     tax: '$5.28', total: '$71.27', women: true },
   };
-  // The order placed at checkout (?order=1), else the single pair named in the link
-  const q = new URLSearchParams(location.search), order = q.get('order') === '1' ? vanzBag.lastOrder() : null;
+  // The order placed at checkout (?order=1) or your last order (?view=last, from Profile → My orders), else the pair named in the link
+  const q = new URLSearchParams(location.search), order = q.get('order') === '1' || q.get('view') === 'last' ? vanzBag.lastOrder() : null;
   const items = order && order.items.length ? order.items : [{ id: q.get('shoe') || 'white', size: q.get('size'), qty: +q.get('qty') || 1 }];
   let id = items[0].id;
   if (!C[id]) id = 'white';
@@ -249,9 +249,9 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   const sigB = VANZ_SIG[id];
   root.querySelector('.band').insertAdjacentHTML('beforeend', `<span class="b-word">${sigB.word}</span>`);
   root.classList.add('themed');
-  document.getElementById('num').innerHTML = `Order Number: <b>#VN-2026-${single || !order ? c.order : order.no}</b>`;
+  document.getElementById('num').innerHTML = `Order Number: <b>#KB-2026-${order ? order.no : c.order}</b>`;
     // Thank the shopper by the name they typed at checkout, and show their address (nothing typed: a plain thank-you)
-  const ship = vanzBag.shipTo(), first = (ship.name || '').split(/\s+/)[0];
+  const ship = (order && order.ship) || vanzBag.shipTo(), first = (ship.name || '').split(/\s+/)[0];
   document.querySelector('.heads .thanks').textContent = `Thanks${first ? ', ' + first : ''}! Your ${t.n > 1 ? t.n + ' new pairs are' : 'next pair is'} on its way.`;
   const lines = [ship.name, ship.ad, [ship.ci, ship.pc].filter(Boolean).join(' ')].filter(Boolean);
   if (lines.length) { const a = document.getElementById('addr'); a.textContent = ''; lines.forEach((l, i) => { if (i) a.append(document.createElement('br')); a.append(l); }); }
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   document.getElementById('track').innerHTML = `
     <div class="t-head"><h2>ON ITS WAY</h2><span>Estimated delivery <b>${etaTxt}</b></span></div>
     <ol>${['Ordered', 'Packed', 'Shipped', 'Delivered'].map((s, i) =>
-      `<li class="${i === 0 ? 'done' : i === 1 ? 'next' : ''}"><i>${i === 0 ? '✓' : ''}</i>${s}</li>`).join('')}</ol>`;
+      `<li class="${i === 0 ? 'done' : ''}"><i>${i === 0 ? '✓' : ''}</i>${s}</li>`).join('')}</ol>`;
 });
 </script>
 </body>

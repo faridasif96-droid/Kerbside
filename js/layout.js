@@ -32,7 +32,7 @@
         <div class="logo">Kerbside</div>
         <p>Canvas sneakers for skate days and city nights. Find your colour, lace up, and make the streets your own.</p>
       </div>
-      <div class="foot-col"><h4>Shop</h4><a href="shop.html">Canvas Lows</a><a href="shop.html">Canvas Highs</a><a href="shop.html">Colour Edit</a><a href="shop.html">New Arrivals</a></div>
+      <div class="foot-col"><h4>Shop</h4><a href="shop.html?f=low">Canvas Lows</a><a href="shop.html?f=high">Canvas Highs</a><a href="shop.html">Colour Edit</a><a href="shop.html">New Arrivals</a></div>
       <div class="foot-col"><h4>Help</h4><a href="help.html">Support Center</a><a href="help.html#orders">Order Tracking</a><a href="help.html#returns">Shipping &amp; Returns</a><a href="help.html#contact">Contact Us</a></div>
       <div class="foot-col"><h4>Follow Us</h4><a href="help.html#follow">Instagram</a><a href="help.html#follow">TikTok</a><a href="help.html#follow">Facebook</a><a href="help.html#follow">Pinterest</a></div>
     </div>
@@ -59,6 +59,21 @@
   document.querySelectorAll('[data-footer="conf"]').forEach((el) => { el.outerHTML = confFooter(); });
   document.querySelectorAll('[data-header]').forEach((el) => { el.outerHTML = header(el.dataset.header); });
   document.querySelectorAll('[data-footer]').forEach((el) => { el.outerHTML = footer(el.dataset.footer); });
+
+  // "Skip to content": the first Tab on any page jumps past the header to the page's main content
+  {
+    const hd = document.querySelector('.header');
+    const tgt = document.querySelector('main') || (hd && hd.nextElementSibling);
+    if (tgt) {
+      if (!tgt.id) tgt.id = 'main';
+      if (!tgt.hasAttribute('tabindex')) tgt.setAttribute('tabindex', '-1');
+      document.body.insertAdjacentHTML('afterbegin', `<a class="skip-link" href="#${tgt.id}">Skip to content</a>
+        <style>.skip-link { position: fixed; left: 16px; top: -64px; z-index: 2000; padding: 12px 18px; border-radius: 10px; background: #1e1e1e; color: #fff;
+          font: 600 15px/1 'Source Sans 3', sans-serif; text-decoration: none; transition: top .2s; }
+          .skip-link:focus { top: 16px; outline: 2px solid #fff; outline-offset: 2px; }
+          #${tgt.id}:focus { outline: none; }</style>`);
+    }
+  }
 
   // Sticky header: add a soft shadow once the page has scrolled
   const hdr = document.querySelector('.header');

@@ -1,13 +1,13 @@
 // Kerbside mobile — shared bottom nav, burger drawer, and shoe catalogue.
 window.M_SHOES = {
-  white:  { name: 'Chalk Low',   cat: "Men's Shoes",   price: 34.99, img: 'chalk',  plate: '#bfbfbf', page: '#e6e6e6' },
-  red:    { name: 'Brick Low',   cat: "Men's Shoes",   price: 40.99, img: 'brick',  plate: '#cc7075', page: '#f5d6d6' },
-  black:  { name: 'Ink High',    cat: "Men's Shoes",   price: 50.99, img: 'ink',    plate: '#474747', page: '#e0e0e0' },
-  orange: { name: 'Coast High',  cat: "Men's Shoes",   price: 62.99, img: 'coast',  plate: '#e07347', page: '#ffdec4' },
-  yellow: { name: 'Sun Low',     cat: "Women's Shoes", price: 38.99, img: 'sun',    plate: '#eccb6a', page: '#fdf3d2' },
-  green:  { name: 'Forest Low',  cat: "Women's Shoes", price: 42.99, img: 'forest', plate: '#8fbf86', page: '#e2f0de' },
-  purple: { name: 'Violet High', cat: "Women's Shoes", price: 55.99, img: 'violet', plate: '#a98bc4', page: '#ece3f5' },
-  pink:   { name: 'Rose High',   cat: "Women's Shoes", price: 65.99, img: 'rose',   plate: '#e7a9b4', page: '#fbe3e8' },
+  white:  { name: 'Chalk Low',   cat: 'Unisex · Low top',   price: 34.99, img: 'chalk',  plate: '#bfbfbf', page: '#e6e6e6' },
+  red:    { name: 'Brick Low',   cat: 'Unisex · Low top',   price: 40.99, img: 'brick',  plate: '#cc7075', page: '#f5d6d6' },
+  black:  { name: 'Ink High',    cat: 'Unisex · High top',   price: 50.99, img: 'ink',    plate: '#474747', page: '#e0e0e0' },
+  orange: { name: 'Coast High',  cat: 'Unisex · High top',   price: 62.99, img: 'coast',  plate: '#e07347', page: '#ffdec4' },
+  yellow: { name: 'Sun Low',     cat: 'Unisex · Low top', price: 38.99, img: 'sun',    plate: '#eccb6a', page: '#fdf3d2' },
+  green:  { name: 'Forest Low',  cat: 'Unisex · Low top', price: 42.99, img: 'forest', plate: '#8fbf86', page: '#e2f0de' },
+  purple: { name: 'Violet High', cat: 'Unisex · High top', price: 55.99, img: 'violet', plate: '#a98bc4', page: '#ece3f5' },
+  pink:   { name: 'Rose High',   cat: 'Unisex · High top', price: 65.99, img: 'rose',   plate: '#e7a9b4', page: '#fbe3e8' },
 };
 // desktop product id → mobile shoe id (only Coast differs)
 window.mFromDesk = (id) => (id === 'orange-blue' ? 'orange' : id);
@@ -53,17 +53,20 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
   const screen = document.querySelector('.screen');
   if (!screen) return;
 
-  // Bottom navigation: <div data-nav="home|search|cart|profile|none" data-top="852">
+  // Bottom navigation: <div data-nav="home|shop|search|cart|profile|none|hide" data-top="852">
+  // Five tabs, 86px apart (Shop is the main place to browse, so it sits next to Home). "hide": no nav (checkout).
+  document.querySelectorAll('[data-nav="hide"]').forEach((el) => el.remove());
   document.querySelectorAll('[data-nav]').forEach((el) => {
     const cur = el.dataset.nav, top = el.dataset.top || (screen.offsetHeight - 80);
     const item = (key, href, icon, left, label, cls = '') => cur === key
       ? `<span class="${cls}" style="left:${left}px" aria-current="page" aria-label="${label}"><img src="${A}${icon}.svg" alt=""><em class="n-lbl" aria-hidden="true">${label}</em></span>`
       : `<a class="${cls}" href="${href}" style="left:${left}px" aria-label="${label}"><img src="${A}${icon}.svg" alt=""><em class="n-lbl" aria-hidden="true">${label}</em></a>`;
     el.outerHTML = `<nav class="m-nav" style="top:${top}px">
-      ${item('home', 'index.html', 'nav-home', 29, 'Home')}
-      ${item('search', 'search.html', 'nav-search', 135, 'Search')}
-      ${item('cart', 'bag.html', 'nav-cart', 241, 'Bag')}
-      ${item('profile', 'profile.html', 'nav-user', 347, 'Profile', 'n-me')}
+      ${item('home', 'index.html', 'nav-home', 22, 'Home')}
+      ${item('shop', 'shop.html', 'nav-shop', 108, 'Shop')}
+      ${item('search', 'search.html', 'nav-search', 194, 'Search')}
+      ${item('cart', 'bag.html', 'nav-cart', 280, 'Bag')}
+      ${item('profile', 'profile.html', 'nav-user', 366, 'Profile', 'n-me')}
     </nav>`;
   });
 
