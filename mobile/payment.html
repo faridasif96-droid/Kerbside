@@ -170,7 +170,9 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   }
   // Each section's number turns into a tick once all its fields are filled
   // start from the signed-in account's address (Maya's, as on the profile); it can be changed
-  { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
+  { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em], ['cn', pf.card && pf.card.cn], ['ex', pf.card && pf.card.ex], ['cv', pf.card && pf.card.cv]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; });
+      // the saved card: clicking into any card field starts a new card (the masked saved one clears)
+      ['cn', 'ex', 'cv'].forEach((id) => document.getElementById(id).addEventListener('focus', () => { const c = document.getElementById('cn'); if (/•/.test(c.value)) ['cn', 'ex', 'cv'].forEach((x) => { document.getElementById(x).value = ''; }); })); }
   const steps = [['st1', ['nm-in', 'ad', 'ci', 'pc', 'em']], ['st2', ['cn', 'ex', 'cv']]];
   const mark = () => steps.forEach(([st, ids]) =>
     document.getElementById(st).classList.toggle('done', ids.every((id) => document.getElementById(id).value.trim())));

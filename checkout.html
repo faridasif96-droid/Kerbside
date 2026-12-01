@@ -385,7 +385,9 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
       const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
       if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
       // otherwise start from the signed-in account's address (Maya's, as on the profile); it can be changed
-      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
+      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em], ['cn', pf.card && pf.card.cn], ['ex', pf.card && pf.card.ex], ['cv', pf.card && pf.card.cv]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; });
+      // the saved card: clicking into any card field starts a new card (the masked saved one clears)
+      ['cn', 'ex', 'cv'].forEach((id) => document.getElementById(id).addEventListener('focus', () => { const c = document.getElementById('cn'); if (/•/.test(c.value)) ['cn', 'ex', 'cv'].forEach((x) => { document.getElementById(x).value = ''; }); })); }
     } catch (e) {}
     let busy = false; // checkout doesn't swap colours any more: change a pair in the bag (Edit bag)
     // remove a pair from the order

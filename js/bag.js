@@ -126,7 +126,7 @@
       <p class="sg-intro">Every pair is unisex and fits true to size. Measure your foot from heel to longest toe and match it below.</p>
       <table class="sg-table"><thead><tr><th scope="col">US men</th><th scope="col">US women</th><th scope="col">Foot length</th></tr></thead>
         <tbody>${GUIDE.map(([m, w, cm]) => `<tr${last === `M ${m} / W ${w}` ? ' class="mine"' : ''}><td>${m}</td><td>${w}</td><td>${cm} cm</td></tr>`).join('')}</tbody></table>
-      <p class="sg-foot">Between two sizes? Take the larger one; exchanges are free. This demo store stocks US men’s 6 to 8.5. <a href="${ROOT}help.html#sizes">More on sizing</a></p>
+      <p class="sg-foot">Between two sizes? Take the larger one; exchanges are free. Every colour comes in US men’s 6 to 8.5. <a href="${ROOT}help.html#sizes">More on sizing</a></p>
     </div>`;
     document.body.append(sc);
     const close = () => { sc.classList.remove('on'); document.removeEventListener('keydown', onKey); setTimeout(() => sc.remove(), 250); if (back && back.focus) back.focus(); };
@@ -153,7 +153,8 @@
   });
 
   // ---- the signed-in demo account (the profile pages show the same person); checkout starts filled in with it ----
-  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291', em: 'maya@kerbside.example' };
+  bag.profile = { name: 'Maya Chen', ad: '824 Rose Avenue', ci: 'Venice, CA', pc: '90291', em: 'maya@kerbside.example',
+    card: { cn: '•••• •••• •••• 4242', ex: '08 / 29', cv: '•••' } }; // the saved card shows masked at checkout (the digits are the usual test-card ending)
 
   // ---- badge on the cart icons ----
   document.head.insertAdjacentHTML('beforeend', `<style>
@@ -234,13 +235,11 @@
   // Checkout's Place Order / Purchase links carry ?order=1. Arriving with that, the bag becomes the order and starts empty again.
   // What was typed at checkout (name and address), for the confirmation; nothing typed is fine (it's a mock-up)
   const SHIP = 'vanz-ship';
-  // anything left blank at checkout comes from the signed-in account (Maya's saved details), so every order has
-  // a name, an address and a receipt email, like a real store's
+  // each field left blank at checkout comes from the signed-in account (Maya's saved details), so every order has
+  // a full name, address and receipt email, like a real store's; whatever the shopper typed is kept
   bag.saveShip = (d) => {
     const pf = bag.profile, o = Object.assign({}, d);
-    const hasAddr = o.ad || o.ci || o.pc;
-    ['name', 'em'].forEach((k) => { if (!o[k]) o[k] = pf[k]; });
-    if (!hasAddr) ['ad', 'ci', 'pc'].forEach((k) => { o[k] = pf[k]; });
+    ['name', 'ad', 'ci', 'pc', 'em'].forEach((k) => { if (!o[k]) o[k] = pf[k]; });
     try { sessionStorage.setItem(SHIP, JSON.stringify(o)); } catch (e) {}
   };
   // (nothing saved yet, e.g. a confirmation opened straight from a link: the account's details)
