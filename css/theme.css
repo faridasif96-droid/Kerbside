@@ -180,3 +180,10 @@ html[data-theme="dark"] { accent-color: #e0876f; }
 html[data-theme="dark"] input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #262626 inset; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
 /* cards that lift on hover: a shadow deep enough to show on a dark page */
 html[data-theme="dark"] :is(.catalog .card, .sv-tile, .sugg):hover { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+/* the phone's "couldn't find that pair" note: the same lifted grey as the Undo toast at night */
+html[data-theme="dark"] .kb-note { background: #2c2c2c !important; color: #ececec !important; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 32px rgba(0,0,0,.55) !important; }
+/* empty bag: the orbit of colour dots gets the swatch hairline (Ink's dot shows), and the phone's colour tiles dim like
+   the other photo wells */
+html[data-theme="dark"] :is(#ring b, .e-orbit b) { box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
+html[data-theme="dark"] .screen a.pick { filter: brightness(.8) saturate(.9); }
+html[data-theme="dark"] .screen a.pick img { filter: none; }
