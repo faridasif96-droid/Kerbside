@@ -20,7 +20,7 @@
   /* About tells the brand's story first: where the name comes from, how it started, what it stands for and the street
      culture behind it. A still row of the eight pairs closes it. */
   .about { --acc: var(--accent); }
-  .about ::selection { background: color-mix(in srgb, var(--acc) 28%, #fff); color: var(--ink); }
+  .about ::selection { background: color-mix(in srgb, var(--acc) 28%, var(--surface)); color: var(--ink); }
 
   /* hero: the title, then the page's one authored moment: a kerb drawn along the bottom, its stones settling into
      place once, with a pair of shoes (yours, if you've picked a colour) sitting on the edge */
@@ -53,7 +53,7 @@
   @keyframes pair-in { from { opacity: 0; translate: 0 -18px; } }
   .a-hero h1 { font-family: var(--f-display); font-weight: 400; font-size: 84px; line-height: 1; color: var(--ink); text-wrap: balance; }
   .a-hero h1::after { content: ''; display: block; width: 64px; height: 4px; margin: 16px auto 0; border-radius: 2px; background: var(--acc); }
-  .a-hero p { max-width: 640px; font-family: var(--f-jeju); font-size: 22px; line-height: 1.5; color: #4a4a4a; text-wrap: pretty; }
+  .a-hero p { max-width: 640px; font-family: var(--f-jeju); font-size: 22px; line-height: 1.5; color: var(--body); text-wrap: pretty; }
 
   /* how it started: photo + the origin story */
   .story { padding: 120px 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
@@ -62,20 +62,20 @@
   .story-img:hover img { transform: scale(1.03); }
   .story-text { display: flex; flex-direction: column; gap: 26px; }
   .story-text h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); }
-  .story-text .paras { display: flex; flex-direction: column; gap: 18px; max-width: 60ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.65; color: #4a4a4a; }
+  .story-text .paras { display: flex; flex-direction: column; gap: 18px; max-width: 60ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.65; color: var(--body); }
   .story-text .lede { font-size: 22px; line-height: 1.5; color: var(--ink); }
 
   /* what we believe: three statements as an editorial list (big line on the left, the why on the right) */
   .believe { padding: 112px 80px; background: var(--grey-bg); }
   .believe h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); margin-bottom: 48px; }
-  .b-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #dcdcd8; }
-  .b-list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; padding: 36px 0; border-bottom: 1px solid #dcdcd8; align-items: baseline; }
+  .b-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--dk-line, #dcdcd8); }
+  .b-list li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; padding: 36px 0; border-bottom: 1px solid var(--dk-line, #dcdcd8); align-items: baseline; }
   .b-list b { font-family: var(--f-display); font-weight: 400; font-size: 38px; line-height: 1.08; color: var(--ink); text-wrap: balance; }
-  .b-list b em { font-style: normal; color: oklch(from var(--acc) min(l, 0.5) c h); }
-  .b-list p { max-width: 58ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
+  .b-list b em { font-style: normal; color: oklch(from var(--acc) clamp(var(--l-lo), l, max(0.5, var(--l-hi))) c h); }
+  .b-list p { max-width: 58ch; font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: var(--body); }
 
   /* from the kerb: the culture, as one bold dark panel with a pull line */
-  .kerb { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 120px 80px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  .kerb { position: relative; overflow: hidden; background: var(--panel); color: #fff; padding: 120px 80px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 72px; align-items: end; }
   .kerb .k-bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; display: flex; } /* the colourway strip, as on the header and footer */
   .kerb .k-bar i { flex: 1; }
@@ -93,19 +93,19 @@
   .pairs a:focus-visible img { filter: drop-shadow(0 0 0 #000) drop-shadow(0 10px 10px rgba(0,0,0,.2)); }
   .pairs img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.16)); }
   .cta-band h2 { font-family: var(--f-display); font-weight: 400; font-size: 60px; line-height: 1; color: var(--ink); }
-  .cta-band p { font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: #4a4a4a; }
-  .cta-band .btn-pill { background: var(--ink); color: #fff; padding: 18px 48px; border-radius: 100px; font-family: var(--f-jeju); font-size: 18px; line-height: normal;
+  .cta-band p { font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: var(--body); }
+  .cta-band .btn-pill { background: var(--btn); color: var(--btn-fg); padding: 18px 48px; border-radius: 100px; font-family: var(--f-jeju); font-size: 18px; line-height: normal;
     transition: background .2s, transform .2s; }
-  .cta-band .btn-pill:hover { background: #000; transform: translateY(-2px); }
+  .cta-band .btn-pill:hover { background: var(--btn-hover); transform: translateY(-2px); }
   .cta-band .btn-pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .cta-acts { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; }
   .cta-acts .more { font-family: var(--f-jeju); font-size: 17px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; padding: 10px 2px; }
-  .cta-acts .more:hover { color: oklch(from var(--acc) min(l, 0.45) c h); }
+  .cta-acts .more:hover { color: oklch(from var(--acc) clamp(var(--l-lo), l, max(0.45, var(--l-hi))) c h); }
   .pairs a.yours { transform: translateY(-10px) scale(1.12); }
   .pairs a.yours::after { content: ''; display: block; width: 6px; height: 6px; margin: 6px auto 0; border-radius: 50%; background: var(--acc); }
 
   /* the story signs off in the wordmark's lettering */
-  .story-text .sign { font-family: 'Jolly Lodger', var(--f-display); font-size: 30px; line-height: 1; color: oklch(from var(--acc) min(l, 0.45) c h); }
+  .story-text .sign { font-family: 'Jolly Lodger', var(--f-display); font-size: 30px; line-height: 1; color: oklch(from var(--acc) clamp(var(--l-lo), l, max(0.45, var(--l-hi))) c h); }
 
   /* the page's links show where focus is */
   .about a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
@@ -113,6 +113,8 @@
 </style>
 <!-- after the page's own styles, so the phone layout wins below 760px -->
 <link href="css/narrow.css" rel="stylesheet">
+<link href="css/theme.css" rel="stylesheet">
+<script src="js/theme.js"></script>
 </head>
 <body>
 <div class="page about">

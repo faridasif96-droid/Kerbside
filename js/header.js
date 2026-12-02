@@ -10,8 +10,8 @@
   document.head.insertAdjacentHTML('beforeend', `<style>
     .header { --h-acc: var(--accent); }
     .header .logo { display: inline-block; transition: color .3s, transform .35s cubic-bezier(.2,.9,.3,1.4); }
-    .header .logo:hover { color: var(--h-acc); transform: rotate(-4deg) scale(1.04); }
-    .header .nav a.active, .header .nav a:hover { color: color-mix(in srgb, var(--h-acc) 82%, #000); }
+    .header .logo:hover { color: oklch(from var(--h-acc) clamp(var(--l-lo), l, 1) c h); transform: rotate(-4deg) scale(1.04); }
+    .header .nav a.active, .header .nav a:hover { color: oklch(from color-mix(in srgb, var(--h-acc) 82%, #000) clamp(var(--l-lo), l, 1) c h); }
     .header .nav a::after { content: ''; position: absolute; left: 0; right: -2px; bottom: -7px; height: 2px; border-radius: 2px;
       background: var(--h-acc); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
     .header .nav a:hover::after, .header .nav a.active::after { transform: none; }
@@ -41,7 +41,7 @@
       font: 600 11px/1.2 'Inter', sans-serif; letter-spacing: .3px; opacity: 0; transition: opacity .2s, transform .2s; }
     .header .actions a:hover::after, .header .actions a:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
     .header .actions .h-me { position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--h-acc);
-      box-shadow: 0 0 0 2px #fff; animation: h-pop .45s cubic-bezier(.2,.9,.3,1.5) .5s both; }
+      box-shadow: 0 0 0 2px var(--surface); animation: h-pop .45s cubic-bezier(.2,.9,.3,1.5) .5s both; }
     @keyframes h-pop { from { transform: scale(0); } }
     @media (prefers-reduced-motion: reduce) {
       .header .logo, .header .nav a, .header .actions a, .header .logo:hover .h-l, .header .actions .h-me { animation: none; }
@@ -54,7 +54,7 @@
   let fav = null;
   try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
   if (S[fav]) hdr.style.setProperty('--h-acc', S[fav].m);
-  const accSig = S[fav] || S.red;
+  const accSig = S[fav] || window.VANZ_DEFAULT;
   if (accSig) {
     hdr.style.setProperty('--h-mask', accSig.mask);
     hdr.insertAdjacentHTML('afterbegin', '<div class="h-motif" aria-hidden="true"><i></i></div>');

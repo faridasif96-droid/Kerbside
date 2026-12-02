@@ -15,7 +15,7 @@
     .footer .f-bar i { flex: 1; }
     .footer .f-motif { position: absolute; right: -60px; bottom: -60px; width: 460px; height: 340px; z-index: 0; opacity: .07; pointer-events: none;
       -webkit-mask-image: radial-gradient(circle at 70% 75%, #000 15%, transparent 65%); mask-image: radial-gradient(circle at 70% 75%, #000 15%, transparent 65%); }
-    .footer .f-motif i { position: absolute; inset: 0; background: #fff; -webkit-mask: var(--mask); mask: var(--mask); }
+    .footer .f-motif i { position: absolute; inset: 0; background: var(--surface); -webkit-mask: var(--mask); mask: var(--mask); }
     .footer .f-dots { display: flex; gap: 8px; margin-top: 4px; }
     .footer .f-dots a { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18);
       transition: transform .2s, box-shadow .2s; }
@@ -37,7 +37,7 @@
       opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
     .footer .f-name span { color: var(--foot-muted, #a4a4a4); font-weight: 500; }
     .footer .f-name.on { opacity: 1; transform: none; }
-    .footer .f-top { position: absolute; left: 50%; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--ink, #121212);
+    .footer .f-top { position: absolute; left: 50%; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #1e1e1e;
       box-shadow: inset 0 0 0 1px #3a3a3a; color: #fff; font: 400 18px/44px 'Source Sans 3', sans-serif; text-align: center; z-index: 2; cursor: pointer;
       transition: box-shadow .25s, color .25s, transform .25s cubic-bezier(.2,.9,.3,1.4); }
     .footer .f-top:hover, .footer .f-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--f-acc); color: var(--f-acc); transform: translateY(-4px); outline: none; }
@@ -50,7 +50,7 @@
   // Accent: the profile colour once one is picked, otherwise the Kerbside orange (pattern falls back to Brick)
   let fav = null;
   try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-  const acc = S[fav] || S.red;
+  const acc = S[fav] || window.VANZ_DEFAULT;
   if (S[fav]) ft.style.setProperty('--f-acc', S[fav].m === '#1e1e1e' ? '#fff' : S[fav].m);
   if (acc) ft.style.setProperty('--mask', acc.mask);
 
@@ -110,12 +110,12 @@
     .f-keys { margin-left: 18px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .f-keys:hover, .f-keys:focus-visible { color: #fff; outline: none; }
     .kb-scrim { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(20,20,20,.45); }
-    .kb-dlg { width: 380px; padding: 24px 26px 22px; border-radius: 20px; background: #fff; color: #1e1e1e; font: 400 15px/1.4 'Source Sans 3', sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+    .kb-dlg { width: 380px; padding: 24px 26px 22px; border-radius: 20px; background: var(--surface); color: var(--ink); font: 400 15px/1.4 'Source Sans 3', sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
     .kb-dlg h2 { margin: 0 0 14px; font: 400 26px/1.1 'Jockey One', sans-serif; }
     .kb-dlg dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 0; }
-    .kb-dlg dt { justify-self: start; min-width: 28px; padding: 3px 8px; border-radius: 7px; background: #f1f0ec; box-shadow: inset 0 -2px 0 #dcdad3; font-weight: 700; text-align: center; }
-    .kb-dlg dd { margin: 0; align-self: center; color: #4a4a4a; }
-    .kb-dlg .kb-x { margin-top: 18px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: #1e1e1e; color: #fff; font: 600 15px/1 'Source Sans 3', sans-serif; cursor: pointer; }
+    .kb-dlg dt { justify-self: start; min-width: 28px; padding: 3px 8px; border-radius: 7px; background: var(--dk-surface-2, #f1f0ec); box-shadow: inset 0 -2px 0 var(--dk-line, #dcdad3); font-weight: 700; text-align: center; }
+    .kb-dlg dd { margin: 0; align-self: center; color: var(--body); }
+    .kb-dlg .kb-x { margin-top: 18px; width: 100%; height: 44px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-fg); font: 600 15px/1 'Source Sans 3', sans-serif; cursor: pointer; }
   </style>`);
   let kbOpen = null;
   const kbClose = () => { if (!kbOpen) return; const back = kbOpen.back; kbOpen.remove(); kbOpen = null; if (back && back.focus) back.focus(); };
@@ -132,6 +132,12 @@
   if (bottom) {
     bottom.insertAdjacentHTML('beforeend', '<button type="button" class="f-keys" aria-keyshortcuts="?">Keyboard shortcuts</button>');
     bottom.querySelector('.f-keys').addEventListener('click', kbShow);
+  }
+  // Light / Dark / Auto, between the copyright line and the links (js/theme.js)
+  const fb = ft.querySelector('.foot-bottom');
+  if (fb && window.vanzTheme && !fb.querySelector('.mode-sw')) {
+    const sw = document.createElement('div'); fb.firstElementChild.after(sw);
+    vanzTheme.mountSwitch(sw, 'Appearance');
   }
   document.addEventListener('keydown', (e) => {
     if (kbOpen && (e.key === 'Escape' || e.key === 'Tab')) { e.preventDefault(); if (e.key === 'Escape') kbClose(); return; }

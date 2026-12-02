@@ -78,7 +78,7 @@
       transform: translate(-50%, 20px); opacity: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
     .undo-toast.on { transform: translate(-50%, 0); opacity: 1; }
     .undo-toast.m { bottom: 100px; } /* above the mobile bottom nav */
-    .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: #fff; color: #1e1e1e; font: 600 14px/1 ${UI}; cursor: pointer; }
+    .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--surface); color: var(--ink); font: 600 14px/1 ${UI}; cursor: pointer; }
     .undo-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .undo-toast { transition: none; } }
   </style>`);
@@ -111,20 +111,20 @@
       .bsheet .qa-acts .solid:hover, .go-dock a:hover .go-face { background: ${deep('--m')} !important; color: #fff !important; }
       .cta.ready:hover span { background: transparent !important; color: #fff !important; }
       .b-go:hover { background: ${deep('--lead')} !important; color: #fff !important; }
-      ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) min(l, 0.5) c h) !important; }
+      ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) clamp(var(--l-lo), l, max(0.5, var(--l-hi))) c h) !important; }
     </style>`);
   }
 
   // ---- Size guide, in place: any [data-size-guide] link opens it over the page (its href to Help stays as the fallback) ----
   const GUIDE = [['6', '7.5', '24.1'], ['6.5', '8', '24.5'], ['7', '8.5', '25.0'], ['7.5', '9', '25.4'], ['8', '9.5', '25.8'], ['8.5', '10', '26.2']];
   document.head.insertAdjacentHTML('beforeend', `<style>
-    .sg-intro { margin: -4px 0 16px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
+    .sg-intro { margin: -4px 0 16px; font-size: 15px; line-height: 1.5; color: var(--body); }
     .sg-table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-    .sg-table th, .sg-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #ececec; }
-    .sg-table th { font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #5f5f5f; }
-    .sg-table tr.mine td { font-weight: 600; background: #f6f6f4; }
-    .sg-foot { margin-top: 16px; font-size: 14px; line-height: 1.5; color: #4a4a4a; }
-    .sg-foot a { color: #1e1e1e; text-decoration: underline; text-underline-offset: 3px; }
+    .sg-table th, .sg-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--dk-line, #ececec); }
+    .sg-table th { font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--muted); }
+    .sg-table tr.mine td { font-weight: 600; background: var(--dk-surface-2, #f6f6f4); }
+    .sg-foot { margin-top: 16px; font-size: 14px; line-height: 1.5; color: var(--body); }
+    .sg-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   </style>`);
   bag.sizeGuide = () => {
     const back = document.activeElement, sheet = ROOT === '../';
@@ -160,10 +160,10 @@
   // Any [data-size-wait] link (or the size guide's "Tell us yours") opens it. The request is kept in this browser.
   const WAIT_SIZES = ['M 5 / W 6.5', 'M 5.5 / W 7', 'M 9 / W 10.5', 'M 9.5 / W 11', 'M 10 / W 11.5', 'M 10.5 / W 12', 'M 11 / W 12.5', 'M 12 / W 13.5'];
   document.head.insertAdjacentHTML('beforeend', `<style>
-    .sg-wait { padding: 0; border: 0; background: none; color: #1e1e1e; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    .sw-intro { margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
-    .sw-email { display: flex; flex-direction: column; gap: 6px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #6c6c6c; }
-    .sw-email input { height: 46px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 10px; font: 400 15px/1 ${UI}; color: #1e1e1e; letter-spacing: 0; text-transform: none; }
+    .sg-wait { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .sw-intro { margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--body); }
+    .sw-email { display: flex; flex-direction: column; gap: 6px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--dk-muted, #6c6c6c); }
+    .sw-email input { height: 46px; padding: 0 14px; border: 1px solid var(--dk-line, #d4d4d4); border-radius: 10px; font: 400 15px/1 ${UI}; color: var(--ink); letter-spacing: 0; text-transform: none; }
     .sw-email input:focus { outline: 2px solid #1e1e1e; outline-offset: 1px; }
   </style>`);
   bag.sizeWaitlist = () => {
@@ -329,9 +329,9 @@
   // Nothing is erased by clicking or tabbing: only the explicit button switches.
   document.head.insertAdjacentHTML('beforeend', `<style>
     .saved-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; min-height: 52px; padding: 8px 8px 8px 16px;
-      border-radius: 10px; background: #f7f7f5; box-shadow: inset 0 0 0 1px #dcdcd8; font: 500 15px/1.3 ${UI}; color: #1e1e1e; }
+      border-radius: 10px; background: var(--dk-surface-2, #f7f7f5); box-shadow: inset 0 0 0 1px var(--dk-line, #dcdcd8); font: 500 15px/1.3 ${UI}; color: var(--ink); }
     .saved-card b { font-weight: 700; letter-spacing: .3px; }
-    .saved-card .sc-btn, .sc-back { min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: #1e1e1e; font: 600 14px/1 ${UI};
+    .saved-card .sc-btn, .sc-back { min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 600 14px/1 ${UI};
       text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
     .saved-card .sc-btn:hover, .sc-back:hover { background: rgba(0,0,0,.05); }
     .saved-card .sc-btn:focus-visible, .sc-back:focus-visible { outline: 2px solid #1e1e1e; outline-offset: 2px; }
@@ -416,44 +416,44 @@
   const ROOT = /\/mobile\//.test(location.pathname) ? '../' : '';
   document.head.insertAdjacentHTML('beforeend', `<style>
     .chg-scrim { position: fixed; inset: 0; z-index: 1000; background: rgba(20,20,20,.45); display: flex; align-items: center; justify-content: center; padding: 24px;
-      opacity: 0; transition: opacity .2s ease; font-family: ${UI}; color: #1e1e1e; }
+      opacity: 0; transition: opacity .2s ease; font-family: ${UI}; color: var(--ink); }
     .chg-scrim.on { opacity: 1; }
-    .chg-dlg { width: min(600px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: #fff; border-radius: 20px; padding: 28px;
+    .chg-dlg { width: min(600px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: var(--surface); border-radius: 20px; padding: 28px;
       box-shadow: 0 24px 60px rgba(0,0,0,.25); transform: translateY(16px) scale(.98); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
     .chg-scrim.on .chg-dlg { transform: none; }
     .chg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .chg-head h2 { margin: 0; font: 400 28px/1.1 'Jockey One', sans-serif; }
-    .chg-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f5f5f5; font-size: 24px; line-height: 1; cursor: pointer; color: #6c6c6c; }
-    .chg-x:hover { background: #eaeaea; color: #1e1e1e; }
+    .chg-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--surface-2); font-size: 24px; line-height: 1; cursor: pointer; color: var(--dk-muted, #6c6c6c); }
+    .chg-x:hover { background: var(--dk-surface-2, #eaeaea); color: var(--ink); }
     .chg-dlg [hidden] { display: none !important; } /* asking only for a size: the shoe grid stays out of the way */
-    .chg-why { margin: -6px 0 18px; font-size: 15px; line-height: 1.45; color: #4a4a4a; }
-    .chg-lbl { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: #6c6c6c; }
+    .chg-why { margin: -6px 0 18px; font-size: 15px; line-height: 1.45; color: var(--body); }
+    .chg-lbl { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--dk-muted, #6c6c6c); }
     .chg-lbl span { font-weight: 400; text-transform: none; letter-spacing: 0; }
     .chg-shoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
     .chg-shoe { border: 0; padding: 0; background: none; cursor: pointer; text-align: left !important; font: inherit; color: inherit; }
     .chg-shoe .t { position: relative; display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 0 #1e1e1e; transition: box-shadow .15s; }
     .chg-shoe .t img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); }
     .chg-shoe .n { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chg-shoe .p { display: block; font-size: 12px; color: #6c6c6c; }
-    .chg-shoe:hover .t { box-shadow: 0 0 0 2px #d4d4d4; }
+    .chg-shoe .p { display: block; font-size: 12px; color: var(--dk-muted, #6c6c6c); }
+    .chg-shoe:hover .t { box-shadow: 0 0 0 2px var(--dk-line, #d4d4d4); }
     .chg-shoe[aria-pressed="true"] .t { box-shadow: 0 0 0 3px #1e1e1e; }
-    .chg-shoe[aria-pressed="true"] .t::after { content: '✓'; position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: #1e1e1e; color: #fff;
+    .chg-shoe[aria-pressed="true"] .t::after { content: '✓'; position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--btn); color: var(--btn-fg);
       font: 700 12px/22px ${UI}; text-align: center; }
     .chg-sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
-    .chg-size { text-align: center; height: 44px; border: 1px solid #d4d4d4; border-radius: 10px; background: #fff; font: 500 14px/1 ${UI}; color: #1e1e1e; cursor: pointer; transition: border-color .15s; }
+    .chg-size { text-align: center; height: 44px; border: 1px solid var(--dk-line, #d4d4d4); border-radius: 10px; background: var(--surface); font: 500 14px/1 ${UI}; color: var(--ink); cursor: pointer; transition: border-color .15s; }
     .chg-size:hover { border-color: #1e1e1e; }
-    .chg-size[aria-pressed="true"] { background: #1e1e1e; border-color: #1e1e1e; color: #fff; font-weight: 600; }
+    .chg-size[aria-pressed="true"] { background: var(--btn); border-color: #1e1e1e; color: var(--btn-fg); font-weight: 600; }
     .chg-foot { display: flex; align-items: center; gap: 16px; }
-    .chg-foot .sum { flex: 1; font-size: 14px; color: #6c6c6c; }
-    .chg-foot .sum b { display: block; font: 400 22px/1.2 'Jockey One', sans-serif; color: #1e1e1e; }
-    .chg-ok { height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #1e1e1e; color: #fff; font: 600 15px/1 ${UI}; cursor: pointer; transition: background .2s; }
+    .chg-foot .sum { flex: 1; font-size: 14px; color: var(--dk-muted, #6c6c6c); }
+    .chg-foot .sum b { display: block; font: 400 22px/1.2 'Jockey One', sans-serif; color: var(--ink); }
+    .chg-ok { height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: var(--btn); color: var(--btn-fg); font: 600 15px/1 ${UI}; cursor: pointer; transition: background .2s; }
     .chg-ok:hover { background: #a44b39; }
-    .chg-ok:disabled { background: #d4d4d4; color: #6c6c6c; cursor: not-allowed; }
+    .chg-ok:disabled { background: var(--dk-grey-3, #d4d4d4); color: var(--dk-muted, #6c6c6c); cursor: not-allowed; }
     /* phones: a bottom sheet */
     .chg-scrim.bsheet { align-items: flex-end; padding: 0; }
     .chg-scrim.bsheet .chg-dlg { width: min(430px, 100%); border-radius: 22px 22px 0 0; padding: 14px 20px 22px; max-height: 92vh; transform: translateY(100%); }
     .chg-scrim.bsheet.on .chg-dlg { transform: none; }
-    .chg-scrim.bsheet .chg-dlg::before { content: ''; display: block; width: 44px; height: 4px; margin: 0 auto 14px; border-radius: 2px; background: #d1d1d1; }
+    .chg-scrim.bsheet .chg-dlg::before { content: ''; display: block; width: 44px; height: 4px; margin: 0 auto 14px; border-radius: 2px; background: var(--dk-grey-3, #d1d1d1); }
     .chg-scrim.bsheet .chg-head h2 { font-size: 26px; }
     .chg-scrim.bsheet .chg-sizes { grid-template-columns: repeat(2, 1fr); }
     .chg-scrim.bsheet .chg-ok { flex: 1; }
@@ -532,17 +532,17 @@
     .qa-shoe .t { position: relative; flex: 0 0 72px; height: 72px; border-radius: 12px; overflow: hidden; background: var(--bg); }
     .qa-shoe .t img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); }
     .qa-shoe b { display: block; font: 400 22px/1.15 'Jockey One', sans-serif; }
-    .qa-shoe span { font-size: 14px; color: #5f5f5f; }
+    .qa-shoe span { font-size: 14px; color: var(--muted); }
     .qa-done { text-align: center; padding: 6px 0 2px; }
     .qa-done .tick { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; }
     .qa-done .tick svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
     .qa-done h2 { margin: 0 0 6px; font: 400 28px/1.1 'Jockey One', sans-serif; }
-    .qa-done p { margin: 0 0 22px; font-size: 15px; color: #5f5f5f; }
+    .qa-done p { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
     .qa-acts { display: flex; gap: 10px; }
     .qa-acts > * { flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; font: 600 15px/1 ${UI}; text-decoration: none; cursor: pointer; }
-    .qa-acts .ghost { border: 1px solid #d4d4d4; background: #fff; color: #1e1e1e; }
+    .qa-acts .ghost { border: 1px solid var(--dk-line, #d4d4d4); background: var(--surface); color: var(--ink); }
     .qa-acts .ghost:hover { border-color: #1e1e1e; }
-    .qa-acts .solid { border: 0; background: #1e1e1e; color: #fff; }
+    .qa-acts .solid { border: 0; background: var(--btn); color: var(--btn-fg); }
     .qa-acts .solid:hover { background: #3a3a3a; }
   </style>`);
   // The one "Added to your bag" confirmation, wherever a pair is added (shop and home cards, the product page, profile)
@@ -632,10 +632,10 @@
   };
   document.head.insertAdjacentHTML('beforeend', `<style>
     .card-heart { position: absolute; z-index: 4; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 50%;
-      background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; transition: transform .2s; }
+      background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; transition: transform .2s; }
     .card-heart:hover { transform: scale(1.08); }
     .card-heart svg { overflow: visible; }
-    .card-heart path { fill: none; stroke: #1e1e1e; stroke-width: 2; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
+    .card-heart path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
     .card-heart[aria-pressed="true"] path { fill: #e0303f; stroke: #e0303f; }
     .card-heart.pop svg { animation: ch-pop .45s cubic-bezier(.2,.9,.3,1.6); }
     @keyframes ch-pop { 40% { transform: scale(1.3); } }
@@ -648,7 +648,7 @@
       display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; /* text turns ink on light colours (see "readable text" above) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
     .card-add::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     .card-add:active { transform: scale(.92); }
-    .card-add:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 3px; }
+    .card-add:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) c h); outline-offset: 3px; }
     .card-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
   </style>`);
   const heartBtn = (id, cls) => id ? `<button type="button" class="card-heart ${cls}" data-save="${norm(id)}" aria-pressed="false" aria-label="Save to favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_D}"/></svg></button>` : '';

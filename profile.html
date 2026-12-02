@@ -33,7 +33,7 @@
   .menu a:hover { background: var(--grey-bg); }
   .menu a img { width: 18px; height: 18px; flex-shrink: 0; }
   .menu a span { flex: 1 0 0; min-width: 1px; }
-  .menu a.active { background: rgba(200,92,69,.07); color: color-mix(in srgb, var(--accent) 82%, #000); font-weight: 600; }
+  .menu a.active { background: rgba(200,92,69,.07); color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) c h); font-weight: 600; }
   .menu a.active::after { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); flex-shrink: 0; }
   .menu hr { border: 0; border-top: 1px solid var(--line); height: 0; }
 
@@ -46,7 +46,7 @@
   .field { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 8px; }
   .field label { font-size: 14px; font-weight: 600; color: var(--ink); }
   .field input {
-    width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
     font: 400 16px/1.21 'Source Sans 3', sans-serif; color: var(--ink); outline: none; transition: border-color .2s;
   }
   .field input:focus { border-color: var(--accent); }
@@ -54,36 +54,36 @@
   .addr { display: flex; flex-direction: column; gap: 24px; }
   .addr h2 { line-height: normal; font-family: var(--f-display); font-weight: 400; font-size: 28px; color: var(--ink); }
   .save {
-    align-self: flex-start; background: var(--ink); color: #fff; padding: 16px 48px; border-radius: 100px;
+    align-self: flex-start; background: var(--btn); color: var(--btn-fg); padding: 16px 48px; border-radius: 100px;
     font: 600 16px/1.21 'Source Sans 3', sans-serif; transition: background .2s;
   }
   .save:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
 
   /* ---------- Presentation: "your colour" — pick a shoe and the profile wears its signature (data in js/products.js) ---------- */
-  .main { --m: var(--accent); --tint: color-mix(in srgb, var(--m) 10%, #fff); }
-  .avatar { position: relative; overflow: hidden; background: var(--tint); border-color: color-mix(in srgb, var(--m) 25%, #fff);
+  .main { --m: var(--accent); --tint: color-mix(in srgb, var(--m) 10%, var(--surface)); }
+  .avatar { position: relative; overflow: hidden; background: var(--tint); border-color: color-mix(in srgb, var(--m) 25%, var(--surface));
     display: flex; align-items: center; justify-content: center; transition: background .5s, border-color .5s; }
   .avatar .a-motif { position: absolute; inset: 0; opacity: .22; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); transition: background .5s; }
-  .avatar .ini { position: relative; font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--m); transition: color .5s; }
-  .avatar::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; box-shadow: inset 0 0 0 3px #fff; }
+  .avatar .ini { position: relative; font-family: var(--f-display); font-size: 34px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
+  .avatar::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--surface); }
   .brief .avatar { animation: pop .6s cubic-bezier(.2,.9,.3,1.3) both; }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } }
 
   .fav { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .fav p { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
-  .fav p b { font-weight: 600; color: var(--m); transition: color .5s; }
+  .fav p b { font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
   .fav .dots { display: flex; gap: 8px; }
   .fav button { width: 20px; height: 20px; border-radius: 50%; background: var(--c);
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s; }
+    box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s; }
   .fav button:hover { transform: scale(1.15); }
-  .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+  .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
 
-  .menu a.active { background: color-mix(in srgb, var(--m) 8%, #fff); color: color-mix(in srgb, var(--m) 82%, #000); transition: background .5s, color .5s; }
+  .menu a.active { background: color-mix(in srgb, var(--m) 8%, var(--surface)); color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) c h); transition: background .5s, color .5s; }
   .menu a.active::after { background: var(--m); }
   .menu a { transition: background .2s, transform .2s; }
   .menu a:hover { transform: translateX(3px); }
   .field input { transition: border-color .2s, box-shadow .2s; }
-  .field input:focus { border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
+  .field input:focus { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
   .save { transition: background .3s, transform .2s, box-shadow .2s; min-width: 220px; }
   .save:hover { background: var(--m); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 28%, transparent); }
   .save.done { background: var(--m); }
@@ -104,8 +104,8 @@
   .menu a img { transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
   .menu a:hover img { transform: translateY(-2px) rotate(-10deg); }
   .save.dirty::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--m);
-    box-shadow: 0 0 0 2px #fff; animation: pop .35s cubic-bezier(.2,.9,.3,1.5); }
-  .save.dirty:hover::after { background: #fff; box-shadow: none; }
+    box-shadow: 0 0 0 2px var(--surface); animation: pop .35s cubic-bezier(.2,.9,.3,1.5); }
+  .save.dirty:hover::after { background: var(--surface); box-shadow: none; }
 
   /* ---------- Saved pairs (the hearts from the product pages, kept in this browser) ---------- */
   .saved { margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 120px; }
@@ -113,22 +113,22 @@
   .sv-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: normal; color: var(--ink); }
   .sv-count { font-size: 14px; color: var(--muted); }
   .sv-all { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
-  .sv-all:hover { color: var(--m, var(--accent)); }
+  .sv-all:hover { color: oklch(from var(--m, var(--accent)) clamp(var(--l-lo), l, 1) c h); }
   .sv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s; }
   .sv-card.out { opacity: 0; transform: scale(.94); }
   .sv-tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg); }
   .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .sv-card:hover .sv-tile img { transform: translateY(-5px) rotate(-10deg) scale(1.04); }
-  .sv-heart { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: #fff;
+  .sv-heart { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
     display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s; }
   .sv-heart:hover { transform: scale(1.08); }
   .sv-heart svg { width: 18px; height: 18px; overflow: visible; }
   .sv-heart svg path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }
   .sv-name { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.21; color: var(--ink); }
-  .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: var(--accent); }
+  .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
   .sv-cat { font-size: 13px; line-height: 1.21; color: var(--muted); margin-top: -6px; }
-  .sv-add { height: 38px; border-radius: 8px; background: #000; color: #fff; font: 600 13px/1 'Source Sans 3', sans-serif; transition: background .2s; }
+  .sv-add { height: 38px; border-radius: 8px; background: var(--dk-btn, #000); color: var(--btn-fg); font: 600 13px/1 'Source Sans 3', sans-serif; transition: background .2s; }
   .sv-add:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
   .sv-add.done { background: #02946b; }
   .sv-empty { display: flex; align-items: center; gap: 16px; padding: 24px; border: 1.5px dashed var(--line); border-radius: 14px; }
@@ -137,7 +137,7 @@
   .sv-empty svg path { fill: none; stroke: #c9c9c9; stroke-width: 2; stroke-linejoin: round; }
   .sv-empty p { flex: 1; font-size: 15px; line-height: 1.4; color: var(--muted); }
   .sv-empty p b { color: var(--ink); font-weight: 600; }
-  .sv-empty a { padding: 10px 18px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+  .sv-empty a { padding: 10px 18px; border-radius: 100px; background: var(--btn); color: var(--btn-fg); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s; }
   .sv-empty a:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
   .menu .m-heart { width: 18px; height: 18px; flex-shrink: 0; overflow: visible; }
   .menu .m-heart path { fill: none; stroke: #6c6c6c; stroke-width: 2; stroke-linejoin: round; }
@@ -148,65 +148,69 @@
   /* ---------- Own design (like the mobile profile): a soft page in your colour, the profile card wearing your colour and
      its pattern, the colour picker as its own row of big named swatches, menus grouped into soft boxes with › arrows,
      and the form and saved pairs on white cards ---------- */
-  .main { background: color-mix(in srgb, var(--m) 4%, #f7f7f4); transition: background .5s; }
+  .main { background: color-mix(in srgb, var(--m) 4%, var(--dk-page, #f7f7f4)); transition: background .5s; }
   .sidebar { border-right: 0; padding-right: 0; gap: 24px; }
   .brief { position: relative; overflow: hidden; align-items: flex-start; text-align: left; padding: 24px; border-radius: 20px;
-    background: color-mix(in srgb, var(--m) 10%, #fff); transition: background .5s; }
+    background: color-mix(in srgb, var(--m) 10%, var(--surface)); transition: background .5s; }
   .brief .b-motif { position: absolute; inset: 0; opacity: .14; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); pointer-events: none; transition: background .5s; }
-  .brief .b-fade { position: absolute; inset: 0; background: linear-gradient(110deg, color-mix(in srgb, var(--m) 10%, #fff) 35%, transparent); pointer-events: none; transition: background .5s; }
+  .brief .b-fade { position: absolute; inset: 0; background: linear-gradient(110deg, color-mix(in srgb, var(--m) 10%, var(--surface)) 35%, transparent); pointer-events: none; transition: background .5s; }
   .brief > :not(.b-motif):not(.b-fade) { position: relative; }
-  .brief .avatar { width: 72px; height: 72px; background: #fff; border: 0; box-shadow: 0 0 0 3px #fff; }
+  .brief .avatar { width: 72px; height: 72px; background: var(--surface); border: 0; box-shadow: 0 0 0 3px var(--surface); }
   .brief .avatar .ini { font-size: 28px; }
   .brief .avatar.pop { animation: av-pop .5s cubic-bezier(.2,.9,.3,1.5); }
   @keyframes av-pop { 40% { transform: scale(1.12); } }
   .identity .nm { font-size: 26px; }
   .brief .fav-lbl { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
-  .brief .fav-lbl b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--m); transition: color .5s; }
+  .brief .fav-lbl b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: 0; text-transform: none; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
   .menu { gap: 0; }
   .menu .m-title { margin: 14px 0 8px 4px; font-family: var(--f-display); font-size: 20px; line-height: 1.2; color: var(--ink); }
   .menu .m-title::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--m); vertical-align: middle; transition: background .5s; }
   .menu .m-title:first-child { margin-top: 0; }
-  .menu .m-box { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04); }
+  .menu .m-box { background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04); }
   .menu .m-box a { position: relative; border-radius: 0; padding: 13px 16px; }
   .menu .m-box a + a::before { content: ''; position: absolute; left: 46px; right: 16px; top: 0; height: 1px; background: var(--line); }
-  .menu a:hover { transform: none; background: color-mix(in srgb, var(--m) 6%, #fff); }
+  .menu a:hover { transform: none; background: color-mix(in srgb, var(--m) 6%, var(--surface)); }
   .menu a .arr { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
-  .menu a:hover .arr { color: var(--m); transform: translateX(4px); }
+  .menu a:hover .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transform: translateX(4px); }
   .menu a.active::after { display: none; }
-  .menu a.active .arr { color: var(--m); }
+  .menu a.active .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .menu .m-out { margin-top: 16px; border-radius: 14px; }
-  .menu .m-out:hover { background: #fff; }
+  .menu .m-out:hover { background: var(--surface); }
 
   .content { gap: 24px; }
   .t-block { margin-bottom: 8px; }
-  .card { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.05); }
+  .card { background: var(--surface); border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.05); }
   .card > h2, .addr h2, .pick-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 26px; line-height: normal; color: var(--ink); }
   .fields.card { gap: 22px; }
   .fields > hr { display: none; }
   .addr { padding-top: 6px; }
   .card:focus-within { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--m) 35%, transparent), 0 14px 34px color-mix(in srgb, var(--m) 10%, transparent); }
   .card { transition: box-shadow .3s; }
-  .field input { background: #f7f7f5; }
-  .field input:focus { background: #fff; }
+  .field input { background: var(--dk-surface-2, #f7f7f5); }
+  .field input:focus { background: var(--surface); }
   .pick { display: flex; flex-direction: column; gap: 18px; }
   .pick-head { display: flex; align-items: baseline; justify-content: space-between; }
   .pick-head p { font-size: 14px; color: var(--muted); }
   .swatches { display: flex; justify-content: space-between; }
   .swatches button { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.2 'Source Sans 3', sans-serif; color: var(--muted); cursor: pointer; }
   .swatches button i { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--c);
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 2px #fff, 0 0 0 3px transparent; transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
+    box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
   .swatches button:hover i { transform: scale(1.08); }
-  .swatches button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--c-ring, var(--c)); }
+  .swatches button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--surface), 0 0 0 5px var(--c-ring, var(--c)); }
   .swatches button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Source Sans 3', sans-serif; color: var(--tick, #fff); }
   .swatches button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
-  .swatches button:focus-visible { outline: none; } .swatches button:focus-visible i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #fff, 0 0 0 5px var(--ink); }
+  .swatches button:focus-visible { outline: none; } .swatches button:focus-visible i { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--surface), 0 0 0 5px var(--ink); }
   .swatches button:active i { transform: scale(.92); }
+  .swatches button.def i { background: linear-gradient(135deg, #fff 0 50%, var(--accent) 50% 100%); box-shadow: inset 0 0 0 1px var(--dot-ring); } /* Default: white pages, the Kerbside orange */
+  .appear { display: flex; flex-direction: column; gap: 16px; } .appear .mode-sw { align-self: flex-start; }
   .saved.card { margin-top: 0; border-top: 0; padding-top: 28px; }
-  .sv-name b { color: var(--pm); }
+  .sv-name b { color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) c h); }
   .sv-add { border-radius: 10px; background: #1e1e1e; }
   .sv-add:hover { background: var(--pm); }
   @media (prefers-reduced-motion: reduce) { .brief .avatar.pop { animation: none; } .swatches button i { transition: none; } }
 </style>
+<link href="css/theme.css" rel="stylesheet">
+<script src="js/theme.js"></script>
 </head>
 <body>
 <div class="page">
@@ -250,6 +254,10 @@
       <section class="card pick" aria-labelledby="pick-h">
         <div class="pick-head"><h2 id="pick-h">Your colour</h2><p>The site wears it: header, bag, shop and more</p></div>
         <div class="swatches" id="fav" role="group" aria-label="Pick your colour"></div>
+      </section>
+      <section class="card appear" aria-labelledby="appear-h">
+        <div class="pick-head"><h2 id="appear-h">Appearance</h2><p>Auto follows your device's light or dark setting</p></div>
+        <div id="mode-sw"></div>
       </section>
       <div class="fields card">
         <h2>Contact details</h2>
@@ -299,38 +307,45 @@
   try { saved = localStorage.getItem('vanz-fav'); } catch (e) {}
   const title = (w) => w.charAt(0) + w.slice(1).toLowerCase();
 
-  // big named swatches (like the mobile profile); Chalk, Sun and Rose get a dark tick, Chalk a darker ring so it reads on white
-  fav.innerHTML = VANZ_PRODUCTS.map((p) => {
+  // big named swatches (like the mobile profile); Chalk, Sun and Rose get a dark tick, Chalk a darker ring so it reads on white.
+  // First: Default, the plain Kerbside look (white pages, the Kerbside orange)
+  fav.innerHTML = `<button type="button" class="def" data-id="" aria-label="Default (the classic Kerbside look)" style="--c:var(--accent);--c-ring:var(--accent);--tick:#1e1e1e"><i></i>Default</button>` + VANZ_PRODUCTS.map((p) => {
     const g = VANZ_SIG[p.id], light = ['white', 'yellow', 'pink'].includes(p.id);
     return `<button type="button" data-id="${p.id}" aria-label="${title(g.word)} (${p.name})" style="--c:${g.cw[0][1]};--c-ring:${p.id === 'white' ? '#8f8a7c' : g.cw[0][1]};--tick:${light ? '#1e1e1e' : '#fff'}"><i></i>${title(g.word)}</button>`;
   }).join('');
 
   function pick(id, animate) {
-    const s = VANZ_SIG[id];
+    const s = VANZ_SIG[id] || { m: 'var(--accent)', mask: VANZ_SIG.red.mask, word: 'DEFAULT' }; // no colour: the Kerbside orange
+    const word = VANZ_SIG[id] ? s.word : 'KERBSIDE';
     main.style.setProperty('--m', s.m);
     main.style.setProperty('--mask', s.mask);
     document.getElementById('fav-name').textContent = title(s.word);
-    fav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id));
+    fav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === (VANZ_SIG[id] ? id : '')));
     if (animate) {
-      echo.classList.add('swap'); setTimeout(() => { echo.textContent = s.word; echo.classList.remove('swap'); }, 200);
+      echo.classList.add('swap'); setTimeout(() => { echo.textContent = word; echo.classList.remove('swap'); }, 200);
       const av = document.querySelector('.brief .avatar'); av.classList.remove('pop'); void av.offsetWidth; av.classList.add('pop');
     }
-    else echo.textContent = s.word;
+    else echo.textContent = word;
   }
   fav.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     pick(b.dataset.id, true);
-    try { localStorage.setItem('vanz-fav', b.dataset.id); } catch (err) {}
+    if (window.vanzTheme) vanzTheme.setFav(b.dataset.id || null); // saves it and tints the page straight away
     const hdr = document.querySelector('.header'); // the header's accent follows the choice straight away
     if (hdr) {
-      const g = VANZ_SIG[b.dataset.id];
-      hdr.style.setProperty('--h-acc', g.m); hdr.style.setProperty('--h-mask', g.mask);
-      const acct = hdr.querySelector('.actions a[href="profile.html"]');
-      if (acct && !acct.querySelector('.h-me')) acct.insertAdjacentHTML('beforeend', '<span class="h-me" aria-hidden="true"></span>');
-      if (acct) acct.setAttribute('aria-label', `Account · ${title(g.word)}`);
+      const g = VANZ_SIG[b.dataset.id], acct = hdr.querySelector('.actions a[href="profile.html"]');
+      if (g) {
+        hdr.style.setProperty('--h-acc', g.m); hdr.style.setProperty('--h-mask', g.mask);
+        if (acct && !acct.querySelector('.h-me')) acct.insertAdjacentHTML('beforeend', '<span class="h-me" aria-hidden="true"></span>');
+        if (acct) acct.setAttribute('aria-label', `Account · ${title(g.word)}`);
+      } else {
+        hdr.style.removeProperty('--h-acc'); hdr.style.setProperty('--h-mask', VANZ_SIG.red.mask);
+        if (acct) { const d = acct.querySelector('.h-me'); if (d) d.remove(); acct.setAttribute('aria-label', 'Account'); }
+      }
     }
   });
-  pick(VANZ_SIG[saved] ? saved : 'red', false);
+  pick(VANZ_SIG[saved] ? saved : '', false);
+  if (window.vanzTheme) vanzTheme.mountSwitch(document.getElementById('mode-sw'), 'Appearance');
 
   // A little confirmation on save
   const form = document.querySelector('.content'), save = form.querySelector('.save');

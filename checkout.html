@@ -27,16 +27,16 @@
   .fld { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 8px; }
   .fld label { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--muted); white-space: nowrap; }
   .fld input {
-    width: 100%; padding: 11px 15px; background: #f9f9f9; border: 1px solid var(--line); border-radius: 8px; outline: none;
+    width: 100%; padding: 11px 15px; background: var(--dk-surface-2, #f9f9f9); border: 1px solid var(--line); border-radius: 8px; outline: none;
     font-family: var(--f-ui); font-size: 16px; line-height: var(--lh-ui); color: var(--ink); transition: border-color .2s;
   }
   .fld input:focus { border-color: var(--accent); }
-  .fld input::placeholder { color: #6c6c6c; opacity: 1; }
+  .fld input::placeholder { color: var(--dk-muted, #6c6c6c); opacity: 1; }
   /* a field that needs fixing: red edge and a line under it naming the problem */
-  .fld input[aria-invalid="true"] { border-color: #c4291f; background: #fff; box-shadow: 0 0 0 3px rgba(196,41,31,.1); }
+  .fld input[aria-invalid="true"] { border-color: #c4291f; background: var(--surface); box-shadow: 0 0 0 3px rgba(196,41,31,.1); }
   .co-left hr { border: 0; border-top: 1px solid var(--line); height: 0; }
 
-  .summary { flex: 1 1 0; min-width: 0; height: 617px; padding: 32px; border-radius: 16px; background: #f9f9f9; display: flex; flex-direction: column; gap: 24px; }
+  .summary { flex: 1 1 0; min-width: 0; height: 617px; padding: 32px; border-radius: 16px; background: var(--dk-surface-2, #f9f9f9); display: flex; flex-direction: column; gap: 24px; }
   .summary h2 { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: normal; color: var(--ink); }
   .item { display: flex; gap: 16px; align-items: center; }
   .thumb { position: relative; width: 100px; height: 100px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
@@ -56,7 +56,7 @@
     width: 386px; padding: 16px; border-radius: 12px; background: #919191; text-align: center;
     font-family: var(--f-jeju); font-size: 15px; line-height: normal; color: #fff; white-space: nowrap; transition: background .2s;
   }
-  .place:hover { background: var(--ink); }
+  .place:hover { background: var(--panel); }
 
   /* Layout B (Ink High and the four women's pairs): wider form, Source Sans text */
   .co.b { padding: 80px; --f-ui: var(--f-sans); --lh-ui: var(--lh-sans); }
@@ -67,14 +67,14 @@
   /* Red variant: white summary card with a border */
   .co.red { padding: 85.45px 80px 11px; }
   .co.red .co-left { height: 744.55px; }
-  .co.red .summary { height: 593px; background: #fff; border: 1px solid var(--line); padding: 31px; }
+  .co.red .summary { height: 593px; background: var(--surface); border: 1px solid var(--line); padding: 31px; }
 
   /* ---------- Presentation: the shoe's signature (shared data in js/products.js) ---------- */
   .co { --m: var(--ink); }
   .summary { height: auto !important; position: sticky; top: 122px; }
   .show {
     position: relative; height: 200px; border-radius: 12px; overflow: hidden;
-    background: color-mix(in srgb, var(--m) 9%, #fff);
+    background: color-mix(in srgb, var(--m) 9%, var(--surface));
   }
   .show .word {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
@@ -90,20 +90,20 @@
   .show .shoe { position: absolute; left: 50%; top: 50%; width: 236px; height: 236px; margin: -128px 0 0 -118px;
     animation: shoe-in .9s cubic-bezier(.2,.8,.2,1) both, float 5.5s ease-in-out 1s infinite; }
   .show .shoe img { width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--tilt, -6deg)); }
-  .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: #fff;
-    font-family: var(--f-ui); font-size: 12px; line-height: var(--lh-ui); color: var(--m); letter-spacing: .4px; text-transform: uppercase; }
+  .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: var(--surface);
+    font-family: var(--f-ui); font-size: 12px; line-height: var(--lh-ui); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); letter-spacing: .4px; text-transform: uppercase; }
   @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 20px)) rotate(var(--in-r, 0deg)); } }
   @keyframes float { 50% { transform: translateY(-7px); } }
   @keyframes ground { 50% { transform: scaleX(.86); opacity: .7; } }
   @keyframes word-in { from { opacity: 0; letter-spacing: 24px; } }
   .item .thumb { display: none; }
   .meta .cw { display: flex; gap: 5px; margin-top: 2px; }
-  .meta .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .meta .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
 
   .co-sec h2 { display: flex; align-items: center; gap: 10px; }
   .co-sec h2 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff;
     display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
-  .fld input:focus { border-color: var(--m); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); background: #fff; }
+  .fld input:focus { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); background: var(--surface); }
   .fld input { transition: border-color .2s, box-shadow .2s, background .2s; }
   .place { background: var(--m) !important; transition: transform .2s, box-shadow .2s, filter .2s; }
   .place:hover { transform: translateY(-2px); filter: brightness(1.1); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
@@ -118,7 +118,7 @@
 
   /* ---------- More signature ---------- */
   /* each section's number turns into a tick once its fields are filled */
-  .co-sec h2 .n { position: relative; background: #fff; color: var(--m); box-shadow: inset 0 0 0 1.5px var(--m);
+  .co-sec h2 .n { position: relative; background: var(--surface); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); box-shadow: inset 0 0 0 1.5px var(--m);
     transition: background .3s, color .3s, transform .3s cubic-bezier(.2,.9,.3,1.5); }
   .co-sec h2 .n::before { content: attr(data-n); }
   .co-sec.done h2 .n { background: var(--m); color: #fff; transform: scale(1.08); }
@@ -126,7 +126,7 @@
   .co-sec h2 .n { font-size: 0; } .co-sec h2 .n::before { font-size: 15px; }
   /* Place Order hands over to the confirmation through a wash of the shoe's colour, pattern and a tick */
   .wash { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; pointer-events: none;
-    background: color-mix(in srgb, var(--m) 12%, #fff); opacity: 0; transition: opacity .16s ease-out; }
+    background: color-mix(in srgb, var(--m) 12%, var(--surface)); opacity: 0; transition: opacity .16s ease-out; }
   .wash.on { opacity: 1; pointer-events: auto; }
   .wash .w-pat { position: absolute; inset: 0; opacity: .14; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
   /* the tick pops straight away (no waiting); the confirmation page opens with the same tick in the same place, then the wash lifts */
@@ -139,7 +139,7 @@
   .items { display: flex; flex-direction: column; gap: 16px; max-height: 336px; overflow-y: auto; margin-right: -8px; padding-right: 8px; }
   .items .item .thumb { display: block; width: 72px; height: 72px; background: var(--bg); }
   .items .item .thumb img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; transform: rotate(-6deg); }
-  .items .item .nm a:hover { color: var(--m); }
+  .items .item .nm a:hover { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
 
   .items .item { position: relative; }
   .co-demo { margin: -6px 0 2px; font-family: var(--f-ui); font-size: 14px; line-height: 1.45; color: var(--muted); }
@@ -154,68 +154,68 @@
   /* ---------- Own design (like the mobile payment page): a soft page in the shoe's colour, each step on its own card,
      a trail from cart to confirmation that fills as you go, every pair on a soft card with its name in outline and a bin,
      Place order carrying the total, a mailing-list tick, and numbers that bump when they change ---------- */
-  .co { background: color-mix(in srgb, var(--m) 5%, #f7f7f4); }
+  .co { background: color-mix(in srgb, var(--m) 5%, var(--dk-page, #f7f7f4)); }
   .co-left { height: auto !important; gap: 24px; }
   .co-left > hr { display: none; }
   .co-left h1 { position: relative; height: auto; width: max-content; }
   .co-left h1::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 48px; height: 4px; border-radius: 2px; background: var(--m); }
   .trail { display: flex; align-items: center; gap: 0; list-style: none; margin: 8px 0 8px; padding: 0; }
-  .trail li { display: flex; align-items: center; gap: 8px; font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: #5c5c5c; white-space: nowrap; transition: color .3s; }
+  .trail li { display: flex; align-items: center; gap: 8px; font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--dk-muted, #5c5c5c); white-space: nowrap; transition: color .3s; }
   .trail li + li::before { content: ''; width: 56px; height: 2px; margin: 0 12px; border-radius: 1px;
     background: linear-gradient(90deg, var(--m) 50%, #dcdcd8 50%) right / 200% 100% no-repeat; transition: background-position .45s cubic-bezier(.2,.8,.2,1); }
   .trail li.done + li::before { background-position: left; }
-  .trail i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #cfcfca; background: #fff; display: inline-flex; align-items: center; justify-content: center;
+  .trail i { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--dk-line, #cfcfca); background: var(--surface); display: inline-flex; align-items: center; justify-content: center;
     font: 600 11px/1 'Source Sans 3', sans-serif; font-style: normal; color: var(--muted); transition: background .3s, box-shadow .3s, color .3s; }
   .trail li.done, .trail li.now { color: var(--ink); }
-  .trail li.now i { box-shadow: inset 0 0 0 1.5px var(--m); color: var(--m); }
+  .trail li.now i { box-shadow: inset 0 0 0 1.5px var(--m); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .trail li.done i { background: var(--m); box-shadow: none; color: #fff; font-size: 0; }
   .trail li.done i::before { content: '✓'; font-size: 12px; }
-  .trail a { color: inherit; } .trail a:hover { color: var(--m); }
-  .co-sec { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.05);
+  .trail a { color: inherit; } .trail a:hover { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .co-sec { background: var(--surface); border-radius: 20px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px rgba(0,0,0,.05);
     transition: box-shadow .3s; }
   .co-sec:focus-within { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--m) 40%, transparent), 0 14px 34px color-mix(in srgb, var(--m) 12%, transparent); }
-  .co-sec .fld input { background: #f7f7f5; }
+  .co-sec .fld input { background: var(--dk-surface-2, #f7f7f5); }
   .mail { display: flex; align-items: center; gap: 12px; padding: 4px 4px 0; cursor: pointer; font-family: var(--f-ui); font-size: 15px; line-height: var(--lh-ui); color: var(--muted); width: max-content; }
   .mail input { position: absolute; opacity: 0; pointer-events: none; }
-  .mail .box { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #c9c9c4; background: #fff; display: inline-flex; align-items: center; justify-content: center;
+  .mail .box { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px #c9c9c4; background: var(--surface); display: inline-flex; align-items: center; justify-content: center;
     color: #fff; font: 600 13px/1 'Source Sans 3', sans-serif; transition: background .2s, box-shadow .2s, transform .2s cubic-bezier(.2,.9,.3,1.5); }
   .mail input:checked + .box { background: var(--m); box-shadow: none; transform: scale(1.06); }
   .mail input:checked + .box::before { content: '✓'; }
   .mail input:focus-visible + .box { box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 25%, transparent), inset 0 0 0 1.5px var(--m); }
   .mail:hover { color: var(--ink); }
 
-  .co .summary, .co.red .summary { background: #fff; border: 0; padding: 32px; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 40px rgba(0,0,0,.07); }
+  .co .summary, .co.red .summary { background: var(--surface); border: 0; padding: 32px; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 14px 40px rgba(0,0,0,.07); }
   .s-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .s-head .edit { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: var(--m); text-decoration: underline;
+  .s-head .edit { font-family: var(--f-ui); font-size: 14px; line-height: var(--lh-ui); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); text-decoration: underline;
     text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .s-head .edit:hover { text-decoration-color: var(--m); }
   .items { gap: 10px; }
-  .items .item { overflow: hidden; gap: 12px; padding: 10px 6px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--m) 6%, #f7f7f4);
+  .items .item { overflow: hidden; gap: 12px; padding: 10px 6px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--m) 6%, var(--dk-page, #f7f7f4));
     transition: opacity .25s ease, transform .25s ease; }
   .items .item > :not(.i-word) { position: relative; z-index: 1; }
   .items .item .i-word { position: absolute; z-index: 0; right: 96px; bottom: -14px; font-family: var(--f-display); font-size: 72px; line-height: 1; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1px var(--m); opacity: .16; pointer-events: none; user-select: none; }
-  .items .item .thumb { background: #fff; }
+  .items .item .thumb { background: var(--surface); }
   .items .item.leaving { opacity: 0; transform: translateX(30px); }
   .i-rm { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer;
     transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
   .i-rm svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .i-rm:hover, .i-rm:focus-visible { background: #fdf1f0; color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
+  .i-rm:hover, .i-rm:focus-visible { background: var(--dk-surface-2, #fdf1f0); color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
   /* a pair added without a size: the size line becomes the button that asks for one */
-  .need-size { padding: 0; border: 0; background: none; font: inherit; color: color-mix(in srgb, var(--m, #b9533d) 82%, #000); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .need-size { padding: 0; border: 0; background: none; font: inherit; color: oklch(from color-mix(in srgb, var(--m, #b9533d) 82%, #000) clamp(var(--l-lo), l, 1) c h); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .need-size:hover { text-decoration-thickness: 2px; }
-  .need-size:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; border-radius: 2px; }
+  .need-size:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) c h); outline-offset: 2px; border-radius: 2px; }
   /* keyboard focus gets a visible ring, not just a colour change */
-  .i-rm:focus-visible { outline: 2px solid var(--m, #1e1e1e); outline-offset: 2px; }
+  .i-rm:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) c h); outline-offset: 2px; }
   .i-rm:active { transform: scale(.92); }
-  .t-row span:last-child { color: var(--m); }
+  .t-row span:last-child { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .place { width: 100% !important; letter-spacing: .5px; }
   .s-note { margin-top: -12px; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--f-ui); font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
   .co-help { margin: -6px 0 0; text-align: center; font-family: var(--f-ui); font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
   .co-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .s-note svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); display: inline-block; }
-  @keyframes bump { 40% { transform: scale(1.14); color: var(--m); } }
+  @keyframes bump { 40% { transform: scale(1.14); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); } }
   @media (prefers-reduced-motion: reduce) { .bump { animation: none; } .trail li + li::before, .items .item, .co-sec { transition: none; } }
 
   .back-btn { padding: 9.565px 8.29px; }
@@ -223,6 +223,8 @@
   /* quieter: no ghost colour word behind every line; the one showcase above keeps the colour */
   .items .item .i-word { display: none; }
 </style>
+<link href="css/theme.css" rel="stylesheet">
+<script src="js/theme.js"></script>
 </head>
 <body>
 <div class="page" id="co-page">
@@ -319,8 +321,10 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   const id = CO_ID, c = CO[id], p = vanzProduct(id);
   const co = document.getElementById('co');
   co.className = 'co ' + c.layout;
-  co.style.setProperty('--c-price', c.price);
-  if (c.title) co.style.setProperty('--c-title', c.title);
+  const ad = (v) => (window.vanzTheme ? vanzTheme.adapt('text', v) : v); // dark mode lifts the colour (js/theme.js)
+  if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: this page colours itself in script, so redraw it
+  co.style.setProperty('--c-price', ad(c.price));
+  if (c.title) co.style.setProperty('--c-title', ad(c.title));
   document.getElementById('back').href = 'cart.html';
   document.getElementById('back').setAttribute('aria-label', 'Back to your bag');
   document.getElementById('place').href = `confirmation.html?shoe=${id}&order=1`;

@@ -1,0 +1,152 @@
+/* Kerbside theme layer: loaded last in every page's <head>, after the page's own styles.
+   Colours are named by role. Light mode keeps the original values; "Your colour" adds a barely-there wash to the
+   page (cards and fields stay clean so they still lift off it); dark mode swaps the roles for a soft charcoal set.
+   js/theme.js sets html[data-theme], html[data-fav] and --fav-tint before the page paints. */
+
+/* the desktop roles (same values as vanz.css), so the phone pages can use them too; zero specificity, so a page's
+   own values (Home sets its own greys) always win */
+:where(html) { --ink: #1e1e1e; --body: #4a4a4a; --muted: #5f5f5f; --line: #eaeaea; --sand: #f3f1ed; }
+
+:root {
+  --page: #fff;            /* the page itself */
+  --surface: #fff;         /* cards, fields, sheets, header */
+  --surface-2: #f5f5f5;    /* quiet fills: chips, hovers, image wells */
+  --grey-3: #d9d9d9;       /* stronger fills: track lines, sheet handles, size buttons, disabled buttons */
+  --grey-3-hover: #cfcfcf;
+  --btn: #1e1e1e;          /* solid dark buttons */
+  --btn-fg: #fff;
+  --btn-hover: #000;
+  --on-ink: #fff;          /* text on an --ink fill */
+  --panel: #1e1e1e;        /* always-dark panels: footer, the kerb quote, toasts */
+  --shade: rgba(0,0,0,.08);
+  --l-lo: 0;               /* accent text: in light mode a colour is darkened until it reads on white … */
+  --l-hi: 0;               /* … in dark mode it is lightened instead (see the clamp() uses) */
+  --img-dim: 1;
+  --dot-ring: rgba(0,0,0,.14); /* the hairline round a colour swatch */
+}
+/* your colour: a ~3% wash on the page and the screen around the phone frame */
+html[data-fav] { --page: color-mix(in srgb, var(--fav-tint) 3.5%, #fff); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131313;
+  --surface: #1c1c1c;
+  --surface-2: #262626;
+  --grey-3: #333;
+  --grey-3-hover: #3d3d3d;
+  --btn: #ececec;
+  --btn-fg: #121212;
+  --btn-hover: #fff;
+  --on-ink: #121212;
+  --panel: #0b0b0b;
+  --shade: rgba(0,0,0,.45);
+  --l-lo: .76;
+  --l-hi: 1;
+  --img-dim: .92;
+  --dot-ring: rgba(255,255,255,.3);
+  /* desktop roles */
+  --ink: #ececec;
+  --body: #c9c9c9;
+  --muted: #a8a8a8;
+  --foot-muted: #9a9a9a;
+  --line: #2e2e2e;
+  --sand: #1b1b1a;
+  --grey-bg: #222;
+  /* phone roles */
+  --m-ink: #ececec;
+  --m-muted: #a8a8a8;
+  --m-line: #3a3a3a;
+  --m-soft: #222;
+  /* where a page had its own near-match grey, it reads var(--dk-role, its original): light mode keeps the original
+     exactly; dark mode takes the role */
+  --dk-page: var(--page); --dk-surface-2: var(--surface-2); --dk-line: var(--line); --dk-muted: var(--muted);
+  --dk-ink: var(--ink); --dk-m-ink: var(--m-ink); --dk-m-muted: var(--m-muted); --dk-btn: var(--btn); --dk-grey-3: var(--grey-3);
+}
+html[data-theme="dark"][data-fav] {
+  --page: color-mix(in srgb, var(--fav-tint) 6%, #131313);
+  --surface: color-mix(in srgb, var(--fav-tint) 4%, #1c1c1c);
+  --surface-2: color-mix(in srgb, var(--fav-tint) 5%, #262626);
+}
+
+/* the page grounds */
+html, body, .page { background: var(--page); }
+.screen { background: var(--page); }
+body:has(.screen) { background: color-mix(in srgb, var(--page) 88%, #000); }
+@media (max-width: 460px) { body:has(.screen) { background: var(--page); } }
+.header { background: var(--surface); }
+html[data-fav] .header { background: var(--page); }
+
+/* the mode switch (footer and profile) */
+.mode-sw { display: inline-flex; padding: 3px; gap: 2px; border-radius: 100px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line, #eaeaea); }
+.mode-sw button { appearance: none; border: 0; background: none; cursor: pointer; min-height: 36px; padding: 0 14px; border-radius: 100px; font: 600 14px/1 var(--f-sans, sans-serif); color: var(--muted, #5f5f5f);
+  display: inline-flex; align-items: center; gap: 6px; transition: background .2s, color .2s; }
+.mode-sw button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mode-sw button[aria-pressed="true"] { background: var(--surface); color: var(--ink, #1e1e1e); box-shadow: 0 1px 3px var(--shade); }
+.mode-sw button:hover { color: var(--ink, #1e1e1e); }
+.mode-sw button:focus-visible { outline: 2px solid var(--ink, #1e1e1e); outline-offset: 2px; }
+
+/* ---------- dark mode: shared pieces ---------- */
+html[data-theme="dark"] body { color: var(--ink); }
+html[data-theme="dark"] img:not([src$=".svg"]) { filter: brightness(var(--img-dim)); }
+html[data-theme="dark"] .header .actions img,
+html[data-theme="dark"] img[src$="back.svg"], html[data-theme="dark"] img[src$="arrow-left.svg"],
+html[data-theme="dark"] .m-nav img, html[data-theme="dark"] img[src*="/m/nav-"], html[data-theme="dark"] img.ic,
+html[data-theme="dark"] .burger img, html[data-theme="dark"] img[src$="burger.svg"], html[data-theme="dark"] img[src$="search.svg"], html[data-theme="dark"] img[src$="cart.svg"], html[data-theme="dark"] img[src$="user.svg"],
+html[data-theme="dark"] img[src$="heart-black.svg"], html[data-theme="dark"] img[src$="search-sm.svg"], html[data-theme="dark"] img[src$="/m/bag.svg"], html[data-theme="dark"] img[src$="check-off.svg"],
+html[data-theme="dark"] img[src$="chevron-down.svg"], html[data-theme="dark"] img[src$="cart-40.svg"], html[data-theme="dark"] img[src*="/profile/"] { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="dark"] img[src$="profile/user.svg"] { filter: none; } /* already the Kerbside orange: it reads on dark as it is */
+html[data-theme="dark"] .header { border-bottom-color: var(--line); }
+html[data-theme="dark"] .header.scrolled { box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+html[data-theme="dark"] .logo { color: var(--ink); }
+html[data-theme="dark"] .nav a { color: var(--ink); }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { color: var(--ink); }
+html[data-theme="dark"] ::placeholder { color: #8a8a8a; }
+html[data-theme="dark"] .skip-link { background: var(--btn); color: var(--btn-fg); }
+html[data-theme="dark"] .footer, html[data-theme="dark"] .m-foot { border-top: 1px solid #262626; }
+/* pages that set their own grey for a panel: the dark value wins */
+html[data-theme="dark"] .co, html[data-theme="dark"] .summary { --muted: #a8a8a8; }
+
+/* Home hero: the round play / arrow buttons sit on the hero's own colour */
+html[data-theme="dark"] .cw-play, html[data-theme="dark"] .cw-arrow { background: rgba(20,20,20,.6); box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+/* Search: the hero's soft wash */
+html[data-theme="dark"] .page .intro { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+html[data-theme="dark"] .page .intro > .bg { opacity: .06; }
+/* the switch in the (always dark) desktop footer */
+.footer .mode-sw { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.footer .mode-sw button { color: #bdbdbd; }
+.footer .mode-sw button:hover { color: #fff; }
+.footer .mode-sw button[aria-pressed="true"] { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; }
+.footer .mode-sw button:focus-visible { outline-color: #fff; }
+
+/* accent text that sat just under 4.5:1 on its tinted panel: deepened just enough in light mode, lifted in dark */
+.co .item .pr, .co .t-row span:last-child { color: oklch(from var(--c-price) clamp(var(--l-lo), l, max(.5, var(--l-hi))) c h); }
+.totals .ship { color: oklch(from var(--c-ship) clamp(var(--l-lo), l, max(.5, var(--l-hi))) c h); }
+.h-toc a.on { color: oklch(from var(--accent) clamp(var(--l-lo), l, max(.5, var(--l-hi))) c h); }
+/* Home hero: the pale skatepark photo is a texture; in dark mode it stays a faint one instead of a grey wash */
+html[data-theme="dark"] .hero-bg, html[data-theme="dark"] img.bg[src$="hero-bg.jpg"] { opacity: .1; }
+/* About: the drawn kerb at night — concrete stones in shadow, the road a shade darker */
+html[data-theme="dark"] .street .stones { background: #2b2a27; }
+html[data-theme="dark"] .street .stones i { background: linear-gradient(#5a5751, #48453f); box-shadow: inset 0 3px 0 #67645d, inset 0 -2px 0 #3a3834; }
+html[data-theme="dark"] .street .road { background: linear-gradient(#1a1a1a, #0f0f0f); }
+html[data-theme="dark"] .street .road i { background: rgba(255,255,255,.22); }
+/* round add buttons fill with the shoe's colour; Chalk and Ink's near-black fill gets a hairline so it doesn't vanish */
+html[data-theme="dark"] :is(.act, .card-add) { box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
+/* the phone's dark buttons in dark mode: light buttons whose hovers stay light, so the dark label keeps reading */
+html[data-theme="dark"] .btn-black:is(.hover-grey, .hover-grey2):hover { background: #cfcfcf; }
+html[data-theme="dark"] .btn-black.hover-brown:hover { background: #e3b48f; }
+/* switching mode or colour: everything eases across together (js/theme.js adds the class for 0.4s) */
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease, box-shadow .35s ease !important;
+}
+
+/* dialogs and sheets at night: a deeper backdrop and a faint edge, so the panel lifts off the dimmed page */
+html[data-theme="dark"] .chg-scrim, html[data-theme="dark"] .kb-scrim { background: rgba(0,0,0,.66); }
+html[data-theme="dark"] .scrim { background: rgba(0,0,0,.6); }
+html[data-theme="dark"] :is(.chg-dlg, .kb-dlg, .screen .sheet, .drawer) { box-shadow: 0 0 0 1px rgba(255,255,255,.09), 0 24px 60px rgba(0,0,0,.6); }
+html[data-theme="dark"] .drawer { box-shadow: 1px 0 0 rgba(255,255,255,.09), 24px 0 60px rgba(0,0,0,.5); }
+/* the "Removed · Undo" toast at night: a lifted grey with an edge, and a light Undo button */
+html[data-theme="dark"] .undo-toast { background: #2c2c2c; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 32px rgba(0,0,0,.55); }
+html[data-theme="dark"] .undo-toast button { background: var(--btn); color: var(--btn-fg); }
+html[data-theme="dark"] .p-card:hover { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+/* on the phone pages the switch speaks the phone's UI font */
+.screen .mode-sw button { font-family: var(--f-inter, 'Inter', sans-serif); font-size: 13px; }

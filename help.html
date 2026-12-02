@@ -20,39 +20,41 @@
   /* Help: every Help, Support, sizing and account link on the site lands on a section here */
   .h-hero { background: var(--grey-bg); padding: 62px 80px 56px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
   .h-hero h1 { font-family: var(--f-display); font-weight: 400; font-size: 72px; line-height: 1.1; color: var(--ink); }
-  .h-hero p { width: 680px; font-family: var(--f-jeju); font-size: 20px; line-height: 1.5; color: #5c5c5c; }
+  .h-hero p { width: 680px; font-family: var(--f-jeju); font-size: 20px; line-height: 1.5; color: var(--dk-muted, #5c5c5c); }
   .h-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
-  .h-jump a { padding: 10px 18px; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: var(--ink);
+  .h-jump a { padding: 10px 18px; border-radius: 100px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: var(--ink);
     transition: box-shadow .2s, color .2s; }
-  .h-jump a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+  .h-jump a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
   .h-jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   @media (min-width: 761px) { .h-jump { display: none; } } /* on wide screens the contents list beside the text does this job */
 
   .h-body { padding: 80px 80px 120px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 80px; align-items: start; }
   .h-toc { position: sticky; top: 112px; display: flex; flex-direction: column; gap: 4px; }
-  .h-toc a { padding: 10px 14px; border-radius: 10px; font-family: var(--f-sans); font-size: 16px; color: #4a4a4a; transition: background .2s, color .2s; }
+  .h-toc a { padding: 10px 14px; border-radius: 10px; font-family: var(--f-sans); font-size: 16px; color: var(--body); transition: background .2s, color .2s; }
   .h-toc a:hover { background: var(--grey-bg); color: var(--ink); }
-  .h-toc a.on { background: color-mix(in srgb, var(--accent) 10%, #fff); color: var(--accent); font-weight: 600; }
+  .h-toc a.on { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--accent); font-weight: 600; }
   .h-secs { display: flex; flex-direction: column; gap: 72px; max-width: 760px; }
   .h-sec { scroll-margin-top: 112px; } /* clears the sticky header */
   .h-sec h2 { font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--ink); margin-bottom: 16px; }
-  .h-sec p, .h-sec li { font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: #4a4a4a; }
+  .h-sec p, .h-sec li { font-family: var(--f-jeju); font-size: 18px; line-height: 1.6; color: var(--body); }
   .h-sec p + p, .h-sec p + ul, .h-sec ul + p, .h-sec table + p { margin-top: 14px; }
   .h-sec ul { padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
-  .h-sec a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .h-sec a { color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-underline-offset: 3px; }
   .h-sec b { color: var(--ink); }
-  .h-sec:target h2 { color: var(--accent); }
-  .h-note { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: var(--sand); font-family: var(--f-jeju); font-size: 16px; line-height: 1.5; color: #4a4a4a; }
+  .h-sec:target h2 { color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
+  .h-note { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: var(--sand); font-family: var(--f-jeju); font-size: 16px; line-height: 1.5; color: var(--body); }
 
   /* size guide */
   .h-sizes { width: 100%; border-collapse: collapse; margin-top: 8px; font-family: var(--f-sans); font-size: 17px; font-variant-numeric: tabular-nums; }
   .h-sizes th, .h-sizes td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
-  .h-sizes th { font-weight: 600; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; color: #5c5c5c; }
+  .h-sizes th { font-weight: 600; font-size: 14px; letter-spacing: .4px; text-transform: uppercase; color: var(--dk-muted, #5c5c5c); }
   .h-sizes td { color: var(--ink); }
-  ::selection { background: color-mix(in srgb, var(--accent) 22%, #fff); }
+  ::selection { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 </style>
 <!-- after the page's own styles, so the phone layout wins below 760px -->
 <link href="css/narrow.css" rel="stylesheet">
+<link href="css/theme.css" rel="stylesheet">
+<script src="js/theme.js"></script>
 </head>
 <body>
 <div class="page">

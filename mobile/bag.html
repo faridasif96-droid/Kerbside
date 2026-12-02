@@ -18,7 +18,7 @@
 <style>
   .row-l { left: 24px; width: 265px; font-size: 16px; }
   .row-r { left: 292px; width: 114px; font-size: 16px; text-align: right; }
-  .qty { left: 24px; top: 360px; width: 150px; height: 48px; background: #fff; border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; }
+  .qty { left: 24px; top: 360px; width: 150px; height: 48px; background: var(--surface); border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; }
   .qty button, .qty span { position: absolute; top: 0; width: 48px; height: 46px; font-family: var(--f-inter); font-weight: 500; font-size: 18px; line-height: 1.3; text-align: center; }
   .qty button:hover { background: var(--m-soft); }
   .heart { left: 190px; top: 362px; width: 45px; height: 44px; }
@@ -32,28 +32,28 @@
   .b-word { right: 14px; bottom: -8px; font-family: var(--f-display); font-size: 58px; line-height: 1; color: transparent;
     -webkit-text-stroke: 1.1px var(--m); opacity: .16; pointer-events: none; user-select: none; }
   .cw { display: flex; justify-content: flex-end; gap: 5px; }
-  .cw i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .cw i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   .qty button { transition: background .2s, color .2s; }
-  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, #fff); color: var(--m); }
+  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, var(--surface)); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .qty:focus-within, .qty:hover { border-color: color-mix(in srgb, var(--m) 45%, var(--m-line)); }
   .qty { transition: border-color .2s; }
   .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); }
-  @keyframes bump { 40% { transform: scale(1.18); color: var(--m); } }
+  @keyframes bump { 40% { transform: scale(1.18); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); } }
   @keyframes pop { 40% { transform: scale(1.3); } }
   #go { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s; }
   #go:hover { background: var(--m); transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); }
-  .chg { text-align: right; color: var(--m); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .chg { text-align: right; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .chg:hover { text-decoration-color: var(--m); }
   /* a pair added without a size: the size line asks for one */
-  .need-size { text-align: left; color: color-mix(in srgb, var(--m) 82%, #000); text-decoration: underline; text-underline-offset: 3px; }
+  .need-size { text-align: left; color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-underline-offset: 3px; }
   .up { animation: b-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
   @keyframes b-rise { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) { .up, .bump, .heart.pop img { animation: none; } }
 
   /* heart: white ground, outline heart that fills red when saved */
-  .heart { background: #fff !important; }
+  .heart { background: var(--surface) !important; }
   .heart svg { display: block; overflow: visible; }
-  .heart svg path { fill: none; stroke: #1e1e1e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
+  .heart svg path { fill: none; stroke: var(--dk-m-ink, #1e1e1e); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
   .heart[aria-pressed="true"] svg path { fill: #e0303f; stroke: #e0303f; }
   .heart[aria-pressed="true"] svg { animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
   @keyframes h-fill { 40% { transform: scale(1.25); } }
@@ -64,17 +64,17 @@
   .qty.sm button, .qty.sm span { height: 30px; font-size: 16px; }
   .heart.sm { left: auto; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b8b7b7; }
   .heart.sm svg { width: 18px; height: 18px; }
-  .b-card .rm:hover { background: #ebebe6; color: var(--m-ink); }
+  .b-card .rm:hover { background: var(--dk-surface-2, #ebebe6); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
 
   /* ---------- Empty bag (this page is the one bag: the old "My Bag" page's empty state lives here now) ---------- */
   .empty-only { display: none; }
   .is-empty .empty-only { display: block; }
   .is-empty .sum, .is-empty #count { display: none; }
-  .e-disc { left: 125px; top: 268px; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 9%, #fff); }
+  .e-disc { left: 125px; top: 268px; width: 180px; height: 180px; border-radius: 50%; overflow: hidden; background: color-mix(in srgb, var(--acc) 9%, var(--surface)); }
   .e-disc i { position: absolute; inset: 0; background: var(--acc); opacity: .14; -webkit-mask: var(--acc-mask); mask: var(--acc-mask); }
-  .e-ring { left: 117px; top: 260px; width: 196px; height: 196px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--acc) 40%, #fff); animation: e-spin 26s linear infinite; }
+  .e-ring { left: 117px; top: 260px; width: 196px; height: 196px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--acc) 40%, var(--surface)); animation: e-spin 26s linear infinite; }
   .e-ring b { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--c);
-    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,.08); transform: rotate(var(--a)) translateY(-98px); }
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px rgba(0,0,0,.08); transform: rotate(var(--a)) translateY(-98px); }
   .e-bag { left: 179px; top: 322px; width: 72px; height: 72px; animation: e-bob 4s ease-in-out infinite; }
   @keyframes e-spin { to { transform: rotate(360deg); } }
   @keyframes e-bob { 50% { transform: translateY(-6px); } }
@@ -85,26 +85,26 @@
   .pick { position: absolute; overflow: hidden; width: 82px; height: 82px; border-radius: 14px; transition: box-shadow .25s; }
   .pick img { width: 82px; height: 82px; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .pick:hover img { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
-  .pick:hover, .pick:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pm); outline: none; }
-  .pick.mine { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--pm); }
+  .pick:hover, .pick:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pm); outline: none; }
+  .pick.mine { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pm); }
   .pick .yours { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 3px 6px; border-radius: 100px; background: var(--pm); color: #fff;
     font: 700 8px/1.2 'Inter', sans-serif; letter-spacing: .4px; text-transform: uppercase; }
   .p-label { left: 190px; top: 728px; width: 216px; font-size: 13px; text-align: right; opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
   .p-label.on { opacity: 1; transform: none; }
-  .p-label b { font-weight: 600; color: var(--pm); }
+  .p-label b { font-weight: 600; color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) c h); }
   @media (prefers-reduced-motion: reduce) { .e-ring, .e-bag { animation: none; } }
 
   /* more signature: a Remove link beside quantity (one pair), pairs slide out when removed, the totals bump as they change,
      Checkout carries the total, and saved pairs wear a heart in the empty bag's colour picks */
   /* Remove button beside the quantity (one pair): outlined pill with a bin icon, turns red on hover */
-  .rm-one { width: 130px; height: 44px; border-radius: 100px; background: #fff; box-shadow: inset 0 0 0 1.5px #b8b7b7; color: var(--m-ink);
+  .rm-one { width: 130px; height: 44px; border-radius: 100px; background: var(--surface); box-shadow: inset 0 0 0 1.5px #b8b7b7; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h);
     display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-inter); font-weight: 500; font-size: 15px;
     transition: box-shadow .2s, color .2s, background .2s, transform .15s; }
   .rm-one svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .rm-one:hover, .rm-one:focus-visible { color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; background: #fdf1f0; outline: none; }
+  .rm-one:hover, .rm-one:focus-visible { color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; background: var(--dk-surface-2, #fdf1f0); outline: none; }
   .rm-one:active { transform: scale(.96); }
   .b-card .rm svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .b-card .rm:hover, .b-card .rm:focus-visible { background: #fdf1f0 !important; color: #d0352b !important; outline: none; }
+  .b-card .rm:hover, .b-card .rm:focus-visible { background: var(--dk-surface-2, #fdf1f0) !important; color: #d0352b !important; outline: none; }
   .b-card { transition: transform .26s ease, opacity .26s ease; }
   .b-card.leaving { transform: translateX(40px); opacity: 0; }
   .pick .saved { position: absolute; right: 5px; top: 5px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.9);
@@ -115,6 +115,8 @@
   /* quieter: no ghost colour word behind every card (the colour already shows in the photo and the price) */
   .b-card .b-word { display: none; }
 </style>
+<link href="../css/theme.css" rel="stylesheet">
+<script src="../js/theme.js"></script>
 </head>
 <body>
 <main class="screen" id="scr">
@@ -184,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (multi) {
       // its own controls inside the card: × top right, heart + quantity bottom right
       h += `<div class="abs cw" style="left:250px;top:24px;width:80px" title="Colourway: ${g.cw.map((x) => x[0]).join(' · ')}">${cw}</div>
-        <button class="abs rm" data-rm="${i}" aria-label="Remove ${s.name.replace('&', '&amp;')}" style="left:334px;top:2px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--m-muted)">${TRASH}</button>
+        <button class="abs rm" data-rm="${i}" aria-label="Remove ${s.name.replace('&', '&amp;')}" style="left:334px;top:2px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h)">${TRASH}</button>
         <button class="abs heart sm" data-heart="${pidOf(toM(it.id))}" aria-label="Save to favourites" aria-pressed="${on}" style="left:222px;top:104px;width:32px;height:32px">${HEART}</button>
         <div class="abs qty sm" role="group" aria-label="Quantity" style="left:262px;top:104px;width:104px;height:32px"><button data-i="${i}" data-d="-1" aria-label="One fewer" style="left:0;width:34px;height:30px">−</button><span style="left:35px;width:34px;height:30px;padding-top:5px">${q}</span><button data-i="${i}" data-d="1" aria-label="One more" style="left:69px;width:34px;height:30px">+</button></div>`;
     } else {
@@ -204,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const EMPTY_DELTA = 94; // the colour picks need the page 94px longer than the one-pair layout
   let fav = null;
   try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-  const accSig = (window.VANZ_SIG || {})[fav] || mSig('red');
+  const accSig = (window.VANZ_SIG || {})[fav] || window.VANZ_DEFAULT;
   scr.style.setProperty('--acc', accSig.m); scr.style.setProperty('--acc-mask', accSig.mask);
   document.getElementById('ring').innerHTML = Object.keys(M_SHOES).map((id, i) =>
     `<b style="--c:${id === 'white' ? '#d8d3c6' : mSig(id).cw[0][1]};--a:${i * 45 + 22.5}deg"></b>`).join('');
@@ -283,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
     document.head.insertAdjacentHTML('beforeend', `<style>
       .screen > .go-dock { position: sticky; bottom: 80px; height: 0; z-index: 6; }
       .go-dock > a { position: absolute; left: 0; bottom: 0; width: 430px; height: auto; top: auto; padding: 12px 24px; box-sizing: border-box;
-        background: #fff; box-shadow: 0 -6px 18px rgba(0,0,0,.08); border-radius: 0; display: block; }
+        background: var(--surface); box-shadow: 0 -6px 18px rgba(0,0,0,.08); border-radius: 0; display: block; }
       .go-dock > a::before { content: none; }
       .go-dock .go-face { display: flex; align-items: center; justify-content: center; width: 326px; height: 53.645px; margin: 0 auto; border-radius: 10.895px;
         background: var(--m); font-family: var(--f-sans); font-weight: 700; font-size: 19.808px; letter-spacing: .5942px; }

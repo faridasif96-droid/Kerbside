@@ -62,7 +62,7 @@
   .success::after { animation-delay: 1.45s; }
   @keyframes ring { 0% { transform: scale(.9); opacity: .35; } 100% { transform: scale(1.7); opacity: 0; } }
 
-  .show { position: relative; height: 220px; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--m) 9%, #fff); }
+  .show { position: relative; height: 220px; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--m) 9%, var(--surface)); }
   .show .word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%);
     font-family: var(--f-display); font-size: 140px; line-height: 1; letter-spacing: 4px; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .22; pointer-events: none; user-select: none;
@@ -75,16 +75,16 @@
   .show .shoe { position: absolute; left: 50%; top: 50%; width: 256px; height: 256px; margin: -138px 0 0 -128px;
     animation: shoe-in .55s cubic-bezier(.2,.8,.2,1) .08s both, float 5.5s ease-in-out .7s infinite; }
   .show .shoe img { width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--tilt, -6deg)); }
-  .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: #fff;
-    font-family: var(--f-jeju); font-size: 12px; line-height: normal; color: var(--m); letter-spacing: .4px; text-transform: uppercase; }
-  .show .cw { position: absolute; right: 14px; top: 12px; display: flex; gap: 6px; padding: 6px 8px; border-radius: 100px; background: #fff; }
-  .show .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: var(--surface);
+    font-family: var(--f-jeju); font-size: 12px; line-height: normal; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); letter-spacing: .4px; text-transform: uppercase; }
+  .show .cw { position: absolute; right: 14px; top: 12px; display: flex; gap: 6px; padding: 6px 8px; border-radius: 100px; background: var(--surface); }
+  .show .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 20px)) rotate(var(--in-r, 0deg)); } }
   @keyframes float { 50% { transform: translateY(-7px); } }
   @keyframes ground { 50% { transform: scaleX(.86); opacity: .7; } }
   @keyframes word-in { from { opacity: 0; letter-spacing: 24px; } }
 
-  .heads .num b { font-weight: 400; color: var(--m); }
+  .heads .num b { font-weight: 400; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .cont { background: var(--m) !important; }
   .cont:hover { filter: brightness(1.1); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
   .heads > *, .card, .cont { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
@@ -99,7 +99,7 @@
   /* ---------- More signature ---------- */
   /* arriving from checkout, the same wash of the shoe's colour lifts away */
   .wash { position: fixed; inset: 0; z-index: 500; pointer-events: none; display: flex; align-items: center; justify-content: center;
-    background: color-mix(in srgb, var(--m) 12%, #fff); animation: wash-out .32s ease-out forwards; }
+    background: color-mix(in srgb, var(--m) 12%, var(--surface)); animation: wash-out .32s ease-out forwards; }
   .wash i { position: absolute; inset: 0; opacity: .14; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
   /* the same tick as on checkout, picked up where it was, shrinking away as the wash lifts */
   .wash b { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center;
@@ -109,7 +109,7 @@
   /* order number copies on click */
   .heads .num b { cursor: pointer; border-bottom: 1.5px dashed color-mix(in srgb, var(--m) 45%, transparent); transition: border-color .2s; }
   .heads .num b:hover { border-bottom-color: var(--m); }
-  .heads .num .copied { margin-left: 8px; font: 600 12px/1 'Source Sans 3', sans-serif; color: var(--m); opacity: 0; transition: opacity .2s; }
+  .heads .num .copied { margin-left: 8px; font: 600 12px/1 'Source Sans 3', sans-serif; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); opacity: 0; transition: opacity .2s; }
   .heads .num .copied.on { opacity: 1; }
   /* delivery track: four stops in the shoe's colour, the first done, an estimated date */
   .track { display: flex; flex-direction: column; gap: 14px; }
@@ -117,11 +117,11 @@
   .track .t-head span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
   .track .t-head b { font-weight: 400; color: var(--ink); }
   .track ol { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 0; }
-  .track ol::before, .track ol::after { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 3px; border-radius: 2px; background: #d9d9d9; }
+  .track ol::before, .track ol::after { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 3px; border-radius: 2px; background: var(--grey-3); }
   .track ol::after { right: auto; width: 0; background: var(--m); animation: track-fill .5s cubic-bezier(.2,.8,.2,1) .3s forwards; }
   @keyframes track-fill { to { width: 25%; } }
   .track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--f-jeju); font-size: 13px; color: var(--muted); }
-  .track li i { width: 21px; height: 21px; border-radius: 50%; background: var(--grey-bg); box-shadow: inset 0 0 0 2px #d9d9d9; display: flex; align-items: center; justify-content: center;
+  .track li i { width: 21px; height: 21px; border-radius: 50%; background: var(--grey-bg); box-shadow: inset 0 0 0 2px var(--dk-line, #d9d9d9); display: flex; align-items: center; justify-content: center;
     font: 700 11px/1 'Source Sans 3', sans-serif; font-style: normal; color: #fff; }
   .track li.done i { background: var(--m); box-shadow: none; animation: t-pop .4s cubic-bezier(.2,.9,.3,1.5) .2s both; }
   .track li.next i { box-shadow: inset 0 0 0 2px var(--m); animation: t-pulse 2s ease-in-out .9s infinite; }
@@ -133,7 +133,7 @@
   /* ---------- Every pair in the order ---------- */
   .d-list { display: flex; flex-direction: column; gap: 12px; }
   .d-row .d-nm { display: inline-flex; align-items: center; gap: 10px; }
-  .d-row .d-nm i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .d-row .d-nm i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); }
   .show .shoes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   .show .shoes img { width: 170px; height: 170px; object-fit: contain; margin: 0 -16px; transform: rotate(var(--r)) translateY(var(--y));
     animation: shoe-in .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d) * .6); filter: drop-shadow(0 8px 8px rgba(0,0,0,.12)); }
@@ -175,13 +175,15 @@
     box-shadow: 0 10px 22px color-mix(in srgb, var(--t-fg) 22%, transparent); }
   .conf-main.themed .cont:focus-visible { outline: 2px solid var(--t-fg); outline-offset: 3px; }
   /* the card lifts off the band: white, with a soft shadow */
-  .card { background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); }
-  .card .show { background: color-mix(in srgb, var(--m) 9%, #fff); }
+  .card { background: var(--surface); box-shadow: 0 24px 60px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); }
+  .card .show { background: color-mix(in srgb, var(--m) 9%, var(--surface)); }
   /* the shoe's outlined name, huge and faint, across the band behind the headings */
   .band .b-word { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); font-family: var(--f-display); font-size: 300px; line-height: 1;
     white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px var(--t-fg); opacity: .1; letter-spacing: 8px; animation: word-in .8s cubic-bezier(.2,.8,.2,1) both; }
   @media (prefers-reduced-motion: reduce) { .band .b-word { animation: none; } }
 </style>
+<link href="css/theme.css" rel="stylesheet">
+<script src="js/theme.js"></script>
 </head>
 <body>
 <div class="page">
@@ -247,8 +249,10 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   const c = C[id], p = vanzProduct(id), root = document.getElementById('conf');
   const t = vanzBag.totals('desktop', items), single = items.length === 1 && t.n === 1;
   const money = (n) => '$' + n.toFixed(2);
-  root.style.setProperty('--c-ship', c.shipC);
-  root.style.setProperty('--c-total', c.women ? '#1e1e1e' : '#000');
+  const ad = (v) => (window.vanzTheme ? vanzTheme.adapt('text', v) : v); // dark mode lifts the colour (js/theme.js)
+  if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: this page colours itself in script, so redraw it
+  root.style.setProperty('--c-ship', ad(c.shipC));
+  root.style.setProperty('--c-total', ad(c.women ? '#1e1e1e' : '#000'));
   root.style.setProperty('--c-btn', c.women ? '#1e1e1e' : '#000');
   if (c.women) root.style.setProperty('--row-gap', '24px');
   // The band's colours: the same confirmation themes as the mobile pages (bg, ink, sub-text, tick)
@@ -261,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     green:  { bg: '#2f5d3a', fg: '#ffffff', sub: '#d7ecd5', icon: '#ffffff' },
     purple: { bg: '#4b2f63', fg: '#ffffff', sub: '#e6dcf1', icon: '#ffffff' },
     pink:   { bg: '#e7a9b4', fg: '#4a2a30', sub: '#5e3a40', icon: '#4a2a30' },
-  }[id];
+  }[id === 'white' && window.vanzTheme && vanzTheme.dark() ? 'black' : id]; // Chalk is near-white: in dark mode it borrows Ink's band
   Object.entries(TH).forEach(([k, v]) => root.style.setProperty('--t-' + k, v));
   const sigB = VANZ_SIG[id];
   root.querySelector('.band').insertAdjacentHTML('beforeend', `<span class="b-word">${sigB.word}</span>`);

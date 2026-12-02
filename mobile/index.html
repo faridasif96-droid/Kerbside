@@ -31,14 +31,14 @@
   /* shoe signature: pattern on the plate, shoe tilts and the chevron nudges on hover, cw dots under the price */
   .card .plate img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .card:hover .plate img { transform: translateY(-4px) rotate(-5deg) scale(1.05); }
-  .card:hover .chev { transform: translateX(4px); color: var(--m); }
+  .card:hover .chev { transform: translateX(4px); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   /* the "+" add button takes the arrow's place on the right (the whole card still opens the pair) */
   .card .chev { display: none; }
   .row .card .card-add { top: 38px; bottom: auto; right: 16px; }
   .card .nm { transition: color .25s; }
-  .card:hover .nm { color: var(--m); }
+  .card:hover .nm { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .card .cw { position: absolute; left: 130px; top: 92px; display: flex; gap: 4px; }
-  .card .cw i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); }
+  .card .cw i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   .search { left: 24px; top: 164px; width: 382px; height: 52px; background: var(--m-soft); border: 1px solid var(--m-line); border-radius: 10px; overflow: hidden; }
   .search img { position: absolute; left: 12px; top: 12px; width: 24.216px; height: 24.216px; }
   .search span { position: absolute; left: 52px; top: 14px; width: 310px; font-size: 16px; }
@@ -47,11 +47,11 @@
   .echo { left: 150px; top: 90px; width: 256px; text-align: right; font-family: var(--f-display); font-size: 62px; line-height: 1; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1.1px var(--acc); opacity: .2; pointer-events: none; user-select: none; }
   .search { transition: border-color .2s, box-shadow .2s, background .2s; }
-  .search:hover, .search:focus-visible { border-color: var(--acc); background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 14%, transparent); outline: none; }
+  .search:hover, .search:focus-visible { border-color: var(--acc); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 14%, transparent); outline: none; }
   .search span { transition: opacity .25s, transform .25s; }
   .search span.swap { opacity: 0; transform: translateY(6px); }
   .card { transition: transform .2s, background .3s, box-shadow .3s; }
-  .card:hover, .card:focus-visible { background: color-mix(in srgb, var(--m) 8%, #f5f5f2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 22%, transparent); outline: none; }
+  .card:hover, .card:focus-visible { background: color-mix(in srgb, var(--m) 8%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 22%, transparent); outline: none; }
   .card:active { transform: scale(.985); }
   .card .c-word { position: absolute; right: 40px; bottom: -10px; font-family: var(--f-display); font-size: 56px; line-height: 1; color: transparent;
     -webkit-text-stroke: 1px var(--m); opacity: .1; pointer-events: none; transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
@@ -79,7 +79,7 @@
   .row.armed .act b { transform: scale(1.18); background: rgba(255,255,255,.4); }
   .row .act .done { display: none; }
   .row.added .act .add { display: none; } .row.added .act .done { display: inline; }
-  .row.added .act b { background: #fff; color: var(--m); }
+  .row.added .act b { background: var(--surface); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
   .swipe-tip { left: 24px; top: 798px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px;
     transition: opacity .4s; }
   .swipe-tip .arr { display: inline-block; animation: tip-nudge 1.6s ease-in-out infinite; }
@@ -91,27 +91,28 @@
 
   /* ---------- Hero (the desktop "Find your stride" hero, recomposed for the phone) ----------
      The page colours follow the shoe on show; swipe the shoe left or right (or tap the dots) to change it. */
-  .screen { height: 1840px; } /* was 1443; grown for "Named for the kerb" below Trending */
+  .screen { height: 1926px; } /* was 1443; grown for "Named for the kerb" below Trending (and its two rows of colours) */
   /* ---------- Named for the kerb + pick your colour ---------- */
-  .kerb { left: 24px; top: 1372px; width: 382px; padding: 24px 20px 20px; border-radius: 18px; background: #f3f1ed; overflow: hidden; }
+  .kerb { left: 24px; top: 1372px; width: 382px; padding: 24px 20px 20px; border-radius: 18px; background: var(--sand); overflow: hidden; }
   .kerb::before { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; opacity: .12; pointer-events: none;
     background: var(--acc, #b9533d); -webkit-mask: var(--kmask, linear-gradient(transparent, transparent)); mask: var(--kmask, linear-gradient(transparent, transparent)); }
   .kerb > * { position: relative; }
   .kerb h2 { font-size: 30px; line-height: 1.05; }
-  .kerb > p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #4a4a4a; }
-  .kerb-link { display: inline-block; margin-top: 12px; padding: 6px 0; font: 600 15px/1.2 var(--f-inter); color: #1e1e1e; text-decoration: underline;
+  .kerb > p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--body); }
+  .kerb-link { display: inline-block; margin-top: 12px; padding: 6px 0; font: 600 15px/1.2 var(--f-inter); color: var(--dk-m-ink, #1e1e1e); text-decoration: underline;
     text-decoration-color: var(--acc, #b9533d); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .kerb .pick { margin-top: 14px; padding-top: 16px; border-top: 1px solid #ddd8cf; }
-  .kerb .pick-h { font: 600 14px/1.3 var(--f-inter); color: #1e1e1e; }
-  .kerb .pick-dots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
+  .kerb .pick-h { font: 600 14px/1.3 var(--f-inter); color: var(--dk-m-ink, #1e1e1e); }
+  .kerb .pick-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
   .kerb .pick-dot { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 0; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
-  .kerb .pick-dot i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #f3f1ed, 0 0 0 4px transparent; transition: box-shadow .2s, transform .2s; }
-  .kerb .pick-dot span { font: 500 12px/1 var(--f-inter); color: #4a4a4a; }
+  .kerb .pick-dot.def i { background: linear-gradient(135deg, #fff 0 50%, #b9533d 50% 100%); } /* Default: white pages, the Kerbside orange */
+  .kerb .pick-dot i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--sand), 0 0 0 4px transparent; transition: box-shadow .2s, transform .2s; }
+  .kerb .pick-dot span { font: 500 12px/1 var(--f-inter); color: var(--body); }
   .kerb .pick-dot:active i { transform: scale(.92); }
-  .kerb .pick-dot[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.14), 0 0 0 3px #f3f1ed, 0 0 0 5px var(--m); }
-  .kerb .pick-dot[aria-pressed="true"] span { color: #1e1e1e; font-weight: 700; }
-  .kerb .pick-note { min-height: 20px; margin-top: 6px; font: 400 13px/1.4 var(--f-inter); color: #4a4a4a; }
-  .promise { left: 24px; top: 1720px; width: 382px; text-align: center; font-size: 13px; color: #4a4a4a; }
+  .kerb .pick-dot[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--sand), 0 0 0 5px var(--m); }
+  .kerb .pick-dot[aria-pressed="true"] span { color: var(--dk-m-ink, #1e1e1e); font-weight: 700; }
+  .kerb .pick-note { min-height: 20px; margin-top: 6px; font: 400 13px/1.4 var(--f-inter); color: var(--body); }
+  .promise { left: 24px; top: 1806px; width: 382px; text-align: center; font-size: 13px; color: var(--body); }
   .hero { left: 0; top: 232px; width: 430px; height: 500px; overflow: hidden; /* edge to edge */
     background-color: var(--h-bg, #f3f1ed); transition: background-color .8s ease; }
   .hero > * { position: absolute; }
@@ -169,7 +170,7 @@
   .hero .disc .tex { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18; }
   .hero .disc .motif { position: absolute; inset: 0; opacity: .35; transition: opacity .35s;
     -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%); mask-image: radial-gradient(circle, #000 35%, transparent 70%); }
-  .hero .disc .motif i { position: absolute; inset: 0; background: #fff; -webkit-mask: var(--mask); mask: var(--mask); }
+  .hero .disc .motif i { position: absolute; inset: 0; background: var(--surface); -webkit-mask: var(--mask); mask: var(--mask); }
   .hero .disc .word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-family: var(--f-display); font-size: 74px; line-height: 1;
     white-space: nowrap; color: transparent; -webkit-text-stroke: 1.2px #fff; opacity: .55; transition: opacity .35s; }
   .hero .disc.swap .motif, .hero .disc.swap .word { opacity: 0; }
@@ -199,9 +200,9 @@
   /* each dot sits in a bigger invisible button (38px tall, 23px+ wide) so it's easy to tap */
   .hero .dots button { height: 44px; padding: 0 5px; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
   .hero .dots button i { position: relative; display: block; width: 14px; height: 14px; border-radius: 10px; background: var(--c); overflow: hidden;
-    box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0,0,0,.25); transition: width .35s cubic-bezier(.2,.8,.2,1), transform .15s; }
+    box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0,0,0,.25); transition: width .35s cubic-bezier(.2,.8,.2,1), transform .15s; }
   .hero .dots button:active i { transform: scale(.85); }
-  .hero .dots button:focus-visible { outline: none; } .hero .dots button:focus-visible i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--h-swoosh, #b9533d); }
+  .hero .dots button:focus-visible { outline: none; } .hero .dots button:focus-visible i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--h-swoosh, #b9533d); }
   .hero .dots button.on i { width: 34px; }
   .hero .dots button.on i::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.45); transform-origin: left; transform: scaleX(0);
     animation: hd-prog var(--dur, 4.5s) linear forwards; }
@@ -212,7 +213,7 @@
   .hero .dots .h-play svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
   .hero .dots .h-play .i-play { fill: currentColor; stroke-width: 1.5; display: none; }
   .hero .dots .h-play[aria-pressed="true"] .i-pause { display: none; } .hero .dots .h-play[aria-pressed="true"] .i-play { display: inline; }
-  .hero .dots .h-play:focus-visible b { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--h-swoosh, #b9533d); }
+  .hero .dots .h-play:focus-visible b { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--h-swoosh, #b9533d); }
   @media (prefers-reduced-motion: reduce) { .hero .dots .h-play { display: none; } }
   @keyframes hd-prog { to { transform: scaleX(1); } }
   .hero .cta { left: 90px; top: 430px; width: 250px; height: 50px; border-radius: 100px; background: var(--h-cta, #000); color: #fff;
@@ -225,6 +226,8 @@
     .hero .dots button.on i::after { animation: none; }
   }
 </style>
+<link href="../css/theme.css" rel="stylesheet">
+<script src="../js/theme.js"></script>
 </head>
 <body>
 <main class="screen" id="scr">
@@ -275,7 +278,7 @@
     </div>
   </section>
   <p class="promise t in">Free delivery over $50 · Free returns within 30 days</p>
-  <div data-nav="home" data-top="1760"></div>
+  <div data-nav="home" data-top="1846"></div>
 </main>
 <script src="../js/products.js"></script>
 <script src="../js/m.js"></script>
@@ -372,7 +375,7 @@
     const scr = document.getElementById('scr'), S = window.VANZ_SIG || {};
     let fav = null;
     try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-    const acc = S[fav] || mSig('red');
+    const acc = S[fav] || window.VANZ_DEFAULT;
     scr.style.setProperty('--acc', acc.m);
     document.getElementById('echo').textContent = acc.word;
     // mark your colour's card, and the pairs you've saved (shared with the shoe, bag and desktop product pages)
@@ -432,7 +435,8 @@
       slides.forEach((el, i) => el.classList.toggle('on', i === n));
       btns.forEach((b, i) => { b.classList.remove('on'); b.setAttribute('aria-pressed', i === n); });
       void btns[n].offsetWidth; btns[n].classList.add('on');
-      [['--h-bg', t.bg], ['--h-title', t.title], ['--h-copy', t.copy], ['--h-cta', t.cta], ['--h-swoosh', t.swoosh], ['--h-tint', t.tint]].forEach(([k, v]) => hero.style.setProperty(k, v));
+      [['--h-bg', t.bg], ['--h-title', t.title], ['--h-copy', t.copy], ['--h-cta', t.cta], ['--h-swoosh', t.swoosh], ['--h-tint', t.tint]].forEach(([k, v]) => hero.style.setProperty(k, window.vanzTheme ? vanzTheme.adapt(k === '--h-bg' ? 'bg' : k === '--h-cta' || k === '--h-tint' ? 'keep' : 'text', v) : v)); // dark mode: js/theme.js
+  if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: this page colours itself in script, so redraw it
       const setSig = () => { disc.style.setProperty('--mask', g.mask); word.textContent = g.word; disc.classList.remove('swap'); };
       if (animate && cur !== -1) { disc.classList.add('swap'); setTimeout(setSig, 300); } else setSig();
       label.innerHTML = `<strong>${s.name}</strong><span>${money(s.price)}</span>`;
@@ -560,18 +564,20 @@
     if (!box || !window.VANZ_PRODUCTS) return;
     let fav = null; try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
     const name = (id) => VANZ_SIG[id].word.charAt(0) + VANZ_SIG[id].word.slice(1).toLowerCase();
-    box.innerHTML = VANZ_PRODUCTS.map((p) => `<button type="button" class="pick-dot" data-id="${p.id}" aria-pressed="${p.id === fav}" style="--c:${p.id === 'white' ? '#e9e4d6' : VANZ_SIG[p.id].cw[0][1]};--m:${VANZ_SIG[p.id].m}"><i aria-hidden="true"></i><span>${name(p.id)}</span></button>`).join('');
+    // first: Default, the plain Kerbside look (white pages, the Kerbside orange); then the eight colours
+    box.innerHTML = `<button type="button" class="pick-dot def" data-id="" aria-pressed="${!VANZ_SIG[fav]}" style="--c:#b9533d;--m:#b9533d"><i aria-hidden="true"></i><span>Default</span></button>` +
+      VANZ_PRODUCTS.map((p) => `<button type="button" class="pick-dot" data-id="${p.id}" aria-pressed="${p.id === fav}" style="--c:${p.id === 'white' ? '#e9e4d6' : VANZ_SIG[p.id].cw[0][1]};--m:${VANZ_SIG[p.id].m}"><i aria-hidden="true"></i><span>${name(p.id)}</span></button>`).join('');
     const apply = (id, said) => {
-      const g = VANZ_SIG[id]; if (!g) return;
-      box.querySelectorAll('.pick-dot').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
-      kerb.style.setProperty('--acc', g.m); kerb.style.setProperty('--kmask', g.mask);
-      if (said) note.textContent = `${name(id)} it is. The bag, shop and profile wear it too.`;
+      const g = VANZ_SIG[id];
+      box.querySelectorAll('.pick-dot').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === (g ? id : ''))));
+      if (g) kerb.style.setProperty('--acc', g.m); else kerb.style.removeProperty('--acc');
+      kerb.style.setProperty('--kmask', (g || VANZ_SIG.red).mask); // no colour: Brick's pattern, in the Kerbside orange
+      if (said) note.textContent = g ? `${name(id)} it is. The bag, shop and profile wear it too.` : 'Back to the classic Kerbside look.';
     };
-    if (VANZ_SIG[fav]) apply(fav, false);
-    else kerb.style.setProperty('--kmask', VANZ_SIG.red.mask); // no colour picked yet: Brick's pattern, in the Kerbside orange
+    apply(fav, false);
     box.addEventListener('click', (e) => {
       const b = e.target.closest('.pick-dot'); if (!b) return;
-      try { localStorage.setItem('vanz-fav', b.dataset.id); } catch (err) {}
+      if (window.vanzTheme) vanzTheme.setFav(b.dataset.id || null); // saves it and tints the screen straight away
       apply(b.dataset.id, true);
     });
   })();

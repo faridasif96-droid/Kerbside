@@ -80,7 +80,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     const S = window.VANZ_SIG || {}, P = window.VANZ_PRODUCTS || [];
     let fav = null;
     try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-    const acc = S[fav] || S.red;
+    const acc = S[fav] || window.VANZ_DEFAULT;
     const h = screen.offsetHeight, top = nav ? parseFloat(nav.style.top) : h;
     const up = (p) => (p.id === 'white' ? '#d8d3c6' : p.id === 'black' ? '#565656' : S[p.id] ? S[p.id].cw[0][1] : p.bg);
     screen.insertAdjacentHTML('beforeend', `
@@ -123,7 +123,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
   {
     let fav = null;
     try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-    const S = window.VANZ_SIG || {}, acc = S[fav] || S.red;
+    const S = window.VANZ_SIG || {}, acc = S[fav] || window.VANZ_DEFAULT;
     if (acc) {
       screen.style.setProperty('--h-acc', acc.m); screen.style.setProperty('--h-mask', acc.mask);
       // the profile colour's pattern, faintly, in the top-right corner (not on the confirmation, which has its own,
@@ -146,7 +146,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
   screen.querySelectorAll('.m-nav').forEach((nav) => {
     let fav = null;
     try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-    const S = window.VANZ_SIG || {}, acc = S[fav] || S.red;
+    const S = window.VANZ_SIG || {}, acc = S[fav] || window.VANZ_DEFAULT;
     if (acc) {
       nav.style.setProperty('--m', acc.m); nav.style.setProperty('--mask', acc.mask);
       // the profile colour's pattern, faintly, around the current tab
@@ -203,13 +203,14 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     screen.insertAdjacentHTML('beforeend', `
       <div class="scrim"></div>
       <aside class="drawer" aria-label="Menu">
-        <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color:#121212">Kerbside</p>
+        <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h)">Kerbside</p>
         <button class="d-close" type="button" aria-label="Close menu"></button>
         <a class="d-me" href="profile.html"><span class="d-av" aria-hidden="true"><i></i><b>MC</b></span><span class="d-hi">Hi, Maya<small>Your colour: <em class="d-fav"></em></small></span></a>
         <!-- the tab bar already has Home, Shop, Search, Bag and Profile: the menu holds only what it doesn't -->
         <a class="item" href="../about.html" style="top:138px"><img src="${A}nav-about.svg" alt="" style="width:24px;height:24px"><span>About Kerbside</span></a>
         <a class="item" href="../help.html" style="top:214px"><img src="${A}nav-help.svg" alt="" style="width:24px;height:24px"><span>Help &amp; sizing</span></a>
         <a class="item" href="../index.html" style="top:290px"><img src="${A}nav-desktop.svg" alt="" style="width:24px;height:24px"><span>Desktop site</span></a>
+        <div class="abs d-mode" style="left:16px;top:368px"></div>
         <div class="d-foot">
           <div class="df-bar" aria-hidden="true"></div>
           <div class="d-motif" aria-hidden="true"><i></i></div>
@@ -222,7 +223,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     const drawer = screen.querySelector('.drawer');
     let fav = null;
     try { fav = localStorage.getItem('vanz-fav'); } catch (e) {}
-    const acc = (window.VANZ_SIG || {})[fav] || mSig('red');
+    const acc = (window.VANZ_SIG || {})[fav] || window.VANZ_DEFAULT;
     if (acc) { drawer.style.setProperty('--m', acc.m); drawer.style.setProperty('--mask', acc.mask); }
     const here = location.pathname.split('/').pop() || 'index.html';
     drawer.querySelectorAll('a.item').forEach((a, i) => {
@@ -246,14 +247,16 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
       a.addEventListener('pointerenter', show); a.addEventListener('focus', show);
       a.addEventListener('pointerleave', hide); a.addEventListener('blur', hide);
     });
-    if (acc) drawer.querySelector('.d-fav').textContent = acc.word.charAt(0) + acc.word.slice(1).toLowerCase();
+    // Light / Dark / Auto (js/theme.js)
+    if (window.vanzTheme) vanzTheme.mountSwitch(drawer.querySelector('.d-mode'), 'Appearance');
+    if (acc) drawer.querySelector('.d-fav').textContent = acc.isDefault ? 'Default' : acc.word.charAt(0) + acc.word.slice(1).toLowerCase();
 
     // Saved: the pairs you've hearted, as small tiles under the menu (hidden when there are none)
     let hearts = [];
     try { hearts = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) {}
     const savedIds = hearts.map(mFromDesk).filter((id) => window.M_SHOES && M_SHOES[id]);
     if (savedIds.length) {
-      drawer.insertAdjacentHTML('beforeend', `<p class="abs t jk d-head" style="left:24px;top:384px;width:238px;font-size:18px">Saved <span>${savedIds.length}</span></p>
+      drawer.insertAdjacentHTML('beforeend', `<p class="abs t jk d-head" style="left:24px;top:436px;width:238px;font-size:18px">Saved <span>${savedIds.length}</span></p>
         <div class="d-saved">${savedIds.slice(0, 4).map((id, i) => `<a href="shoe.html?shoe=${id}" aria-label="${M_SHOES[id].name} (saved)" data-id="${id}"
           style="background:${M_SHOES[id].plate};--i:${i + 5}"><img src="../assets/shoes/${M_SHOES[id].img}.png" alt=""></a>`).join('')}</div>`);
       drawer.querySelectorAll('.d-saved a').forEach((el) => mDecorate(el, el.dataset.id));

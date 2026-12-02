@@ -8,7 +8,7 @@
     <a class="logo" href="index.html">Kerbside</a>
     <p class="co-secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</p>
   </header>
-  <style>.co-header .co-secure { display: flex; align-items: center; gap: 8px; margin-left: auto; font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: #4a4a4a; }
+  <style>.co-header .co-secure { display: flex; align-items: center; gap: 8px; margin-left: auto; font-family: var(--f-sans); font-weight: 600; font-size: 15px; color: var(--body); }
     .co-header .co-secure svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }</style>`;
   const header = (active) => active === 'checkout' ? coHeader() : `
   <header class="header">

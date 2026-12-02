@@ -57,6 +57,8 @@ Object.entries({
   purple: 'The sky over the bus stop, just after the streetlights come on.',
   pink: 'Roses over somebody’s front fence, every June.',
 }).forEach(([id, from]) => { if (window.VANZ_SIG[id]) window.VANZ_SIG[id].from = from; });
+// Default (no colour picked): the Kerbside orange, with Brick's pattern; pages fall back to this instead of Brick
+window.VANZ_DEFAULT = Object.assign({}, window.VANZ_SIG.red, { m: '#b9533d', t: undefined, word: 'KERBSIDE', isDefault: true });
 
 (function () {
   // Each card carries its shoe's signature: pattern + hover word on the image, colourway dots, accent colour (--m)
