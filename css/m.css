@@ -63,12 +63,12 @@ img { display: block; }
 .m-foot .mf-tag { left: 24px; top: 82px; width: 220px; font-family: var(--f-inter); font-size: 13px; line-height: 1.45; color: #a4a4a4; }
 .m-foot .mf-dots { left: 24px; top: 146px; display: flex; gap: 8px; }
 .m-foot .mf-dots a { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18); transition: transform .2s; }
-.m-foot .mf-dots a:hover { transform: scale(1.25); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .m-foot .mf-dots a:hover { transform: scale(1.25); } }
 .m-foot .mf-links { left: 290px; top: 30px; display: flex; flex-direction: column; gap: 14px; }
 .m-foot .mf-links a { position: relative; align-self: flex-start; font-family: var(--f-display); font-size: 17px; line-height: 1.2; color: #fff; }
 .m-foot .mf-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px; background: var(--m, #fff);
   transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-.m-foot .mf-links a:hover::after { transform: none; }
+@media (hover: hover) and (pointer: fine) { .m-foot .mf-links a:hover::after { transform: none; } }
 .m-foot .mf-line { left: 24px; top: 186px; width: 382px; height: 1px; background: #333; }
 .m-foot .mf-copy, .m-foot .mf-legal { top: 202px; font-family: var(--f-inter); font-size: 12px; line-height: 1.3; color: #a4a4a4; }
 .m-foot .mf-copy { left: 24px; }
@@ -80,7 +80,7 @@ img { display: block; }
 .burger:active { transform: scale(.9); }
 .drawer-open .burger { opacity: 0; }
 .h-back { transition: transform .2s; animation: h-drop .55s cubic-bezier(.2,.8,.2,1) both; }
-.h-back:hover { transform: translateX(-4px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .h-back:hover { transform: translateX(-4px); } }
 .h-title::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 34px; height: 4px; border-radius: 2px; background: var(--m, var(--h-acc));
   transform: scaleX(0); transform-origin: left; animation: h-bar .6s cubic-bezier(.2,.8,.2,1) .35s forwards; }
 @keyframes h-drop { from { opacity: 0; transform: translateY(-10px); } }
@@ -97,7 +97,7 @@ img { display: block; }
   animation: n-pop .45s cubic-bezier(.2,.9,.3,1.4) .45s both; }
 .m-nav span[aria-current]::after { content: none; } /* the label under the current tab marks it now (was a dot) */
 .m-nav span[aria-current] img { position: relative; }
-@keyframes n-pop { from { transform: scale(0); opacity: 0; } }
+@keyframes n-pop { from { transform: scale(.9); opacity: 0; } }
 .m-nav a { transition: opacity .2s, transform .2s; }
 .m-nav a.tap img { animation: n-tap .35s cubic-bezier(.2,.9,.3,1.4); }
 @keyframes n-tap { 40% { transform: scale(.82); } }
@@ -117,13 +117,13 @@ img { display: block; }
 
 /* Drawer signature touches (built in js/m.js): accent from the profile colour, staggered entrance, colour tiles */
 .drawer a.item { transition: background .2s, transform .25s; }
-.drawer a.item:hover { background: color-mix(in srgb, var(--m, #121212) 8%, var(--surface)); transform: translateX(3px); }
+.drawer a.item:hover { background: color-mix(in srgb, var(--m, #121212) 8%, var(--surface)); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer a.item:hover { transform: translateX(3px); } }
 .drawer a.item.here { background: color-mix(in srgb, var(--m, #121212) 10%, var(--surface)); }
 .drawer a.item.here span { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer a.item.here::after { content: ''; position: absolute; left: 228px; top: 27px; width: 6px; height: 6px; border-radius: 50%; background: var(--m); }
 .drawer .d-pick { position: absolute; width: 113px; height: 100px; border-radius: 14px; overflow: hidden; }
-.drawer .d-pick img { width: 113px; height: 100px; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.drawer .d-pick:hover img { transform: translateY(-4px) rotate(-6deg) scale(1.06); }
+.drawer .d-pick img { width: 113px; height: 100px; object-fit: cover; transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer .d-pick:hover img { transform: translateY(-4px) rotate(-6deg) scale(1.06); } }
 /* drawer footer: a tinted panel pinned to the bottom of the drawer */
 .drawer .d-foot { position: absolute; left: 0; bottom: 0; width: 286px; height: 158px; overflow: hidden;
   background: color-mix(in srgb, var(--m, #121212) 6%, var(--surface)); }
@@ -137,7 +137,7 @@ img { display: block; }
 .drawer .df-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px; background: var(--m);
   transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .drawer .df-links a:hover { color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
-.drawer .df-links a:hover::after { transform: none; }
+@media (hover: hover) and (pointer: fine) { .drawer .df-links a:hover::after { transform: none; } }
 .drawer .df-copy { left: 24px; top: 122px; font-family: var(--f-inter); font-size: 11px; line-height: 1.3; color: #9a9a9a; }
 .drawer .d-foot { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
 .drawer-open .drawer .d-foot { opacity: 1; transform: none; transition-delay: .45s; }
@@ -146,7 +146,7 @@ img { display: block; }
 .drawer .d-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
 .drawer a.item, .drawer .d-head, .drawer .d-pick { opacity: 0; transform: translateX(-16px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1), background .2s; }
 .drawer-open .drawer a.item, .drawer-open .drawer .d-head, .drawer-open .drawer .d-pick { opacity: 1; transform: none; transition-delay: calc(var(--i, 3.5) * 45ms + 120ms), calc(var(--i, 3.5) * 45ms + 120ms), 0s; }
-.drawer-open .drawer a.item:hover { transform: translateX(3px); transition-delay: 0s; }
+.drawer-open .drawer a.item:hover { transition-delay: 0s; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer-open .drawer a.item:hover { transform: translateX(3px); } }
 
 /* Shared controls */
 .btn-black { background: var(--dk-btn, #000); color: var(--btn-fg); transition: background .2s; }
@@ -178,20 +178,20 @@ img { display: block; }
 .drawer .d-close { position: absolute; left: 228px; top: 34px; width: 40px; height: 40px; border-radius: 50%; transition: background .2s, transform .3s cubic-bezier(.2,.9,.3,1.4); }
 .drawer .d-close::before, .drawer .d-close::after { content: ''; position: absolute; left: 11px; top: 19px; width: 18px; height: 2px; border-radius: 2px; background: var(--m-ink); transform: rotate(45deg); }
 .drawer .d-close::after { transform: rotate(-45deg); }
-.drawer .d-close:hover { background: color-mix(in srgb, var(--m, #121212) 10%, var(--surface)); transform: rotate(90deg); }
+.drawer .d-close:hover { background: color-mix(in srgb, var(--m, #121212) 10%, var(--surface)); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer .d-close:hover { transform: rotate(90deg); } }
 .drawer .d-me { position: absolute; left: 24px; top: 92px; width: 238px; height: 36px; display: flex; align-items: center; gap: 10px; }
 .drawer .d-av { position: relative; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
   background: color-mix(in srgb, var(--m, #121212) 14%, var(--surface)); transition: transform .3s cubic-bezier(.2,.9,.3,1.4); }
 .drawer .d-av i { position: absolute; inset: 0; background: var(--m); opacity: .22; -webkit-mask: var(--mask); mask: var(--mask); }
 .drawer .d-av b { position: relative; font-family: var(--f-display); font-weight: 400; font-size: 14px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
-.drawer .d-me:hover .d-av { transform: scale(1.08) rotate(-6deg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer .d-me:hover .d-av { transform: scale(1.08) rotate(-6deg); } }
 .drawer .d-hi { display: flex; flex-direction: column; font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.25; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .d-hi small { font-weight: 500; font-size: 11px; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .d-hi em { font-style: normal; font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .d-me, .drawer .d-close { opacity: 0; transition: opacity .35s ease .1s, background .2s, transform .3s cubic-bezier(.2,.9,.3,1.4); }
 .drawer-open .drawer .d-me, .drawer-open .drawer .d-close { opacity: 1; }
 .drawer a.item img { transition: transform .35s cubic-bezier(.2,.9,.3,1.5); }
-.drawer a.item:hover img { transform: translateY(-3px) rotate(-8deg); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer a.item:hover img { transform: translateY(-3px) rotate(-8deg); } }
 .drawer .d-lab { left: 130px; top: 468px; width: 132px; white-space: nowrap; text-align: right; font-family: var(--f-inter); font-weight: 600; font-size: 11.5px; line-height: 1.3;
   opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
 .drawer .d-lab.on { opacity: 1; transform: none; }
@@ -203,12 +203,16 @@ img { display: block; }
   animation: n-pop .6s ease .5s both; }
 .m-nav .n-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
 .m-nav a img, .m-nav span img { position: relative; }
-.m-nav a::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: color-mix(in srgb, var(--m, #121212) 13%, var(--surface)); transform: scale(0); opacity: 0; }
+.m-nav a::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: color-mix(in srgb, var(--m, #121212) 13%, var(--surface)); transform: scale(.9); opacity: 0; }
 .m-nav.n-go a.tap::before { transform: none; opacity: 1; transition: transform .35s cubic-bezier(.2,.9,.3,1.4), opacity .2s; }
 .m-nav.n-go span[aria-current]::before, .m-nav.n-go span[aria-current]::after { animation: n-out .25s ease forwards; }
 .m-nav.n-go .n-motif { animation: n-out .25s ease forwards; }
 @keyframes n-out { to { transform: scale(.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .m-nav .n-motif { animation: none; } .m-nav.n-go a.tap::before { transition: none; } }
+/* the header and the bottom nav enter on the first screen of a visit only; after that they're simply in place, so moving
+   between tabs never rebuilds them (js/theme.js sets kb-seen). The tab you tap still answers (.tap, .n-go). */
+html.kb-seen .m-nav, html.kb-seen .m-nav span[aria-current]::before, html.kb-seen .m-nav .n-motif, html.kb-seen .m-nav .n-dot,
+html.kb-seen .h-logo, html.kb-seen .burger, html.kb-seen .h-back, html.kb-seen .h-motif { animation: none; }
 
 /* header, more signature:
    and your colour's pattern sits faintly in the top-right corner behind the header */
@@ -229,7 +233,7 @@ img { display: block; }
 .m-foot .mf-name.on { opacity: 1; transform: none; }
 .m-foot .mf-top { left: 198px; top: 169px; width: 34px; height: 34px; border-radius: 50%; background: #121212; box-shadow: inset 0 0 0 1px #3a3a3a;
   color: #fff; font-family: var(--f-inter); font-size: 15px; line-height: 34px; text-align: center; transition: box-shadow .25s, transform .25s cubic-bezier(.2,.9,.3,1.4), color .25s; }
-.m-foot .mf-top:hover, .m-foot .mf-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--m, #fff); color: var(--m, #fff); transform: translateY(-3px); outline: none; }
+.m-foot .mf-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--m, #fff); color: var(--m, #fff); transform: translateY(-3px); outline: none; } .m-foot .mf-top:hover { box-shadow: inset 0 0 0 1.5px var(--m, #fff); color: var(--m, #fff); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .m-foot .mf-top:hover { transform: translateY(-3px); } }
 .m-foot .mf-rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
 .m-foot.mf-in .mf-rv { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .m-foot .mf-rv { opacity: 1; transform: none; transition: none; } }
@@ -238,11 +242,11 @@ img { display: block; }
    stretches on hover, and a row of mini colour dots names each pair in place of the copyright line */
 .drawer .df-bar i { transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .drawer-open .drawer .df-bar i { transform: none; transition-delay: calc(var(--i) * 45ms + .55s); }
-.drawer .df-tag::after { transition: width .35s cubic-bezier(.2,.8,.2,1); }
-.drawer .d-foot:hover .df-tag::after { width: 64px; }
+.drawer .df-tag::after { width: 64px; transform-origin: left; transform: scaleX(.4375); transition: transform .35s cubic-bezier(0.23, 1, 0.32, 1); } /* 28px, stretching to 64 */
+@media (hover: hover) and (pointer: fine) { .drawer .d-foot:hover .df-tag::after { transform: none; } }
 .drawer .df-dots { left: auto; right: 24px; top: 123px; display: flex; gap: 5px; }
 .drawer .df-dots a { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); transition: transform .2s; }
-.drawer .df-dots a:hover, .drawer .df-dots a:focus-visible { transform: scale(1.35); outline: none; }
+.drawer .df-dots a:focus-visible { transform: scale(1.35); outline: none; } .drawer .df-dots a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer .df-dots a:hover { transform: scale(1.35); } }
 .drawer .df-copy { transition: opacity .2s; }
 .drawer .df-copy.swap { opacity: 0; }
 .drawer .df-name { left: 24px; top: 122px; font-family: var(--f-inter); font-weight: 600; font-size: 11px; line-height: 1.3; opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -259,7 +263,7 @@ img { display: block; }
   opacity: 0; transform: translateX(-16px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
 .drawer-open .drawer .d-saved a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 45ms + 120ms); }
 .drawer .d-saved img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform: rotate(-6deg); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.drawer .d-saved a:hover img { transform: rotate(-10deg) translateY(-3px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer .d-saved a:hover img { transform: rotate(-10deg) translateY(-3px); } }
 .drawer .d-saved a::after { content: ''; position: absolute; right: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%;
   background: var(--surface) url("../assets/m/heart-red.svg") center / 8px no-repeat; }
 

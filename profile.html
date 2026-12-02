@@ -75,17 +75,17 @@
   .fav .dots { display: flex; gap: 8px; }
   .fav button { width: 20px; height: 20px; border-radius: 50%; background: var(--c);
     box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s; }
-  .fav button:hover { transform: scale(1.15); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .fav button:hover { transform: scale(1.15); } }
   .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
 
   .menu a.active { background: color-mix(in srgb, var(--m) 8%, var(--surface)); color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: background .5s, color .5s; }
   .menu a.active::after { background: var(--m); }
   .menu a { transition: background .2s, transform .2s; }
-  .menu a:hover { transform: translateX(3px); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover { transform: translateX(3px); } }
   .field input { transition: border-color .2s, box-shadow .2s; }
   .field input:focus { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
   .save { transition: background .3s, transform .2s, box-shadow .2s; min-width: 220px; }
-  .save:hover { background: var(--m); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 28%, transparent); }
+  .save:hover { background: var(--m); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 28%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .save:hover { transform: translateY(-2px); } }
   .save.done { background: var(--m); }
 
   /* the title gets a faint outlined echo of the chosen shoe's name */
@@ -94,7 +94,7 @@
     color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .16; pointer-events: none; user-select: none; transition: opacity .3s; }
   .t-block .echo.swap { opacity: 0; }
 
-  .sidebar > *, .content > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .sidebar > *, .content > * { animation: rise .4s cubic-bezier(0.23, 1, 0.32, 1) both; }
   .sidebar > :nth-child(2) { animation-delay: .1s; }
   .content > :nth-child(2) { animation-delay: .08s; } .content > :nth-child(3) { animation-delay: .16s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
@@ -102,7 +102,7 @@
 
   /* more signature: the name and initials follow what you type, menu icons hop, and Save marks unsaved changes */
   .menu a img { transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
-  .menu a:hover img { transform: translateY(-2px) rotate(-10deg); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover img { transform: translateY(-2px) rotate(-10deg); } }
   .save.dirty::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--m);
     box-shadow: 0 0 0 2px var(--surface); animation: pop .35s cubic-bezier(.2,.9,.3,1.5); }
   .save.dirty:hover::after { background: var(--surface); box-shadow: none; }
@@ -118,11 +118,11 @@
   .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s; }
   .sv-card.out { opacity: 0; transform: scale(.94); }
   .sv-tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg); }
-  .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .sv-card:hover .sv-tile img { transform: translateY(-5px) rotate(-10deg) scale(1.04); }
+  .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sv-card:hover .sv-tile img { transform: translateY(-5px) rotate(-10deg) scale(1.04); } }
   .sv-heart { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
     display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s; }
-  .sv-heart:hover { transform: scale(1.08); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sv-heart:hover { transform: scale(1.08); } }
   .sv-heart svg { width: 18px; height: 18px; overflow: visible; }
   .sv-heart svg path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }
   .sv-name { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.21; color: var(--ink); }
@@ -169,9 +169,9 @@
   .menu .m-box { background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.04); }
   .menu .m-box a { position: relative; border-radius: 0; padding: 13px 16px; }
   .menu .m-box a + a::before { content: ''; position: absolute; left: 46px; right: 16px; top: 0; height: 1px; background: var(--line); }
-  .menu a:hover { transform: none; background: color-mix(in srgb, var(--m) 6%, var(--surface)); }
+  .menu a:hover { background: color-mix(in srgb, var(--m) 6%, var(--surface)); } @media (hover: hover) and (pointer: fine) { .menu a:hover { transform: none; } }
   .menu a .arr { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
-  .menu a:hover .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transform: translateX(4px); }
+  .menu a:hover .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover .arr { transform: translateX(4px); } }
   .menu a.active::after { display: none; }
   .menu a.active .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .menu .m-out { margin-top: 16px; border-radius: 14px; }
@@ -195,7 +195,7 @@
   .swatches button { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.2 'Source Sans 3', sans-serif; color: var(--muted); cursor: pointer; }
   .swatches button i { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--c);
     box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
-  .swatches button:hover i { transform: scale(1.08); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .swatches button:hover i { transform: scale(1.08); } }
   .swatches button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--surface), 0 0 0 5px var(--c-ring, var(--c)); }
   .swatches button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Source Sans 3', sans-serif; color: var(--tick, #fff); }
   .swatches button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }

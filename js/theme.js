@@ -31,6 +31,8 @@
     meta.content = dark ? '#141414' : '#ffffff';
   }
   apply();
+  // the header and the phone's nav play their entrance once per visit; after that they're already in place on every page
+  try { if (sessionStorage.getItem('kb-seen')) d.classList.add('kb-seen'); else sessionStorage.setItem('kb-seen', '1'); } catch (e) {}
   if (mq.addEventListener) mq.addEventListener('change', function () { if (mode() === 'auto') { apply(); window.dispatchEvent(new CustomEvent('vanzthemechange')); } });
   // another tab changed the mode or colour
   window.addEventListener('storage', function (e) {

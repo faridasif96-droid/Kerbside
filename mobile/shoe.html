@@ -81,7 +81,7 @@
   .others { left: 186px; top: 170px; width: 220px; display: flex; justify-content: flex-end; gap: 7px; }
   .others a, .others span { width: 17px; height: 17px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s; }
   .others span { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--m-ink); }
-  .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
+  .others a:focus-visible { transform: scale(1.18); outline: none; } .others a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .others a:hover { transform: scale(1.18); } }
   .o-name { left: 150px; top: 194px; width: 256px; text-align: right; font-size: 11px; color: oklch(from var(--oc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 0; transition: opacity .2s; z-index: 3; }
   .o-name.on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .heart.on img { animation: none; } }
@@ -95,9 +95,9 @@
   .size { animation: s-rise .5s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
   @keyframes s-rise { from { opacity: 0; transform: translateY(10px); } }
   .size:hover { border-color: var(--m, var(--m-ink)); }
-  .size.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  .size.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.25); }
   @keyframes s-pick { 40% { transform: scale(1.05); } }
-  .cta.ready { background: var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  .cta.ready { background: var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.25); }
   /* the label fills the whole button, so the hover lights up the full button, not an inner strip */
   .cta.ready span { left: 0; top: 0; width: 100%; height: 100%; padding: 0; border-radius: 0; background: transparent;
     display: flex; align-items: center; justify-content: center; }
@@ -106,8 +106,8 @@
   .cta.ready:hover { filter: brightness(1.15); }
   .sheet .go { background: var(--m); transition: filter .2s; }
   .sheet .go:hover { background: var(--m); filter: brightness(1.15); }
-  .s-tick { left: 252px; top: 36px; width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; transform: scale(0); }
-  .sheet-open .s-tick { transform: none; transition: transform .45s cubic-bezier(.2,.9,.3,1.6) .2s; }
+  .s-tick { left: 252px; top: 36px; width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; transform: scale(.9); opacity: 0; }
+  .sheet-open .s-tick { transform: none; opacity: 1; transition: transform .45s cubic-bezier(.2,.9,.3,1.6) .2s, opacity .2s .2s; }
   @media (prefers-reduced-motion: reduce) { .size, .size.sel, .cta.ready { animation: none; } #photo { transition: none; } }
 
   /* heart: white ground, outline heart that fills red when saved */
@@ -123,7 +123,7 @@
   .swipe { left: 24px; top: 206px; width: 382px; height: 280px; border-radius: 18px; z-index: 3; touch-action: pan-y; cursor: grab; }
   .swipe.dragging { cursor: grabbing; }
   #photo.dragging { transition: none; }
-  #photo.leaving { transition: translate .28s cubic-bezier(.4,0,.6,1), opacity .28s ease; opacity: 0; }
+  #photo.leaving { transition: translate .22s cubic-bezier(0.23, 1, 0.32, 1), opacity .22s cubic-bezier(0.23, 1, 0.32, 1); opacity: 0; }
   .nav-arrow { top: 322px; width: 40px; height: 40px; border-radius: 50%; z-index: 4; background: rgba(255,255,255,.8); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
     display: flex; align-items: center; justify-content: center; font: 400 28px/1 'Inter', sans-serif; padding-bottom: 3px;
     box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s, background .2s; }
@@ -320,15 +320,18 @@
   let swiped = false;
   try { swiped = localStorage.getItem('vanz-swiped') === '1'; } catch (e) {}
   if (swiped) hint.classList.add('gone');
-  let busy = false;
-  function show(id, dir) {
-    if (busy || id === s.id || !M_SHOES[id]) return;
+  // a press that lands mid-swap is kept (the latest one) and runs as soon as the swap ends, so nothing is lost
+  let busy = false, queued = null;
+  const next = () => { const q = queued; queued = null; if (q) q(); };
+  function show(id, dir, o = {}) {
+    if (busy) { queued = o.step ? () => go(dir, o.instant) : () => show(id, dir, o); return; }
+    if (id === s.id || !M_SHOES[id]) return;
     busy = true;
     try { localStorage.setItem('vanz-swiped', '1'); } catch (e) {}
     hint.classList.add('gone');
     history.replaceState(history.state, '', `shoe.html?shoe=${id}`);
     const swap = () => { s = Object.assign({ id }, M_SHOES[id]); render(); };
-    if (reduce) { swap(); busy = false; return; }
+    if (reduce || o.instant) { swap(); busy = false; return; } // arrow keys: straight to the next pair, no slide
     photo.classList.remove('dragging'); photo.classList.add('leaving');
     photo.style.setProperty('--px', `${dir === 'next' ? -420 : 420}px`);
     scr.classList.add('swapping');
@@ -339,7 +342,7 @@
         scr.classList.remove('from-next', 'from-prev', 'swapping');
         void photo.offsetWidth; // restart the slide-in
         scr.classList.add('from-' + dir);
-        busy = false;
+        busy = false; next();
       };
       // wait for the new photo to be ready (it was loaded ahead, so this is quick), but never longer than 350ms
       let done = false;
@@ -348,7 +351,7 @@
       setTimeout(once, 350);
     }, 220);
   }
-  const go = (dir) => show(dir === 'next' ? nextId : prevId, dir);
+  const go = (dir, instant) => show(dir === 'next' ? nextId : prevId, dir, { step: true, instant });
   prevBtn.addEventListener('click', () => go('prev'));
   nextBtn.addEventListener('click', () => go('next'));
   others.addEventListener('click', (e) => {
@@ -360,7 +363,7 @@
   document.addEventListener('keydown', (e) => {
     if (scr.classList.contains('sheet-open') || scr.classList.contains('drawer-open')) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') go('next'); else if (e.key === 'ArrowLeft') go('prev');
+    if (e.key === 'ArrowRight') go('next', true); else if (e.key === 'ArrowLeft') go('prev', true);
   });
   // drag: the shoe follows your finger; past 60px (or a quick flick) moves to the next / previous pair
   const swipe = document.getElementById('swipe');

@@ -64,7 +64,7 @@
   .intro { overflow: hidden; }
   .intro > .bg { animation: drift-bg 30s ease-in-out infinite alternate; }
   @keyframes drift-bg { to { transform: scale(1.08) translate(-1.5%, 1%); } }
-  .intro .eyebrow, .intro h1, .intro .lede, .q-field { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .intro .eyebrow, .intro h1, .intro .lede, .q-field { animation: rise .4s cubic-bezier(0.23, 1, 0.32, 1) both; }
   .intro h1 { animation-delay: .06s; } .intro .lede { animation-delay: .12s; } .q-field { animation-delay: .18s; }
   .q-field { transition: border-color .2s, box-shadow .2s; }
   .q-field:focus-within { border-color: var(--ink); box-shadow: 0 10px 28px rgba(0,0,0,.07); }
@@ -72,7 +72,7 @@
   /* popular searches: each chip carries a dot in a shoe's colour (the last one, all eight) */
   .sugg { gap: 10px; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .25s); }
   .sugg i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); flex-shrink: 0; }
-  .sugg:hover, .sugg.on { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); transform: translateY(-2px); }
+  .sugg.on { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); transform: translateY(-2px); } .sugg:hover { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sugg:hover { transform: translateY(-2px); } }
   .sugg.on { box-shadow: inset 0 0 0 1px var(--m); }
 
   /* live results: matches stay bright, the rest step back */
@@ -105,7 +105,7 @@
   .q-field.has-q .clear { opacity: 1; pointer-events: auto; }
   .q-field .clear:hover { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: oklch(from var(--acc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-card .name mark { background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 3px no-repeat; color: inherit; padding-bottom: 1px; }
-  .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); }
+  .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.25); }
   @keyframes bump { 40% { transform: scale(1.12); } }
   @media (prefers-reduced-motion: reduce) { .count.bump { animation: none; } }
 
@@ -116,7 +116,7 @@
   .s-dots button { width: 22px; height: 22px; border-radius: 50%; background: var(--c); cursor: pointer;
     box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s;
     animation: dot-in .5s cubic-bezier(.2,.9,.3,1.4) both; animation-delay: calc(var(--i) * 45ms + .3s); }
-  .s-dots button:hover, .s-dots button:focus-visible { transform: scale(1.15); outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; }
+  .s-dots button:focus-visible { transform: scale(1.15); outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; } .s-dots button:hover { outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .s-dots button:hover { transform: scale(1.15); } }
   .s-dots button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); transform: scale(1.1); }
   @keyframes dot-in { from { opacity: 0; transform: scale(.4); } }
   .r-bar { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 80px; }
@@ -136,8 +136,7 @@
   .results .grid-row { display: contents; }
   .p-card { position: relative; border: 0; padding: 16px 16px 20px; background: color-mix(in srgb, var(--m) 5%, var(--dk-page, #f5f5f2));
     transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s; }
-  .p-card:hover, .p-card:focus-visible { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06);
-    transform: translateY(-3px); outline: none; }
+  .p-card:focus-visible { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06); transform: translateY(-3px); outline: none; } .p-card:hover { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
   .p-card .p-img { border-radius: 14px; }
   .p-card .p-info { padding: 0 4px; }
   .p-info .name { transition: color .25s; }

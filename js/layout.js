@@ -52,7 +52,7 @@
       if (!tgt.hasAttribute('tabindex')) tgt.setAttribute('tabindex', '-1');
       document.body.insertAdjacentHTML('afterbegin', `<a class="skip-link" href="#${tgt.id}">Skip to content</a>
         <style>.skip-link { position: fixed; left: 16px; top: -64px; z-index: 2000; padding: 12px 18px; border-radius: 10px; background: #1e1e1e; color: #fff;
-          font: 600 15px/1 'Source Sans 3', sans-serif; text-decoration: none; transition: top .2s; }
+          font: 600 15px/1 'Source Sans 3', sans-serif; text-decoration: none; }
           .skip-link:focus { top: 16px; outline: 2px solid #fff; outline-offset: 2px; }
           #${tgt.id}:focus { outline: none; }</style>`);
     }

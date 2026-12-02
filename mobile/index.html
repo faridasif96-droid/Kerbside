@@ -22,16 +22,16 @@
 <link href="../css/m.css" rel="stylesheet">
 <style>
   .card { left: 24px; width: 382px; height: 112px; border-radius: 14px; overflow: hidden; background: var(--m-soft); transition: transform .2s; }
-  .card:hover { transform: translateY(-2px); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
   .card .plate { position: absolute; left: 0; top: 0; width: 112px; height: 112px; border-radius: 14px; overflow: hidden; }
   .card .plate img { width: 112px; height: 112px; object-fit: cover; }
   .card .nm { position: absolute; left: 130px; top: 20px; width: 226px; font-size: 24px; }
   .card .pr { position: absolute; left: 130px; top: 65px; width: 200px; font-size: 17px; }
   .card .chev { position: absolute; left: 352px; top: 43px; width: 20px; font-size: 24px; transition: transform .25s; }
   /* shoe signature: pattern on the plate, shoe tilts and the chevron nudges on hover, cw dots under the price */
-  .card .plate img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .card:hover .plate img { transform: translateY(-4px) rotate(-5deg) scale(1.05); }
-  .card:hover .chev { transform: translateX(4px); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
+  .card .plate img { transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover .plate img { transform: translateY(-4px) rotate(-5deg) scale(1.05); } }
+  .card:hover .chev { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover .chev { transform: translateX(4px); } }
   /* the "+" add button takes the arrow's place on the right (the whole card still opens the pair) */
   .card .chev { display: none; }
   .row .card .card-add { top: 38px; bottom: auto; right: 16px; }
@@ -55,7 +55,7 @@
   .card:active { transform: scale(.985); }
   .card .c-word { position: absolute; right: 40px; bottom: -10px; font-family: var(--f-display); font-size: 56px; line-height: 1; color: transparent;
     -webkit-text-stroke: 1px var(--m); opacity: .1; pointer-events: none; transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
-  .card:hover .c-word { opacity: .2; transform: translateX(-6px); }
+  .card:hover .c-word { opacity: .2; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover .c-word { transform: translateX(-6px); } }
   @media (prefers-reduced-motion: reduce) { .search span, .card .c-word { transition: none; } }
   /* your colour's card carries a "Yours" tag; saved pairs a heart on their plate */
   .card .yours { position: absolute; left: 130px; top: 0; padding: 3px 8px; border-radius: 0 0 8px 8px; background: var(--m); color: #fff;
@@ -196,15 +196,20 @@
   .hero .label span { font-family: var(--f-display); font-size: 19px; color: var(--h-copy, #4a4a4a); transition: color .8s ease; }
   .hero .label.swap { animation: hl-swap .45s ease; }
   @keyframes hl-swap { from { opacity: 0; transform: translateY(6px); } }
-  .hero .dots { left: 0; top: 386px; width: 100%; height: 38px; display: flex; justify-content: center; align-items: center; gap: 0; }
+  .hero .dots { left: 0; top: 386px; width: 100%; height: 38px; display: flex; justify-content: center; align-items: center; gap: 0; padding-right: 20px; box-sizing: border-box; }
   /* each dot sits in a bigger invisible button (38px tall, 23px+ wide) so it's easy to tap */
   .hero .dots button { height: 44px; padding: 0 5px; display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; }
-  .hero .dots button i { position: relative; display: block; width: 14px; height: 14px; border-radius: 10px; background: var(--c); overflow: hidden;
-    box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0,0,0,.25); transition: width .35s cubic-bezier(.2,.8,.2,1), transform .15s; }
+  /* each dot is a 34px pill clipped to a 14px dot; the active one is unclipped and the buttons after it step aside with
+     translate, so the row never reflows (no width animation) */
+  .hero .dots button { transition: translate .35s cubic-bezier(0.23, 1, 0.32, 1); }
+  .hero .dots button.on ~ button { translate: 20px 0; }
+  .hero .dots button i { position: relative; display: block; width: 14px; height: 14px; transform-origin: 7px 50%; transition: transform .15s; }
+  .hero .dots button i::before { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 14px; border-radius: 10px; background: var(--c);
+    box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0,0,0,.25); clip-path: inset(-4px 16px -6px -4px round 11px); transition: clip-path .35s cubic-bezier(0.23, 1, 0.32, 1); }
+  .hero .dots button.on i::before { clip-path: inset(-4px -4px -6px -4px round 11px); }
   .hero .dots button:active i { transform: scale(.85); }
-  .hero .dots button:focus-visible { outline: none; } .hero .dots button:focus-visible i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--h-swoosh, #b9533d); }
-  .hero .dots button.on i { width: 34px; }
-  .hero .dots button.on i::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.45); transform-origin: left; transform: scaleX(0);
+  .hero .dots button:focus-visible { outline: none; } .hero .dots button:focus-visible i::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--h-swoosh, #b9533d); }
+  .hero .dots button.on i::after { content: ''; position: absolute; left: 0; top: 0; width: 34px; height: 14px; border-radius: 10px; clip-path: inset(0 round 10px); background: rgba(255,255,255,.45); transform-origin: left; transform: scaleX(0);
     animation: hd-prog var(--dur, 4.5s) linear forwards; }
   .hero.paused .dots button.on i::after { animation-play-state: paused; }
   .hero .dots .h-play { margin-left: 6px; }

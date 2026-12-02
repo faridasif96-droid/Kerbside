@@ -55,7 +55,7 @@
     color: transparent; -webkit-text-stroke: 1.1px var(--m); opacity: .2; pointer-events: none; user-select: none; transition: opacity .25s; }
   .echo.swap { opacity: 0; }
   .menu a i { transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
-  .menu a:hover i { transform: translateX(4px); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover i { transform: translateX(4px); } }
   .up { animation: p-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
   @keyframes p-rise { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) { .up, .av.pop { animation: none; } }

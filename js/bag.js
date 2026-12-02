@@ -633,7 +633,7 @@
   document.head.insertAdjacentHTML('beforeend', `<style>
     .card-heart { position: absolute; z-index: 4; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 50%;
       background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; transition: transform .2s; }
-    .card-heart:hover { transform: scale(1.08); }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card-heart:hover { transform: scale(1.08); } }
     .card-heart svg { overflow: visible; }
     .card-heart path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
     .card-heart[aria-pressed="true"] path { fill: #e0303f; stroke: #e0303f; }

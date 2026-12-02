@@ -87,7 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%; transition: transform .2s;
 }
-.back-btn:hover { transform: translateX(-2px); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .back-btn:hover { transform: translateX(-2px); } }
 
 /* footer variants: .inter (profile page), .conf (confirmation pages) */
 .footer.inter { font-family: 'Inter', sans-serif; }
@@ -101,7 +101,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     border: 2px solid #c0c0c0; border-radius: 20px; padding: 22px; /* 24px Figma padding, stroke drawn inside */
     display: flex; flex-direction: column; gap: 16px; transition: border-color .2s, transform .2s;
   }
-  .p-card:hover { border-color: var(--ink); transform: translateY(-3px); }
+  .p-card:hover { border-color: var(--ink); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
   .p-img {
     height: 220px; width: 100%; border-radius: 12px; overflow: hidden; position: relative;
     display: flex; align-items: center; justify-content: center;
@@ -123,7 +123,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .bag-btn:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
 
   /* Per-shoe signature on grid cards (data in js/products.js) */
-  .p-card { animation: card-rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms + .1s); }
+  .p-card { animation: card-rise .4s cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--i, 0) * 60ms + .1s); }
   .p-card:hover { border-color: oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); box-shadow: 0 14px 30px rgba(0,0,0,.07); }
   .p-card:hover .bag-btn { background: var(--m, #000); }
   .p-card .bag-btn:hover { filter: brightness(1.15); }
@@ -131,10 +131,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 70%); mask-image: radial-gradient(circle, #000 25%, transparent 70%); }
   .p-motif i { position: absolute; inset: 0; background: var(--surface); -webkit-mask: var(--mask); mask: var(--mask); }
   .p-word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-family: var(--f-display); font-size: 96px; line-height: 1;
-    white-space: nowrap; color: transparent; -webkit-text-stroke: 1.2px #fff; opacity: 0; letter-spacing: 18px; transition: opacity .35s, letter-spacing .5s; pointer-events: none; }
-  .p-card:hover .p-word { opacity: .6; letter-spacing: 3px; }
+    white-space: nowrap; color: transparent; -webkit-text-stroke: 1.2px #fff; opacity: 0; letter-spacing: 3px; scale: 1.15; transition: opacity .35s, scale .35s cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
+  .p-card:hover .p-word { opacity: .6; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover .p-word { scale: 1; } }
   .p-art { position: relative; display: flex; align-items: center; justify-content: center; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
-  .p-card:hover .p-art { transform: translateY(-6px) rotate(-3deg) scale(1.04); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover .p-art { transform: translateY(-6px) rotate(-3deg) scale(1.04); } }
   .p-img img.photo { background: transparent !important; } /* let the pattern show around the photo */
   .p-info .cat { display: flex; align-items: center; justify-content: space-between; }
   .p-cw { display: flex; gap: 4px; }

@@ -114,7 +114,7 @@
   /* drag / swipe between pairs: the shoe follows the pointer (translate), then slides off */
   #hero-img { translate: var(--dx, 0px) 0; }
   #hero-img.dragging { transition: none; }
-  #hero-img.leaving { transition: translate .3s cubic-bezier(.4,0,.6,1), opacity .3s ease; opacity: 0; }
+  #hero-img.leaving { transition: translate .24s cubic-bezier(0.23, 1, 0.32, 1), opacity .24s cubic-bezier(0.23, 1, 0.32, 1); opacity: 0; }
   .plate { cursor: grab; touch-action: pan-y; user-select: none; }
   .plate.dragging { cursor: grabbing; }
   .plate img { -webkit-user-drag: none; }
@@ -122,13 +122,13 @@
     box-shadow: 0 4px 14px rgba(0,0,0,.1); display: flex; align-items: center; justify-content: center; cursor: pointer;
     font: 400 34px/1 'Source Sans 3', sans-serif; color: var(--ink); padding-bottom: 4px; transition: background .2s, transform .2s; }
   .pn-btn.prev { left: 20px; } .pn-btn.next { right: 20px; }
-  .pn-btn:hover, .pn-btn:focus-visible { background: var(--surface); transform: scale(1.06); outline: none; }
+  .pn-btn:focus-visible { background: var(--surface); transform: scale(1.06); outline: none; } .pn-btn:hover { background: var(--surface); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .pn-btn:hover { transform: scale(1.06); } }
   .pn-btn:focus-visible { outline: 2px solid oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 3px; }
   .pn-btn em { position: absolute; top: 60px; white-space: nowrap; font: 600 12px/1 'Source Sans 3', sans-serif; font-style: normal; color: var(--ink);
     background: var(--surface); padding: 6px 10px; border-radius: 100px; box-shadow: 0 4px 12px rgba(0,0,0,.08); opacity: 0; transform: translateY(-4px);
     transition: opacity .2s, transform .2s; pointer-events: none; }
   .pn-btn.prev em { left: 0; } .pn-btn.next em { right: 0; }
-  .pn-btn:hover em, .pn-btn:focus-visible em { opacity: 1; transform: none; }
+  .pn-btn:focus-visible em { opacity: 1; transform: none; } .pn-btn:hover em { opacity: 1; } @media (hover: hover) and (pointer: fine) { .pn-btn:hover em { transform: none; } }
   .pn-hint { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 5; text-align: center; font: 600 12px/1 'Source Sans 3', sans-serif; letter-spacing: .3px;
     color: rgba(30,30,30,.6); pointer-events: none; transition: opacity .4s; }
   .pn-hint.gone { opacity: 0; }
@@ -142,7 +142,7 @@
   @keyframes tint-in { from { transform: scale(.85); opacity: 0; } }
   @keyframes word-in { from { opacity: 0; letter-spacing: 30px; } }
 
-  .p-right > *, .p-meta > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .p-right > *, .p-meta > * { animation: rise .4s cubic-bezier(0.23, 1, 0.32, 1) both; }
   .p-meta > :nth-child(2) { animation-delay: .06s; } .p-meta > :nth-child(3) { animation-delay: .12s; }
   .p-meta > :nth-child(4) { animation-delay: .18s; } .p-meta > :nth-child(5) { animation-delay: .24s; }
   .p-right > .sizes { animation-delay: .3s; } .p-right > .buy { animation-delay: .38s; }
@@ -154,7 +154,7 @@
   .cway i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
 
   .feat { transition: transform .25s, box-shadow .25s; }
-  .feat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); }
+  .feat:hover { box-shadow: 0 10px 24px rgba(0,0,0,.07); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .feat:hover { transform: translateY(-3px); } }
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -175,13 +175,13 @@
   .others a, .others span.cur { width: 20px; height: 20px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent;
     transition: transform .2s, box-shadow .2s; }
   .others span.cur { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
-  .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
+  .others a:focus-visible { transform: scale(1.18); outline: none; } .others a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .others a:hover { transform: scale(1.18); } }
   .others a:focus-visible { outline: 2px solid oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 3px; }
   .others .o-name { font: 600 13px/1.2 'Source Sans 3', sans-serif; color: oklch(from var(--oc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
   .others .o-name span { color: var(--muted); font-weight: 500; }
   .others .o-name.on { opacity: 1; transform: none; }
   /* sizes pop when picked and the choice is read back under the grid */
-  .s-opt.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
+  .s-opt.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.25); }
   @keyframes s-pick { 40% { transform: scale(1.04); } }
   .p-help { margin: -6px 0 0; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
   .p-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .p-help a:hover { color: oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
@@ -218,8 +218,8 @@
     transition: background .3s, color .3s, border-color .3s, filter .2s, box-shadow .2s, transform .2s; }
   .bag.idle { background: var(--surface); color: var(--muted); border: 1px solid var(--dk-line, #d1d1d1); cursor: pointer; }
   .bag.idle:hover { filter: none; border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); color: var(--ink); }
-  .bag.ready { background: var(--m); color: #fff; border: 1px solid var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.5); }
-  .bag.ready:hover { filter: brightness(1.12); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
+  .bag.ready { background: var(--m); color: #fff; border: 1px solid var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.25); }
+  .bag.ready:hover { filter: brightness(1.12); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .bag.ready:hover { transform: translateY(-2px); } }
   .bag:focus-visible, .heart:focus-visible { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 3px; }
 
   @media (prefers-reduced-motion: reduce) { .s-opt, .s-grid.nudge, .bag.ready { animation: none; } }
@@ -531,14 +531,17 @@
   // ---------- Move between pairs right here on the page: drag / swipe the shoe, the ‹ › buttons, ← →, or the colour dots ----------
   // The shoe slides out, the page switches to the new pair while it's out of sight (colours glide across), and the new shoe
   // slides in from the other side. The address is updated too (replaced, so Back still returns to where you came from).
-  let busy = false;
-  function show(id, dir) {
-    if (busy || id === p.id || !V[id]) return;
+  // a press that lands mid-swap is kept (the latest one) and runs as soon as the swap ends, so nothing is lost
+  let busy = false, queued = null;
+  const next = () => { const q = queued; queued = null; if (q) q(); };
+  function show(id, dir, o = {}) {
+    if (busy) { queued = o.step ? () => go(dir, o.instant) : () => show(id, dir, o); return; }
+    if (id === p.id || !V[id]) return;
     busy = true;
     try { localStorage.setItem('vanz-swiped', '1'); } catch (e) {}
     hint.classList.add('gone');
     history.replaceState(history.state, '', `product.html?shoe=${id}`);
-    if (reduce) { render(id); busy = false; return; }
+    if (reduce || o.instant) { render(id); busy = false; return; } // arrow keys: straight to the next pair, no slide
     hero.classList.remove('dragging'); hero.classList.add('leaving');
     hero.style.setProperty('--dx', `${dir === 'next' ? -520 : 520}px`);
     root.classList.add('swapping');
@@ -557,18 +560,18 @@
         hero.querySelector('.float').style.animationDuration = '.6s, 5.5s';
         void hero.offsetWidth; hero.classList.remove('dragging');
         root.classList.remove('swapping');
-        busy = false;
+        busy = false; next();
       };
       (img.decode ? img.decode() : Promise.resolve()).then(enter, enter);
       setTimeout(enter, 350);
     }, 240);
   }
-  const go = (dir) => show((dir === 'next' ? nextP : prevP).id, dir);
+  const go = (dir, instant) => show((dir === 'next' ? nextP : prevP).id, dir, { step: true, instant });
   plate.querySelector('.pn-btn.prev').addEventListener('click', () => go('prev'));
   plate.querySelector('.pn-btn.next').addEventListener('click', () => go('next'));
   document.addEventListener('keydown', (e) => {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === 'ArrowRight') go('next'); else if (e.key === 'ArrowLeft') go('prev');
+    if (e.key === 'ArrowRight') go('next', true); else if (e.key === 'ArrowLeft') go('prev', true);
   });
   // drag with a mouse or swipe with a finger: the shoe follows, past 90px (or a quick flick) changes pair
   let dragging = false, x0 = 0, dx = 0, t0 = 0;
