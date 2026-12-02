@@ -194,3 +194,9 @@ html[data-theme="dark"] :is(#ring b, .e-orbit b) { box-shadow: 0 0 0 1px rgba(25
 html[data-theme="dark"] .screen a.pick { filter: brightness(.8) saturate(.9); }
 html[data-theme="dark"] .screen a.pick img { filter: none; }
 
+
+/* ---------- The shoe cursor (js/cursor.js) ----------
+   js/theme.js puts kb-shoe on <html> in the head on mouse and trackpad devices, so the system cursor is hidden from the
+   first paint and never flashes between pages; text fields keep the normal text cursor. */
+html.kb-shoe, html.kb-shoe * { cursor: none !important; }
+html.kb-shoe :is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"]), textarea, select, [contenteditable=""], [contenteditable="true"]) { cursor: text !important; }

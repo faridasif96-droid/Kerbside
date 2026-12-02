@@ -2,8 +2,8 @@
 // The toe is the click point. It turns and leans with your movement and swings a little as it settles, steps forward
 // and brightens over links and buttons, squashes when you click, and hands over to the normal text cursor in fields.
 // Its colour: on a product page, the pair you're looking at; elsewhere, your colour from Profile; with none, white.
-// Mouse and trackpad only (never on touch); with reduced motion it stays still; until its image loads, the normal
-// cursor shows.
+// Mouse and trackpad only (never on touch); with reduced motion it stays still. js/theme.js hides the system cursor
+// from the first paint (and brings it back if the shoe fails to load).
 (function () {
   if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const script = document.currentScript;
@@ -88,6 +88,7 @@
     const [upper, rubber, panel] = el.children;
     document.body.append(el);
     document.documentElement.classList.add('kb-shoe');
+    window.kbShoeOn = true; // js/theme.js hid the system cursor at first paint and waits for this
 
     // the colour follows the page: a new pair on the product page, or a new colour picked in Profile (here or in another tab)
     let worn = '';
@@ -151,6 +152,23 @@
       }
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+    // A new page: the mouse hasn't moved, so the shoe goes straight back where it was on the page just left (saved as
+    // that page closed), instead of showing nothing until the mouse moves.
+    try {
+      const last = JSON.parse(sessionStorage.getItem('kb-xy') || 'null');
+      if (last && Date.now() - last.t < 10000 && last.x >= 0 && last.y >= 0 && last.x < innerWidth && last.y < innerHeight) {
+        x = lastX = last.x; y = last.y;
+        const under = document.elementFromPoint(x, y);
+        if (!(under && under.closest(TEXT))) {
+          overActive = !!(under && under.closest(ACTIVE));
+          el.classList.toggle('hot', overActive);
+          el.classList.add('on');
+        }
+        kick();
+      }
+    } catch (e) {}
+    addEventListener('pagehide', () => { try { sessionStorage.setItem('kb-xy', JSON.stringify({ x, y, t: Date.now() })); } catch (e) {} });
 
     addEventListener('pointermove', (e) => {
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
