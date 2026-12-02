@@ -51,13 +51,13 @@
   .sheet {
     left: 0; width: 430px; height: 352px; border-radius: 24px 24px 0 0; background: var(--surface); z-index: 8;
     filter: drop-shadow(1px -8px 2.65px rgba(0,0,0,.25));
-    transform: translateY(110%); transition: transform .806s ease;
+    transform: translateY(110%); transition: transform .2s var(--ease-drawer);
   }
   .sheet::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -1px 4px rgba(0,0,0,.25); pointer-events: none; }
   .sheet-open .sheet { transform: none; transition-duration: .3s; }
   /* the screen is taller now (footer), so hide the closed sheet instead of relying on it sliding off the edge */
-  .sheet { visibility: hidden; transition: transform .806s ease, visibility 0s linear .806s; }
-  .sheet-open .sheet { visibility: visible; transition: transform .3s ease, visibility 0s; }
+  .sheet { visibility: hidden; transition: transform .2s var(--ease-drawer), visibility 0s linear .2s; }
+  .sheet-open .sheet { visibility: visible; transition: transform .3s var(--ease-drawer), visibility 0s; }
   .sheet .t { line-height: 1.25; }
   .sheet .go { position: absolute; left: 24px; top: 205px; width: 382px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--f-jeju); font-size: 20px; line-height: normal; }
   .sheet .view { position: absolute; left: 24px; top: 275px; width: 382px; height: 52px; border: 1px solid var(--dk-line, #d1d1d1); border-radius: 10px; background: var(--surface); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; text-align: center; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); cursor: pointer; transition: border-color .2s; }
@@ -67,7 +67,7 @@
   /* shoe signature: pattern + outlined name on the plate, the shoe floats over a soft shadow, sizes pick up the shoe colour */
   .ground { left: 95px; top: 421px; width: 240px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.25), transparent); animation: ground 5s ease-in-out 1s infinite; }
   @keyframes ground { 50% { transform: scaleX(.85); opacity: .7; } }
-  #photo { animation: shoe-in .8s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
+  #photo { animation: shoe-in .8s var(--ease-out) both, m-float 5s ease-in-out 1s infinite; }
   @keyframes shoe-in { from { opacity: 0; transform: translateX(-30px) rotate(-6deg); } }
   .size.sel { background: var(--m, #121212); border-color: var(--m, #121212); }
   @media (prefers-reduced-motion: reduce) { #photo, .ground { animation: none; } }
@@ -81,7 +81,7 @@
   .others { left: 186px; top: 170px; width: 220px; display: flex; justify-content: flex-end; gap: 7px; }
   .others a, .others span { width: 17px; height: 17px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s; }
   .others span { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--m-ink); }
-  .others a:focus-visible { transform: scale(1.18); outline: none; } .others a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .others a:hover { transform: scale(1.18); } }
+  .others a:focus-visible { outline: none; } .others a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .others a:hover { transform: scale(1.18); } }
   .o-name { left: 150px; top: 194px; width: 256px; text-align: right; font-size: 11px; color: oklch(from var(--oc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 0; transition: opacity .2s; z-index: 3; }
   .o-name.on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .heart.on img { animation: none; } }
@@ -91,23 +91,25 @@
   .cway span { display: flex; align-items: center; gap: 6px; padding: 5px 9px 5px 10px; border-radius: 100px; background: rgba(255,255,255,.85);
     font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .6px; color: oklch(from var(--dk-m-muted, #555) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .cway i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
-  #photo { translate: var(--px, 0) var(--py, 0); transition: translate .5s cubic-bezier(.2,.8,.2,1); }
-  .size { animation: s-rise .5s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  #photo { translate: var(--px, 0) var(--py, 0); transition: translate .5s var(--ease-out); }
+  .size { animation: s-rise .5s var(--ease-out) var(--d, 0s) backwards; }
   @keyframes s-rise { from { opacity: 0; transform: translateY(10px); } }
   .size:hover { border-color: var(--m, var(--m-ink)); }
-  .size.sel { animation: s-pick .35s cubic-bezier(.2,.9,.3,1.25); }
+  .size.sel { animation: s-pick .35s var(--ease-pop-soft); }
   @keyframes s-pick { 40% { transform: scale(1.05); } }
-  .cta.ready { background: var(--m); animation: s-pick .35s cubic-bezier(.2,.9,.3,1.25); }
+  .cta.ready { background: var(--m); animation: s-pick .35s var(--ease-pop-soft); }
   /* the label fills the whole button, so the hover lights up the full button, not an inner strip */
   .cta.ready span { left: 0; top: 0; width: 100%; height: 100%; padding: 0; border-radius: 0; background: transparent;
     display: flex; align-items: center; justify-content: center; }
   .cta.ready:hover span { background: transparent; }
-  .cta.ready { transition: filter .2s; }
+  .cta.ready { transition: filter .2s, scale .16s var(--ease-out); }
+  .cta.ready:active { scale: .97; }
   .cta.ready:hover { filter: brightness(1.15); }
-  .sheet .go { background: var(--m); transition: filter .2s; }
+  .sheet .go { background: var(--m); transition: filter .2s, scale .16s var(--ease-out); }
+  .sheet .go:active { scale: .97; }
   .sheet .go:hover { background: var(--m); filter: brightness(1.15); }
   .s-tick { left: 252px; top: 36px; width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; transform: scale(.9); opacity: 0; }
-  .sheet-open .s-tick { transform: none; opacity: 1; transition: transform .45s cubic-bezier(.2,.9,.3,1.6) .2s, opacity .2s .2s; }
+  .sheet-open .s-tick { transform: none; opacity: 1; transition: transform .45s var(--ease-pop-strong) .2s, opacity .2s .2s; }
   @media (prefers-reduced-motion: reduce) { .size, .size.sel, .cta.ready { animation: none; } #photo { transition: none; } }
 
   /* heart: white ground, outline heart that fills red when saved */
@@ -115,7 +117,7 @@
   .heart svg { display: block; overflow: visible; }
   .heart svg path { fill: none; stroke: var(--dk-m-ink, #1e1e1e); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
   .heart[aria-pressed="true"] svg path { fill: #e0303f; stroke: #e0303f; }
-  .heart[aria-pressed="true"] svg { animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
+  .heart[aria-pressed="true"] svg { animation: h-fill .45s var(--ease-pop-strong); }
   @keyframes h-fill { 40% { transform: scale(1.25); } }
   @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
 
@@ -123,7 +125,7 @@
   .swipe { left: 24px; top: 206px; width: 382px; height: 280px; border-radius: 18px; z-index: 3; touch-action: pan-y; cursor: grab; }
   .swipe.dragging { cursor: grabbing; }
   #photo.dragging { transition: none; }
-  #photo.leaving { transition: translate .22s cubic-bezier(0.23, 1, 0.32, 1), opacity .22s cubic-bezier(0.23, 1, 0.32, 1); opacity: 0; }
+  #photo.leaving { transition: translate .22s var(--ease-out), opacity .22s var(--ease-out); opacity: 0; }
   .nav-arrow { top: 322px; width: 40px; height: 40px; border-radius: 50%; z-index: 4; background: rgba(255,255,255,.8); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
     display: flex; align-items: center; justify-content: center; font: 400 28px/1 'Inter', sans-serif; padding-bottom: 3px;
     box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s, background .2s; }
@@ -136,8 +138,8 @@
     z-index: 4; pointer-events: none; transition: opacity .4s; }
   .swipe-hint.gone { opacity: 0; }
   /* arriving from a swipe: the new pair slides in from the side it came from */
-  .from-next #photo { animation: shoe-in-r .55s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
-  .from-prev #photo { animation: shoe-in-l .55s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
+  .from-next #photo { animation: shoe-in-r .4s var(--ease-out) both, m-float 5s ease-in-out 1s infinite; }
+  .from-prev #photo { animation: shoe-in-l .4s var(--ease-out) both, m-float 5s ease-in-out 1s infinite; }
   @keyframes shoe-in-r { from { opacity: 0; transform: translateX(90px) rotate(6deg); } }
   @keyframes shoe-in-l { from { opacity: 0; transform: translateX(-90px) rotate(-6deg); } }
   @media (prefers-reduced-motion: reduce) { .from-next #photo, .from-prev #photo { animation: none; } }
@@ -463,22 +465,25 @@
   window.addEventListener('pageshow', (e) => { if (e.persisted) closeSheet(); }); // coming back from the bag: start closed
   // drag the sheet down by its top (handle or title area) to dismiss it
   const grabZone = (t) => t.closest('#grab') || t.closest('#s-title') || (t === sheet);
-  let dragY = null, dy = 0;
+  let dragY = null, dy = 0, st0 = 0;
   sheet.addEventListener('pointerdown', (e) => {
     if (!grabZone(e.target)) return;
     dragY = e.clientY; dy = 0;
+    st0 = performance.now();
     try { sheet.setPointerCapture(e.pointerId); } catch (err) {}
     sheet.classList.add('dragging');
   });
   sheet.addEventListener('pointermove', (e) => {
     if (dragY === null) return;
-    dy = Math.max(0, (e.clientY - dragY) / mZoom());
+    const raw = (e.clientY - dragY) / mZoom();
+    dy = raw >= 0 ? raw : -Math.sqrt(-raw) * 4; // upward: gives a little, more slowly the further you pull
     sheet.style.setProperty('--dy', dy + 'px');
   });
   const endDrag = () => {
     if (dragY === null) return;
     dragY = null; sheet.classList.remove('dragging');
-    if (dy > 90) closeSheet(); else sheet.style.removeProperty('--dy');
+    const fast = dy > 0 && dy / Math.max(1, performance.now() - st0) > 0.11; // a flick down is enough
+    if (dy > 90 || fast) closeSheet(); else sheet.style.removeProperty('--dy');
   };
   sheet.addEventListener('pointerup', endDrag);
   sheet.addEventListener('pointercancel', endDrag);

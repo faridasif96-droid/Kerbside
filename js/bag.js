@@ -75,7 +75,7 @@
   document.head.insertAdjacentHTML('beforeend', `<style>
     .undo-toast { position: fixed; left: 50%; bottom: 28px; z-index: 1100; display: flex; align-items: center; gap: 18px; padding: 12px 12px 12px 20px;
       border-radius: 14px; background: #1e1e1e; color: #fff; font: 500 15px/1.2 ${UI}; box-shadow: 0 10px 30px rgba(0,0,0,.25);
-      transform: translate(-50%, 20px); opacity: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+      transform: translate(-50%, 20px); opacity: 0; transition: transform .25s var(--ease-out), opacity .2s; }
     .undo-toast.on { transform: translate(-50%, 0); opacity: 1; }
     .undo-toast.m { bottom: 100px; } /* above the mobile bottom nav */
     .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--surface); color: var(--ink); font: 600 14px/1 ${UI}; cursor: pointer; }
@@ -229,7 +229,7 @@
       background: #b9533d; color: #fff; border: 2px solid #fff; box-sizing: content-box; display: flex; align-items: center; justify-content: center;
       font: 600 11px/1 ${UI}; letter-spacing: 0; pointer-events: none; }
     .bag-badge[hidden] { display: none; }
-    .bag-badge.pop { animation: bag-pop .45s cubic-bezier(.2,.9,.3,1.6); }
+    .bag-badge.pop { animation: bag-pop .45s var(--ease-pop-strong); }
     @keyframes bag-pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
     .m-nav .bag-badge { top: -6px; right: -10px; left: auto; width: auto; height: 19px; } /* beats ".m-nav span" icon sizing */
     .drawer .bag-badge, .drawer a.item .bag-badge { top: 9px; right: auto; left: 30px; width: auto; height: 19px; font: 600 11px/1 ${UI}; color: #fff; } /* beats ".drawer a.item span" label sizing */
@@ -419,7 +419,7 @@
       opacity: 0; transition: opacity .2s ease; font-family: ${UI}; color: var(--ink); }
     .chg-scrim.on { opacity: 1; }
     .chg-dlg { width: min(600px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: var(--surface); border-radius: 20px; padding: 28px;
-      box-shadow: 0 24px 60px rgba(0,0,0,.25); transform: translateY(16px) scale(.98); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+      box-shadow: 0 24px 60px rgba(0,0,0,.25); transform: translateY(16px) scale(.98); transition: transform .25s var(--ease-out); }
     .chg-scrim.on .chg-dlg { transform: none; }
     .chg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
     .chg-head h2 { margin: 0; font: 400 28px/1.1 'Jockey One', sans-serif; }
@@ -451,7 +451,7 @@
     .chg-ok:disabled { background: var(--dk-grey-3, #d4d4d4); color: var(--dk-muted, #6c6c6c); cursor: not-allowed; }
     /* phones: a bottom sheet */
     .chg-scrim.bsheet { align-items: flex-end; padding: 0; }
-    .chg-scrim.bsheet .chg-dlg { width: min(430px, 100%); border-radius: 22px 22px 0 0; padding: 14px 20px 22px; max-height: 92vh; transform: translateY(100%); }
+    .chg-scrim.bsheet .chg-dlg { width: min(430px, 100%); border-radius: 22px 22px 0 0; padding: 14px 20px 22px; max-height: 92vh; transform: translateY(100%); transition: transform .3s var(--ease-drawer); }
     .chg-scrim.bsheet.on .chg-dlg { transform: none; }
     .chg-scrim.bsheet .chg-dlg::before { content: ''; display: block; width: 44px; height: 4px; margin: 0 auto 14px; border-radius: 2px; background: var(--dk-grey-3, #d1d1d1); }
     .chg-scrim.bsheet .chg-head h2 { font-size: 26px; }
@@ -536,6 +536,11 @@
     .qa-done { text-align: center; padding: 6px 0 2px; }
     .qa-done .tick { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; }
     .qa-done .tick svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .qa-done .tick { animation: qa-tick-in .3s var(--ease-out) both; }
+    .qa-done .tick path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: qa-tick-draw .3s var(--ease-out) .12s forwards; }
+    @keyframes qa-tick-in { from { scale: .9; opacity: 0; } }
+    @keyframes qa-tick-draw { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .qa-done .tick { animation: none; } .qa-done .tick path { animation: none; stroke-dashoffset: 0; } }
     .qa-done h2 { margin: 0 0 6px; font: 400 28px/1.1 'Jockey One', sans-serif; }
     .qa-done p { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
     .qa-acts { display: flex; gap: 10px; }
@@ -637,7 +642,7 @@
     .card-heart svg { overflow: visible; }
     .card-heart path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
     .card-heart[aria-pressed="true"] path { fill: #e0303f; stroke: #e0303f; }
-    .card-heart.pop svg { animation: ch-pop .45s cubic-bezier(.2,.9,.3,1.6); }
+    .card-heart.pop svg { animation: ch-pop .45s var(--ease-pop-strong); }
     @keyframes ch-pop { 40% { transform: scale(1.3); } }
     .card-heart.ch-d { right: 12px; top: 12px; width: 38px; height: 38px; }  .card-heart.ch-d svg { width: 19px; height: 19px; }
     .card-heart.ch-mi { left: 80px; top: 6px; width: 28px; height: 28px; }   .card-heart.ch-mi svg { width: 15px; height: 15px; }

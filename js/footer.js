@@ -22,15 +22,15 @@
     .footer .f-dots a:hover { box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(255,255,255,.7); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .f-dots a:hover { transform: scale(1.25); } }
     .footer .foot-col a { position: relative; align-self: flex-start; }
     .footer .foot-col a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px;
-      background: var(--f-acc); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+      background: var(--f-acc); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
     @media (hover: hover) and (pointer: fine) { .footer .foot-col a:hover::after { transform: none; } }
-    .footer .logo { display: inline-block; align-self: flex-start; transition: transform .35s cubic-bezier(.2,.9,.3,1.4); }
+    .footer .logo { display: inline-block; align-self: flex-start; transition: transform .35s var(--ease-pop); }
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .logo:hover { transform: rotate(-4deg) scale(1.04); } }
-    .footer .f-rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+    .footer .f-rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s var(--ease-out); transition-delay: var(--d, 0s); }
     .footer.f-in .f-rv { opacity: 1; transform: none; }
     /* logo letters hop on hover; dots name their pair; a back-to-top button sits on the divider; the strip fills in on arrival */
     .footer .logo .h-l { display: inline-block; }
-    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .logo:hover .h-l { animation: f-hop .45s cubic-bezier(.2,.9,.3,1.4) calc(var(--i) * 55ms); } }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .logo:hover .h-l { animation: f-hop .45s var(--ease-pop) calc(var(--i) * 55ms); } }
     @keyframes f-hop { 40% { transform: translateY(-9px) rotate(-4deg); } }
     .footer .f-dots { position: relative; }
     .footer .f-name { position: absolute; left: 0; top: calc(100% + 10px); white-space: nowrap; font: 600 13px/1.2 'Source Sans 3', sans-serif; color: var(--c, #fff);
@@ -39,9 +39,9 @@
     .footer .f-name.on { opacity: 1; transform: none; }
     .footer .f-top { position: absolute; left: 50%; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #1e1e1e;
       box-shadow: inset 0 0 0 1px #3a3a3a; color: #fff; font: 400 18px/44px 'Source Sans 3', sans-serif; text-align: center; z-index: 2; cursor: pointer;
-      transition: box-shadow .25s, color .25s, transform .25s cubic-bezier(.2,.9,.3,1.4); }
-    .footer .f-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--f-acc); color: var(--f-acc); transform: translateY(-4px); outline: none; } .footer .f-top:hover { box-shadow: inset 0 0 0 1.5px var(--f-acc); color: var(--f-acc); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .f-top:hover { transform: translateY(-4px); } }
-    .footer .f-bar i { transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 60ms); }
+      transition: box-shadow .25s, color .25s, transform .25s var(--ease-pop); }
+    .footer .f-top:focus-visible { box-shadow: inset 0 0 0 1.5px var(--f-acc); color: var(--f-acc); outline: none; } .footer .f-top:hover { box-shadow: inset 0 0 0 1.5px var(--f-acc); color: var(--f-acc); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .f-top:hover { transform: translateY(-4px); } }
+    .footer .f-bar i { transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); transition-delay: calc(var(--i) * 60ms); }
     .footer.f-in .f-bar i, .footer.f-static .f-bar i { transform: none; }
     @media (prefers-reduced-motion: reduce) { .footer .f-rv { opacity: 1; transform: none; transition: none; }
       .footer .logo:hover .h-l { animation: none; } .footer .f-bar i { transform: none; transition: none; } }

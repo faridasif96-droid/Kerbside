@@ -31,10 +31,10 @@
   .res .th img { width: 76px; height: 76px; object-fit: cover; }
   .res .nm { position: absolute; left: 90px; top: 4px; width: 204px; font-size: 20px; }
   .res .meta { position: absolute; left: 90px; top: 42px; width: 204px; font-size: 14px; }
-  .res .th img { transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  .res .th img { transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .res:hover .th img { transform: translateY(-3px) rotate(-5deg) scale(1.05); } }
   .res .nm { transition: color .25s; } .res:hover .nm { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
-  .res { transition: opacity .3s, filter .3s; }
+  .res { transition: opacity .15s ease; } /* the grey of a miss applies at once; only its fade is animated, and quickly (it follows your typing) */
   .res.miss { opacity: .3; filter: grayscale(.9); }
   .res .add { border: 0; background: var(--dk-btn, #121212); color: var(--btn-fg); cursor: pointer; position: absolute; left: 298px; top: 12px; width: 84px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 14px; line-height: 1.3; text-align: center; text-transform: uppercase; }
   /* more signature: the search box glows in your profile colour and its placeholder cycles through the pairs,
@@ -56,7 +56,7 @@
   .res .add:hover { background: var(--m) !important; color: #fff; color: oklch(from var(--m) clamp(0, (0.57 - l) * 1000, 1) 0 0); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .res .add:hover { transform: translateY(-2px); } } /* white on dark colours, ink on light ones */
   .res .th { transition: box-shadow .3s; }
   .res.hit .th { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--m); }
-  .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.25); }
+  .count.bump { animation: bump .35s var(--ease-pop-soft); }
   @keyframes bump { 40% { transform: scale(1.15); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
   @media (prefers-reduced-motion: reduce) { .count.bump { animation: none; } }
   /* clear button, matched letters underlined in the shoe colour, a heart on saved pairs */
@@ -75,12 +75,12 @@
   .res { border-radius: 10px; overflow: hidden; }
   .res .slide { position: absolute; inset: 0; background: var(--surface); touch-action: pan-y; user-select: none; }
   .res .slide img, .res .slide a { -webkit-user-drag: none; }
-  .res .slide.settle { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .res .slide.settle { transition: transform .35s var(--ease-out); }
   .res .act { position: absolute; inset: 1px; border-radius: 10px; background: var(--m); color: #fff; }
   .res .act > div { position: absolute; right: 0; top: 0; bottom: 0; width: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     font: 700 12px/1 'Inter', sans-serif; letter-spacing: .2px; }
   .res .act b { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.22); align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 600; transition: transform .2s cubic-bezier(.2,.9,.3,1.6), background .2s; }
+    font-size: 18px; font-weight: 600; transition: transform .2s var(--ease-pop-strong), background .2s; }
   .res.armed .act b { transform: scale(1.18); background: rgba(255,255,255,.4); }
   .res .act .ok { display: none; }
   .res.added .act .yes { display: none; } .res.added .act .ok { display: inline; }
@@ -138,7 +138,7 @@
   const COLOR = { white: 'white chalk low', red: 'red brick low', black: 'black ink high top', orange: 'orange blue coast high top',
     yellow: 'yellow sun low', green: 'green forest low', purple: 'purple violet high top', pink: 'pink rose high top' };
   const input = document.querySelector('.search input'), count = document.querySelector('.count');
-  input.addEventListener('input', () => {
+  input.addEventListener('input', (e) => {
     const words = input.value.toLowerCase().split(/\s+/).filter((w) => w && !/^(shoes?|vans)$/.test(w));
     let n = 0;
     document.querySelectorAll('.res').forEach((r) => {
@@ -155,7 +155,7 @@
     });
     document.querySelector('.search').classList.toggle('has-q', input.value.length > 0);
     const txt = `${n} result${n === 1 ? '' : 's'}`;
-    if (count.textContent !== txt) { count.textContent = txt; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }
+    if (count.textContent !== txt) { count.textContent = txt; if (!e.isTrusted) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } } // typed: just update; a tapped suggestion or chip: bump
     // nothing matched: say so right above the list (where the swipe tip sits), and the stepped-back rows can't be opened
     const tipEl = document.getElementById('swipe-tip');
     if (!tipEl.dataset.tip) tipEl.dataset.tip = tipEl.innerHTML;

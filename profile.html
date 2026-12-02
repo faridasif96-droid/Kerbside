@@ -66,7 +66,7 @@
   .avatar .a-motif { position: absolute; inset: 0; opacity: .22; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); transition: background .5s; }
   .avatar .ini { position: relative; font-family: var(--f-display); font-size: 34px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .5s; }
   .avatar::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--surface); }
-  .brief .avatar { animation: pop .6s cubic-bezier(.2,.9,.3,1.3) both; }
+  .brief .avatar { animation: pop .6s var(--ease-pop-soft) both; }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } }
 
   .fav { display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -94,17 +94,17 @@
     color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .16; pointer-events: none; user-select: none; transition: opacity .3s; }
   .t-block .echo.swap { opacity: 0; }
 
-  .sidebar > *, .content > * { animation: rise .4s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .sidebar > *, .content > * { animation: rise .4s var(--ease-out) both; }
   .sidebar > :nth-child(2) { animation-delay: .1s; }
   .content > :nth-child(2) { animation-delay: .08s; } .content > :nth-child(3) { animation-delay: .16s; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
   @media (prefers-reduced-motion: reduce) { .sidebar > *, .content > *, .brief .avatar { animation: none; } }
 
   /* more signature: the name and initials follow what you type, menu icons hop, and Save marks unsaved changes */
-  .menu a img { transition: transform .3s cubic-bezier(.2,.9,.3,1.5); }
+  .menu a img { transition: transform .3s var(--ease-pop); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover img { transform: translateY(-2px) rotate(-10deg); } }
   .save.dirty::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--m);
-    box-shadow: 0 0 0 2px var(--surface); animation: pop .35s cubic-bezier(.2,.9,.3,1.5); }
+    box-shadow: 0 0 0 2px var(--surface); animation: pop .35s var(--ease-pop); }
   .save.dirty:hover::after { background: var(--surface); box-shadow: none; }
 
   /* ---------- Saved pairs (the hearts from the product pages, kept in this browser) ---------- */
@@ -118,7 +118,7 @@
   .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s; }
   .sv-card.out { opacity: 0; transform: scale(.94); }
   .sv-tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg); }
-  .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sv-card:hover .sv-tile img { transform: translateY(-5px) rotate(-10deg) scale(1.04); } }
   .sv-heart { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
     display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s; }
@@ -157,7 +157,7 @@
   .brief > :not(.b-motif):not(.b-fade) { position: relative; }
   .brief .avatar { width: 72px; height: 72px; background: var(--surface); border: 0; box-shadow: 0 0 0 3px var(--surface); }
   .brief .avatar .ini { font-size: 28px; }
-  .brief .avatar.pop { animation: av-pop .5s cubic-bezier(.2,.9,.3,1.5); }
+  .brief .avatar.pop { animation: av-pop .5s var(--ease-pop); }
   @keyframes av-pop { 40% { transform: scale(1.12); } }
   .identity .nm { font-size: 26px; }
   .brief .fav-lbl { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
@@ -170,7 +170,7 @@
   .menu .m-box a { position: relative; border-radius: 0; padding: 13px 16px; }
   .menu .m-box a + a::before { content: ''; position: absolute; left: 46px; right: 16px; top: 0; height: 1px; background: var(--line); }
   .menu a:hover { background: color-mix(in srgb, var(--m) 6%, var(--surface)); } @media (hover: hover) and (pointer: fine) { .menu a:hover { transform: none; } }
-  .menu a .arr { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+  .menu a .arr { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); transition: color .2s, transform .25s var(--ease-out); }
   .menu a:hover .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover .arr { transform: translateX(4px); } }
   .menu a.active::after { display: none; }
   .menu a.active .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
@@ -194,7 +194,7 @@
   .swatches { display: flex; justify-content: space-between; }
   .swatches button { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.2 'Source Sans 3', sans-serif; color: var(--muted); cursor: pointer; }
   .swatches button i { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--c);
-    box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
+    box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s var(--ease-pop), box-shadow .2s; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .swatches button:hover i { transform: scale(1.08); } }
   .swatches button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--surface), 0 0 0 5px var(--c-ring, var(--c)); }
   .swatches button[aria-pressed="true"] i::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Source Sans 3', sans-serif; color: var(--tick, #fff); }

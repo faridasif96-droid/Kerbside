@@ -10,3 +10,5 @@
 /assets/Shoe Mouse
 # browser-test screenshots and logs, not part of the site
 .playwright-mcp
+# animation audit plans (project notes), not part of the site
+plans

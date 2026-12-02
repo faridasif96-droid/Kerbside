@@ -94,8 +94,9 @@
     display: flex; align-items: center; justify-content: center;
     padding: 33.255px 88.68px; border-radius: 1845.653px; background: var(--h-cta, #000);
     font-family: var(--f-sans); font-weight: 700; font-size: 33.255px; line-height: var(--lh-sans);
-    color: #fff; white-space: nowrap; transition: transform .2s, background-color .9s ease, filter .2s;
+    color: #fff; white-space: nowrap; transition: transform .2s, background-color .9s ease, filter .2s, scale .16s var(--ease-out);
   }
+  .hero-cta:active { scale: .97; }
   .hero-cta:hover { filter: brightness(1.15); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hero-cta:hover { transform: translateY(-2px); } }
 
   .hero-image {
@@ -103,15 +104,11 @@
     display: flex; align-items: center;
     padding: 85.856px 328.872px; border-radius: 27.649px; overflow: hidden;
   }
-  @property --m-rotate { syntax: '<number>'; initial-value: 0; inherits: false; }
-  @property --m-scale  { syntax: '<number>'; initial-value: 1; inherits: false; }
-  @property --m-ty     { syntax: '<number>'; initial-value: 0; inherits: false; }
   .depth-shape {
     position: relative; width: 449.288px; height: 449.288px; flex-shrink: 0;
     border-radius: 224.644px;
     transform-origin: 50% 50%;
-    transform: translateY(calc(var(--m-ty) * 1px)) rotate(calc(var(--m-rotate) * 1rad)) scale(var(--m-scale));
-    --m-rotate: 0; --m-scale: 1.2; --m-ty: 0;
+    scale: 1.2;
     animation: /* the circle rises and grows into place (it used to spin a quarter turn; now the shoe makes the entrance) */
       ds-scale  .969247s linear both,
       ds-ty     .969247s linear both,
@@ -127,7 +124,7 @@
   }
   /* shoe stage: parallax wrapper > float wrapper > stacked colourway images */
   .shoe-stage { position: relative; display: block; width: 449.288px; height: 449.288px; cursor: pointer; }
-  .shoe-stage .parallax { position: absolute; inset: 0; transform: translate(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 16px)); }
+  .shoe-stage .parallax { position: absolute; inset: 0; transform: none; }
   .shoe-stage .float { position: absolute; inset: 0; animation: shoe-float 5.5s ease-in-out 3.4s infinite; } /* starts after the skate-in */
 
   /* ---------- The skate-in (drawn by js/skate.js) ----------
@@ -169,7 +166,7 @@
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; border-radius: 20.736px;
     opacity: 0; transform: translateX(-70px) rotate(-10deg) scale(.92);
-    transition: opacity .55s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+    transition: opacity .55s ease, transform .75s var(--ease-out);
     pointer-events: none;
   }
   .shoe-stage .shoe.is-active { opacity: 1; transform: none; }
@@ -181,14 +178,14 @@
   }
 
   /* background: slow drift + pointer parallax */
-  .hero-bg { transform: translate(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -8px)) scale(1.06); }
+  .hero-bg { transform: scale(1.06); }
   .hero-bg-drift { position: absolute; inset: 0; animation: bg-drift 26s ease-in-out infinite alternate; }
   @keyframes bg-drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.06) translate(-18px, -10px); } }
 
   /* headline: words rise out of a mask, then a hand-drawn swoosh underlines STRIDE */
   .hero-title .w { display: inline-block; position: relative; vertical-align: top; }
   .hero-title .m { display: inline-block; overflow: hidden; padding: .1em .02em; margin: -.1em -.02em; vertical-align: top; }
-  .hero-title .m > span { display: inline-block; transform: translateY(110%); animation: word-up .8s cubic-bezier(.2,.8,.2,1) forwards; }
+  .hero-title .m > span { display: inline-block; transform: translateY(110%); animation: word-up .8s var(--ease-out) forwards; }
   .hero-title .w:nth-child(1) .m > span { animation-delay: .35s; }
   .hero-title .w:nth-child(2) .m > span { animation-delay: .47s; }
   .hero-title .w:nth-child(3) .m > span { animation-delay: .59s; }
@@ -198,12 +195,12 @@
   @keyframes draw { to { stroke-dashoffset: 0; } }
 
   .hero-copy { animation: fade-up .8s ease .85s backwards; }
-  .hero-cta { animation: fade-up .8s cubic-bezier(.2,.8,.2,1) 1.05s backwards; overflow: hidden; }
+  .hero-cta { animation: fade-up .8s var(--ease-out) 1.05s backwards; overflow: hidden; }
   @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
   /* CTA: periodic shine + arrow on hover */
-  .hero-cta .lbl { display: inline-block; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-  .hero-cta .arr { position: absolute; right: 44px; top: 50%; opacity: 0; transform: translate(-12px, -50%); transition: opacity .3s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .hero-cta .lbl { display: inline-block; transition: transform .3s var(--ease-out); }
+  .hero-cta .arr { position: absolute; right: 44px; top: 50%; opacity: 0; transform: translate(-12px, -50%); transition: opacity .3s, transform .3s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hero-cta:hover .lbl { transform: translateX(-16px); } }
   .hero-cta:hover .arr { opacity: 1; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .hero-cta:hover .arr { transform: translate(0, -50%); } }
   .hero-cta::after {
@@ -252,7 +249,7 @@
     background: rgba(255,255,255,.5); color: var(--h-title, var(--ink));
     box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.14);
     opacity: 0; animation: fade-in .7s ease 1.3s forwards;
-    transition: background .2s, color .9s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
+    transition: background .2s, color .9s ease, transform .2s var(--ease-out), box-shadow .2s;
   }
   .cw-arrow.prev { left: 6.9px; }
   .cw-arrow.next { left: 546.1px; }
@@ -266,11 +263,11 @@
      translate. Nothing animates width, so the row never reflows as the colours advance */
   .cw-dot {
     position: relative; width: 16px; height: 16px; padding: 0; border: 0; background: none; overflow: visible;
-    transform-origin: 8px 50%; transition: translate .35s cubic-bezier(0.23, 1, 0.32, 1), transform .2s;
+    transform-origin: 8px 50%; transition: translate .35s var(--ease-out), transform .2s;
   }
   .cw-dot::before, .cw-dot.is-active::after { content: ""; position: absolute; left: 0; top: 0; width: 40px; height: 16px; border-radius: 10px; }
   .cw-dot::before { background: var(--c); box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0,0,0,.25);
-    clip-path: inset(-4px 20px -6px -4px round 12px); transition: clip-path .35s cubic-bezier(0.23, 1, 0.32, 1); }
+    clip-path: inset(-4px 20px -6px -4px round 12px); transition: clip-path .35s var(--ease-out); }
   .cw-dot.is-active::before { clip-path: inset(-4px -4px -6px -4px round 12px); }
   .cw-dot.is-active ~ .cw-dot { translate: 24px 0; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .cw-dot:hover { transform: scale(1.15); } }
@@ -280,21 +277,16 @@
   }
   .hero.paused .cw-dot.is-active::after { animation-play-state: paused; }
   @keyframes cw-progress { to { transform: scaleX(1); } }
-  @keyframes ds-rotate {
-    0%      { --m-rotate: -1.570796; animation-timing-function: cubic-bezier(.07,.97,.58,1); }
-    92.555% { --m-rotate: 0; }
-    100%    { --m-rotate: 0; }
-  }
   @keyframes ds-ty {
-    0%      { --m-ty: 116; animation-timing-function: cubic-bezier(.07,.97,.58,1); }
-    92.555% { --m-ty: 0; }
-    100%    { --m-ty: 0; }
+    0%      { translate: 0 116px; animation-timing-function: cubic-bezier(.07,.97,.58,1); }
+    92.555% { translate: 0 0; }
+    100%    { translate: 0 0; }
   }
   @keyframes ds-scale {
-    0% { --m-scale: 1; } 10.317% { --m-scale: 1.033087; } 20.635% { --m-scale: 1.063474; }
-    30.952% { --m-scale: 1.091528; } 41.269% { --m-scale: 1.1172; } 51.586% { --m-scale: 1.140303; }
-    61.904% { --m-scale: 1.160524; } 72.221% { --m-scale: 1.177408; } 82.538% { --m-scale: 1.190298; }
-    92.555% { --m-scale: 1.198065; } 100% { --m-scale: 1.2; }
+    0% { scale: 1; } 10.317% { scale: 1.033087; } 20.635% { scale: 1.063474; }
+    30.952% { scale: 1.091528; } 41.269% { scale: 1.1172; } 51.586% { scale: 1.140303; }
+    61.904% { scale: 1.160524; } 72.221% { scale: 1.177408; } 82.538% { scale: 1.190298; }
+    92.555% { scale: 1.198065; } 100% { scale: 1.2; }
   }
   @keyframes ds-fade {
     0%      { opacity: 0; animation-timing-function: cubic-bezier(.5,0,.5,1); }
@@ -348,7 +340,9 @@
     padding: 17.218px 45.916px; border-radius: 955.622px; background: var(--dk-btn, #000);
     font-family: var(--f-sans); font-weight: 700; font-size: 17.218px; line-height: var(--lh-sans);
     color: var(--btn-fg); white-space: nowrap; border: 0; cursor: pointer;
+    transition: scale .16s var(--ease-out);
   }
+  .btn-sm:active { scale: .97; }
   .btn-sm:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
 
   .skip-link { position: fixed; left: 16px; top: -64px; z-index: 2000; padding: 12px 18px; border-radius: 10px; background: #1e1e1e; color: #fff;
@@ -379,7 +373,7 @@
   .pick-dots { display: flex; flex-wrap: wrap; gap: 6px 4px; margin-top: 14px; }
   .pick-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 54px; padding: 4px 0; border: 0; border-radius: 12px; background: none; font: inherit; color: inherit; cursor: pointer; }
   .pick-dot i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--sand), 0 0 0 4px transparent;
-    transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+    transition: transform .2s var(--ease-out), box-shadow .2s; }
   .pick-dot span { font-family: var(--f-sans); font-size: 13px; line-height: 1; color: var(--body); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .pick-dot:hover i { transform: scale(1.1); } }
   .pick-dot.def i { background: linear-gradient(135deg, #fff 0 50%, var(--accent) 50% 100%); } /* Default: white pages, the Kerbside orange */
@@ -441,7 +435,7 @@
   .card .c-motif { position: absolute; inset: 0; opacity: 0; transition: opacity .4s;
     -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); }
   .card .c-motif i { position: absolute; inset: 0; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); }
-  .card .img { position: relative; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .card .img { position: relative; transition: transform .2s var(--ease-out); }
   .card:hover .pic::before { opacity: 1; }
   .card:hover .c-motif { opacity: .18; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover .img { transform: translateY(-6px) rotate(-3deg) scale(1.03); } }
@@ -472,7 +466,7 @@
   .why-card .why-icon { transition: transform .3s; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .why-card:hover .why-icon { transform: rotate(-8deg) scale(1.06); } }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s var(--ease-out); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .h-sig { transition: none; } }
 
@@ -480,7 +474,7 @@
   /* section titles: a short bar in your colour draws in under them as they arrive */
   .section-title { position: relative; --acc: var(--accent); }
   .section-title::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 44px; height: 4px; border-radius: 2px; background: var(--acc);
-    transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.8,.2,1) .35s; }
+    transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out) .35s; }
   .section-title.in::after, .no-io .section-title::after { transform: none; }
   /* Local Favorites header: all eight colours (they name themselves) and a link to the full range */
   .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -488,20 +482,20 @@
   .sec-dots { position: relative; display: flex; gap: 8px; }
   .sec-dots a { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent;
     transition: transform .2s, box-shadow .2s; }
-  .sec-dots a:focus-visible { transform: scale(1.18); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); outline: none; } .sec-dots a:hover { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sec-dots a:hover { transform: scale(1.18); } }
+  .sec-dots a:focus-visible { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); outline: none; } .sec-dots a:hover { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sec-dots a:hover { transform: scale(1.18); } }
   .sec-name { position: absolute; right: 0; bottom: calc(100% + 10px); white-space: nowrap; font: 600 13px/1.2 'Source Sans 3', sans-serif; color: var(--c);
     opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
   .sec-name span { color: var(--muted); font-weight: 500; }
   .sec-name.on { opacity: 1; transform: none; }
   .sec-all { position: relative; font: 600 15px/1.2 'Source Sans 3', sans-serif; color: var(--ink); white-space: nowrap; }
-  .sec-all b { display: inline-block; font-weight: 600; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .sec-all b { display: inline-block; font-weight: 600; transition: transform .25s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sec-all:hover b { transform: translateX(4px); } }
   .sec-all::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: var(--acc, var(--accent));
-    transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+    transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { .sec-all:hover::after { transform: none; } }
   /* cards: the shoe's outlined name rises into the picture on hover */
   .card .c-word { position: absolute; left: 18px; bottom: 10px; font-family: var(--f-display); font-size: 64px; line-height: 1; color: transparent;
-    -webkit-text-stroke: 1.2px var(--m); opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+    -webkit-text-stroke: 1.2px var(--m); opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .5s var(--ease-out); pointer-events: none; }
   .card:hover .c-word { opacity: .3; } @media (hover: hover) and (pointer: fine) { .card:hover .c-word { transform: none; } }
   /* Why Kerbside: the icon tile takes its card's colour on hover */
   .why-card .why-icon { transition: transform .3s, background .3s; }
@@ -837,10 +831,11 @@
 
   // Pointer parallax (smoothed)
   if (!reduce) {
+    const par = document.querySelector('.shoe-stage .parallax'), bg = document.querySelector('.hero-bg');
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
     const tick = () => {
       x += (tx - x) * .08; y += (ty - y) * .08;
-      hero.style.setProperty('--px', x.toFixed(4)); hero.style.setProperty('--py', y.toFixed(4));
+      par.style.transform = `translate(${(x * 22).toFixed(2)}px, ${(y * 16).toFixed(2)}px)`; bg.style.transform = `translate(${(x * -10).toFixed(2)}px, ${(y * -8).toFixed(2)}px) scale(1.06)`;
       raf = Math.abs(tx - x) + Math.abs(ty - y) > .001 ? requestAnimationFrame(tick) : 0;
     };
     hero.addEventListener('pointermove', (e) => {

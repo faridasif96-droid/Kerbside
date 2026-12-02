@@ -37,16 +37,16 @@
   .qty button:hover { background: color-mix(in srgb, var(--m) 10%, var(--surface)); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .qty:focus-within, .qty:hover { border-color: color-mix(in srgb, var(--m) 45%, var(--m-line)); }
   .qty { transition: border-color .2s; }
-  .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.25); }
+  .bump { animation: bump .35s var(--ease-pop-soft); }
   @keyframes bump { 40% { transform: scale(1.18); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
   @keyframes pop { 40% { transform: scale(1.3); } }
-  #go { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s; }
+  #go { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s, scale .16s var(--ease-out); }
   #go:hover { background: var(--m); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { #go:hover { transform: translateY(-2px); } }
   .chg { text-align: right; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .chg:hover { text-decoration-color: var(--m); }
   /* a pair added without a size: the size line asks for one */
   .need-size { text-align: left; color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-underline-offset: 3px; }
-  .up { animation: b-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
+  .up { animation: b-rise .6s var(--ease-out) var(--d, 0s) backwards; }
   @keyframes b-rise { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) { .up, .bump, .heart.pop img { animation: none; } }
 
@@ -55,7 +55,7 @@
   .heart svg { display: block; overflow: visible; }
   .heart svg path { fill: none; stroke: var(--dk-m-ink, #1e1e1e); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
   .heart[aria-pressed="true"] svg path { fill: #e0303f; stroke: #e0303f; }
-  .heart[aria-pressed="true"] svg { animation: h-fill .45s cubic-bezier(.2,.9,.3,1.6); }
+  .heart[aria-pressed="true"] svg { animation: h-fill .45s var(--ease-pop-strong); }
   @keyframes h-fill { 40% { transform: scale(1.25); } }
   @media (prefers-reduced-motion: reduce) { .heart[aria-pressed="true"] svg { animation: none; } }
 
@@ -83,7 +83,7 @@
   .is-empty .go-shop { display: flex; }
   .go-shop:hover { background: var(--acc) !important; box-shadow: 0 10px 22px color-mix(in srgb, var(--acc) 30%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .go-shop:hover { transform: translateY(-2px); } }
   .pick { position: absolute; overflow: hidden; width: 82px; height: 82px; border-radius: 14px; transition: box-shadow .25s; }
-  .pick img { width: 82px; height: 82px; object-fit: cover; transition: transform .2s cubic-bezier(0.23, 1, 0.32, 1); }
+  .pick img { width: 82px; height: 82px; object-fit: cover; transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .pick:hover img { transform: translateY(-4px) rotate(-6deg) scale(1.06); } }
   .pick:hover, .pick:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pm); outline: none; }
   .pick.mine { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pm); }

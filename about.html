@@ -45,8 +45,8 @@
   .street .pair.p1 { --h: 210px; right: 12%; transform: rotate(-2deg); }
   .street .pair.p2 { --h: 176px; right: calc(12% + 168px); transform: rotate(2deg); }
   @media (prefers-reduced-motion: no-preference) {
-    .street .stones i { animation: stone-in .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 35ms + .15s); }
-    .street .pair { animation: pair-in .6s cubic-bezier(.2,.8,.2,1) both .75s; }
+    .street .stones i { animation: stone-in .5s var(--ease-out) both; animation-delay: calc(var(--i) * 35ms + .15s); }
+    .street .pair { animation: pair-in .6s var(--ease-out) both .75s; }
     .street .pair.p2 { animation-delay: .85s; }
   }
   @keyframes stone-in { from { transform: scaleY(0); } }
@@ -58,7 +58,7 @@
   /* how it started: photo + the origin story */
   .story { padding: 120px 80px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
   .story-img { height: 540px; border-radius: 24px; overflow: hidden; background: var(--grey-bg); }
-  .story-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); } /* framed on the skater */
+  .story-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform 1.2s var(--ease-out); } /* framed on the skater */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .story-img:hover img { transform: scale(1.03); } }
   .story-text { display: flex; flex-direction: column; gap: 26px; }
   .story-text h2 { font-family: var(--f-display); font-weight: 400; font-size: 52px; line-height: 1; color: var(--ink); }
@@ -87,9 +87,9 @@
   /* close: the eight pairs standing still, and the way to the shop */
   .cta-band { padding: 96px 80px 104px; display: flex; flex-direction: column; align-items: center; gap: 30px; text-align: center; }
   .pairs { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-  .pairs a { width: 112px; height: 96px; border-radius: 16px; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .pairs a { width: 112px; height: 96px; border-radius: 16px; transition: transform .3s var(--ease-out); }
   .pairs a:nth-child(odd) { transform: rotate(-6deg); } .pairs a:nth-child(even) { transform: rotate(5deg) translateY(6px); }
-  .pairs a:focus-visible { transform: translateY(-6px) scale(1.08); outline: none; } .pairs a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .pairs a:hover { transform: translateY(-6px) scale(1.08); } }
+  .pairs a:focus-visible { outline: none; } .pairs a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .pairs a:hover { transform: translateY(-6px) scale(1.08); } }
   .pairs a:focus-visible img { filter: drop-shadow(0 0 0 #000) drop-shadow(0 10px 10px rgba(0,0,0,.2)); }
   .pairs img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0,0,0,.16)); }
   .cta-band h2 { font-family: var(--f-display); font-weight: 400; font-size: 60px; line-height: 1; color: var(--ink); }

@@ -23,6 +23,12 @@
   --l-hi: 0;               /* … in dark mode it is lightened instead (see the clamp() uses) */
   --img-dim: 1;
   --dot-ring: rgba(0,0,0,.14); /* the hairline round a colour swatch */
+  /* motion: one set of curves for the whole site */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entering, leaving, most UI */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* drawers and bottom sheets */
+  --ease-pop-soft: cubic-bezier(.2, .9, .3, 1.25);   /* frequent picks and counters: a small overshoot */
+  --ease-pop: cubic-bezier(.2, .9, .3, 1.4);         /* occasional pops: badges, logos, avatar */
+  --ease-pop-strong: cubic-bezier(.2, .9, .3, 1.6);  /* rare, celebratory: the heart fill, success ticks */
 }
 /* your colour: a ~3% wash on the page and the screen around the phone frame */
 html[data-fav] { --page: color-mix(in srgb, var(--fav-tint) 3.5%, #fff); }

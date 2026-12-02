@@ -64,13 +64,13 @@
   .intro { overflow: hidden; }
   .intro > .bg { animation: drift-bg 30s ease-in-out infinite alternate; }
   @keyframes drift-bg { to { transform: scale(1.08) translate(-1.5%, 1%); } }
-  .intro .eyebrow, .intro h1, .intro .lede, .q-field { animation: rise .4s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .intro .eyebrow, .intro h1, .intro .lede, .q-field { animation: rise .4s var(--ease-out) both; }
   .intro h1 { animation-delay: .06s; } .intro .lede { animation-delay: .12s; } .q-field { animation-delay: .18s; }
   .q-field { transition: border-color .2s, box-shadow .2s; }
   .q-field:focus-within { border-color: var(--ink); box-shadow: 0 10px 28px rgba(0,0,0,.07); }
 
   /* popular searches: each chip carries a dot in a shoe's colour (the last one, all eight) */
-  .sugg { gap: 10px; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .25s); }
+  .sugg { gap: 10px; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; animation: rise .6s var(--ease-out) both; animation-delay: calc(var(--i) * 60ms + .25s); }
   .sugg i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); flex-shrink: 0; }
   .sugg.on { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); transform: translateY(-2px); } .sugg:hover { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sugg:hover { transform: translateY(-2px); } }
   .sugg.on { box-shadow: inset 0 0 0 1px var(--m); }
@@ -105,7 +105,7 @@
   .q-field.has-q .clear { opacity: 1; pointer-events: auto; }
   .q-field .clear:hover { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: oklch(from var(--acc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-card .name mark { background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 3px no-repeat; color: inherit; padding-bottom: 1px; }
-  .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.25); }
+  .count.bump { animation: bump .35s var(--ease-pop-soft); }
   @keyframes bump { 40% { transform: scale(1.12); } }
   @media (prefers-reduced-motion: reduce) { .count.bump { animation: none; } }
 
@@ -115,8 +115,8 @@
   .s-dots > span { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); margin-right: 4px; }
   .s-dots button { width: 22px; height: 22px; border-radius: 50%; background: var(--c); cursor: pointer;
     box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s;
-    animation: dot-in .5s cubic-bezier(.2,.9,.3,1.4) both; animation-delay: calc(var(--i) * 45ms + .3s); }
-  .s-dots button:focus-visible { transform: scale(1.15); outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; } .s-dots button:hover { outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .s-dots button:hover { transform: scale(1.15); } }
+    animation: dot-in .5s var(--ease-pop) both; animation-delay: calc(var(--i) * 45ms + .3s); }
+  .s-dots button:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; } .s-dots button:hover { outline: none; box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #c9c9c4; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .s-dots button:hover { transform: scale(1.15); } }
   .s-dots button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); transform: scale(1.1); }
   @keyframes dot-in { from { opacity: 0; transform: scale(.4); } }
   .r-bar { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 80px; }
@@ -135,8 +135,8 @@
   .results .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
   .results .grid-row { display: contents; }
   .p-card { position: relative; border: 0; padding: 16px 16px 20px; background: color-mix(in srgb, var(--m) 5%, var(--dk-page, #f5f5f2));
-    transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s; }
-  .p-card:focus-visible { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06); transform: translateY(-3px); outline: none; } .p-card:hover { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
+    transition: opacity .15s ease, background .3s, box-shadow .3s, transform .2s; }
+  .p-card:focus-visible { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06); outline: none; } .p-card:hover { background: color-mix(in srgb, var(--m) 9%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) 30%, transparent), 0 14px 30px rgba(0,0,0,.06); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
   .p-card .p-img { border-radius: 14px; }
   .p-card .p-info { padding: 0 4px; }
   .p-info .name { transition: color .25s; }
@@ -215,7 +215,7 @@
   const nameEls = cards.map((c) => c.querySelector('.name'));
   const lastCount = { v: '8 results' };
   let sortNow = null; // set below, once the sort button is wired up
-  function run(q) {
+  function run(q, typing) {
     const words = q.toLowerCase().replace(/shoes?|'s/g, '').split(/\s+/).filter(Boolean);
     let n = 0;
     cards.forEach((c, i) => {
@@ -229,7 +229,7 @@
       }).join(' ') : name;
     });
     field.classList.toggle('has-q', q.length > 0);
-    requestAnimationFrame(() => { if (count.textContent !== lastCount.v) { lastCount.v = count.textContent; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } });
+    requestAnimationFrame(() => { if (count.textContent !== lastCount.v) { lastCount.v = count.textContent; if (!typing) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }; } });
     grid.classList.toggle('filtering', words.length > 0);
     document.querySelectorAll('.sugg').forEach((a) => a.classList.toggle('on', a.dataset.q === q.toLowerCase().trim()));
     document.querySelectorAll('#sdots button').forEach((b) => b.setAttribute('aria-pressed', q.trim().toLowerCase() === b.dataset.w.toLowerCase()));
@@ -246,7 +246,7 @@
   const empty = document.createElement('div'); empty.className = 's-empty'; empty.setAttribute('role', 'status'); empty.hidden = true;
   grid.before(empty);
   empty.addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) { input.value = b.dataset.try; run(input.value); } });
-  input.addEventListener('input', () => run(input.value));
+  input.addEventListener('input', () => run(input.value, true)); // typing: the count just updates (it bumps for a tapped suggestion)
   document.querySelector('.q-field').addEventListener('submit', () => {
     run(input.value);
     document.querySelector('.results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -280,6 +280,18 @@
   const MODES = [['Relevance', 'Relevance'], ['Price ↑', 'Price, low to high'], ['Price ↓', 'Price, high to low']];
   let mode = 0;
   const sortBtn = document.getElementById('sort');
+  const reduceSort = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flip = (els, change) => {
+    if (reduceSort) { change(); return; }
+    els.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+    const before = els.map((el) => el.getBoundingClientRect());
+    change();
+    els.forEach((el, i) => {
+      const r = el.getBoundingClientRect(), dx = before[i].left - r.left, dy = before[i].top - r.top;
+      if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }],
+        { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    });
+  };
   sortNow = () => {
     const key = (i) => mode === 1 ? P[i].price : mode === 2 ? -P[i].price : (cards[i].classList.contains('miss') ? 1 : 0);
     P.map((p, i) => i).sort((a, b) => key(a) - key(b) || a - b).forEach((idx, pos) => { cards[idx].style.order = pos; });
@@ -288,7 +300,7 @@
     mode = (mode + 1) % MODES.length;
     sortBtn.querySelector('b').textContent = MODES[mode][0];
     sortBtn.dataset.mode = mode; sortBtn.setAttribute('aria-label', `Sort: ${MODES[mode][1]}`);
-    sortNow();
+    flip(cards, sortNow);
   });
   input.insertAdjacentHTML('afterend', '<span class="kbd" aria-hidden="true">/</span><button type="button" class="clear" aria-label="Clear search">×</button>');
   const clear = () => { input.value = ''; run(''); input.focus(); };
