@@ -63,6 +63,8 @@
     document.head.insertAdjacentHTML('beforeend', `<style>
       html.kb-shoe, html.kb-shoe * { cursor: none !important; }
       html.kb-shoe :is(${TEXT}) { cursor: text !important; }
+      /* no browser drag-and-drop of pictures and links: it would swap the shoe for the system drag cursor */
+      html.kb-shoe :is(img, a) { -webkit-user-drag: none; }
       .kb-cursor { position: fixed; left: 0; top: 0; z-index: 2147483647; width: ${SIZE}px; height: ${SIZE}px; pointer-events: none;
         background: url("${src}") no-repeat 0 0 / ${FRAMES * SIZE}px ${SIZE}px; transform-origin: ${HX}px ${HY}px; isolation: isolate;
         opacity: 0; transition: opacity .15s, filter .2s ease-out; will-change: transform, filter; --kb-b: 1;
@@ -164,7 +166,13 @@
       kick();
     }, { passive: true });
     addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { pressed = true; el.classList.add('down'); kick(); } }, { passive: true });
-    addEventListener('pointerup', () => { pressed = false; el.classList.remove('down'); kick(); }, { passive: true });
+    const release = () => { pressed = false; el.classList.remove('down'); kick(); };
+    addEventListener('pointerup', release, { passive: true });
+    addEventListener('pointercancel', release, { passive: true });
+    // holding the button and moving on a link or picture would start the browser's own drag, which draws the system
+    // cursor (CSS can't hide it) and stops pointer events, so the shoe would freeze; nothing here is meant to be dragged
+    // that way (the product carousel drags with pointer events), so it's switched off, unless an element opts in
+    addEventListener('dragstart', (e) => { if (!(e.target instanceof Element && e.target.closest('[draggable="true"]'))) e.preventDefault(); }, true);
     // a click can change the pair (the colour dots, ‹ ›) or your colour (Profile): check once the page has reacted
     addEventListener('click', () => setTimeout(() => { at = location.search; dye(); }, 0));
     document.addEventListener('pointerleave', () => el.classList.remove('on'));
