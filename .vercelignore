@@ -6,3 +6,7 @@
 .impeccable
 # design-kit working files, not part of the site
 .taste-skill
+# the 3D scan the shoe cursor is rendered from (25 MB); the site uses assets/cursor
+/assets/Shoe Mouse
+# browser-test screenshots and logs, not part of the site
+.playwright-mcp
