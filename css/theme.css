@@ -25,6 +25,7 @@
   --dot-ring: rgba(0,0,0,.14); /* the hairline round a colour swatch */
   /* motion: one set of curves for the whole site */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entering, leaving, most UI */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* moving across the screen: the shoe gliding between pages */
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* drawers and bottom sheets */
   --ease-pop-soft: cubic-bezier(.2, .9, .3, 1.25);   /* frequent picks and counters: a small overshoot */
   --ease-pop: cubic-bezier(.2, .9, .3, 1.4);         /* occasional pops: badges, logos, avatar */
@@ -194,3 +195,20 @@ html[data-theme="dark"] :is(#ring b, .e-orbit b) { box-shadow: 0 0 0 1px rgba(25
 html[data-theme="dark"] .screen a.pick { filter: brightness(.8) saturate(.9); }
 html[data-theme="dark"] .screen a.pick img { filter: none; }
 
+
+/* ---------- Page to page: a quick crossfade (the browser's own view transitions; browsers without them just switch) ----------
+   The header and the phone's bottom nav stay put while the page under them fades. A shoe you click (on Shop, Search,
+   Home or a related card) glides into the product page's big shoe (js/theme.js names the two pictures). */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: var(--ease-out); }
+.header { view-transition-name: kb-header; }
+.m-nav { view-transition-name: kb-nav; }
+::view-transition-group(kb-header), ::view-transition-group(kb-nav) { animation-duration: .18s; }
+#hero-img .img-box, #photo { view-transition-name: kb-shoe; }
+::view-transition-group(kb-shoe) { animation-duration: .4s; animation-timing-function: var(--ease-in-out); }
+/* the card picture hands over to the product picture early (same shoe), so a single shoe glides: no double image */
+::view-transition-old(kb-shoe), ::view-transition-new(kb-shoe) { animation-duration: .15s; animation-timing-function: var(--ease-out); height: 100%; object-fit: contain; }
+/* arriving by the morph, the product shoe is already in place: skip its own slide-in (its gentle float carries on) */
+html.kb-morph #hero-img .float { animation-name: none, float; }
+html.kb-morph #photo { animation-name: none, m-float; }

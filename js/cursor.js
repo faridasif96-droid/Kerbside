@@ -168,6 +168,8 @@
     // a click can change the pair (the colour dots, ‹ ›) or your colour (Profile): check once the page has reacted
     addEventListener('click', () => setTimeout(() => { at = location.search; dye(); }, 0));
     document.addEventListener('pointerleave', () => el.classList.remove('on'));
+    // leaving the page: step out of the snapshot the page transition takes, so no ghost shoe fades across
+    addEventListener('pageswap', () => { el.style.transition = 'none'; el.classList.remove('on'); });
     addEventListener('blur', () => el.classList.remove('on'));
     // a touch anywhere (a hybrid laptop): the shoe steps aside until the mouse moves again
     addEventListener('touchstart', () => el.classList.remove('on'), { passive: true });

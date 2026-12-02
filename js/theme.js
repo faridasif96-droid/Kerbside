@@ -33,6 +33,49 @@
   apply();
   // the header and the phone's nav play their entrance once per visit; after that they're already in place on every page
   try { if (sessionStorage.getItem('kb-seen')) d.classList.add('kb-seen'); else sessionStorage.setItem('kb-seen', '1'); } catch (e) {}
+
+  // Page to page (css/theme.css): the shoe glides between pages. A picture named kb-shoe on the old page and one on the
+  // new page are morphed into each other by the browser; everything else crossfades. Only one picture per page may
+  // carry the name.
+  //  - Into a product page: the card picture you clicked glides into the product page's big shoe.
+  //  - Out of a product page (Back, or to any page with a card for that pair, like the bag): the big shoe glides back
+  //    into that pair's card picture.
+  // The two pages agree through sessionStorage (kb-glide), since neither can see the other's markup.
+  var SHOE = /\/(product|shoe)\.html$/, clicked = null;
+  var HERO = '#hero-img .img-box, #photo';
+  var ss = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  // a card's picture: on the Home hero the link holds every colourway, so the one showing
+  var picOf = function (a) { return a && (a.querySelector('img.is-active') || a.querySelector('img')); };
+  var cardFor = function (href) { return [].find.call(document.querySelectorAll('a[href*="shoe="]'), function (a) { return a.href === href && picOf(a); }); };
+  window.addEventListener('click', function (e) { clicked = e.target.closest ? e.target.closest('a[href]') : null; }, true);
+  window.addEventListener('pageswap', function (e) {
+    ss('kb-glide', null);
+    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+    var to = new URL(e.activation.entry.url), hero = document.querySelector(HERO);
+    if (SHOE.test(to.pathname)) {
+      // the card you clicked (a colour dot or a text link to the same pair has no picture to glide)
+      var link = clicked && clicked.href === to.href && picOf(clicked) ? clicked : cardFor(to.href);
+      if (!link) { if (hero) hero.style.viewTransitionName = 'none'; return; }
+      if (hero) hero.style.viewTransitionName = 'none'; // a related card on a product page: the big shoe steps aside
+      picOf(link).style.viewTransitionName = 'kb-shoe';
+      ss('kb-glide', 'in:' + to.href);
+    } else if (hero && SHOE.test(location.pathname)) {
+      ss('kb-glide', 'out:' + location.href); // leaving a product page: its big shoe may land in a card over there
+    }
+  });
+  window.addEventListener('pagereveal', function (e) {
+    // a page restored by Back keeps the names it was left with: clear them (two kb-shoe pictures would cancel the glide)
+    document.querySelectorAll('[style*="view-transition-name"]').forEach(function (el) { el.style.viewTransitionName = ''; });
+    var g = ss('kb-glide'); ss('kb-glide', null);
+    if (!e.viewTransition || !g) return;
+    if (g === 'in:' + location.href) { d.classList.add('kb-morph'); return; } // arrived by the glide: skip the slide-in (stays for this page view)
+    if (g.indexOf('out:') === 0) {
+      var pic = picOf(cardFor(g.slice(4)));
+      if (!pic) return;
+      pic.style.viewTransitionName = 'kb-shoe';
+      e.viewTransition.finished.finally(function () { pic.style.viewTransitionName = ''; });
+    }
+  });
   if (mq.addEventListener) mq.addEventListener('change', function () { if (mode() === 'auto') { apply(); window.dispatchEvent(new CustomEvent('vanzthemechange')); } });
   // another tab changed the mode or colour
   window.addEventListener('storage', function (e) {
