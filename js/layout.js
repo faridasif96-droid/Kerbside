@@ -36,7 +36,7 @@
       <div class="foot-col"><h4>Help</h4><a href="help.html">Help centre</a><a href="help.html#orders">Order tracking</a><a href="help.html#returns">Shipping &amp; returns</a><a href="help.html#contact">Contact us</a></div>
     </div>
     <div class="foot-line"></div>
-    <div class="foot-bottom"><p>© 2026 Kerbside Inc. A design demo: no orders are processed and nothing is charged.</p><p>Privacy policy · Terms of service · <a class="f-credit" href="credits.html">Photographs via Wikimedia Commons</a></p></div>
+    <div class="foot-bottom"><p>© 2026 Kerbside Inc. A design demo: no orders are processed and nothing is charged.</p><p>Privacy policy · Terms of service</p></div>
   </footer>`;
 
   // (the confirmation uses the same footer as every page; its "conf" class only adjusts sizes)

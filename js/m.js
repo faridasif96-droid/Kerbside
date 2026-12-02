@@ -91,7 +91,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
         <p class="mf-tag">Canvas classics for every day. Find your colour, lace up, make the streets your own.</p>
         <nav class="mf-links" aria-label="Footer"><a href="shop.html">Shop all</a><a href="../about.html">About</a><a href="../help.html">Help</a><a href="../index.html">Desktop site</a></nav>
         <div class="mf-line"></div>
-        <p class="mf-copy">© 2026 Kerbside Inc. · A design demo</p><p class="mf-legal">Privacy · Terms · <a href="../credits.html" aria-label="Photo credits">Photos</a></p>
+        <p class="mf-copy">© 2026 Kerbside Inc. · A design demo</p><p class="mf-legal">Privacy · Terms</p>
       </footer>`);
     const ft = screen.querySelector('.m-foot');
     // black accent reads as nothing on the dark footer, so lift it to white
