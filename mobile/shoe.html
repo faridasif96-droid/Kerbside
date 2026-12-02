@@ -40,7 +40,7 @@
   .gtk ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--m-line); }
   .gtk li { padding: 11px 0; border-bottom: 1px solid var(--m-line); font: 400 14px/1.4 var(--f-inter); color: var(--body); }
   .gtk li b { font-weight: 600; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); }
-  .gtk-guide { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 16px; border-radius: 10px; border: 1.5px solid #1e1e1e;
+  .gtk-guide { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 16px; border-radius: 10px; border: 1.5px solid var(--dk-m-ink, #1e1e1e);
     font: 600 15px/1 var(--f-inter); color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); }
   .gtk-guide:active { background: var(--m-soft); }
   .sg-link { position: relative; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-underline-offset: 3px; }
@@ -246,7 +246,7 @@
   // Everything on the page that belongs to one pair. Switching pairs calls this again instead of loading a new page.
   function render() {
     document.title = `${s.name} — Kerbside`;
-    scr.style.background = window.vanzTheme ? vanzTheme.adapt('bg', s.page) : s.page; // dark mode: a wash of the colour (js/theme.js)
+    scr.style.background = window.vanzTheme ? vanzTheme.adapt('page', s.page) : s.page; // dark mode: a wash of the colour (js/theme.js)
   if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: this page colours itself in script, so redraw it
     document.getElementById('nm').textContent = s.name;
     document.getElementById('eyebrow').textContent = s.cat.replace("'", '’');

@@ -66,6 +66,9 @@
     // kind: 'bg' (a panel or fill), 'text' (type and icons on the page), 'keep' (a solid button and its label)
     adapt: function (kind, val) {
       if (d.getAttribute('data-theme') !== 'dark' || !val || kind === 'keep') return val;
+      // a solid button fill: near-black (Chalk and Ink's buttons) would vanish at night, so it becomes the light button colour
+      if (kind === 'fill') { var h = /^#([0-9a-f]{6})$/i.exec(val); if (h) { var n = parseInt(h[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; if (Math.max(r, g, b) < 70 && Math.max(r, g, b) - Math.min(r, g, b) < 16) return '#ececec'; } return val; }
+      if (kind === 'page') return 'color-mix(in srgb, ' + val + ' 7%, var(--page))'; // a whole page: a faint wash on the dark page
       if (kind === 'bg') return 'color-mix(in srgb, ' + val + ' 11%, var(--surface))';
       return 'oklch(from ' + val + ' clamp(.76, l, 1) c h)';
     },

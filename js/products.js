@@ -57,6 +57,9 @@ Object.entries({
   purple: 'The sky over the bus stop, just after the streetlights come on.',
   pink: 'Roses over somebody’s front fence, every June.',
 }).forEach(([id, from]) => { if (window.VANZ_SIG[id]) window.VANZ_SIG[id].from = from; });
+// Dark mode: Chalk and Ink use near-black as their accent, which vanishes on a dark page; at night it becomes a light
+// grey, so their buttons turn light (the labels flip to ink by themselves) and their accent text reads
+if (document.documentElement.getAttribute('data-theme') === 'dark') [ 'white', 'black' ].forEach((id) => { if (window.VANZ_SIG[id]) window.VANZ_SIG[id].m = '#d9d9d9'; });
 // Default (no colour picked): the Kerbside orange, with Brick's pattern; pages fall back to this instead of Brick
 window.VANZ_DEFAULT = Object.assign({}, window.VANZ_SIG.red, { m: '#b9533d', t: undefined, word: 'KERBSIDE', isDefault: true });
 

@@ -655,13 +655,6 @@
         <a href="help.html#returns">Shipping &amp; returns</a>
         <a href="help.html#contact">Contact us</a>
       </div>
-      <div class="foot-col">
-        <h4>Follow us</h4>
-        <a href="help.html#follow">Instagram</a>
-        <a href="help.html#follow">TikTok</a>
-        <a href="help.html#follow">Facebook</a>
-        <a href="help.html#follow">Pinterest</a>
-      </div>
     </div>
     <div class="foot-line"></div>
     <div class="foot-bottom">
@@ -749,11 +742,11 @@
   function applyTheme(s, animate) {
     applySig(s.id, animate);
     const ad = (k, v) => (window.vanzTheme ? vanzTheme.adapt(k, v) : v); // dark mode: a wash of the colour, lifted type (js/theme.js)
-    hero.style.setProperty('--h-bg', ad('bg', s.bg));
+    hero.style.setProperty('--h-bg', ad('page', s.bg));
     hero.style.setProperty('--h-title', ad('text', s.title));
     hero.style.setProperty('--h-copy', ad('text', s.copy));
     hero.style.setProperty('--h-label', ad('text', s.label || s.title)); // the small name under the shoe: darker on the light themes so it reads (AA)
-    hero.style.setProperty('--h-cta', s.cta);
+    hero.style.setProperty('--h-cta', ad('fill', s.cta));
     hero.style.setProperty('--h-swoosh', ad('text', s.swoosh));
   }
   window.addEventListener('vanzthemechange', () => applyTheme(SHOES[cur])); // light / dark switched

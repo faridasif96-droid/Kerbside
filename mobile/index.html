@@ -435,7 +435,7 @@
       slides.forEach((el, i) => el.classList.toggle('on', i === n));
       btns.forEach((b, i) => { b.classList.remove('on'); b.setAttribute('aria-pressed', i === n); });
       void btns[n].offsetWidth; btns[n].classList.add('on');
-      [['--h-bg', t.bg], ['--h-title', t.title], ['--h-copy', t.copy], ['--h-cta', t.cta], ['--h-swoosh', t.swoosh], ['--h-tint', t.tint]].forEach(([k, v]) => hero.style.setProperty(k, window.vanzTheme ? vanzTheme.adapt(k === '--h-bg' ? 'bg' : k === '--h-cta' || k === '--h-tint' ? 'keep' : 'text', v) : v)); // dark mode: js/theme.js
+      [['--h-bg', t.bg], ['--h-title', t.title], ['--h-copy', t.copy], ['--h-cta', t.cta], ['--h-swoosh', t.swoosh], ['--h-tint', t.tint]].forEach(([k, v]) => hero.style.setProperty(k, window.vanzTheme ? vanzTheme.adapt(k === '--h-bg' ? 'page' : k === '--h-cta' ? 'fill' : k === '--h-tint' ? 'keep' : 'text', v) : v)); // dark mode: js/theme.js
   if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: this page colours itself in script, so redraw it
       const setSig = () => { disc.style.setProperty('--mask', g.mask); word.textContent = g.word; disc.classList.remove('swap'); };
       if (animate && cur !== -1) { disc.classList.add('swap'); setTimeout(setSig, 300); } else setSig();

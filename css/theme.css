@@ -49,7 +49,7 @@ html[data-theme="dark"] {
   --body: #c9c9c9;
   --muted: #a8a8a8;
   --foot-muted: #9a9a9a;
-  --line: #2e2e2e;
+  --line: #3a3a3a;
   --sand: #1b1b1a;
   --grey-bg: #222;
   /* phone roles */
@@ -150,3 +150,32 @@ html[data-theme="dark"] .undo-toast button { background: var(--btn); color: var(
 html[data-theme="dark"] .p-card:hover { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
 /* on the phone pages the switch speaks the phone's UI font */
 .screen .mode-sw button { font-family: var(--f-inter, 'Inter', sans-serif); font-size: 13px; }
+
+/* Photo wells at night: each shoe sits on its colour, dimmed so the grid glows instead of glares. The well carries
+   the dimming, so the shoe inside isn't dimmed twice. */
+html[data-theme="dark"] :is(.p-img, .b-thumb, .items .thumb, .sv-tile, .chg-shoe .t, .qa-shoe .t, .pick .tile, .screen .plate, .screen .m-sig-host:not(.screen > .m-sig-host), .res .th, #plate, #s-plate) {
+  filter: brightness(.8) saturate(.9);
+}
+html[data-theme="dark"] :is(.p-img, .b-thumb, .items .thumb, .sv-tile, .chg-shoe .t, .qa-shoe .t, .pick .tile, .screen .plate, .res .th) img { filter: none; }
+/* Home heroes: the colour disc behind the shoe dims with the wells; the phone's play button turns to dark glass */
+html[data-theme="dark"] :is(.depth-shape, .hero .disc) { filter: brightness(.74) saturate(.92); }
+html[data-theme="dark"] .hero .dots .h-play b { background: rgba(20,20,20,.6); box-shadow: 0 0 0 1px rgba(255,255,255,.18); color: #ececec; }
+/* the Home heroes start from dark values at night (the script's colours fade in from here), so a load never flashes cream */
+html[data-theme="dark"] .hero { --h-bg: var(--surface); --h-title: var(--ink); --h-copy: var(--body); --h-label: var(--ink); }
+html[data-theme="dark"] .screen .hero { --h-title: var(--m-ink); }
+/* product page: the ‹ › buttons on the photo turn to dark glass */
+html[data-theme="dark"] :is(.pn-btn, .nav-arrow) { background: rgba(20,20,20,.62); color: #ececec; box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+html[data-theme="dark"] :is(.pn-btn, .nav-arrow):is(:hover, :focus-visible) { background: rgba(32,32,32,.85); }
+/* selected text at night: a deep wash of your colour (the Kerbside orange by default) */
+html[data-theme="dark"] ::selection { background: color-mix(in srgb, var(--fav-tint, #b9533d) 55%, #000); color: #fff; }
+
+/* fields at night: a clearer edge than the hairline grey, so each box reads as a box (and brightens on focus) */
+html[data-theme="dark"] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-color: #4a4a4a; }
+html[data-theme="dark"] :is(input, select, textarea):focus { border-color: #8a8a8a; }
+/* product page: the heart's outline */
+html[data-theme="dark"] .page .heart { border-color: #9a9a9a; } /* black in light mode: a light outline at night */
+/* native controls at night: checkboxes tick in the (lifted) Kerbside orange; browser autofill keeps the dark field */
+html[data-theme="dark"] { accent-color: #e0876f; }
+html[data-theme="dark"] input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #262626 inset; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+/* cards that lift on hover: a shadow deep enough to show on a dark page */
+html[data-theme="dark"] :is(.catalog .card, .sv-tile, .sugg):hover { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
