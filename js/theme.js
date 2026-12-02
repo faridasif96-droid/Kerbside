@@ -1,6 +1,6 @@
 /* Kerbside theme: light / dark mode and the page tint from "Your colour".
    Runs in <head> (before the page paints), so dark mode and the tint never flash.
-   - vanz-theme: 'auto' (follow the device), 'light' or 'dark'
+   - vanz-theme: 'light' (the default, also when nothing is saved), 'dark' or 'auto' (follow the device)
    - vanz-fav:   your colour; none = the default Kerbside look (white pages, orange accent)
    Sets on <html>: data-theme="light|dark", data-fav="<id>" (or none), and --fav-tint (the colour behind the page wash). */
 (function () {
@@ -17,7 +17,7 @@
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     d.classList.add('theme-fade'); clearTimeout(fadeT); fadeT = setTimeout(function () { d.classList.remove('theme-fade'); }, 420);
   }
-  function mode() { var m = get('vanz-theme'); return m === 'light' || m === 'dark' ? m : 'auto'; }
+  function mode() { var m = get('vanz-theme'); return m === 'dark' || m === 'auto' ? m : 'light'; } // light unless you choose otherwise
   function apply() {
     var m = mode(), dark = m === 'dark' || (m === 'auto' && mq.matches);
     d.setAttribute('data-theme', dark ? 'dark' : 'light');
@@ -52,7 +52,7 @@
     dark: function () { return d.getAttribute('data-theme') === 'dark'; },
     setMode: function (m) {
       var was = d.getAttribute('data-theme');
-      fade(); put('vanz-theme', m === 'light' || m === 'dark' ? m : null); apply();
+      fade(); put('vanz-theme', m === 'dark' || m === 'auto' ? m : null); apply();
       window.dispatchEvent(new CustomEvent('vanzmodechange')); // every switch on the page shows the new choice
       // pages that colour themselves in script (product, confirmation) redraw on this event
       if (d.getAttribute('data-theme') !== was) window.dispatchEvent(new CustomEvent('vanzthemechange'));
