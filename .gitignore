@@ -4,3 +4,4 @@
 *.bak
 .impeccable/hook.cache.json
 .playwright-mcp
+.taste-skill/

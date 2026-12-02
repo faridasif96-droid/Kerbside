@@ -63,6 +63,20 @@
   .heart svg { width: 24px; height: 24px; }
   .heart:hover { border-color: #e0303f; }
 
+  /* the product, bigger: the picture column takes the wider share and the hand-placed shoe scales up with it */
+  .p-left { flex-grow: 1.32; }
+  .plate-stage { scale: 1.12; }
+
+  /* On the street and up close: the photograph, then two square close-ups of this pair (its own photo, zoomed 3x) */
+  .w-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px; }
+  .w-photo { aspect-ratio: auto; border-radius: 20px; overflow: hidden; background: var(--surface-2); filter: var(--street-grade); }
+  .w-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .w-photo:hover img { transform: scale(1.025); }
+  .w-detail { aspect-ratio: 1; border-radius: 20px; background-color: color-mix(in srgb, var(--m) 12%, var(--surface)); background-repeat: no-repeat; background-size: 200%; } /* a 2x zoom keeps about 1.5 source pixels per screen pixel: crisp on retina */
+  #wear-laces { background-position: 56% 38%; } /* the laces and eyelets, mid-shoe */
+  #wear-toe { background-size: 170%; background-position: 100% 74%; } /* the whole toe cap, the stripe and the sole */
+  @media (prefers-reduced-motion: reduce) { .w-photo img { transition: none; } }
+
   .block { padding: 0 80px; }
   .block-in { padding: 64px 0; display: flex; flex-direction: column; gap: 24px; }
   .block-in > h2 { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: normal; color: var(--c-det-title, var(--ink)); white-space: nowrap; }
@@ -265,6 +279,19 @@
     </div>
   </section>
 
+  <!-- On the street and up close: one photograph of the shoes in use (a stand-in until the client's own shoot), then two
+       close-ups cropped from this pair's own photograph, so the colour is always the right one -->
+  <section class="block wear pdp-bg" aria-labelledby="wear-h">
+    <div class="block-in">
+      <h2 id="wear-h">Made to be skated in</h2>
+      <div class="w-grid">
+        <div class="w-photo"><img id="wear-photo" src="assets/street/photo-f58828367-960.jpg" alt="A skater mid-air over the ledges of a palm-lined skatepark" width="960" height="640" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+        <div class="w-detail" id="wear-laces" role="img"></div>
+        <div class="w-detail" id="wear-toe" role="img"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block pdp-bg">
     <div class="block-in">
       <h2>Good to know</h2>
@@ -447,6 +474,25 @@
     // Sizes / Add to bag (a picked size stays picked)
     root.style.setProperty('--m', sig.m);
     drawBag();
+
+    // On the street and up close: a photograph of skating (one of three, so neighbouring pairs differ) and this pair's laces and toe
+    {
+      const WEAR = [
+        ['photo-f58828367', 'A skater mid-air over the ledges of a palm-lined skatepark'],
+        ['photo-f61877917', 'A skater jumping a flight of concrete steps in a park'],
+        ['photo-f61867179', 'A skater rolling down an empty road at sunset'],
+      ][P.findIndex((q) => q.id === p.id) % 3];
+      const ph = document.getElementById('wear-photo');
+      ph.src = `assets/street/${WEAR[0]}-960.jpg`;
+      ph.srcset = `assets/street/${WEAR[0]}-500.jpg 500w, assets/street/${WEAR[0]}-960.jpg 960w`;
+      ph.sizes = '(max-width: 1440px) 44vw, 640px';
+      ph.alt = WEAR[1];
+      const shot = `url("assets/shoes/${v.hero.photo || p.img}.png")`;
+      const laces = document.getElementById('wear-laces'), toe = document.getElementById('wear-toe');
+      laces.style.backgroundImage = shot; toe.style.backgroundImage = shot;
+      laces.setAttribute('aria-label', `${p.name}: the laces and eyelets, close up`);
+      toe.setAttribute('aria-label', `${p.name}: the toe cap and rubber sole, close up`);
+    }
 
     // Product details
     document.getElementById('features').innerHTML = FEATS.map(([t, d], i) => `

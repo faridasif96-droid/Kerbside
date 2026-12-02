@@ -154,7 +154,7 @@ html[data-theme="dark"] .p-card:hover { box-shadow: 0 14px 30px rgba(0,0,0,.5); 
 
 /* Photo wells at night: each shoe sits on its colour, dimmed so the grid glows instead of glares. The well carries
    the dimming, so the shoe inside isn't dimmed twice. */
-html[data-theme="dark"] :is(.p-img, .b-thumb, .items .thumb, .sv-tile, .chg-shoe .t, .qa-shoe .t, .pick .tile, .screen .plate, .screen .m-sig-host:not(.screen > .m-sig-host), .res .th, #plate, #s-plate) {
+html[data-theme="dark"] :is(.p-img, .b-thumb, .items .thumb, .sv-tile, .chg-shoe .t, .qa-shoe .t, .pick .tile, .screen .plate, .screen .m-sig-host:not(.screen > .m-sig-host), .res .th, #plate, #s-plate, .w-detail) {
   filter: brightness(.8) saturate(.9);
 }
 html[data-theme="dark"] :is(.p-img, .b-thumb, .items .thumb, .sv-tile, .chg-shoe .t, .qa-shoe .t, .pick .tile, .screen .plate, .res .th) img { filter: none; }
@@ -187,3 +187,7 @@ html[data-theme="dark"] .kb-note { background: #2c2c2c !important; color: #ecece
 html[data-theme="dark"] :is(#ring b, .e-orbit b) { box-shadow: 0 0 0 1px rgba(255,255,255,.3); }
 html[data-theme="dark"] .screen a.pick { filter: brightness(.8) saturate(.9); }
 html[data-theme="dark"] .screen a.pick img { filter: none; }
+
+/* the street photographs (stand-ins from three different shoots) share one warm grade, so they read as one set
+   and sit with the site's warm light */
+:root { --street-grade: sepia(.22) saturate(1.12) contrast(1.05) brightness(1.03); }

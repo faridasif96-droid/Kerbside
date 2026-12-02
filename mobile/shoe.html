@@ -32,9 +32,18 @@
   .cta.ready:hover span { background: #5c5c5c; }
   .picked { left: 24px; top: 827px; width: 382px; font-size: 12px; text-align: center; opacity: 0; transition: opacity .3s; }
   /* Good to know, below the button (the screen grows to fit it) */
-  .screen { height: 1264px; }
+  .screen { height: 1780px; } /* 1264 + the "Made to be skated in" block */
   .gtk { left: 24px; top: 868px; width: 382px; }
   .gtk h2 { font-size: 24px; }
+  /* On the street and up close */
+  .wear { left: 24px; top: 1190px; width: 382px; }
+  .wear h2 { font-size: 24px; }
+  .wear .w-photo { margin-top: 14px; height: 240px; border-radius: 16px; overflow: hidden; background: var(--m-soft); filter: var(--street-grade); }
+  .wear .w-photo img { position: static; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wear .w-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .wear .w-detail { aspect-ratio: 1; border-radius: 16px; background-color: color-mix(in srgb, var(--m) 12%, var(--surface)); background-repeat: no-repeat; background-size: 200%; } /* a 2x zoom keeps about 1.5 source pixels per screen pixel: crisp on retina */
+  #wear-laces { background-position: 56% 38%; }
+  #wear-toe { background-size: 170%; background-position: 100% 74%; }
   .gtk-from.t { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--body); }
   .gtk-from b { font-weight: 600; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .gtk ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--m-line); }
@@ -65,7 +74,7 @@
   .catcher { inset: 0; z-index: 7; display: none; }
 
   /* shoe signature: pattern + outlined name on the plate, the shoe floats over a soft shadow, sizes pick up the shoe colour */
-  .ground { left: 105px; top: 418px; width: 220px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.25), transparent); animation: ground 5s ease-in-out 1s infinite; }
+  .ground { left: 95px; top: 421px; width: 240px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.25), transparent); animation: ground 5s ease-in-out 1s infinite; }
   @keyframes ground { 50% { transform: scaleX(.85); opacity: .7; } }
   #photo { animation: shoe-in .8s cubic-bezier(.2,.8,.2,1) both, m-float 5s ease-in-out 1s infinite; }
   @keyframes shoe-in { from { opacity: 0; transform: translateX(-30px) rotate(-6deg); } }
@@ -181,7 +190,7 @@
   <div id="plate" style="left:24px;top:206px;width:382px;height:280px;border-radius:18px"></div>
   <div class="cway" aria-hidden="true"><span id="cway"></span></div>
   <div class="ground" aria-hidden="true"></div>
-  <img id="photo" alt="" style="left:65px;top:188px;width:300px;height:300px;object-fit:cover">
+  <img id="photo" alt="" style="left:47px;top:170px;width:336px;height:336px;object-fit:cover">
   <div class="swipe" id="swipe" aria-hidden="true"></div>
   <button class="nav-arrow prev" id="prev" type="button"><span aria-hidden="true">‹</span></button>
   <button class="nav-arrow next" id="next" type="button"><span aria-hidden="true">›</span></button>
@@ -202,7 +211,14 @@
     </ul>
     <a class="gtk-guide" href="../help.html#sizes" data-size-guide>Open the size guide</a>
   </section>
-  <div data-nav="none" data-top="1184"></div>
+  <!-- On the street and up close: a photograph of skating (a stand-in until the client's own shoot), then two close-ups
+       cropped from this pair's own photograph, so the colour is always right -->
+  <section class="wear" aria-labelledby="wear-h">
+    <h2 class="t jk" id="wear-h">Made to be skated in</h2>
+    <div class="w-photo"><img id="wear-photo" src="../assets/street/photo-f58828367-960.jpg" alt="A skater mid-air over the ledges of a palm-lined skatepark" width="960" height="640" loading="lazy" decoding="async" data-source="stand-in" data-subject="stand-in"></div>
+    <div class="w-row"><div class="w-detail" id="wear-laces" role="img"></div><div class="w-detail" id="wear-toe" role="img"></div></div>
+  </section>
+  <div data-nav="none" data-top="1700"></div>
   <button data-burger></button>
 
   <div class="catcher" id="catcher" aria-hidden="true"></div>
@@ -261,6 +277,14 @@
     [plate, document.getElementById('s-plate')].forEach((el) => el.querySelectorAll('.m-motif, .m-word').forEach((x) => x.remove()));
     const g = mDecorate(plate, s.id, { word: 104 });
     mDecorate(document.getElementById('s-plate'), s.id);
+    { // On the street and up close: one of three photographs (neighbouring pairs differ) and this pair's laces and toe
+      const WEAR = [['photo-f58828367', 'A skater mid-air over the ledges of a palm-lined skatepark'], ['photo-f61877917', 'A skater jumping a flight of concrete steps in a park'], ['photo-f61867179', 'A skater rolling down an empty road at sunset']][Math.max(0, Object.keys(M_SHOES).indexOf(s.id)) % 3];
+      const ph = document.getElementById('wear-photo');
+      ph.src = `../assets/street/${WEAR[0]}-960.jpg`; ph.srcset = `../assets/street/${WEAR[0]}-500.jpg 500w, ../assets/street/${WEAR[0]}-960.jpg 960w`; ph.sizes = '382px'; ph.alt = WEAR[1];
+      const shot = `url("../assets/shoes/${s.img}.png")`, laces = document.getElementById('wear-laces'), toe = document.getElementById('wear-toe');
+      laces.style.backgroundImage = shot; toe.style.backgroundImage = shot;
+      laces.setAttribute('aria-label', `${s.name}: the laces and eyelets, close up`); toe.setAttribute('aria-label', `${s.name}: the toe cap and rubber sole, close up`);
+    }
     scr.style.setProperty('--m', g.m);
     document.getElementById('cway').innerHTML = 'COLOURWAY' + g.cw.map(([n, c]) => `<i style="background:${c}" title="${n}"></i>`).join('');
     // The other pairs as dots beside the price (this one ringed); hover names them

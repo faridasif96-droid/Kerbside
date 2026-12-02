@@ -4,3 +4,5 @@
 .env*
 # design-review tool settings, not part of the site
 .impeccable
+# design-kit working files, not part of the site
+.taste-skill
