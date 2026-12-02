@@ -126,7 +126,8 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   }[s.id === 'white' && window.vanzTheme && vanzTheme.dark() ? 'black' : s.id]; // Chalk is near-white: in dark mode it borrows Ink's screen
   const scr = document.getElementById('scr');
   if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: redraw (Chalk swaps its screen)
-  Object.entries(T).forEach(([k, v]) => scr.style.setProperty('--' + k, v));
+  const TN = window.vanzTheme ? vanzTheme.nightBand(T) : T; // night: light screens swap their pair
+  Object.entries(TN).forEach(([k, v]) => scr.style.setProperty('--' + k, v));
   const g = mSig(s.id);
   scr.style.setProperty('--mask', g.mask);
   document.getElementById('word').textContent = g.word;
@@ -136,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   if (!multi) {
     // one style: the Figma receipt
     const it = items[0], q = it.qty || 1;
-    document.getElementById('ph').style.background = T.ph;
+    document.getElementById('ph').style.background = TN.ph;
     const im = document.getElementById('photo'); im.src = `../assets/shoes/${s.img}.png`; im.alt = s.name;
     mDecorate(document.getElementById('ph'), s.id);
     im.classList.add('m-float');
@@ -151,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     const ROW = 64, rowsH = items.length * ROW, divY = rowsH + 8, h = divY + 78;
     sec.innerHTML = items.map((it, i) => {
       const r = sh(it), q = it.qty || 1;
-      return `<div class="abs" style="left:0;top:${i * ROW}px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:${T.ph}"><img src="../assets/shoes/${r.img}.png" alt="${r.name.replace('&', '&amp;')}" style="width:52px;height:52px;object-fit:cover"></div>
+      return `<div class="abs" style="left:0;top:${i * ROW}px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:${TN.ph}"><img src="../assets/shoes/${r.img}.png" alt="${r.name.replace('&', '&amp;')}" style="width:52px;height:52px;object-fit:cover"></div>
         <p class="abs jk" style="left:66px;top:${i * ROW + 2}px;width:200px;font-size:19px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name.replace('&', '&amp;')}</p>
         <p class="abs in sub" style="left:66px;top:${i * ROW + 28}px;width:200px;font-size:13px;line-height:20px">${it.size || 'M 6 / W 7.5'}</p>
         <p class="abs in5 rgt" style="left:236px;top:${i * ROW + 14}px;width:130px;font-size:14px;line-height:22px">${q} × ${money(r.price)}</p>`;

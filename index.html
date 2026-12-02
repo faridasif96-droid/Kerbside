@@ -65,7 +65,7 @@
     font-family: var(--f-jeju); font-size: 18px; line-height: normal;
     color: var(--dk-ink, #000); white-space: nowrap; transition: color .2s;
   }
-  .nav a.active, .nav a:hover { color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) c h); }
+  .nav a.active, .nav a:hover { color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .actions { display: flex; align-items: center; gap: 24px; }
   .actions a { width: 31px; height: 31px; display: block; transition: opacity .2s; }
   .actions a:hover { opacity: .6; }
@@ -231,7 +231,7 @@
      browsers without relative colours use the first line, the theme's text colour */
   .cw-label span { font-family: var(--f-display); font-size: 18px; transition: color .9s ease;
     color: var(--h-copy, var(--muted));
-    color: oklch(from var(--h-swoosh, var(--accent)) clamp(var(--l-lo), l, max(0.5, var(--l-hi))) c h); }
+    color: oklch(from var(--h-swoosh, var(--accent)) clamp(var(--l-lo), l, max(0.5, var(--l-hi))) calc(c * var(--c-k, 1)) h); }
   .cw-label.swap { animation: label-swap .5s ease; }
   @keyframes label-swap { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
   .cw-dots { display: flex; gap: 10px; align-items: center; }
@@ -336,7 +336,7 @@
   .card .info { display: flex; flex-direction: column; gap: 8px; line-height: normal; white-space: nowrap; }
   .card .name { line-height: var(--lh-sans); font-family: var(--f-sans); font-weight: 700; font-size: 20px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
   .card .cat { line-height: var(--lh-sans); font-family: var(--f-sans); font-size: 14px; color: var(--muted); }
-  .card .price { font-family: var(--f-display); font-size: 22px; color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) c h); }
+  .card .price { font-family: var(--f-display); font-size: 22px; color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .card .cta-wrap { display: flex; justify-content: center; padding-top: 10px; }
   .btn-sm {
     display: flex; align-items: center; justify-content: center;
@@ -441,7 +441,7 @@
   .card:hover .c-motif { opacity: .18; }
   .card:hover .img { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
   .card .price { transition: color .3s; }
-  .card:hover .price { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .card:hover .price { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .card:hover .btn-sm { background: var(--m); }
   /* same hover as the shop cards: a tint of the shoe's colour, a thin outline in it, a lift, and the name in its colour */
   .card { transition: transform .25s ease, box-shadow .3s; }
@@ -451,7 +451,7 @@
   .card:hover::before { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--surface)); }
   .card:hover::after { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) var(--ring, 30%), transparent); }
   .card .name { transition: color .25s; }
-  .card:hover .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .card:hover .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .card.dk:hover .cat { color: var(--dk-ink, #2e2e2e); } /* stays readable on the dark Ink tint */
   .card .cat { display: flex; justify-content: space-between; align-items: center; }
   .card .cw { display: flex; gap: 4px; }

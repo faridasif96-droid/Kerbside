@@ -12,7 +12,7 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--dk-surface-2, #e9e9e9); }
-body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 24px 0; -webkit-font-smoothing: antialiased; font-family: var(--f-inter); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
+body { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 24px 0; -webkit-font-smoothing: antialiased; font-family: var(--f-inter); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
 input { font: inherit; color: inherit; }
@@ -33,7 +33,7 @@ img { display: block; }
 .in6 { font-family: var(--f-inter); font-weight: 600; }
 .ctr { text-align: center; }
 .rgt { text-align: right; }
-.muted { color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
+.muted { color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .img-cover { object-fit: cover; }
 
 /* Bottom navigation (component "Navigation • labeled destinations") */
@@ -47,8 +47,8 @@ img { display: block; }
 .m-nav::before { content: ""; position: absolute; left: 0; top: 0; width: 430px; height: 1px; background: var(--m-line); }
 .m-nav a, .m-nav span { position: absolute; top: 9px; width: 42px; height: 42px; transition: opacity .2s; }
 /* a word under each icon, so the tabs don't rely on recognising the icons */
-.m-nav .n-lbl { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); font: 500 11px/1 var(--f-inter); font-style: normal; letter-spacing: .1px; color: oklch(from var(--dk-m-muted, #5f5f5f) clamp(var(--l-lo), l, 1) c h); white-space: nowrap; pointer-events: none; }
-.m-nav span[aria-current] .n-lbl { color: oklch(from var(--m, #121212) clamp(var(--l-lo), l, 1) c h); font-weight: 600; }
+.m-nav .n-lbl { position: absolute; left: 50%; top: 46px; transform: translateX(-50%); font: 500 11px/1 var(--f-inter); font-style: normal; letter-spacing: .1px; color: oklch(from var(--dk-m-muted, #5f5f5f) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); white-space: nowrap; pointer-events: none; }
+.m-nav span[aria-current] .n-lbl { color: oklch(from var(--m, #121212) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); font-weight: 600; }
 .m-nav img { width: 42px; height: 42px; }
 
 /* Compact footer (built in js/m.js) */
@@ -113,13 +113,13 @@ img { display: block; }
 .drawer a.item { position: absolute; left: 16px; width: 254px; height: 60px; border-radius: 10px; overflow: hidden; background: var(--surface); transition: background .2s; }
 .drawer a.item:hover { background: var(--m-soft); }
 .drawer a.item img { position: absolute; left: 16px; top: 18px; }
-.drawer a.item span { position: absolute; left: 60px; top: 17px; width: 174px; font-family: var(--f-display); font-size: 20px; line-height: 1.3; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
+.drawer a.item span { position: absolute; left: 60px; top: 17px; width: 174px; font-family: var(--f-display); font-size: 20px; line-height: 1.3; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 
 /* Drawer signature touches (built in js/m.js): accent from the profile colour, staggered entrance, colour tiles */
 .drawer a.item { transition: background .2s, transform .25s; }
 .drawer a.item:hover { background: color-mix(in srgb, var(--m, #121212) 8%, var(--surface)); transform: translateX(3px); }
 .drawer a.item.here { background: color-mix(in srgb, var(--m, #121212) 10%, var(--surface)); }
-.drawer a.item.here span { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+.drawer a.item.here span { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer a.item.here::after { content: ''; position: absolute; left: 228px; top: 27px; width: 6px; height: 6px; border-radius: 50%; background: var(--m); }
 .drawer .d-pick { position: absolute; width: 113px; height: 100px; border-radius: 14px; overflow: hidden; }
 .drawer .d-pick img { width: 113px; height: 100px; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
@@ -130,13 +130,13 @@ img { display: block; }
 .drawer .d-foot > * { position: absolute; }
 .drawer .df-bar { left: 0; top: 0; width: 286px; height: 3px; display: flex; }
 .drawer .df-bar i { flex: 1; }
-.drawer .df-tag { left: 24px; top: 26px; width: 238px; font-size: 22px; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
+.drawer .df-tag { left: 24px; top: 26px; width: 238px; font-size: 22px; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .df-tag::after { content: ''; display: block; width: 28px; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--m); }
 .drawer .df-links { left: 24px; top: 84px; display: flex; gap: 18px; }
-.drawer .df-links a { position: relative; font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); transition: color .2s; }
+.drawer .df-links a { position: relative; font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .2s; }
 .drawer .df-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px; background: var(--m);
   transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-.drawer .df-links a:hover { color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
+.drawer .df-links a:hover { color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .df-links a:hover::after { transform: none; }
 .drawer .df-copy { left: 24px; top: 122px; font-family: var(--f-inter); font-size: 11px; line-height: 1.3; color: #9a9a9a; }
 .drawer .d-foot { opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -154,8 +154,8 @@ img { display: block; }
 .btn-black.hover-grey:hover { background: #5c5c5c; }    /* Add to Bag "Gray" variant */
 .btn-black.hover-grey2:hover { background: #737373; }   /* cta-shop-now "Gray" variant */
 .field { background: var(--surface); border: 1px solid var(--m-line); border-radius: 8px; overflow: hidden; }
-.field input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 12px; border: 0; outline: none; background: transparent; font-family: var(--f-inter); font-size: 15px; line-height: 1.3; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
-.field input::placeholder { color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); opacity: 1; }
+.field input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0 12px; border: 0; outline: none; background: transparent; font-family: var(--f-inter); font-size: 15px; line-height: 1.3; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
+.field input::placeholder { color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 1; }
 .field:focus-within { border-color: var(--m-ink); } /* (--m-ink is light in dark mode) */
 
 /* Shoe signatures (see mDecorate in js/m.js) */
@@ -183,11 +183,11 @@ img { display: block; }
 .drawer .d-av { position: relative; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center;
   background: color-mix(in srgb, var(--m, #121212) 14%, var(--surface)); transition: transform .3s cubic-bezier(.2,.9,.3,1.4); }
 .drawer .d-av i { position: absolute; inset: 0; background: var(--m); opacity: .22; -webkit-mask: var(--mask); mask: var(--mask); }
-.drawer .d-av b { position: relative; font-family: var(--f-display); font-weight: 400; font-size: 14px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+.drawer .d-av b { position: relative; font-family: var(--f-display); font-weight: 400; font-size: 14px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .d-me:hover .d-av { transform: scale(1.08) rotate(-6deg); }
-.drawer .d-hi { display: flex; flex-direction: column; font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.25; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
-.drawer .d-hi small { font-weight: 500; font-size: 11px; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
-.drawer .d-hi em { font-style: normal; font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+.drawer .d-hi { display: flex; flex-direction: column; font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.25; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
+.drawer .d-hi small { font-weight: 500; font-size: 11px; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
+.drawer .d-hi em { font-style: normal; font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .d-me, .drawer .d-close { opacity: 0; transition: opacity .35s ease .1s, background .2s, transform .3s cubic-bezier(.2,.9,.3,1.4); }
 .drawer-open .drawer .d-me, .drawer-open .drawer .d-close { opacity: 1; }
 .drawer a.item img { transition: transform .35s cubic-bezier(.2,.9,.3,1.5); }
@@ -253,7 +253,7 @@ img { display: block; }
 .screen img[src*="assets/shoes/"] { scale: 1.16; }
 
 /* drawer, more: a Saved row of hearted pairs, and the drawer fitted to the visible screen */
-.drawer .d-head span { margin-left: 6px; font-family: var(--f-inter); font-size: 12px; font-weight: 600; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
+.drawer .d-head span { margin-left: 6px; font-family: var(--f-inter); font-size: 12px; font-weight: 600; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .drawer .d-saved { position: absolute; left: 24px; top: 470px; display: flex; gap: 10px; }
 .drawer .d-saved a { position: relative; width: 52px; height: 52px; border-radius: 12px; overflow: hidden;
   opacity: 0; transform: translateX(-16px); transition: opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1); }

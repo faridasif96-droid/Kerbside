@@ -20,13 +20,13 @@
   .screen .t { line-height: 1.25; }
   .size {
     width: 185px; height: 52px; background: var(--surface); border: 1px solid var(--dk-line, #d1d1d1); border-radius: 8px;
-    font-family: var(--f-inter); font-size: 16px; line-height: 1.25; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); text-align: center;
+    font-family: var(--f-inter); font-size: 16px; line-height: 1.25; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-align: center;
     transition: background .3s, color .3s, border-color .3s;
   }
   .size:hover { border-color: var(--m-ink); }
   .size.sel { background: var(--dk-btn, #121212); border-color: #121212; color: var(--btn-fg); font-weight: 600; }
   .cta { left: 24px; top: 762px; width: 382px; height: 56px; border-radius: 10px; overflow: hidden; }
-  .cta.idle { background: var(--surface); border: 1px solid var(--dk-line, #d1d1d1); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); text-align: center; cursor: default; }
+  .cta.idle { background: var(--surface); border: 1px solid var(--dk-line, #d1d1d1); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-align: center; cursor: default; }
   .cta.ready { background: #000; }
   .cta.ready span { position: absolute; left: 64px; top: 8.5px; width: 254px; padding: 12px; border-radius: 8px; background: var(--dk-btn, #000); font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--btn-fg); text-align: center; transition: background .3s; }
   .cta.ready:hover span { background: #5c5c5c; }
@@ -36,14 +36,14 @@
   .gtk { left: 24px; top: 868px; width: 382px; }
   .gtk h2 { font-size: 24px; }
   .gtk-from.t { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--body); }
-  .gtk-from b { font-weight: 600; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); }
+  .gtk-from b { font-weight: 600; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .gtk ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--m-line); }
   .gtk li { padding: 11px 0; border-bottom: 1px solid var(--m-line); font: 400 14px/1.4 var(--f-inter); color: var(--body); }
-  .gtk li b { font-weight: 600; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); }
+  .gtk li b { font-weight: 600; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .gtk-guide { display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 16px; border-radius: 10px; border: 1.5px solid var(--dk-m-ink, #1e1e1e);
-    font: 600 15px/1 var(--f-inter); color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); }
+    font: 600 15px/1 var(--f-inter); color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .gtk-guide:active { background: var(--m-soft); }
-  .sg-link { position: relative; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-underline-offset: 3px; }
+  .sg-link { position: relative; color: oklch(from var(--dk-m-ink, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-underline-offset: 3px; }
   .sg-link::after { content: ''; position: absolute; left: 50%; top: 50%; width: 100%; min-width: 44px; height: 44px; transform: translate(-50%, -50%); }
   .has-size .picked { opacity: 1; }
 
@@ -60,7 +60,7 @@
   .sheet-open .sheet { visibility: visible; transition: transform .3s ease, visibility 0s; }
   .sheet .t { line-height: 1.25; }
   .sheet .go { position: absolute; left: 24px; top: 205px; width: 382px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--f-jeju); font-size: 20px; line-height: normal; }
-  .sheet .view { position: absolute; left: 24px; top: 275px; width: 382px; height: 52px; border: 1px solid var(--dk-line, #d1d1d1); border-radius: 10px; background: var(--surface); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; text-align: center; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); cursor: pointer; transition: border-color .2s; }
+  .sheet .view { position: absolute; left: 24px; top: 275px; width: 382px; height: 52px; border: 1px solid var(--dk-line, #d1d1d1); border-radius: 10px; background: var(--surface); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; text-align: center; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); cursor: pointer; transition: border-color .2s; }
   .sheet .view:hover { border-color: var(--m-ink); }
   .catcher { inset: 0; z-index: 7; display: none; }
 
@@ -82,14 +82,14 @@
   .others a, .others span { width: 17px; height: 17px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s; }
   .others span { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--m-ink); }
   .others a:hover, .others a:focus-visible { transform: scale(1.18); outline: none; }
-  .o-name { left: 150px; top: 194px; width: 256px; text-align: right; font-size: 11px; color: oklch(from var(--oc) clamp(var(--l-lo), l, 1) c h); opacity: 0; transition: opacity .2s; z-index: 3; }
+  .o-name { left: 150px; top: 194px; width: 256px; text-align: right; font-size: 11px; color: oklch(from var(--oc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 0; transition: opacity .2s; z-index: 3; }
   .o-name.on { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .heart.on img { animation: none; } }
   /* more signature: colourway chip on the plate, the shoe follows your finger/pointer a little, sizes rise in and
      pick up the shoe colour, the Add to bag and sheet Checkout buttons in the shoe colour */
   .cway { left: 24px; top: 218px; width: 370px; display: flex; justify-content: flex-end; z-index: 2; pointer-events: none; }
   .cway span { display: flex; align-items: center; gap: 6px; padding: 5px 9px 5px 10px; border-radius: 100px; background: rgba(255,255,255,.85);
-    font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .6px; color: oklch(from var(--dk-m-muted, #555) clamp(var(--l-lo), l, 1) c h); }
+    font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .6px; color: oklch(from var(--dk-m-muted, #555) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .cway i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   #photo { translate: var(--px, 0) var(--py, 0); transition: translate .5s cubic-bezier(.2,.8,.2,1); }
   .size { animation: s-rise .5s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
@@ -124,11 +124,11 @@
   .swipe.dragging { cursor: grabbing; }
   #photo.dragging { transition: none; }
   #photo.leaving { transition: translate .28s cubic-bezier(.4,0,.6,1), opacity .28s ease; opacity: 0; }
-  .nav-arrow { top: 322px; width: 40px; height: 40px; border-radius: 50%; z-index: 4; background: rgba(255,255,255,.8); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h);
+  .nav-arrow { top: 322px; width: 40px; height: 40px; border-radius: 50%; z-index: 4; background: rgba(255,255,255,.8); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
     display: flex; align-items: center; justify-content: center; font: 400 28px/1 'Inter', sans-serif; padding-bottom: 3px;
     box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s, background .2s; }
   .nav-arrow:active { transform: scale(.9); }
-  .nav-arrow:focus-visible { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); outline-offset: 2px; }
+  .nav-arrow:focus-visible { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 2px; }
   .nav-arrow.prev { left: 32px; } .nav-arrow.next { left: 358px; }
   /* a small dark pill, so the hint reads on every plate (white text alone vanished on the light Chalk plate) */
   .swipe-hint { left: 50%; top: 454px; width: auto; transform: translateX(-50%); padding: 4px 11px; border-radius: 999px; white-space: nowrap;
@@ -153,9 +153,9 @@
   .sheet .grab i { position: absolute; left: 191px; top: 12px; width: 48px; height: 4px; border-radius: 2px; background: var(--dk-grey-3, #d1d1d1); }
   .sheet #s-title { cursor: grab; touch-action: none; outline: none; }
   .sheet .s-close { left: 362px; top: 24px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font: 300 30px/1 'Inter', sans-serif; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); padding-bottom: 3px; transition: background .2s, color .2s; }
-  .sheet .s-close:hover, .sheet .s-close:focus-visible { background: var(--m-soft); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); outline: none; }
-  .sheet .go:focus-visible, .sheet .view:focus-visible { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); outline-offset: 2px; }
+    font: 300 30px/1 'Inter', sans-serif; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); padding-bottom: 3px; transition: background .2s, color .2s; }
+  .sheet .s-close:hover, .sheet .s-close:focus-visible { background: var(--m-soft); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline: none; }
+  .sheet .go:focus-visible, .sheet .view:focus-visible { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .catcher { transition: none; } }
   /* ---------- Switching pairs happens right here on the page (no reload, so the screen never blanks):
      the shoe slides out, the colours glide to the new pair, and the new shoe slides in ---------- */

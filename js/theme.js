@@ -60,6 +60,20 @@
     // id = a colour, or null for the default look
     setFav: function (id) { fade(); put('vanz-fav', TINT[id] ? id : null); apply(); },
     apply: apply,
+    // A confirmation theme (bg / fg / sub / icon, and on the phone line / ph) at night: a light band (Sun, Rose, Coast)
+    // swaps its pair, so the band takes the deep colour and the type the bright one. Dark bands are left as they are.
+    nightBand: function (t) {
+      if (d.getAttribute('data-theme') !== 'dark' || !t) return t;
+      var h = /^#([0-9a-f]{6})$/i.exec(t.bg); if (!h) return t;
+      var n = parseInt(h[1], 16), lum = (0.2126 * (n >> 16) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255;
+      if (lum < 0.45) return t;
+      var o = {}; for (var k in t) o[k] = t[k];
+      o.bg = 'color-mix(in srgb, ' + t.fg + ' 88%, #000)'; o.fg = t.bg; o.icon = t.bg;
+      o.sub = 'color-mix(in srgb, ' + t.bg + ' 80%, #fff)'; // the softer line: the bright colour, lightened
+      if ('line' in t) o.line = 'color-mix(in srgb, ' + t.bg + ' 34%, ' + t.fg + ')';
+      if ('ph' in t) o.ph = 'rgba(255,255,255,.1)';
+      return o;
+    },
     reload: function () { location.reload(); }, // one shared listener: adding it twice registers it once
     // A page's own colour theme (product page panels, confirmation band) in dark mode: panels become a faint wash of
     // their colour over the dark surface, text colours are lifted until they read. Light mode: unchanged.
@@ -70,7 +84,7 @@
       if (kind === 'fill') { var h = /^#([0-9a-f]{6})$/i.exec(val); if (h) { var n = parseInt(h[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; if (Math.max(r, g, b) < 70 && Math.max(r, g, b) - Math.min(r, g, b) < 16) return '#ececec'; } return val; }
       if (kind === 'page') return 'color-mix(in srgb, ' + val + ' 7%, var(--page))'; // a whole page: a faint wash on the dark page
       if (kind === 'bg') return 'color-mix(in srgb, ' + val + ' 11%, var(--surface))';
-      return 'oklch(from ' + val + ' clamp(.76, l, 1) c h)';
+      return 'oklch(from ' + val + ' clamp(.76, l, 1) calc(c * .85) h)';
     },
     // a Light / Dark / Auto switch inside el (footer, profile); label names it for screen readers
     mountSwitch: function (el, label) {

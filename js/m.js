@@ -203,7 +203,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     screen.insertAdjacentHTML('beforeend', `
       <div class="scrim"></div>
       <aside class="drawer" aria-label="Menu">
-        <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h)">Kerbside</p>
+        <p class="abs t logo" style="left:24px;top:20px;width:170px;font-size:54px;color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h)">Kerbside</p>
         <button class="d-close" type="button" aria-label="Close menu"></button>
         <a class="d-me" href="profile.html"><span class="d-av" aria-hidden="true"><i></i><b>MC</b></span><span class="d-hi">Hi, Maya<small>Your colour: <em class="d-fav"></em></small></span></a>
         <!-- the tab bar already has Home, Shop, Search, Bag and Profile: the menu holds only what it doesn't -->

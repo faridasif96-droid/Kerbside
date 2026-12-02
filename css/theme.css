@@ -42,6 +42,7 @@ html[data-theme="dark"] {
   --shade: rgba(0,0,0,.45);
   --l-lo: .76;
   --l-hi: 1;
+  --c-k: .85;              /* lifted accents ease their saturation a touch at night */
   --img-dim: .92;
   --dot-ring: rgba(255,255,255,.3);
   /* desktop roles */
@@ -119,9 +120,9 @@ html[data-theme="dark"] .page .intro > .bg { opacity: .06; }
 .footer .mode-sw button:focus-visible { outline-color: #fff; }
 
 /* accent text that sat just under 4.5:1 on its tinted panel: deepened just enough in light mode, lifted in dark */
-.co .item .pr, .co .t-row span:last-child { color: oklch(from var(--c-price) clamp(var(--l-lo), l, max(.5, var(--l-hi))) c h); }
-.totals .ship { color: oklch(from var(--c-ship) clamp(var(--l-lo), l, max(.5, var(--l-hi))) c h); }
-.h-toc a.on { color: oklch(from var(--accent) clamp(var(--l-lo), l, max(.5, var(--l-hi))) c h); }
+.co .item .pr, .co .t-row span:last-child { color: oklch(from var(--c-price) clamp(var(--l-lo), l, max(.5, var(--l-hi))) calc(c * var(--c-k, 1)) h); }
+.totals .ship { color: oklch(from var(--c-ship) clamp(var(--l-lo), l, max(.5, var(--l-hi))) calc(c * var(--c-k, 1)) h); }
+.h-toc a.on { color: oklch(from var(--accent) clamp(var(--l-lo), l, max(.5, var(--l-hi))) calc(c * var(--c-k, 1)) h); }
 /* Home hero: the pale skatepark photo is a texture; in dark mode it stays a faint one instead of a grey wash */
 html[data-theme="dark"] .hero-bg, html[data-theme="dark"] img.bg[src$="hero-bg.jpg"] { opacity: .1; }
 /* About: the drawn kerb at night — concrete stones in shadow, the road a shade darker */

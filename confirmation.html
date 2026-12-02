@@ -76,7 +76,7 @@
     animation: shoe-in .55s cubic-bezier(.2,.8,.2,1) .08s both, float 5.5s ease-in-out .7s infinite; }
   .show .shoe img { width: 100%; height: 100%; object-fit: contain; transform: rotate(var(--tilt, -6deg)); }
   .show .tag { position: absolute; left: 14px; top: 12px; padding: 4px 10px; border-radius: 100px; background: var(--surface);
-    font-family: var(--f-jeju); font-size: 12px; line-height: normal; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); letter-spacing: .4px; text-transform: uppercase; }
+    font-family: var(--f-jeju); font-size: 12px; line-height: normal; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); letter-spacing: .4px; text-transform: uppercase; }
   .show .cw { position: absolute; right: 14px; top: 12px; display: flex; gap: 6px; padding: 6px 8px; border-radius: 100px; background: var(--surface); }
   .show .cw i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 20px)) rotate(var(--in-r, 0deg)); } }
@@ -84,7 +84,7 @@
   @keyframes ground { 50% { transform: scaleX(.86); opacity: .7; } }
   @keyframes word-in { from { opacity: 0; letter-spacing: 24px; } }
 
-  .heads .num b { font-weight: 400; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .heads .num b { font-weight: 400; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .cont { background: var(--m) !important; }
   .cont:hover { filter: brightness(1.1); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 30%, transparent); }
   .heads > *, .card, .cont { animation: rise .5s cubic-bezier(.2,.8,.2,1) both; }
@@ -109,7 +109,7 @@
   /* order number copies on click */
   .heads .num b { cursor: pointer; border-bottom: 1.5px dashed color-mix(in srgb, var(--m) 45%, transparent); transition: border-color .2s; }
   .heads .num b:hover { border-bottom-color: var(--m); }
-  .heads .num .copied { margin-left: 8px; font: 600 12px/1 'Source Sans 3', sans-serif; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); opacity: 0; transition: opacity .2s; }
+  .heads .num .copied { margin-left: 8px; font: 600 12px/1 'Source Sans 3', sans-serif; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 0; transition: opacity .2s; }
   .heads .num .copied.on { opacity: 1; }
   /* delivery track: four stops in the shoe's colour, the first done, an estimated date */
   .track { display: flex; flex-direction: column; gap: 14px; }
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     purple: { bg: '#4b2f63', fg: '#ffffff', sub: '#e6dcf1', icon: '#ffffff' },
     pink:   { bg: '#e7a9b4', fg: '#4a2a30', sub: '#5e3a40', icon: '#4a2a30' },
   }[id === 'white' && window.vanzTheme && vanzTheme.dark() ? 'black' : id]; // Chalk is near-white: in dark mode it borrows Ink's band
-  Object.entries(TH).forEach(([k, v]) => root.style.setProperty('--t-' + k, v));
+  Object.entries(window.vanzTheme ? vanzTheme.nightBand(TH) : TH).forEach(([k, v]) => root.style.setProperty('--t-' + k, v)); // night: light bands swap their pair
   const sigB = VANZ_SIG[id];
   root.querySelector('.band').insertAdjacentHTML('beforeend', `<span class="b-word">${sigB.word}</span>`);
   root.classList.add('themed');

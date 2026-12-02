@@ -105,10 +105,10 @@
     transform: translateY(-3px); outline: none; }
   .p-card .p-img { border-radius: 14px; }
   .p-card .p-info { padding: 0 4px; }
-  .p-card:hover .p-info .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .p-card:hover .p-info .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-card.dk:hover .p-info .cat, .p-card.dk:focus-visible .p-info .cat { color: var(--dk-ink, #2e2e2e); } /* stays readable on the dark Ink tint */
   .p-info .name { transition: color .25s; }
-  .p-info .price { color: oklch(from var(--mt, var(--m)) clamp(var(--l-lo), l, 1) c h); }
+  .p-info .price { color: oklch(from var(--mt, var(--m)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-card .bag-btn { background: var(--btn); border-radius: 10px; }
   .p-card.mine { box-shadow: inset 0 0 0 2px var(--m); }
   .p-card.mine:hover { box-shadow: inset 0 0 0 2px var(--m), 0 14px 30px rgba(0,0,0,.06); }

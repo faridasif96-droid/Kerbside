@@ -24,7 +24,7 @@
   }
   .intro > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .13; pointer-events: none; }
   .intro > :not(.bg) { position: relative; }
-  .intro .eyebrow { grid-column: 1 / span 5; grid-row: 1; font-family: var(--f-display); font-size: 15px; line-height: 7.26; color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) c h); }
+  .intro .eyebrow { grid-column: 1 / span 5; grid-row: 1; font-family: var(--f-display); font-size: 15px; line-height: 7.26; color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .intro h1 { grid-column: 1 / span 5; grid-row: 2; font-family: var(--f-display); font-weight: 400; font-size: 56px; line-height: 1.79; color: var(--ink); }
   .intro .lede { grid-column: 1 / span 2; grid-row: 3; width: 733px; font-family: var(--f-jeju); font-size: 20px; line-height: 4.53; color: var(--dk-muted, #5e5e5e); }
   .q-field { grid-column: 1 / span 5; grid-row: 4; background: var(--surface); border: 1px solid var(--dk-line, #dedede); border-radius: 10px; overflow: hidden; }
@@ -72,7 +72,7 @@
   /* popular searches: each chip carries a dot in a shoe's colour (the last one, all eight) */
   .sugg { gap: 10px; cursor: pointer; transition: border-color .2s, transform .2s, background .2s; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .25s); }
   .sugg i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); flex-shrink: 0; }
-  .sugg:hover, .sugg.on { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); transform: translateY(-2px); }
+  .sugg:hover, .sugg.on { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); background: color-mix(in srgb, var(--m) 8%, var(--surface)); transform: translateY(-2px); }
   .sugg.on { box-shadow: inset 0 0 0 1px var(--m); }
 
   /* live results: matches stay bright, the rest step back */
@@ -81,9 +81,9 @@
   /* nothing matched: say so where you are looking (above the cards), and hide the cards */
   .s-empty { width: 1280px; margin: 0 auto 8px; padding: 28px 32px; border-radius: 16px; background: var(--grey-bg); text-align: center; font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: var(--body); }
   .s-empty b { color: var(--ink); font-weight: 400; }
-  .s-empty button { margin: 0 4px; padding: 0; border: 0; background: none; font: inherit; color: oklch(from var(--acc, var(--accent)) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .s-empty button { margin: 0 4px; padding: 0; border: 0; background: none; font: inherit; color: oklch(from var(--acc, var(--accent)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .grid.empty { display: none !important; } /* beats the grid's own display rule */
-  .grid.filtering .p-card.hit { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .grid.filtering .p-card.hit { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .count, .r-foot { transition: color .3s; }
   .r-foot b { font-weight: 400; color: var(--ink); }
 
@@ -103,7 +103,7 @@
   .q-field .clear { right: 216px; width: 34px; height: 34px; border-radius: 50%; font: 400 20px/34px 'Source Sans 3', sans-serif; color: var(--dk-muted, #5e5e5e); text-align: center;
     background: transparent; opacity: 0; pointer-events: none; transition: opacity .2s, background .2s, color .2s; }
   .q-field.has-q .clear { opacity: 1; pointer-events: auto; }
-  .q-field .clear:hover { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: oklch(from var(--acc) clamp(var(--l-lo), l, 1) c h); }
+  .q-field .clear:hover { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: oklch(from var(--acc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-card .name mark { background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 3px no-repeat; color: inherit; padding-bottom: 1px; }
   .count.bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); }
   @keyframes bump { 40% { transform: scale(1.12); } }
@@ -141,8 +141,8 @@
   .p-card .p-img { border-radius: 14px; }
   .p-card .p-info { padding: 0 4px; }
   .p-info .name { transition: color .25s; }
-  .p-card:hover .p-info .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
-  .p-info .price { color: oklch(from var(--mt, var(--m)) clamp(var(--l-lo), l, 1) c h); }
+  .p-card:hover .p-info .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
+  .p-info .price { color: oklch(from var(--mt, var(--m)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-card .bag-btn { background: var(--btn); border-radius: 10px; }
   .grid.filtering .p-card.hit { box-shadow: inset 0 0 0 2px var(--m); background: color-mix(in srgb, var(--m) 8%, var(--dk-page, #f5f5f2)); }
   .grid.filtering .p-card.hit .p-img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--m); }

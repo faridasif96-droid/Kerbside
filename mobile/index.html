@@ -31,12 +31,12 @@
   /* shoe signature: pattern on the plate, shoe tilts and the chevron nudges on hover, cw dots under the price */
   .card .plate img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
   .card:hover .plate img { transform: translateY(-4px) rotate(-5deg) scale(1.05); }
-  .card:hover .chev { transform: translateX(4px); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .card:hover .chev { transform: translateX(4px); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   /* the "+" add button takes the arrow's place on the right (the whole card still opens the pair) */
   .card .chev { display: none; }
   .row .card .card-add { top: 38px; bottom: auto; right: 16px; }
   .card .nm { transition: color .25s; }
-  .card:hover .nm { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .card:hover .nm { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .card .cw { position: absolute; left: 130px; top: 92px; display: flex; gap: 4px; }
   .card .cw i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   .search { left: 24px; top: 164px; width: 382px; height: 52px; background: var(--m-soft); border: 1px solid var(--m-line); border-radius: 10px; overflow: hidden; }
@@ -79,7 +79,7 @@
   .row.armed .act b { transform: scale(1.18); background: rgba(255,255,255,.4); }
   .row .act .done { display: none; }
   .row.added .act .add { display: none; } .row.added .act .done { display: inline; }
-  .row.added .act b { background: var(--surface); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .row.added .act b { background: var(--surface); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .swipe-tip { left: 24px; top: 798px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px;
     transition: opacity .4s; }
   .swipe-tip .arr { display: inline-block; animation: tip-nudge 1.6s ease-in-out infinite; }

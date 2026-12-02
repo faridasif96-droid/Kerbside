@@ -51,14 +51,14 @@
   .picks-head { display: flex; justify-content: space-between; align-items: baseline; line-height: normal; white-space: nowrap; }
   .picks-head h3 { font-family: var(--f-display); font-weight: 400; font-size: 24px; color: var(--ink); }
   .picks-head a { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); transition: color .2s; }
-  .picks-head a:hover { color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
+  .picks-head a:hover { color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .p-row { display: flex; gap: 16px; } /* tiles share the row, however many are left */
   .p-row > .pick { flex: 1 1 0; min-width: 0; }
   .pick[hidden] { display: none; }
   /* a pair added without a size: the size line becomes the button that asks for one */
-  .need-size { padding: 0; border: 0; background: none; font: inherit; color: oklch(from color-mix(in srgb, var(--m, #b9533d) 82%, #000) clamp(var(--l-lo), l, 1) c h); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .need-size { padding: 0; border: 0; background: none; font: inherit; color: oklch(from color-mix(in srgb, var(--m, #b9533d) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .need-size:hover { text-decoration-thickness: 2px; }
-  .need-size:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) c h); outline-offset: 2px; border-radius: 2px; }
+  .need-size:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 2px; border-radius: 2px; }
   .pick { display: flex; flex-direction: column; gap: 10px; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 60ms + .2s); }
   .pick .tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--m) 10%, var(--surface)); }
   .pick .motif { position: absolute; inset: 0; opacity: .16;
@@ -70,7 +70,7 @@
   .pick:hover img { transform: translateY(-6px) rotate(-10deg) scale(1.04); }
   .pick:hover .word { opacity: .25; letter-spacing: 2px; }
   .pick .nm { display: flex; justify-content: space-between; gap: 6px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--ink); white-space: nowrap; }
-  .pick .nm b { font-family: var(--f-display); font-weight: 400; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .pick .nm b { font-family: var(--f-display); font-weight: 400; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .pick .cw { display: flex; gap: 4px; }
   .pick .cw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
 
@@ -109,7 +109,7 @@
   .b-list.settled .b-item { animation: none; }
   .b-chg { align-self: flex-start; margin-top: 4px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 100px; background: var(--surface);
     font-family: var(--f-jeju); font-size: 13px; line-height: normal; color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s; }
-  .b-chg:hover, .b-chg:focus-visible { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); outline: none; }
+  .b-chg:hover, .b-chg:focus-visible { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline: none; }
   .b-thumb { position: relative; width: 140px; height: 140px; flex-shrink: 0; border-radius: 14px; overflow: hidden; background: var(--bg); }
   .b-thumb .motif { position: absolute; inset: 0; opacity: .22; -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 75%); mask-image: radial-gradient(circle, #000 30%, transparent 75%); }
   .b-thumb .motif i { position: absolute; inset: 0; background: var(--surface); -webkit-mask: var(--mask); mask: var(--mask); }
@@ -117,7 +117,7 @@
   .b-item:hover .b-thumb img { transform: translateY(-4px) rotate(-10deg) scale(1.04); }
   .b-meta { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 6px; line-height: normal; }
   .b-meta a.nm { font-family: var(--f-display); font-size: 26px; color: var(--ink); transition: color .2s; }
-  .b-meta a.nm:hover { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .b-meta a.nm:hover { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .b-meta .sub { font-family: var(--f-jeju); font-size: 15px; color: var(--muted); }
   .b-meta .cw { display: flex; gap: 4px; margin-top: 2px; }
   .b-meta .cw i { width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
@@ -125,7 +125,7 @@
   .qty button { width: 40px; height: 42px; font-family: var(--f-jeju); font-size: 20px; color: var(--ink); transition: background .2s; }
   .qty button:hover { background: var(--surface-2); }
   .qty span { min-width: 28px; text-align: center; font-family: var(--f-jeju); font-size: 16px; }
-  .b-price { width: 110px; text-align: right; font-family: var(--f-display); font-size: 24px; line-height: normal; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
+  .b-price { width: 110px; text-align: right; font-family: var(--f-display); font-size: 24px; line-height: normal; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .b-rm { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; color: var(--muted); transition: background .2s, color .2s; }
   .b-rm:hover { background: var(--surface-2); color: var(--ink); }
 
@@ -141,7 +141,7 @@
     font-family: var(--f-jeju); font-size: 18px; transition: background .2s, transform .2s; }
   .b-go:hover { background: var(--acc); transform: translateY(-2px); }
   .b-more { text-align: center; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
-  .b-more:hover { color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
+  .b-more:hover { color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 
   /* ---------- A design of its own, like the mobile bag ----------
      each pair sits on its own soft card with its outlined name watermarked behind it, a heart to save it and a bin to
@@ -158,9 +158,9 @@
   .b-item .b-word { position: absolute; z-index: 0; right: 150px; bottom: -22px; font-family: var(--f-display); font-size: 120px; line-height: 1; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1.2px var(--m); opacity: .12; pointer-events: none; user-select: none; }
   .b-thumb { box-shadow: 0 0 0 4px var(--surface); }
-  .b-price { color: oklch(from var(--mt, var(--m)) clamp(var(--l-lo), l, 1) c h); }
+  .b-price { color: oklch(from var(--mt, var(--m)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .qty { background: var(--surface); }
-  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, var(--surface)); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, var(--surface)); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .b-heart, .b-rm { width: 44px !important; height: 44px !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--dk-line, #dcdcdc); transition: box-shadow .2s, color .2s, background .2s, transform .15s; }
   .b-heart svg, .b-rm svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -172,15 +172,15 @@
   .b-heart:hover, .b-heart:focus-visible { box-shadow: inset 0 0 0 1.5px #1e1e1e; outline: none; }
   .b-rm:hover, .b-rm:focus-visible { background: var(--dk-surface-2, #fdf1f0) !important; color: #d0352b !important; box-shadow: inset 0 0 0 1.5px #d0352b; outline: none; }
   /* keyboard focus gets a visible ring, not just a colour change */
-  .b-chg:focus-visible, .b-heart:focus-visible, .b-rm:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) c h); outline-offset: 2px; }
+  .b-chg:focus-visible, .b-heart:focus-visible, .b-rm:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 2px; }
   .b-heart:active, .b-rm:active { transform: scale(.92); }
   .b-sum { background: var(--surface); box-shadow: 0 18px 48px rgba(0,0,0,.08), inset 0 0 0 1px var(--dk-line, #ececec); }
   .b-sum h2 { position: relative; }
   .b-go { background: var(--lead); }
   .b-go:hover { background: var(--lead); filter: brightness(1.12); box-shadow: 0 10px 22px color-mix(in srgb, var(--lead) 30%, transparent); }
-  .b-sum .row.total span:last-child { color: oklch(from var(--lead) clamp(var(--l-lo), l, 1) c h); }
+  .b-sum .row.total span:last-child { color: oklch(from var(--lead) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); display: inline-block; }
-  @keyframes bump { 40% { transform: scale(1.14); color: oklch(from var(--lead) clamp(var(--l-lo), l, 1) c h); } }
+  @keyframes bump { 40% { transform: scale(1.14); color: oklch(from var(--lead) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
   @media (prefers-reduced-motion: reduce) { .bump, .b-heart[aria-pressed="true"] svg { animation: none; } .b-item { transition: none; } }
   /* quieter: no ghost colour word behind every line (the colour already shows in the photo and the price) */
   .b-item .b-word { display: none; }

@@ -22,16 +22,16 @@
   .menu a { position: relative; display: block; height: 44px; transition: background .2s; }
   .menu a:hover { background: var(--dk-surface-2, #ecece7); }
   .menu a span { position: absolute; left: 16px; top: 12px; width: 320px; font-size: 16px; line-height: 1.3; }
-  .menu a i { position: absolute; left: 340px; top: 8px; width: 25px; font-style: normal; font-size: 23px; line-height: 1.3; text-align: center; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
+  .menu a i { position: absolute; left: 340px; top: 8px; width: 25px; font-style: normal; font-size: 23px; line-height: 1.3; text-align: center; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   /* "Your colour": pick a shoe and the profile card + menu wear its signature (shared with the desktop profile) */
   .me { transition: background .5s; background: color-mix(in srgb, var(--m, #121212) 9%, var(--dk-page, #f5f5f2)) !important; }
   .me .m-motif { opacity: .16; -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000); mask-image: linear-gradient(90deg, transparent 35%, #000); }
   .me > p { position: absolute; }
-  .fav { position: absolute; left: 226px; top: 30px; width: 140px; text-align: right; font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
-  .fav b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .fav { position: absolute; left: 226px; top: 30px; width: 140px; text-align: right; font-family: var(--f-inter); font-weight: 600; font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
+  .fav b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   /* the colour picker: its own row of big, named swatches under the card (easy to tap) */
   .dots { left: 24px; top: 250px; width: 382px; display: flex; justify-content: space-between; }
-  .dots button { width: 40px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--f-inter); font-weight: 500; font-size: 11px; line-height: 1.2; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
+  .dots button { width: 40px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--f-inter); font-weight: 500; font-size: 11px; line-height: 1.2; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .dots button i { position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent;
     transition: transform .2s cubic-bezier(.2,.9,.3,1.5), box-shadow .2s; }
   .dots button[aria-pressed="true"] i { transform: scale(1.06); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--surface), 0 0 0 5px var(--c-ring, var(--c)); }
@@ -41,14 +41,14 @@
   .dots button.def i { background: linear-gradient(135deg, #fff 0 50%, #b9533d 50% 100%); } /* Default: white pages, the Kerbside orange */
   .grp-title { transition: color .4s; }
   .grp-title::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: 8px; border-radius: 50%; background: var(--m); vertical-align: middle; }
-  .menu a:hover i { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .menu a:hover i { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .menu a + a::before { content: ""; position: absolute; left: 16px; top: -1px; width: 350px; height: 1px; background: var(--m-line); }
   /* more signature: an avatar wearing your colour, an outlined echo of its name behind the title, menus that rise in and
      nudge their arrows, and the header, drawer, bottom nav and footer switching colour as soon as you pick */
   .av { position: absolute; left: 14px; top: 14px; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; z-index: 1;
     background: color-mix(in srgb, var(--m) 14%, var(--surface)); box-shadow: 0 0 0 2px var(--surface); display: flex; align-items: center; justify-content: center; transition: background .5s; }
   .av i { position: absolute; inset: 0; background: var(--m); opacity: .2; -webkit-mask: var(--mask); mask: var(--mask); transition: background .5s; }
-  .av span { position: relative; font-family: var(--f-display); font-size: 21px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
+  .av span { position: relative; font-family: var(--f-display); font-size: 21px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .5s; }
   .av.pop { animation: av-pop .5s cubic-bezier(.2,.9,.3,1.5); }
   @keyframes av-pop { 40% { transform: scale(1.12); } }
   .echo { left: 150px; top: 90px; width: 256px; text-align: right; font-family: var(--f-display); font-size: 62px; line-height: 1; white-space: nowrap;
@@ -142,7 +142,7 @@
   const BASE_H = scr.offsetHeight;
   scr.insertAdjacentHTML('beforeend', `<style>
     .sv-title { left: 24px; width: 382px; font-size: 27px; }
-    .sv-title span { font-family: var(--f-inter); font-size: 14px; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); margin-left: 6px; vertical-align: middle; }
+    .sv-title span { font-family: var(--f-inter); font-size: 14px; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); margin-left: 6px; vertical-align: middle; }
     .sv-row { left: 0; width: 430px; display: flex; gap: 12px; padding: 0 24px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
     .sv-row::-webkit-scrollbar { display: none; }
     .sv-tile { position: relative; flex: 0 0 104px; scroll-snap-align: start; transition: opacity .3s, transform .3s; }
@@ -150,12 +150,12 @@
     .sv-tile a.pic { display: block; width: 104px; height: 104px; border-radius: 14px; overflow: hidden; }
     .sv-tile a.pic img { width: 104px; height: 104px; object-fit: cover; }
     .sv-tile .nm { margin-top: 8px; font-family: var(--f-display); font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sv-tile .pr { font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.3; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
+    .sv-tile .pr { font-family: var(--f-inter); font-weight: 600; font-size: 13px; line-height: 1.3; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
     .sv-tile .un { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
     .sv-tile .un svg { width: 16px; height: 16px; overflow: visible; }
     .sv-tile .un path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }
     .sv-none { left: 24px; width: 382px; height: 52px; border: 1.5px dashed var(--m-line); border-radius: 12px; display: flex; align-items: center; gap: 10px; padding: 0 14px;
-      font-family: var(--f-inter); font-size: 14px; line-height: 1.3; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h); }
+      font-family: var(--f-inter); font-size: 14px; line-height: 1.3; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
     .sv-none svg { width: 20px; height: 20px; flex-shrink: 0; overflow: visible; }
     .sv-none path { fill: none; stroke: #c9c9c9; stroke-width: 2; stroke-linejoin: round; }
   </style>`);

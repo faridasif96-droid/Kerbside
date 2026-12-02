@@ -34,18 +34,18 @@
   .cw { display: flex; justify-content: flex-end; gap: 5px; }
   .cw i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   .qty button { transition: background .2s, color .2s; }
-  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, var(--surface)); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .qty button:hover { background: color-mix(in srgb, var(--m) 10%, var(--surface)); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .qty:focus-within, .qty:hover { border-color: color-mix(in srgb, var(--m) 45%, var(--m-line)); }
   .qty { transition: border-color .2s; }
   .bump { animation: bump .35s cubic-bezier(.2,.9,.3,1.5); }
-  @keyframes bump { 40% { transform: scale(1.18); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); } }
+  @keyframes bump { 40% { transform: scale(1.18); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
   @keyframes pop { 40% { transform: scale(1.3); } }
   #go { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s; }
   #go:hover { background: var(--m); transform: translateY(-2px); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); }
-  .chg { text-align: right; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+  .chg { text-align: right; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .chg:hover { text-decoration-color: var(--m); }
   /* a pair added without a size: the size line asks for one */
-  .need-size { text-align: left; color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) c h); text-decoration: underline; text-underline-offset: 3px; }
+  .need-size { text-align: left; color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-underline-offset: 3px; }
   .up { animation: b-rise .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s) backwards; }
   @keyframes b-rise { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: reduce) { .up, .bump, .heart.pop img { animation: none; } }
@@ -64,7 +64,7 @@
   .qty.sm button, .qty.sm span { height: 30px; font-size: 16px; }
   .heart.sm { left: auto; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #b8b7b7; }
   .heart.sm svg { width: 18px; height: 18px; }
-  .b-card .rm:hover { background: var(--dk-surface-2, #ebebe6); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h); }
+  .b-card .rm:hover { background: var(--dk-surface-2, #ebebe6); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 
   /* ---------- Empty bag (this page is the one bag: the old "My Bag" page's empty state lives here now) ---------- */
   .empty-only { display: none; }
@@ -91,13 +91,13 @@
     font: 700 8px/1.2 'Inter', sans-serif; letter-spacing: .4px; text-transform: uppercase; }
   .p-label { left: 190px; top: 728px; width: 216px; font-size: 13px; text-align: right; opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
   .p-label.on { opacity: 1; transform: none; }
-  .p-label b { font-weight: 600; color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) c h); }
+  .p-label b { font-weight: 600; color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   @media (prefers-reduced-motion: reduce) { .e-ring, .e-bag { animation: none; } }
 
   /* more signature: a Remove link beside quantity (one pair), pairs slide out when removed, the totals bump as they change,
      Checkout carries the total, and saved pairs wear a heart in the empty bag's colour picks */
   /* Remove button beside the quantity (one pair): outlined pill with a bin icon, turns red on hover */
-  .rm-one { width: 130px; height: 44px; border-radius: 100px; background: var(--surface); box-shadow: inset 0 0 0 1.5px #b8b7b7; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) c h);
+  .rm-one { width: 130px; height: 44px; border-radius: 100px; background: var(--surface); box-shadow: inset 0 0 0 1.5px #b8b7b7; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
     display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-inter); font-weight: 500; font-size: 15px;
     transition: box-shadow .2s, color .2s, background .2s, transform .15s; }
   .rm-one svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (multi) {
       // its own controls inside the card: × top right, heart + quantity bottom right
       h += `<div class="abs cw" style="left:250px;top:24px;width:80px" title="Colourway: ${g.cw.map((x) => x[0]).join(' · ')}">${cw}</div>
-        <button class="abs rm" data-rm="${i}" aria-label="Remove ${s.name.replace('&', '&amp;')}" style="left:334px;top:2px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) c h)">${TRASH}</button>
+        <button class="abs rm" data-rm="${i}" aria-label="Remove ${s.name.replace('&', '&amp;')}" style="left:334px;top:2px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h)">${TRASH}</button>
         <button class="abs heart sm" data-heart="${pidOf(toM(it.id))}" aria-label="Save to favourites" aria-pressed="${on}" style="left:222px;top:104px;width:32px;height:32px">${HEART}</button>
         <div class="abs qty sm" role="group" aria-label="Quantity" style="left:262px;top:104px;width:104px;height:32px"><button data-i="${i}" data-d="-1" aria-label="One fewer" style="left:0;width:34px;height:30px">−</button><span style="left:35px;width:34px;height:30px;padding-top:5px">${q}</span><button data-i="${i}" data-d="1" aria-label="One more" style="left:69px;width:34px;height:30px">+</button></div>`;
     } else {

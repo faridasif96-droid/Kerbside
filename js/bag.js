@@ -111,7 +111,7 @@
       .bsheet .qa-acts .solid:hover, .go-dock a:hover .go-face { background: ${deep('--m')} !important; color: #fff !important; }
       .cta.ready:hover span { background: transparent !important; color: #fff !important; }
       .b-go:hover { background: ${deep('--lead')} !important; color: #fff !important; }
-      ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) clamp(var(--l-lo), l, max(0.5, var(--l-hi))) c h) !important; }
+      ${M_TEXT.join(', ')} { color: oklch(from var(--m, var(--accent, #1e1e1e)) clamp(var(--l-lo), l, max(0.5, var(--l-hi))) calc(c * var(--c-k, 1)) h) !important; }
     </style>`);
   }
 
@@ -648,7 +648,7 @@
       display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; /* text turns ink on light colours (see "readable text" above) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
     .card-add::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     .card-add:active { transform: scale(.92); }
-    .card-add:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) c h); outline-offset: 3px; }
+    .card-add:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 3px; }
     .card-add svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
   </style>`);
   const heartBtn = (id, cls) => id ? `<button type="button" class="card-heart ${cls}" data-save="${norm(id)}" aria-pressed="false" aria-label="Save to favourites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_D}"/></svg></button>` : '';

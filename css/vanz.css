@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-family: var(--f-jeju); font-size: 18px; line-height: normal;
   color: var(--dk-ink, #000); white-space: nowrap; transition: color .2s;
 }
-.nav a.active, .nav a:hover { color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) c h); }
+.nav a.active, .nav a:hover { color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 .actions { display: flex; align-items: center; gap: 24px; }
 .actions a { width: 31px; height: 31px; display: block; transition: opacity .2s; }
 .actions a:hover { opacity: .6; }
@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .p-info { display: flex; flex-direction: column; gap: 8px; line-height: normal; }
   .p-info .name { font-family: var(--f-jeju); font-size: 20px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .p-info .cat { font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
-  .p-info .price { font-family: var(--f-display); font-size: 22px; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
+  .p-info .price { font-family: var(--f-display); font-size: 22px; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .bag-btn {
     width: 100%; padding: 12px; border-radius: 8px; background: var(--dk-btn, #000);
     display: flex; align-items: center; justify-content: center;
@@ -124,7 +124,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
   /* Per-shoe signature on grid cards (data in js/products.js) */
   .p-card { animation: card-rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 60ms + .1s); }
-  .p-card:hover { border-color: oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) c h); box-shadow: 0 14px 30px rgba(0,0,0,.07); }
+  .p-card:hover { border-color: oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); box-shadow: 0 14px 30px rgba(0,0,0,.07); }
   .p-card:hover .bag-btn { background: var(--m, #000); }
   .p-card .bag-btn:hover { filter: brightness(1.15); }
   .p-motif { position: absolute; inset: 0; opacity: .3;

@@ -33,7 +33,7 @@
   .menu a:hover { background: var(--grey-bg); }
   .menu a img { width: 18px; height: 18px; flex-shrink: 0; }
   .menu a span { flex: 1 0 0; min-width: 1px; }
-  .menu a.active { background: rgba(200,92,69,.07); color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) c h); font-weight: 600; }
+  .menu a.active { background: rgba(200,92,69,.07); color: oklch(from color-mix(in srgb, var(--accent) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); font-weight: 600; }
   .menu a.active::after { content: ""; width: 6px; height: 6px; border-radius: 3px; background: var(--accent); flex-shrink: 0; }
   .menu hr { border: 0; border-top: 1px solid var(--line); height: 0; }
 
@@ -64,26 +64,26 @@
   .avatar { position: relative; overflow: hidden; background: var(--tint); border-color: color-mix(in srgb, var(--m) 25%, var(--surface));
     display: flex; align-items: center; justify-content: center; transition: background .5s, border-color .5s; }
   .avatar .a-motif { position: absolute; inset: 0; opacity: .22; background: var(--m); -webkit-mask: var(--mask); mask: var(--mask); transition: background .5s; }
-  .avatar .ini { position: relative; font-family: var(--f-display); font-size: 34px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
+  .avatar .ini { position: relative; font-family: var(--f-display); font-size: 34px; line-height: 1; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .5s; }
   .avatar::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--surface); }
   .brief .avatar { animation: pop .6s cubic-bezier(.2,.9,.3,1.3) both; }
   @keyframes pop { from { transform: scale(.7); opacity: 0; } }
 
   .fav { display: flex; flex-direction: column; align-items: center; gap: 10px; }
   .fav p { font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
-  .fav p b { font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
+  .fav p b { font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .5s; }
   .fav .dots { display: flex; gap: 8px; }
   .fav button { width: 20px; height: 20px; border-radius: 50%; background: var(--c);
     box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s; }
   .fav button:hover { transform: scale(1.15); }
   .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
 
-  .menu a.active { background: color-mix(in srgb, var(--m) 8%, var(--surface)); color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) c h); transition: background .5s, color .5s; }
+  .menu a.active { background: color-mix(in srgb, var(--m) 8%, var(--surface)); color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: background .5s, color .5s; }
   .menu a.active::after { background: var(--m); }
   .menu a { transition: background .2s, transform .2s; }
   .menu a:hover { transform: translateX(3px); }
   .field input { transition: border-color .2s, box-shadow .2s; }
-  .field input:focus { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
+  .field input:focus { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
   .save { transition: background .3s, transform .2s, box-shadow .2s; min-width: 220px; }
   .save:hover { background: var(--m); transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 28%, transparent); }
   .save.done { background: var(--m); }
@@ -113,7 +113,7 @@
   .sv-head h2 { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: normal; color: var(--ink); }
   .sv-count { font-size: 14px; color: var(--muted); }
   .sv-all { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
-  .sv-all:hover { color: oklch(from var(--m, var(--accent)) clamp(var(--l-lo), l, 1) c h); }
+  .sv-all:hover { color: oklch(from var(--m, var(--accent)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .sv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s; }
   .sv-card.out { opacity: 0; transform: scale(.94); }
@@ -126,7 +126,7 @@
   .sv-heart svg { width: 18px; height: 18px; overflow: visible; }
   .sv-heart svg path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }
   .sv-name { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.21; color: var(--ink); }
-  .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) c h); }
+  .sv-name b { font-family: var(--f-display); font-weight: 400; font-size: 18px; color: oklch(from var(--accent) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .sv-cat { font-size: 13px; line-height: 1.21; color: var(--muted); margin-top: -6px; }
   .sv-add { height: 38px; border-radius: 8px; background: var(--dk-btn, #000); color: var(--btn-fg); font: 600 13px/1 'Source Sans 3', sans-serif; transition: background .2s; }
   .sv-add:hover { background: color-mix(in srgb, var(--accent) 82%, #000); }
@@ -161,7 +161,7 @@
   @keyframes av-pop { 40% { transform: scale(1.12); } }
   .identity .nm { font-size: 26px; }
   .brief .fav-lbl { font-size: 11px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
-  .brief .fav-lbl b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: 0; text-transform: none; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transition: color .5s; }
+  .brief .fav-lbl b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: 0; text-transform: none; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .5s; }
   .menu { gap: 0; }
   .menu .m-title { margin: 14px 0 8px 4px; font-family: var(--f-display); font-size: 20px; line-height: 1.2; color: var(--ink); }
   .menu .m-title::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--m); vertical-align: middle; transition: background .5s; }
@@ -171,9 +171,9 @@
   .menu .m-box a + a::before { content: ''; position: absolute; left: 46px; right: 16px; top: 0; height: 1px; background: var(--line); }
   .menu a:hover { transform: none; background: color-mix(in srgb, var(--m) 6%, var(--surface)); }
   .menu a .arr { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); transition: color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
-  .menu a:hover .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); transform: translateX(4px); }
+  .menu a:hover .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transform: translateX(4px); }
   .menu a.active::after { display: none; }
-  .menu a.active .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) c h); }
+  .menu a.active .arr { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .menu .m-out { margin-top: 16px; border-radius: 14px; }
   .menu .m-out:hover { background: var(--surface); }
 
@@ -204,7 +204,7 @@
   .swatches button.def i { background: linear-gradient(135deg, #fff 0 50%, var(--accent) 50% 100%); box-shadow: inset 0 0 0 1px var(--dot-ring); } /* Default: white pages, the Kerbside orange */
   .appear { display: flex; flex-direction: column; gap: 16px; } .appear .mode-sw { align-self: flex-start; }
   .saved.card { margin-top: 0; border-top: 0; padding-top: 28px; }
-  .sv-name b { color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) c h); }
+  .sv-name b { color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .sv-add { border-radius: 10px; background: #1e1e1e; }
   .sv-add:hover { background: var(--pm); }
   @media (prefers-reduced-motion: reduce) { .brief .avatar.pop { animation: none; } .swatches button i { transition: none; } }
