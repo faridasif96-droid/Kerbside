@@ -171,6 +171,10 @@
   }
   .shoe-stage .shoe.is-active { opacity: 1; transform: none; }
   .shoe-stage .shoe.is-leaving { opacity: 0; transform: translateX(80px) rotate(9deg) scale(.95); }
+  /* drag the shoe to change colour (like the product page): the next pair comes in from the right, the old one leaves left */
+  .shoe-stage { touch-action: pan-y; }
+  .shoe-stage.from-right .shoe:not(.is-active):not(.is-leaving) { transform: translateX(70px) rotate(10deg) scale(.92); }
+  .shoe-stage.from-right .shoe.is-leaving { transform: translateX(-80px) rotate(-9deg) scale(.95); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .shoe-stage:hover .float { animation-play-state: paused; } }
   @keyframes shoe-float {
     0%, 100% { transform: translateY(0) rotate(0deg); }
@@ -753,8 +757,9 @@
   applyTheme(SHOES[0]);
 
   let cur = 0, timer = null, paused = false, started = 0, remaining = DUR;
-  function show(n) {
+  function show(n, dragged) {
     if (n === cur) return;
+    if (!dragged) comeFrom(false, imgs[n]); // dots, arrows, keys, slideshow: in from the left, as before
     imgs[cur].classList.remove('is-active'); imgs[cur].classList.add('is-leaving');
     const prev = imgs[cur]; setTimeout(() => prev.classList.remove('is-leaving'), 800);
     imgs[n].classList.add('is-active');
@@ -799,6 +804,60 @@
     show((cur + (e.key === 'ArrowRight' ? 1 : SHOES.length - 1)) % SHOES.length);
   });
   stage.addEventListener('mouseenter', pause); stage.addEventListener('mouseleave', resume);
+
+  // Drag or swipe the shoe to change colour, like the product page: the shoe follows the pointer; past 90px, or a quick
+  // flick, it moves on (drag left: the next pair, in from the right; drag right: the previous one). A short drag springs
+  // back, a plain click still opens the pair, and nothing happens while the skate-in is riding.
+  const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  // which side the next shoe comes in from; the incoming shoe jumps to its start position without animating
+  function comeFrom(right, inc) {
+    if (stage.classList.contains('from-right') === right) return;
+    inc.style.transition = 'none'; stage.classList.toggle('from-right', right); void inc.offsetWidth; inc.style.transition = '';
+  }
+  let drag = null, dragged = false;
+  stage.setAttribute('draggable', 'false');
+  stage.addEventListener('dragstart', (e) => e.preventDefault()); // never the browser's own link drag
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || replaying || (sk && sk.busy && sk.busy())) return;
+    drag = { x0: e.clientX, dx: 0, img: imgs[cur], id: e.pointerId, trail: [{ x: e.clientX, t: performance.now() }] };
+    dragged = false;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    drag.trail.push({ x: e.clientX, t: performance.now() }); if (drag.trail.length > 12) drag.trail.shift();
+    if (!dragged) {
+      if (Math.abs(dx) < 6) return; // still a click
+      dragged = true; pause();
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      drag.img.style.transition = 'none';
+    }
+    drag.dx = dx;
+    drag.img.style.translate = `${dx}px 0`;
+    drag.img.style.rotate = `${(dx / 40).toFixed(2)}deg`;
+    drag.img.style.opacity = String(Math.max(.35, 1 - Math.abs(dx) / 500));
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    const { dx, img, trail } = drag; drag = null;
+    if (!dragged) return;
+    // a flick is enough: the speed over the last 100ms before letting go (a drag held still before release isn't one)
+    const now = performance.now(), from = trail.find((s) => now - s.t <= 100), end = trail[trail.length - 1];
+    const speed = from && end !== from ? Math.abs(end.x - from.x) / Math.max(1, now - from.t) : 0;
+    const fast = Math.abs(dx) > 25 && speed > 0.11;
+    img.style.transition = reduce ? 'none' : `translate .3s ${EASE}, rotate .3s ${EASE}, opacity .3s ${EASE}`;
+    if (Math.abs(dx) > 90 || fast) {
+      const d = dx < 0 ? 1 : -1, n = (cur + d + SHOES.length) % SHOES.length;
+      comeFrom(d === 1, imgs[n]);
+      img.style.translate = `${dx * 2.2}px 0`; img.style.opacity = '0'; // carry on the way it was thrown
+      show(n, true);
+    } else { img.style.translate = ''; img.style.rotate = ''; img.style.opacity = ''; } // not far enough: back to centre
+    setTimeout(() => { ['transition', 'translate', 'rotate', 'opacity'].forEach((p) => img.style.removeProperty(p)); }, 800);
+    if (!stage.matches(':hover')) resume();
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); dragged = false; } }, true); // a drag never opens the pair
   // The skate-in plays once, on the first visit; after that the colours just move through the carousel.
   // (Clicking the shoe opens the pair.) The colours hold still until the ride is done.
   function ride(trick, opts) {
