@@ -194,6 +194,23 @@ html[data-theme="dark"] :is(#ring b, .e-orbit b) { box-shadow: 0 0 0 1px rgba(25
 html[data-theme="dark"] .screen a.pick { filter: brightness(.8) saturate(.9); }
 html[data-theme="dark"] .screen a.pick img { filter: none; }
 
+/* One shoe tile at night, everywhere: a deep tint of the shoe's colour on the card surface (the bag page's "Start with a
+   colour" look), instead of the daytime pastel dimmed. The pastel is set inline, hence !important. */
+html[data-theme="dark"] :is(.p-card .p-img, .screen .cell .plate, .screen .row .plate, .screen .res .th) { background: color-mix(in srgb, var(--m) 10%, var(--surface)) !important; }
+html[data-theme="dark"] .screen a.pick { background: color-mix(in srgb, var(--pm) 10%, var(--surface)) !important; }
+
+/* "Add to bag" on every card: a quiet dark button at night (eight white bars outshone the shoes). Hovering the card
+   still fills it with the shoe's colour; the one main button on each screen stays white. */
+html[data-theme="dark"] :is(.p-card .bag-btn, .catalog .card .btn-sm, .screen .res .add) { background: #2a2a2a; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+html[data-theme="dark"] :is(.p-card:hover .bag-btn, .catalog .card:hover .btn-sm) { background: var(--m); box-shadow: none; }
+html[data-theme="dark"] .screen .res .add:hover { box-shadow: none; }
+
+/* product page, Related products: the daytime 2px grey outline is a hairline at night (the shoe's colour on hover) */
+html[data-theme="dark"] .p-card:not(:hover):not(:focus-visible) { border-color: var(--line); }
+
+/* Home hero: the asphalt photo darkened, so the hero sits on the same deep ground as the rest of the page */
+html[data-theme="dark"] :is(img.hero-bg, img.bg[src$="hero-bg.jpg"]) { filter: brightness(.4); }
+
 
 /* ---------- The shoe cursor (js/cursor.js) ----------
    js/theme.js puts kb-shoe on <html> in the head on mouse and trackpad devices, so the system cursor is hidden from the

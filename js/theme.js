@@ -94,6 +94,10 @@
       if (kind === 'fill') { var h = /^#([0-9a-f]{6})$/i.exec(val); if (h) { var n = parseInt(h[1], 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; if (Math.max(r, g, b) < 70 && Math.max(r, g, b) - Math.min(r, g, b) < 16) return '#ececec'; } return val; }
       if (kind === 'page') return 'color-mix(in srgb, ' + val + ' 7%, var(--page))'; // a whole page: a faint wash on the dark page
       if (kind === 'bg') return 'color-mix(in srgb, ' + val + ' 11%, var(--surface))';
+      // a neutral grey or black (Chalk's and Ink's type): flipped, so the darkest heading becomes the brightest at night
+      // instead of every grey landing on the same dull mid-grey
+      var g = /^#([0-9a-f]{6})$/i.exec(val);
+      if (g) { var q = parseInt(g[1], 16), qr = q >> 16, qg = q >> 8 & 255, qb = q & 255; if (Math.max(qr, qg, qb) - Math.min(qr, qg, qb) < 12) return 'oklch(from ' + val + ' clamp(.76, 1.16 - l, .93) 0 0)'; }
       return 'oklch(from ' + val + ' clamp(.76, l, 1) calc(c * .85) h)';
     },
     // a Light / Dark / Auto switch inside el (footer, profile); label names it for screen readers

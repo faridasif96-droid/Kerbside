@@ -131,6 +131,7 @@
   .pn-btn:focus-visible em { opacity: 1; transform: none; } .pn-btn:hover em { opacity: 1; } @media (hover: hover) and (pointer: fine) { .pn-btn:hover em { transform: none; } }
   .pn-hint { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 5; text-align: center; font: 600 12px/1 'Source Sans 3', sans-serif; letter-spacing: .3px;
     color: rgba(30,30,30,.6); pointer-events: none; transition: opacity .4s; }
+  html[data-theme="dark"] .pn-hint { color: rgba(236,236,236,.6); }
   .pn-hint.gone { opacity: 0; }
   #hero-img .float { position: absolute; inset: 0; animation: shoe-in 1s var(--ease-out) both, float 5.5s ease-in-out 1.1s infinite; }
   @keyframes shoe-in { from { opacity: 0; transform: translate(var(--in-x, 0), var(--in-y, 30px)) rotate(var(--in-r, 0deg)); } }

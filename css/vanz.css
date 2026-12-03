@@ -70,10 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* compact footer (home page) */
 .footer.sm { padding: 64px 80px 40px; gap: 32px; }
 .footer.sm .foot-brand, .footer.sm .foot-col { gap: 12px; }
-.footer.sm .foot-brand p { font-size: 14px; }
-.footer.sm .foot-col h4 { font-size: 18px; }
-.footer.sm .foot-col a { font-size: 13px; }
-.footer.sm .foot-bottom { font-size: 12px; }
+/* (the type stays the same size as every other footer) */
 
 /* ---------- Shared bits ---------- */
 .btn-pill {
