@@ -101,7 +101,7 @@
   .grid-row { display: contents; }
   .p-card { position: relative; border: 0; padding: 16px 16px 20px; background: color-mix(in srgb, var(--m) 5%, var(--dk-page, #f5f5f2));
     transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s; }
-  .p-card:focus-visible { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) var(--ring, 30%), transparent), 0 14px 30px rgba(0,0,0,.06); outline: none; } .p-card:hover { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--m) var(--ring, 30%), transparent), 0 14px 30px rgba(0,0,0,.06); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
+  .p-card:focus-visible { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 2px oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h), 0 14px 30px rgba(0,0,0,.06); outline: none; } .p-card:hover { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 2px oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h), 0 14px 30px rgba(0,0,0,.06); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
   .p-card .p-img { border-radius: 14px; }
   .p-card .p-info { padding: 0 4px; }
   .p-card:hover .p-info .name { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }

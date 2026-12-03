@@ -155,6 +155,8 @@ html[data-theme="dark"] .drawer { box-shadow: 1px 0 0 rgba(255,255,255,.09), 24p
 html[data-theme="dark"] .undo-toast { background: #2c2c2c; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 12px 32px rgba(0,0,0,.55); }
 html[data-theme="dark"] .undo-toast button { background: var(--btn); color: var(--btn-fg); }
 html[data-theme="dark"] .p-card:hover { box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+/* Shop and Search cards have no border: their hover outline is a 2px ring in the shoe's (lifted) colour, kept at night */
+html[data-theme="dark"] .grid .p-card:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 2px oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h), 0 14px 30px rgba(0,0,0,.5); }
 /* on the phone pages the switch speaks the phone's UI font */
 .screen .mode-sw button { font-family: var(--f-inter, 'Inter', sans-serif); font-size: 13px; }
 
