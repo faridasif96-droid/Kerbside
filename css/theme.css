@@ -198,12 +198,25 @@ html[data-theme="dark"] .screen a.pick img { filter: none; }
 
 /* One shoe tile at night, everywhere: a deep tint of the shoe's colour on the card surface (the bag page's "Start with a
    colour" look), instead of the daytime pastel dimmed. The pastel is set inline, hence !important. */
-html[data-theme="dark"] :is(.p-card .p-img, .screen .cell .plate, .screen .row .plate, .screen .res .th) { background: color-mix(in srgb, var(--m) 10%, var(--surface)) !important; }
-html[data-theme="dark"] .screen a.pick { background: color-mix(in srgb, var(--pm) 10%, var(--surface)) !important; }
+html[data-theme="dark"] :is(.p-card .p-img, .screen .cell .plate, .screen .row .plate, .screen .res .th, .pick .tile) { background: color-mix(in srgb, var(--m) 18%, var(--card-bg)) !important; filter: none; }
+html[data-theme="dark"] .screen a.pick { background: color-mix(in srgb, var(--pm) 18%, var(--card-bg)) !important; filter: none; }
+
+/* Product cards at night: one plain grey a clear step off the page, with the shoe's colour only in its photo tile
+   (a tinted card on mid-grey reads as mud, and card + tile + button in three near greys stacked three boxes deep).
+   Hover keeps its look: a tint of the shoe's colour, the outline, the button filling. */
+html[data-theme="dark"] { --card-bg: #2c2c2c; }
+html[data-theme="dark"] .grid .p-card { background: var(--card-bg); }
+html[data-theme="dark"] .grid .p-card:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--card-bg)); }
+html[data-theme="dark"] .p-card { background: var(--card-bg); } /* Related products (product page) */
+html[data-theme="dark"] .catalog .card::before { background: var(--card-bg); }
+html[data-theme="dark"] .catalog .card:hover::before { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--card-bg)); }
+html[data-theme="dark"] .catalog .card .pic::before { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--card-bg)); }
+html[data-theme="dark"] .screen :is(.cell .card, .row .card, .res .slide) { background: var(--card-bg); }
+html[data-theme="dark"] .screen :is(.cell .card, .row .card):is(:hover, :focus-visible) { background: color-mix(in srgb, var(--m) 8%, var(--card-bg)); }
 
 /* "Add to bag" on every card: a quiet dark button at night (eight white bars outshone the shoes). Hovering the card
    still fills it with the shoe's colour; the one main button on each screen stays white. */
-html[data-theme="dark"] :is(.p-card .bag-btn, .catalog .card .btn-sm, .screen .res .add) { background: #2a2a2a; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+html[data-theme="dark"] :is(.p-card .bag-btn, .catalog .card .btn-sm, .screen .res .add) { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255,255,255,.42); } /* an outline: the card already links to the pair; the edge keeps 3:1 against the card */
 html[data-theme="dark"] :is(.p-card:hover .bag-btn, .catalog .card:hover .btn-sm) { background: var(--m); box-shadow: none; }
 html[data-theme="dark"] .screen .res .add:hover { box-shadow: none; }
 
