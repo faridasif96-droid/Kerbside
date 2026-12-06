@@ -61,7 +61,6 @@
   // A style tag (rather than a style on .page) so it applies before the page is drawn; it follows window resizes.
   if (site === 'desktop') {
     const fit = document.createElement('style');
-    fit.id = 'kb-fit';
     document.head.appendChild(fit);
     // the scrollbar's room is kept from the start, so the width measured now is the width the page will have
     const GUTTER = 'html { scrollbar-gutter: stable; }';

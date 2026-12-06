@@ -183,7 +183,6 @@
     document.querySelector('.search').classList.toggle('has-q', input.value.length > 0);
     const txt = `${n} result${n === 1 ? '' : 's'}`;
     if (count.textContent !== txt) { count.textContent = txt; if (!e.isTrusted) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } } // typed: just update; a tapped suggestion or chip: bump
-    // nothing matched: say so right above the list (where the swipe tip sits), with every pair below it to choose from
     const q = input.value.trim().replace(/[<>&]/g, '');
     const none = words.length > 0 && n === 0;
     tipEl.classList.toggle('none', none);

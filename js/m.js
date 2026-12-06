@@ -61,7 +61,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
   window.addEventListener('resize', fitPhone);
   window.addEventListener('orientationchange', fitPhone);
   document.addEventListener('DOMContentLoaded', () => fitType());
-  document.addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches('.screen :is(input, select, textarea)')) fitType(e.target); }, true);
+  document.addEventListener('focusin', (e) => { if (e.target.matches('.screen :is(input, select, textarea)')) fitType(e.target); }, true);
 })();
 
 (function () {
