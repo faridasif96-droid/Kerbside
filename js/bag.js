@@ -20,6 +20,7 @@
     if (!seen || /confirmation\.html$/.test(location.pathname) || !document.getAnimations) return;
     const settle = () => document.getAnimations().forEach((a) => {
       if (typeof CSSAnimation === 'undefined' || !(a instanceof CSSAnimation)) return;
+      if (a.animationName === 'c-peek') return; // the swipe hint is a lesson, not an entrance: it shows until you've swiped once
       const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
       if (!t || !isFinite(t.endTime) || t.endTime > 2500 || a.playState === 'finished') return; // loops and timers (carousel progress) stay
       try { a.finish(); } catch (e) {}

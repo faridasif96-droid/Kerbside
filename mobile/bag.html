@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', function () {
         gone.classList.add('leaving');
         setTimeout(() => settle(() => [...scr.querySelectorAll('.b-card'), ...scr.querySelectorAll('.sum'), scr.querySelector('.m-foot')].filter(Boolean),
           (el) => el.classList.contains('b-card') ? el.dataset.id + '|' + el.dataset.size : el,
-          () => vanzBag.removeAt(i), () => mZoom()), 200);
+          () => vanzBag.removeAt(i), () => mZoom()), 150); // the card has faded by now (strong ease-out): close the gap without a pause
       } else vanzBag.removeAt(i);
     }
     if (h) {

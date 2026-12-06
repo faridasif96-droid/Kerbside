@@ -191,13 +191,11 @@
     text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .s-head .edit:hover { text-decoration-color: var(--m); }
   .items { gap: 10px; }
-  .items .item { overflow: hidden; gap: 12px; padding: 10px 6px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--m) 6%, var(--dk-page, #f7f7f4));
-    transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
+  .items .item { overflow: hidden; gap: 12px; padding: 10px 6px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--m) 6%, var(--dk-page, #f7f7f4)); }
   .items .item > :not(.i-word) { position: relative; z-index: 1; }
   .items .item .i-word { position: absolute; z-index: 0; right: 96px; bottom: -14px; font-family: var(--f-display); font-size: 72px; line-height: 1; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1px var(--m); opacity: .16; pointer-events: none; user-select: none; }
   .items .item .thumb { background: var(--surface); }
-  .items .item.leaving { opacity: 0; transform: translateX(30px); }
   .i-rm { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer;
     transition: background .2s, color .2s, box-shadow .2s, transform .15s; }
   .i-rm svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -217,7 +215,7 @@
   .s-note svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .bump { animation: bump .35s var(--ease-pop-soft); display: inline-block; }
   @keyframes bump { 40% { transform: scale(1.14); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
-  @media (prefers-reduced-motion: reduce) { .bump { animation: none; } .trail li + li::before, .items .item, .co-sec { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .bump { animation: none; } .trail li + li::before, .co-sec { transition: none; } }
 
   .back-btn { padding: 9.565px 8.29px; }
   .back-btn img { width: 30.94px; height: 28.87px; margin: -2.062px; }
@@ -383,38 +381,11 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   if (id === 'black' || id === 'orange-blue' || id === 'purple' || id === 'pink') co.style.setProperty('--tilt', '-3deg');
   drawItems();
 
-  // ---------- Typed details survive a re-dress (removing the pair the page wears reloads it), and a pair can be removed ----------
-  (function () {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fields = [...document.querySelectorAll('.co-left input')];
-    // coming back after the page re-dressed: restore what was typed
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('vanz-co-form') || 'null');
-      if (saved) { fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; }); sessionStorage.removeItem('vanz-co-form'); }
-      // otherwise start from the signed-in account's address (Maya's, as on the profile); it can be changed
-      else { const pf = vanzBag.profile || {}; [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; }); }
-    } catch (e) {}
-    let busy = false; // checkout doesn't swap colours any more: change a pair in the bag (Edit bag)
-    // remove a pair from the order
-    document.getElementById('items').addEventListener('click', (e) => {
-      // remove a pair: its card slides out; the last pair out takes you back to the (empty) cart,
-      // and if the pair the page is dressed in goes, the page re-dresses in the next one (typed details kept)
-      const rm = e.target.closest('[data-rm]'); if (!rm || busy) return;
-      busy = true;
-      const i = +rm.dataset.rm, row = rm.closest('.item');
-      const go = () => {
-        vanzBag.removeAt(i);
-        const b = vanzBag.items();
-        if (!b.length) { location.href = 'cart.html'; return; }
-        if (b[0].id !== id) {
-          try { sessionStorage.setItem('vanz-co-form', JSON.stringify(Object.fromEntries(fields.map((f) => [f.id, f.value])))); } catch (err) {}
-          location.replace('checkout.html'); return;
-        }
-        busy = false;
-      };
-      if (reduce) go(); else { row.classList.add('leaving'); setTimeout(go, 200); }
-    });
-  })();
+  // ---------- Start from the signed-in account's address (Maya's, as on the profile); it can be changed ----------
+  {
+    const pf = vanzBag.profile || {};
+    [['nm-in', pf.name], ['ad', pf.ad], ['ci', pf.ci], ['pc', pf.pc], ['em', pf.em]].forEach(([k, v]) => { const el = document.getElementById(k); if (el && !el.value && v) el.value = v; });
+  }
 
   // Steps tick off as their fields are filled
   const secs = [...document.querySelectorAll('.co-sec')];

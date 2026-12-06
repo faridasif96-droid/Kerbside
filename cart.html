@@ -351,7 +351,7 @@
         const i = +rm.dataset.rm, card = rm.closest('.b-item');
         if (card && !matchMedia('(prefers-reduced-motion: reduce)').matches) { card.classList.add('leaving');
           setTimeout(() => settle(() => [...document.querySelectorAll('#b-list .b-item')], (el) => el.dataset.id + '|' + el.dataset.size,
-            () => vanzBag.removeAt(i), () => window.kbZoom), 200); }
+            () => vanzBag.removeAt(i), () => window.kbZoom), 150); } // the row has faded by now (strong ease-out): close the gap without a pause
         else vanzBag.removeAt(i);
       }
       if (h) {
