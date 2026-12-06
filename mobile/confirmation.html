@@ -17,7 +17,7 @@
 <link href="../css/m.css" rel="stylesheet">
 <style>
   /* Arrives from the coloured Transition frame, so the background is there at once and only the content animates (Smart animate, 0.177s) */
-  .screen { animation: none; background: var(--bg); color: var(--fg); }
+  main.screen { animation: none; background: var(--bg); color: var(--fg); } /* main.screen: beats the plain page ground in css/theme.css, which loads after this */
   .screen > * { animation: m-dissolve .177s ease both; }
   .sub { color: var(--sub); }
   /* shoe signature: its pattern faintly across the page, rings pulse from the tick, the shoe floats in its tile */
@@ -66,8 +66,8 @@
   .pill { left: 32px; top: 800px; width: 366px; height: 56px; border-radius: 10.895px; display: flex; align-items: center; justify-content: center; font-family: var(--f-sans); font-weight: 700; font-size: 19.808px; letter-spacing: .5942px; line-height: normal; }
   /* Continue shopping wears the theme's own ink with the background colour as its label, so it stands out on every
      colour (plain black vanished on Ink's near-black screen) */
-  .screen .pill.btn-black { background: var(--btn, var(--fg)); color: var(--btnfg, var(--bg)); } /* (a theme can name its own button colour: Coast uses its blue) */
-  .screen .pill.btn-black:hover { background: var(--btnhover, color-mix(in srgb, var(--fg) 91%, var(--bg))); }
+  .screen .pill.btn-black { background: var(--cbtn, var(--fg)); color: var(--cbtnfg, var(--bg)); } /* (a theme can name its own button colour: Coast uses its blue; --cbtn, not the site-wide --btn token) */
+  .screen .pill.btn-black:hover { background: var(--cbtnhover, color-mix(in srgb, var(--fg) 91%, var(--bg))); }
   .screen .pill.btn-black:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 </style>
 <link href="../css/theme.css" rel="stylesheet">
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     white:  { bg: '#ffffff', fg: '#1b1b1b', sub: '#626262', icon: '#1b1b1b', line: '#dddddd', ph: 'rgba(0,0,0,.2)' },
     red:    { bg: '#602b2f', fg: '#ffffff', sub: '#ffe9e9', icon: '#ffffff', line: '#d6757d', ph: '#cc7075' },
     black:  { bg: '#141414', fg: '#ffffff', sub: '#c8c8c8', icon: '#ffffff', line: '#454545', ph: 'rgba(255,255,255,.2)' },
-    orange: { bg: '#ed794b', fg: '#082c3e', sub: '#152e39', icon: '#082c3e', line: '#b85632', ph: 'rgba(0,113,184,.2)', btn: '#137ea2', btnfg: '#ffffff', btnhover: '#0f6585' },
+    orange: { bg: '#ed794b', fg: '#082c3e', sub: '#152e39', icon: '#082c3e', line: '#b85632', ph: 'rgba(0,113,184,.2)', cbtn: '#137ea2', cbtnfg: '#ffffff', cbtnhover: '#0f6585' },
     // the four women's pairs, in the same spirit (not in the Figma frames)
     yellow: { bg: '#e9b949', fg: '#3b2a05', sub: '#5a4511', icon: '#3b2a05', line: '#c9972c', ph: 'rgba(255,255,255,.35)' },
     green:  { bg: '#2f5d3a', fg: '#ffffff', sub: '#d7ecd5', icon: '#ffffff', line: '#4f8159', ph: '#8fbf86' },
