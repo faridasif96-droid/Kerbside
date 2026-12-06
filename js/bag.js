@@ -476,10 +476,10 @@
     sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="chg-h">
       <div class="chg-head"><h2 id="chg-h">${placing ? 'One more thing: your size' : asking ? `Choose a size for ${prod(it.id).name}` : 'Change this pair'}</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
       ${placing ? `<p class="chg-why">${prod(it.id).name} needs a size before we can send it. Pick one and your order goes through.</p>` : ''}
-      ${asking ? `<div class="qa-shoe"><span class="t" style="--bg:${prod(it.id).bg}"><img src="${ROOT}assets/shoes/${norm(it.id) === 'yellow' ? 'sun-pdp' : prod(it.id).img}.png" alt=""></span><p><b>${prod(it.id).name}</b><span>$${prod(it.id).price.toFixed(2)}</span></p></div>` : ''}
+      ${asking ? `<div class="qa-shoe"><span class="t" style="--bg:${prod(it.id).bg}"><img src="${ROOT}assets/shoes/${norm(it.id) === 'yellow' ? 'sun-pdp' : prod(it.id).img}.webp" alt=""></span><p><b>${prod(it.id).name}</b><span>$${prod(it.id).price.toFixed(2)}</span></p></div>` : ''}
       <p class="chg-lbl"${asking ? ' hidden' : ''}>Shoe</p>
       <div class="chg-shoes" role="group" aria-label="Shoe"${asking ? ' hidden' : ''}>${VANZ_PRODUCTS.map((p) => `<button type="button" class="chg-shoe" data-id="${p.id}" aria-pressed="false">
-        <span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></span><span class="n">${p.name}</span><span class="p">$${p.price.toFixed(2)}</span></button>`).join('')}</div>
+        <span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.webp" alt=""></span><span class="n">${p.name}</span><span class="p">$${p.price.toFixed(2)}</span></button>`).join('')}</div>
       <p class="chg-lbl">Size <span>US men / women</span></p>
       <div class="chg-sizes" role="group" aria-label="Size">${SIZES.map((z) => `<button type="button" class="chg-size" data-size="${z}" aria-pressed="false">${z}</button>`).join('')}</div>
       <div class="chg-foot"><p class="sum"><span class="sum-line"></span><b class="sum-price"></b></p><button type="button" class="chg-ok">Update bag</button></div>
@@ -584,7 +584,7 @@
     sc.style.setProperty('--m', sig.m || '#1e1e1e');
     sc.innerHTML = `<div class="chg-dlg" role="dialog" aria-modal="true" aria-labelledby="qa-h">
       <div class="chg-head"><h2 id="qa-h">Pick your size</h2><button type="button" class="chg-x" aria-label="Close">×</button></div>
-      <div class="qa-shoe"><span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${norm(id) === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></span><p><b>${p.name}</b><span>$${p.price.toFixed(2)} · ${p.cat || ''}</span></p></div>
+      <div class="qa-shoe"><span class="t" style="--bg:${p.bg}"><img src="${ROOT}assets/shoes/${norm(id) === 'yellow' ? 'sun-pdp' : p.img}.webp" alt=""></span><p><b>${p.name}</b><span>$${p.price.toFixed(2)} · ${p.cat || ''}</span></p></div>
       <p class="chg-lbl">Size <span>US men / women</span></p>
       <div class="chg-sizes" role="group" aria-label="Size">${SIZES.map((z) => `<button type="button" class="chg-size" data-size="${z}" aria-pressed="false">${z}</button>`).join('')}</div>
       <div class="chg-foot"><button type="button" class="chg-ok">Add to bag</button></div>

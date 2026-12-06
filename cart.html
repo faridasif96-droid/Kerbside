@@ -241,7 +241,7 @@
   document.getElementById('picks').innerHTML = VANZ_PRODUCTS.map((p, i) => {
     const s = VANZ_SIG[p.id];
     return `<a class="pick" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
-      <div class="tile"><div class="motif"><i></i></div><div class="word" aria-hidden="true">${s.word}</div><img src="assets/shoes/${p.img}.png" alt="${p.name}"></div>
+      <div class="tile"><div class="motif"><i></i></div><div class="word" aria-hidden="true">${s.word}</div><img src="assets/shoes/${p.img}.webp" alt="${p.name}"></div>
       <div class="nm"><span>${p.name}</span><b>$${p.price.toFixed(2)}</b></div>
       <div class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</div>
     </a>`;
@@ -303,7 +303,7 @@
       list.innerHTML = items.map((it, i) => {
         const p = vanzProduct(it.id), s = VANZ_SIG[p.id];
         return `<div class="b-item" data-id="${it.id}" data-size="${it.size || ''}" style="--m:${s.m};--mt:${s.t || s.m};--mask:${s.mask.replace(/"/g, '&quot;')};--bg:${p.bg};animation-delay:${i * 50}ms">
-          <a class="b-thumb" href="product.html?shoe=${p.id}" aria-label="${p.name}"><div class="motif"><i></i></div><img src="assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></a>
+          <a class="b-thumb" href="product.html?shoe=${p.id}" aria-label="${p.name}"><div class="motif"><i></i></div><img src="assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.webp" alt=""></a>
           <div class="b-meta">
             <a class="nm" href="product.html?shoe=${p.id}">${p.name}</a>
             <span class="sub">${p.cat} · ${it.size ? 'Size ' + it.size : `<button type="button" class="need-size" data-change="${i}" aria-label="Choose a size for ${p.name}">Choose size</button>`}</span>

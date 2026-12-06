@@ -128,14 +128,14 @@
     <p>The kerb is the edge of the street: where you sit, wait, watch and meet. Kerbside makes canvas shoes for the people who spend their days there.</p>
   </section>
   <div class="street" aria-hidden="true">
-    <a class="pair p2" tabindex="-1"><img src="assets/shoes/chalk.png" alt=""></a>
-    <a class="pair p1" tabindex="-1"><img src="assets/shoes/brick.png" alt=""></a>
+    <a class="pair p2" tabindex="-1"><img src="assets/shoes/chalk.webp" alt=""></a>
+    <a class="pair p1" tabindex="-1"><img src="assets/shoes/brick.webp" alt=""></a>
     <div class="stones" id="stones"></div>
     <div class="road" id="road"></div>
   </div>
 
   <section class="story" aria-labelledby="story-h">
-    <div class="story-img"><img src="assets/about/sunset-bowl.jpg" alt="A skater carving along the lip of a concrete bowl at sunset" loading="lazy" width="1600" height="2000"></div>
+    <div class="story-img"><img src="assets/about/sunset-bowl.webp" alt="A skater carving along the lip of a concrete bowl at sunset" loading="lazy" width="1600" height="2000"></div>
     <div class="story-text">
       <h2 id="story-h">HOW IT STARTED</h2>
       <div class="paras">
@@ -198,7 +198,7 @@
   document.querySelector('#kerb .k-bar').innerHTML = P.map((p) => `<i style="background:${up(p)}"></i>`).join('');
 
   // the closing row: all eight pairs, still
-  document.getElementById('pairs').innerHTML = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}" title="${p.name}"><img src="assets/shoes/${p.img}.png" alt="" loading="lazy"></a>`).join('');
+  document.getElementById('pairs').innerHTML = P.map((p) => `<a href="product.html?shoe=${p.id}" aria-label="${p.name}" title="${p.name}"><img src="assets/shoes/${p.img}.webp" alt="" loading="lazy"></a>`).join('');
 
   // The kerb in the hero: a row of stones (they settle into place once), and a pair sitting on the edge:
   // your colour if you have one (with the next colour beside it), else Brick and Chalk
@@ -209,7 +209,7 @@
   const SOLE = { chalk: .729, brick: .659, ink: .744, coast: .730, sun: .664, forest: .688, violet: .721, rose: .765 };
   [['.p1', first], ['.p2', second]].forEach(([sel, p]) => {
     const a = document.querySelector('.street ' + sel);
-    a.href = `product.html?shoe=${p.id}`; a.querySelector('img').src = `assets/shoes/${p.img}.png`;
+    a.href = `product.html?shoe=${p.id}`; a.querySelector('img').src = `assets/shoes/${p.img}.webp`;
     a.style.setProperty('--sole', SOLE[p.img] || .72);
   });
 

@@ -271,7 +271,7 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     if (savedIds.length) {
       drawer.insertAdjacentHTML('beforeend', `<p class="abs t jk d-head" style="left:24px;top:436px;width:238px;font-size:18px">Saved <span>${savedIds.length}</span></p>
         <div class="d-saved">${savedIds.slice(0, 4).map((id, i) => `<a href="shoe.html?shoe=${id}" aria-label="${M_SHOES[id].name} (saved)" data-id="${id}"
-          style="background:${M_SHOES[id].plate};--i:${i + 5}"><img src="../assets/shoes/${M_SHOES[id].img}.png" alt=""></a>`).join('')}</div>`);
+          style="background:${M_SHOES[id].plate};--i:${i + 5}"><img src="../assets/shoes/${M_SHOES[id].img}.webp" alt=""></a>`).join('')}</div>`);
       drawer.querySelectorAll('.d-saved a').forEach((el) => mDecorate(el, el.dataset.id));
     }
 
@@ -283,14 +283,32 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
       drawer.style.top = top + 'px';
       drawer.style.height = Math.min(screen.offsetHeight - top, Math.max(h, 700)) + 'px';
     };
+    // Open: the menu takes focus and the page behind it can't be reached (Tab stays in the menu).
+    // Closed: the menu's links are out of the tab order, and focus goes back to the burger.
+    drawer.id = 'm-drawer'; drawer.inert = true;
+    drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true');
+    burger.setAttribute('aria-controls', 'm-drawer'); burger.setAttribute('aria-expanded', 'false');
+    const behind = new Set(); // what this menu made inert, so it only undoes its own
+    let open = false;
     const toggle = (on) => {
+      if (on === open) return;
+      open = on;
       if (on) fit();
       screen.classList.toggle('drawer-open', on);
       document.documentElement.style.overflow = on ? 'hidden' : '';
+      burger.setAttribute('aria-expanded', String(on));
+      drawer.inert = !on;
+      if (on) {
+        [...screen.children].forEach((el) => { if (el !== drawer && !el.inert) { el.inert = true; behind.add(el); } });
+        drawer.querySelector('.d-close').focus({ preventScroll: true });
+      } else {
+        behind.forEach((el) => { el.inert = false; }); behind.clear();
+        burger.focus({ preventScroll: true });
+      }
     };
     drawer.querySelector('.d-close').addEventListener('click', () => toggle(false));
     burger.addEventListener('click', () => toggle(true));
     screen.querySelector('.scrim').addEventListener('click', () => toggle(false));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(false); });
   }
 })();

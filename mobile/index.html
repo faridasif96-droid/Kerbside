@@ -243,7 +243,7 @@
   <h1 class="t jk" style="left:24px;top:100px;width:382px;font-size:36px">Home</h1>
   <a class="search" href="search.html"><img src="../assets/m/search-sm.svg" alt=""><span class="t in muted">Search shoes, colours and styles</span></a>
   <section class="hero" id="hero" aria-label="Find your stride">
-    <img class="bg" src="../assets/hero-bg.jpg" alt="">
+    <img class="bg" src="../assets/hero-bg.webp" alt="">
     <h2 class="ttl" aria-label="Find your stride">
       <span class="w"><span class="m"><span>FIND</span></span></span>
       <span class="w"><span class="m"><span>YOUR</span></span></span>
@@ -309,7 +309,7 @@
     <div class="row m-rise" style="top:${826 + i * 132}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
     <div class="act" aria-hidden="true"><span class="add">Add to bag</span><span class="done">Added</span><b><span class="add">+</span><span class="done">✓</span></b></div>
     <a class="card" data-id="${id}" href="shoe.html?shoe=${id}" draggable="false">
-      <div class="plate" style="background:${PLATES[id]}"><img src="../assets/shoes/${s.img}.png" alt="${s.name}"></div>
+      <div class="plate" style="background:${PLATES[id]}"><img src="../assets/shoes/${s.img}.webp" alt="${s.name}"></div>
       <p class="nm t jk">${s.name.replace('&', '&amp;')}</p>
       <p class="pr t in6">${money(s.price)}</p>
       <span class="c-word" aria-hidden="true">${mSig(id).word}</span>
@@ -418,7 +418,7 @@
     const disc = document.getElementById('disc'), word = document.getElementById('h-word'), label = document.getElementById('h-label');
     const dots = document.getElementById('h-dots'), cta = document.getElementById('h-cta'), hint = document.getElementById('hint');
 
-    track.innerHTML = SHOES.map((t) => `<div class="slide"><img src="../assets/shoes/${M_SHOES[t.id].img}.png" alt="${M_SHOES[t.id].name}" draggable="false"></div>`).join('');
+    track.innerHTML = SHOES.map((t) => `<div class="slide"><img src="../assets/shoes/${M_SHOES[t.id].img}.webp" alt="${M_SHOES[t.id].name}" draggable="false"></div>`).join('');
     dots.innerHTML = SHOES.map((t) => `<button type="button" style="--c:${t.dot};--dur:${DUR}ms" aria-label="Show ${M_SHOES[t.id].name}"><i aria-hidden="true"></i></button>`).join('');
     const slides = [...track.children], btns = [...dots.children];
     // pause / play for the auto-advancing hero (WCAG 2.2.2), at the end of the dots

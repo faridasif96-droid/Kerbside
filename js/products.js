@@ -1,13 +1,13 @@
 // Kerbside product catalogue + shared product-grid renderer (shop & search pages).
 window.VANZ_PRODUCTS = [
   { id: 'white',       name: 'Chalk Low',   cat: 'Unisex · Low top',   price: 34.99, img: 'chalk',  bg: '#b8b7b7',
-    art: `<div class="f160"><div class="abs" style="left:-44.89px;top:-26px;width:255.781px;height:213px"><div style="transform:rotate(7.45deg);width:233.867px;height:184.232px;flex:none"><img class="fill" src="assets/shoes/chalk.png" alt="Chalk Low"></div></div></div>` },
+    art: `<div class="f160"><div class="abs" style="left:-44.89px;top:-26px;width:255.781px;height:213px"><div style="transform:rotate(7.45deg);width:233.867px;height:184.232px;flex:none"><img class="fill" src="assets/shoes/chalk.webp" alt="Chalk Low"></div></div></div>` },
   { id: 'red',         name: 'Brick Low',   cat: 'Unisex · Low top',   price: 40.99, img: 'brick',  bg: '#cc787b',
-    art: `<div style="width:195.088px;height:195.088px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div class="f160" style="transform:rotate(14.56deg);flex:none"><div class="abs" style="left:-72.27px;top:-67.71px;width:304.094px;height:295.549px"><div style="transform:rotate(-9.71deg);width:264.965px;height:254.506px;flex:none"><img class="fill" src="assets/shoes/brick.png" alt="Brick Low"></div></div></div></div>` },
+    art: `<div style="width:195.088px;height:195.088px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div class="f160" style="transform:rotate(14.56deg);flex:none"><div class="abs" style="left:-72.27px;top:-67.71px;width:304.094px;height:295.549px"><div style="transform:rotate(-9.71deg);width:264.965px;height:254.506px;flex:none"><img class="fill" src="assets/shoes/brick.webp" alt="Brick Low"></div></div></div></div>` },
   { id: 'black',       name: 'Ink High',    cat: 'Unisex · High top',   price: 50.99, img: 'ink',    bg: '#cacaca',
-    art: `<div class="f160"><div class="abs" style="left:-15px;top:-14px;width:198px;height:174px"><img src="assets/shoes/ink.png" alt="Ink High"></div></div>` },
+    art: `<div class="f160"><div class="abs" style="left:-15px;top:-14px;width:198px;height:174px"><img src="assets/shoes/ink.webp" alt="Ink High"></div></div>` },
   { id: 'orange-blue', name: 'Coast High',  cat: 'Unisex · High top',   price: 62.99, img: 'coast',  bg: '#f6a78d',
-    art: `<div class="f160"><div class="abs" style="left:-21px;top:-14px;width:201px;height:189px"><img src="assets/shoes/coast.png" alt="Coast High"></div></div>` },
+    art: `<div class="f160"><div class="abs" style="left:-21px;top:-14px;width:201px;height:189px"><img src="assets/shoes/coast.webp" alt="Coast High"></div></div>` },
   { id: 'yellow',      name: 'Sun Low',     cat: 'Unisex · Low top', price: 38.99, img: 'sun',    bg: '#fff3b0' },
   { id: 'green',       name: 'Forest Low',  cat: 'Unisex · Low top', price: 42.99, img: 'forest', bg: '#bfe3b6' },
   { id: 'purple',      name: 'Violet High', cat: 'Unisex · High top', price: 55.99, img: 'violet', bg: '#d5c1ef' },
@@ -71,7 +71,7 @@ window.VANZ_DEFAULT = Object.assign({}, window.VANZ_SIG.red, { m: '#b9533d', t: 
     <a class="p-card${s.hv > 20 ? ' dk' : ''}" href="product.html?shoe=${p.id}" style="--i:${i};--m:${s.m};--hv:${s.hv || 9}%;--ring:${s.ring || 30}%;--mt:${s.t || s.m};--mask:${s.mask.replace(/"/g, '&quot;')}">
       <div class="p-img" style="background:${p.bg}">
         <div class="p-motif"><i></i></div><div class="p-word" aria-hidden="true">${s.word}</div>
-        <div class="p-art">${p.art || `<img class="photo" style="background:${p.bg}" src="assets/shoes/${p.img}.png" alt="${p.name}">`}</div>
+        <div class="p-art">${p.art || `<img class="photo" style="background:${p.bg}" src="assets/shoes/${p.img}.webp" alt="${p.name}">`}</div>
       </div>
       <div class="p-info"><p class="name">${p.name}</p><p class="cat">${p.cat}<span class="p-cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span></p><p class="price">$${p.price.toFixed(2)}</p></div>
       <span class="bag-btn" data-add="${p.id}" role="button" tabindex="0" aria-label="Add ${p.name} to bag">Add to bag</span>

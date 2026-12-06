@@ -130,7 +130,7 @@ html[data-theme="dark"] .page .intro > .bg { opacity: .06; }
 .totals .ship { color: oklch(from var(--c-ship) clamp(var(--l-lo), l, max(.5, var(--l-hi))) calc(c * var(--c-k, 1)) h); }
 .h-toc a.on { color: oklch(from var(--accent) clamp(var(--l-lo), l, max(.5, var(--l-hi))) calc(c * var(--c-k, 1)) h); }
 /* Home hero: the pale skatepark photo is a texture; in dark mode it stays a faint one instead of a grey wash */
-html[data-theme="dark"] .hero-bg, html[data-theme="dark"] img.bg[src$="hero-bg.jpg"] { opacity: .1; }
+html[data-theme="dark"] .hero-bg, html[data-theme="dark"] img.bg[src$="hero-bg.webp"] { opacity: .1; }
 /* About: the drawn kerb at night — concrete stones in shadow, the road a shade darker */
 html[data-theme="dark"] .street .stones { background: #2b2a27; }
 html[data-theme="dark"] .street .stones i { background: linear-gradient(#5a5751, #48453f); box-shadow: inset 0 3px 0 #67645d, inset 0 -2px 0 #3a3834; }
@@ -223,7 +223,7 @@ html[data-theme="dark"] :is(.p-card:hover .bag-btn, .catalog .card:hover .btn-sm
 html[data-theme="dark"] .p-card:not(:hover):not(:focus-visible) { border-color: var(--line); }
 
 /* Home hero: the asphalt photo darkened, so the hero sits on the same deep ground as the rest of the page */
-html[data-theme="dark"] :is(img.hero-bg, img.bg[src$="hero-bg.jpg"]) { filter: brightness(.4); }
+html[data-theme="dark"] :is(img.hero-bg, img.bg[src$="hero-bg.webp"]) { filter: brightness(.4); }
 
 
 /* ---------- The shoe cursor (js/cursor.js) ----------

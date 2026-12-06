@@ -258,7 +258,7 @@
       document.getElementById('gtk-from').innerHTML = g && g.from ? `<b>Why ${g.word.charAt(0) + g.word.slice(1).toLowerCase()}?</b> ${g.from}` : ''; }
     plate.style.background = s.plate;
     document.getElementById('s-plate').style.background = s.plate;
-    ['photo', 's-photo'].forEach((id) => { const im = document.getElementById(id); im.src = `../assets/shoes/${s.img}.png`; im.alt = s.name; });
+    ['photo', 's-photo'].forEach((id) => { const im = document.getElementById(id); im.src = `../assets/shoes/${s.img}.webp`; im.alt = s.name; });
     document.getElementById('s-nm').textContent = s.name;
     document.getElementById('s-pr').textContent = money(s.price);
     [plate, document.getElementById('s-plate')].forEach((el) => el.querySelectorAll('.m-motif, .m-word').forEach((x) => x.remove()));
@@ -289,7 +289,7 @@
     nextId = ids[(at + 1) % ids.length]; prevId = ids[(at - 1 + ids.length) % ids.length];
     prevBtn.setAttribute('aria-label', `Previous pair: ${M_SHOES[prevId].name}`);
     nextBtn.setAttribute('aria-label', `Next pair: ${M_SHOES[nextId].name}`);
-    [nextId, prevId].forEach((k) => { new Image().src = `../assets/shoes/${M_SHOES[k].img}.png`; });
+    [nextId, prevId].forEach((k) => { new Image().src = `../assets/shoes/${M_SHOES[k].img}.webp`; });
   }
   render();
 

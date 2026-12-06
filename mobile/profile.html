@@ -170,7 +170,7 @@
       h += `<div class="sv-row sv-gen" style="top:${TOP + 40}px">${ids.map((id) => {
         const s = M_SHOES[toM(id)];
         return `<div class="sv-tile" data-id="${id}">
-          <a class="pic" href="shoe.html?shoe=${toM(id)}" style="background:${s.plate}" aria-label="${s.name.replace('&', '&amp;')}"><img src="../assets/shoes/${s.img}.png" alt=""></a>
+          <a class="pic" href="shoe.html?shoe=${toM(id)}" style="background:${s.plate}" aria-label="${s.name.replace('&', '&amp;')}"><img src="../assets/shoes/${s.img}.webp" alt=""></a>
           <button class="un" data-unsave="${id}" aria-label="Remove ${s.name.replace('&', '&amp;')} from saved" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></button>
           <p class="nm">${s.name.replace('&', '&amp;')}</p><p class="pr">${money(s.price)}</p>
         </div>`;

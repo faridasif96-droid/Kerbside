@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     document.getElementById('items').innerHTML = items.map((it, idx) => {
       const r = vanzProduct(it.id), s = VANZ_SIG[r.id], n = it.qty || 1;
       return `<div class="item" style="--bg:${r.bg};--m:${s.m}">
-        <a class="thumb" href="product.html?shoe=${r.id}" aria-label="${r.name}"><img src="assets/shoes/${r.id === 'yellow' ? 'sun-pdp' : r.img}.png" alt=""></a>
+        <a class="thumb" href="product.html?shoe=${r.id}" aria-label="${r.name}"><img src="assets/shoes/${r.id === 'yellow' ? 'sun-pdp' : r.img}.webp" alt=""></a>
         <div class="meta"><p class="nm"><a href="product.html?shoe=${r.id}">${r.name}</a></p>
           <span class="cw" title="${s.cw.map((x) => x[0]).join(' · ')}">${s.cw.map(([nm, col]) => `<i style="background:${col}" title="${nm}"></i>`).join('')}</span>
           <p class="sub">Size: ${it.size || `<button type="button" class="need-size" data-change="${idx}" aria-label="Choose a size for ${r.name}">Choose size</button>`} · Qty: ${n}</p></div>
@@ -366,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     if (ids.length > 1) {
       show.insertAdjacentHTML('beforeend', `<div class="shoes">${ids.slice(0, 4).map((sid, i, a) => {
         const r = vanzProduct(sid), mid = (a.length - 1) / 2;
-        return `<img src="assets/shoes/${sid === 'yellow' ? 'sun-pdp' : r.img}.png" alt="${r.name}" style="--r:${(i - mid) * 7 - 4}deg;--y:${Math.abs(i - mid) * 6}px;--d:${i * 90}ms;z-index:${10 - Math.abs(i - mid)}">`;
+        return `<img src="assets/shoes/${sid === 'yellow' ? 'sun-pdp' : r.img}.webp" alt="${r.name}" style="--r:${(i - mid) * 7 - 4}deg;--y:${Math.abs(i - mid) * 6}px;--d:${i * 90}ms;z-index:${10 - Math.abs(i - mid)}">`;
       }).join('')}</div>`);
       document.getElementById('tag').textContent = `${t.n} pairs`;
     } else document.getElementById('tag').textContent = p.cat;
@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   co.style.setProperty('--mask', sig.mask);
   ['--in-x', '--in-y', '--in-r'].forEach((k, i) => co.style.setProperty(k, sig.in[i]));
   document.getElementById('word').textContent = sig.word;
-  document.getElementById('shoe').innerHTML = `<img src="assets/shoes/${p.img}.png" alt="${p.name}">`;
+  document.getElementById('shoe').innerHTML = `<img src="assets/shoes/${p.img}.webp" alt="${p.name}">`;
   if (id === 'black' || id === 'orange-blue' || id === 'purple' || id === 'pink') co.style.setProperty('--tilt', '-3deg');
   drawItems();
 

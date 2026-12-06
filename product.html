@@ -423,12 +423,12 @@
     const h = v.hero;
     let html;
     if (h.photo) {
-      html = `<div class="img-box" style="left:44px;top:95px;width:520px;height:450px;overflow:hidden"><img src="assets/shoes/${h.photo}.png" alt="${p.name}" style="left:${h.rect[0]}px;top:${h.rect[1]}px;width:${h.rect[2]}px;height:${h.rect[3]}px;border-radius:12px"></div>`;
+      html = `<div class="img-box" style="left:44px;top:95px;width:520px;height:450px;overflow:hidden"><img src="assets/shoes/${h.photo}.webp" alt="${p.name}" style="left:${h.rect[0]}px;top:${h.rect[1]}px;width:${h.rect[2]}px;height:${h.rect[3]}px;border-radius:12px"></div>`;
     } else {
       const [bx, by, bw, bh, brot] = h.box;
       let img;
-      if (h.center) { const [cx, cy, s, rot] = h.center; img = `<img src="assets/shoes/${p.img}.png" alt="${p.name}" style="left:${cx - s / 2}px;top:${cy - s / 2}px;width:${s}px;height:${s}px;transform-origin:50% 50%;transform:rotate(${rot}deg)">`; }
-      else { const [x, y, w, hh, rot] = h.raw; img = `<img src="assets/shoes/${p.img}.png" alt="${p.name}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;transform:rotate(${rot}deg)">`; }
+      if (h.center) { const [cx, cy, s, rot] = h.center; img = `<img src="assets/shoes/${p.img}.webp" alt="${p.name}" style="left:${cx - s / 2}px;top:${cy - s / 2}px;width:${s}px;height:${s}px;transform-origin:50% 50%;transform:rotate(${rot}deg)">`; }
+      else { const [x, y, w, hh, rot] = h.raw; img = `<img src="assets/shoes/${p.img}.webp" alt="${p.name}" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;transform:rotate(${rot}deg)">`; }
       html = `<div class="img-box" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px;transform:rotate(${brot}deg)">${img}</div>`;
     }
     hero.innerHTML = `<div class="float">${html}</div>`;
@@ -478,7 +478,7 @@
     const pb = plate.querySelector('.pn-btn.prev'), nb = plate.querySelector('.pn-btn.next');
     pb.setAttribute('aria-label', `Previous pair: ${prevP.name}`); pb.querySelector('em').textContent = prevP.name;
     nb.setAttribute('aria-label', `Next pair: ${nextP.name}`); nb.querySelector('em').textContent = nextP.name;
-    [nextP, prevP].forEach((q) => { new Image().src = `assets/shoes/${V[q.id].hero.photo || q.img}.png`; });
+    [nextP, prevP].forEach((q) => { new Image().src = `assets/shoes/${V[q.id].hero.photo || q.img}.webp`; });
   }
 
   // ---------- The parts of the page that are built once ----------
@@ -550,7 +550,7 @@
     root.classList.add('swapping');
     setTimeout(() => {
       // the new pair's photo was loaded ahead; wait for it to be ready, but never longer than 350ms
-      const img = new Image(); img.src = `assets/shoes/${V[id].hero.photo || vanzProduct(id).img}.png`;
+      const img = new Image(); img.src = `assets/shoes/${V[id].hero.photo || vanzProduct(id).img}.webp`;
       let done = false;
       const enter = () => {
         if (done) return; done = true;

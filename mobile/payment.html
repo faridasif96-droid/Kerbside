@@ -148,12 +148,12 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     // several styles: their photos fan out in the summary card
     const box = plate.parentElement;
     plate.remove(); im.remove();
-    box.insertAdjacentHTML('afterbegin', items.slice(0, 3).map((it, i) => `<div class="abs" style="left:${12 + i * 16}px;top:10px;width:70px;height:70px;border-radius:8px;overflow:hidden;background:${sh(it).plate};box-shadow:0 0 0 2px var(--surface);z-index:${5 - i}"><img src="../assets/shoes/${sh(it).img}.png" alt="${sh(it).name.replace('&', '&amp;')}" style="width:70px;height:70px;object-fit:cover"></div>`).join(''));
+    box.insertAdjacentHTML('afterbegin', items.slice(0, 3).map((it, i) => `<div class="abs" style="left:${12 + i * 16}px;top:10px;width:70px;height:70px;border-radius:8px;overflow:hidden;background:${sh(it).plate};box-shadow:0 0 0 2px var(--surface);z-index:${5 - i}"><img src="../assets/shoes/${sh(it).img}.webp" alt="${sh(it).name.replace('&', '&amp;')}" style="width:70px;height:70px;object-fit:cover"></div>`).join(''));
     const shift = Math.min(items.length, 3) * 16 - 16;
     ['nm', 'meta', 'cw'].forEach((id) => { const el = document.getElementById(id); el.style.left = (96 + shift) + 'px'; el.style.width = (206 - shift) + 'px'; });
   } else {
     plate.style.background = s.plate;
-    im.src = `../assets/shoes/${s.img}.png`; im.alt = s.name;
+    im.src = `../assets/shoes/${s.img}.webp`; im.alt = s.name;
     mDecorate(plate, s.id);
     im.classList.add('m-float');
   }

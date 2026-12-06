@@ -127,7 +127,7 @@
     return `<div class="cell m-rise" style="--m:${g.m};--mt:${g.t || g.m};--d:${.08 + i * .05}s">
     <div class="act" aria-hidden="true"><div><b><span class="add">+</span><span class="done">✓</span></b><span class="add">Add to<br>bag</span><span class="done">Added</span></div></div>
     <a class="card" href="${href}" data-id="${p.id}" draggable="false">
-      <div class="plate" style="background:${p.bg}"><img src="../assets/shoes/${p.img}.png" alt=""></div>
+      <div class="plate" style="background:${p.bg}"><img src="../assets/shoes/${p.img}.webp" alt=""></div>
       <span class="c-word" aria-hidden="true">${g.word}</span>
       <p class="nm t jk">${p.name}</p>
       <p class="cat t in muted">${p.cat}<span class="cw" title="Colourway: ${g.cw.map((x) => x[0]).join(' · ')}">${g.cw.map(([, c]) => `<i style="background:${c}"></i>`).join('')}</span></p>

@@ -385,7 +385,7 @@ document.addEventListener('DOMContentLoaded', function () {
     grid.innerHTML = ids.map((id) => {
       const p = vanzProduct(id);
       return `<div class="sv-card" data-id="${id}" style="--pm:${VANZ_SIG[id].m}">
-        <a class="sv-tile" href="product.html?shoe=${id}" style="--bg:${p.bg}" aria-label="${p.name}"><img src="assets/shoes/${id === 'yellow' ? 'sun-pdp' : p.img}.png" alt=""></a>
+        <a class="sv-tile" href="product.html?shoe=${id}" style="--bg:${p.bg}" aria-label="${p.name}"><img src="assets/shoes/${id === 'yellow' ? 'sun-pdp' : p.img}.webp" alt=""></a>
         <button type="button" class="sv-heart" data-unsave="${id}" aria-label="Remove ${p.name} from saved" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg></button>
         <a class="sv-name" href="product.html?shoe=${id}"><span>${p.name}</span><b>$${p.price.toFixed(2)}</b></a>
         <p class="sv-cat">${p.cat}</p>

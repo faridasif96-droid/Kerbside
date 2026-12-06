@@ -532,7 +532,7 @@
   <main id="main" tabindex="-1">
   <!-- Hero -->
   <section class="hero" id="hero">
-    <div class="hero-bg-drift"><img class="hero-bg" src="assets/hero-bg.jpg" alt=""></div>
+    <div class="hero-bg-drift"><img class="hero-bg" src="assets/hero-bg.webp" alt=""></div>
     <div class="hero-inner">
     <h1 class="hero-title" aria-label="Find your stride">
       <span class="w"><span class="m"><span>FIND</span></span></span>
@@ -583,7 +583,7 @@
     <div class="row">
       <a class="card" href="product.html?shoe=white">
         <div class="accent"></div>
-        <img class="img" src="assets/shoes/chalk.png" alt="Chalk Low">
+        <img class="img" src="assets/shoes/chalk.webp" alt="Chalk Low">
         <div class="info">
           <p class="name">Chalk Low</p>
           <p class="cat">Unisex · Low top</p>
@@ -592,7 +592,7 @@
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=red">
-        <img class="img" src="assets/shoes/brick.png" alt="Brick Low">
+        <img class="img" src="assets/shoes/brick.webp" alt="Brick Low">
         <div class="info">
           <p class="name">Brick Low</p>
           <p class="cat">Unisex · Low top</p>
@@ -601,7 +601,7 @@
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=black">
-        <img class="img" src="assets/shoes/ink.png" alt="Ink High">
+        <img class="img" src="assets/shoes/ink.webp" alt="Ink High">
         <div class="info">
           <p class="name">Ink High</p>
           <p class="cat">Unisex · High top</p>
@@ -610,7 +610,7 @@
         <div class="cta-wrap"><span class="btn-sm" role="button" tabindex="0">Add to bag</span></div>
       </a>
       <a class="card" href="product.html?shoe=orange-blue">
-        <img class="img" src="assets/shoes/coast.png" alt="Coast High">
+        <img class="img" src="assets/shoes/coast.webp" alt="Coast High">
         <div class="info">
           <p class="name">Coast High</p>
           <p class="cat">Unisex · High top</p>
@@ -625,7 +625,7 @@
 
   <!-- Our story, and your colour -->
   <section class="kerb" aria-labelledby="kerb-h">
-    <div class="kerb-photo"><img src="assets/about/story.jpg" alt="A skater mid-kickflip in a sunny skatepark, in white canvas shoes" loading="lazy"></div>
+    <div class="kerb-photo"><img src="assets/about/story.webp" alt="A skater mid-kickflip in a sunny skatepark, in white canvas shoes" loading="lazy"></div>
     <div class="kerb-text">
       <h2 id="kerb-h">Named for the kerb.</h2>
       <p>The edge of the street where you sit, wait, watch and meet. Every Kerbside colour is taken from something you can see from there, from the chalk on the pavement to the violet sky over the bus stop.</p>
@@ -700,7 +700,7 @@
   const box = document.getElementById('shoes'), dots = document.getElementById('cw-dots');
   const label = document.getElementById('cw-label'), tint = document.getElementById('tint');
 
-  box.innerHTML = SHOES.map((s, i) => `<img class="shoe${i === 0 ? ' is-active' : ''}" src="assets/shoes/${s.img}.png" alt="${s.name}" ${i ? 'loading="lazy"' : ''}>`).join('');
+  box.innerHTML = SHOES.map((s, i) => `<img class="shoe${i === 0 ? ' is-active' : ''}" src="assets/shoes/${s.img}.webp" alt="${s.name}" ${i ? 'loading="lazy"' : ''}>`).join('');
   dots.innerHTML = SHOES.map((s, i) => `<button class="cw-dot${i === 0 ? ' is-active' : ''}" style="--c:${s.dot};--dur:${DUR}ms" aria-label="Show ${s.name}"></button>`).join('');
   const imgs = [...box.children], btns = [...dots.children];
   // the board goes right under the sole of the pair that rides in (each photo sits a little higher or lower in its frame;
@@ -922,7 +922,7 @@
     row.innerHTML = pick.map((p, i) => `
       <a class="card" href="product.html?shoe=${p.id}">
         ${i === 0 ? '<div class="accent"></div>' : ''}
-        <img class="img" src="assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.png" alt="${p.name}">
+        <img class="img" src="assets/shoes/${p.id === 'yellow' ? 'sun-pdp' : p.img}.webp" alt="${p.name}">
         <div class="info">
           <p class="name">${p.name}</p>
           <p class="cat">${p.cat}</p>

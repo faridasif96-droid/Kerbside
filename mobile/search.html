@@ -128,7 +128,7 @@
     <div class="res m-rise" data-id="${id}" style="top:${468 + i * 82}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
       <div class="act" aria-hidden="true"><div><b><span class="yes">+</span><span class="ok">✓</span></b><span class="yes">Add to bag</span><span class="ok">Added</span></div></div>
       <div class="slide">
-      <a class="th" href="shoe.html?shoe=${id}" style="background:${s.plate}"><img src="../assets/shoes/${s.img}.png" alt="${s.name}"></a>
+      <a class="th" href="shoe.html?shoe=${id}" style="background:${s.plate}"><img src="../assets/shoes/${s.img}.webp" alt="${s.name}"></a>
       <a class="nm t jk" href="shoe.html?shoe=${id}">${s.name.replace('&', '&amp;')}</a>
       <p class="meta t in muted">${s.cat.replace(' Shoes', '')} · ${money(s.price)}</p>
       <span class="cw" title="Colourway: ${mSig(id).cw.map((x) => x[0]).join(' · ')}">${mSig(id).cw.map(([n, c]) => `<i style="background:${c}"></i>`).join('')}</span>

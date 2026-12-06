@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   if (['black', 'orange-blue', 'purple', 'pink'].includes(id)) root.style.setProperty('--tilt', '-3deg');
   document.getElementById('word').textContent = sig.word;
   document.getElementById('tag').textContent = p.cat;
-  document.getElementById('shoe').innerHTML = `<img src="assets/shoes/${p.img}.png" alt="${p.name}">`;
+  document.getElementById('shoe').innerHTML = `<img src="assets/shoes/${p.img}.webp" alt="${p.name}">`;
   document.getElementById('cw').innerHTML = sig.cw.map(([n, col]) => `<i style="background:${col}" title="${n}"></i>`).join('');
   document.getElementById('cw').title = 'Colourway: ' + sig.cw.map((x) => x[0]).join(' · ');
   // one row per pair; totals from the shared pricing (a single pair comes out at the Figma figures)
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     show.classList.add('multi');
     show.insertAdjacentHTML('beforeend', `<div class="shoes">${ids.slice(0, 4).map((sid, i, a) => {
       const r = vanzProduct(sid), mid = (a.length - 1) / 2;
-      return `<img src="assets/shoes/${sid === 'yellow' ? 'sun-pdp' : r.img}.png" alt="${r.name}" style="--r:${(i - mid) * 7 - 4}deg;--y:${Math.abs(i - mid) * 6}px;--d:${.25 + i * .09}s;z-index:${10 - Math.abs(i - mid)}">`;
+      return `<img src="assets/shoes/${sid === 'yellow' ? 'sun-pdp' : r.img}.webp" alt="${r.name}" style="--r:${(i - mid) * 7 - 4}deg;--y:${Math.abs(i - mid) * 6}px;--d:${.25 + i * .09}s;z-index:${10 - Math.abs(i - mid)}">`;
     }).join('')}</div>`);
     document.getElementById('tag').textContent = `${t.n} pairs`;
   }

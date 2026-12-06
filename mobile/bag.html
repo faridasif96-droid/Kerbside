@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // the item card, as in the Figma frame
     let h = `<div class="b-card gen" data-id="${it.id}" data-size="${it.size || ''}" style="left:24px;top:${top}px;width:382px;height:148px;border-radius:14px;overflow:hidden;background:var(--m-soft);--m:${g.m}">
       <div class="abs plate" style="left:12px;top:12px;width:112px;height:112px;border-radius:10px;background:${s.plate}"></div>
-      <img class="abs m-float" src="../assets/shoes/${s.img}.png" alt="${s.name.replace('&', '&amp;')}" style="left:12px;top:12px;width:112px;height:112px;object-fit:cover">
+      <img class="abs m-float" src="../assets/shoes/${s.img}.webp" alt="${s.name.replace('&', '&amp;')}" style="left:12px;top:12px;width:112px;height:112px;object-fit:cover">
       <a class="abs t jk" href="shoe.html?shoe=${toM(it.id)}" style="left:140px;top:8px;padding:8px 0;width:${multi ? 160 : 226}px;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.name.replace('&', '&amp;')}</a>
       <p class="abs t in muted" style="left:140px;top:53px;width:226px;font-size:14px">${s.cat.replace("'", '’')}</p>
       ${it.size ? `<p class="abs t in muted" style="left:140px;top:79px;width:150px;font-size:14px">Size: ${it.size}</p>`
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function () {
     `<b style="--c:${id === 'white' ? '#d8d3c6' : mSig(id).cw[0][1]};--a:${i * 45 + 22.5}deg"></b>`).join('');
   const picks = document.getElementById('picks'), plabel = document.getElementById('plabel');
   picks.innerHTML = Object.entries(M_SHOES).map(([id, s], i) =>
-    `<a class="pick" data-id="${id}" href="shoe.html?shoe=${id}" aria-label="${s.name}" style="left:${24 + (i % 4) * 100}px;top:${758 + Math.floor(i / 4) * 94}px;background:${s.plate};--pm:${mSig(id).m}"><img src="../assets/shoes/${s.img}.png" alt=""></a>`).join('');
+    `<a class="pick" data-id="${id}" href="shoe.html?shoe=${id}" aria-label="${s.name}" style="left:${24 + (i % 4) * 100}px;top:${758 + Math.floor(i / 4) * 94}px;background:${s.plate};--pm:${mSig(id).m}"><img src="../assets/shoes/${s.img}.webp" alt=""></a>`).join('');
   picks.querySelectorAll('.pick').forEach((el) => {
     const id = el.dataset.id, s = M_SHOES[id];
     mDecorate(el, id);
