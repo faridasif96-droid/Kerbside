@@ -182,7 +182,7 @@
   .others .o-name span { color: var(--muted); font-weight: 500; }
   .others .o-name.on { opacity: 1; transform: none; }
   /* sizes pop when picked and the choice is read back under the grid */
-  .s-opt.sel { animation: s-pick .35s var(--ease-pop-soft); }
+  .s-opt.sel { animation: s-rise .5s var(--ease-out) var(--d, 0s) backwards, s-pick .35s var(--ease-pop-soft); }
   @keyframes s-pick { 40% { transform: scale(1.04); } }
   .p-help { margin: -6px 0 0; font-family: var(--f-jeju); font-size: 14px; color: var(--muted); }
   .p-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } .p-help a:hover { color: oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }

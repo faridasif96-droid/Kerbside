@@ -14,6 +14,11 @@ Each plan is self-contained: hand one file to an agent (or run it yourself) and 
 | 007 | [Animate the Home hero circle's entrance with transform keyframes](007-hero-circle-transform-keyframes.md) | LOW | DONE |
 | 008 | [Draw in the "Added to your bag" tick](008-added-tick-draw-in.md) | LOW | DONE |
 | 009 | [Slide cards to their new places when you sort](009-sort-flip.md) | LOW | DONE |
+| 010 | [Stop the previous size from vanishing and rising again when you pick another size](010-size-entrance-replay.md) | HIGH | DONE |
+| 011 | [Slide the remaining pairs up when one is removed](011-remove-collapse-slide.md) | MEDIUM | DONE |
+| 012 | [Put the "remove a pair" slide-out on the strong ease-out curve, and make it quicker](012-remove-exit-easing.md) | LOW | DONE |
+| 013 | [Fill the order tracker's line with a transform instead of animating its width](013-tracker-fill-scale.md) | LOW | DONE |
+| 014 | [Move the last hand-typed curves onto shared tokens](014-peek-and-ring-curves.md) | LOW | DONE |
 
 ## Recommended order
 
@@ -28,7 +33,18 @@ Each plan is self-contained: hand one file to an agent (or run it yourself) and 
 - 006 touches every file the others touch; run it alone, after the rest.
 - 009 uses the Web Animations API, so its easing stays a literal curve even after 006.
 
-## Note before publishing
+## Second audit (plans 010–014)
 
-This folder is not in `.vercelignore`, so the next deploy would publish these plans at `/plans/...`. Add `plans` to
-`.vercelignore` (and decide whether you want them in git) before the next publish.
+Written on commit `9fd95c1`, with the uncommitted interface-review fixes in the working tree.
+
+Recommended order:
+
+1. **010** first: it is the only HIGH, and it is two one-line edits.
+2. **011**, then **012**: both edit the same removal handlers (`cart.html`, `mobile/bag.html`, `checkout.html`).
+   012 says how to find its timer if 011 has already wrapped it.
+3. **013** and **014**: independent of everything else and of each other.
+
+Dependencies:
+
+- 012 depends on 011 only by file. Run them one after the other, never in parallel.
+- 014 adds the `--ease-in-out` token to `css/theme.css`; nothing else in 010–013 uses it.

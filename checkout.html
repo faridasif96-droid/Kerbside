@@ -192,7 +192,7 @@
   .s-head .edit:hover { text-decoration-color: var(--m); }
   .items { gap: 10px; }
   .items .item { overflow: hidden; gap: 12px; padding: 10px 6px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--m) 6%, var(--dk-page, #f7f7f4));
-    transition: opacity .25s ease, transform .25s ease; }
+    transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
   .items .item > :not(.i-word) { position: relative; z-index: 1; }
   .items .item .i-word { position: absolute; z-index: 0; right: 96px; bottom: -14px; font-family: var(--f-display); font-size: 72px; line-height: 1; white-space: nowrap;
     color: transparent; -webkit-text-stroke: 1px var(--m); opacity: .16; pointer-events: none; user-select: none; }
@@ -412,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
         }
         busy = false;
       };
-      if (reduce) go(); else { row.classList.add('leaving'); setTimeout(go, 260); }
+      if (reduce) go(); else { row.classList.add('leaving'); setTimeout(go, 200); }
     });
   })();
 

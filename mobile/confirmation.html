@@ -25,7 +25,7 @@
   .bg-motif { inset: 0; opacity: .1; pointer-events: none; z-index: 0;
     -webkit-mask-image: linear-gradient(#000, transparent 45%); mask-image: linear-gradient(#000, transparent 45%); }
   .bg-motif i { position: absolute; inset: 0; background: var(--fg); -webkit-mask: var(--mask); mask: var(--mask); }
-  .ring { left: 179px; top: 151px; width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--icon); opacity: 0; animation: ring 2.6s cubic-bezier(.2,.7,.3,1) .4s infinite; }
+  .ring { left: 179px; top: 151px; width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--icon); opacity: 0; animation: ring 2.6s var(--ease-out) .4s infinite; }
   .ring.r2 { animation-delay: 1.7s; }
   @keyframes ring { 0% { transform: scale(.95); opacity: .4; } 100% { transform: scale(1.8); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
@@ -50,19 +50,19 @@
   .ord em { font-style: normal; font-weight: 600; margin-left: 6px; color: var(--fg); opacity: 0; transition: opacity .2s; }
   .ord em.on { opacity: 1; }
   .track { left: 32px; top: 626px; width: 366px; height: 70px; }
-  .track .t-head { position: absolute; left: 0; top: 0; width: 366px; display: flex; justify-content: space-between; font-family: var(--f-inter); font-size: 12px; line-height: 16px; color: var(--sub); }
+  .track .t-head { position: absolute; left: 0; top: 0; width: 366px; display: flex; justify-content: space-between; font-family: var(--f-inter); font-size: 13px; line-height: 16px; color: var(--sub); }
   .track .t-head b { font-weight: 600; color: var(--fg); }
   .track .t-head strong { font-family: var(--f-display); font-weight: 400; font-size: 15px; letter-spacing: .4px; color: var(--fg); }
   .track ol { position: absolute; left: 0; top: 28px; width: 366px; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
   .track ol::before, .track ol::after { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 8px; height: 2px; border-radius: 2px; background: var(--line); }
-  .track ol::after { right: auto; width: 0; background: var(--fg); animation: t-fill 1s var(--ease-out) 1s forwards; }
-  @keyframes t-fill { to { width: 25%; } }
-  .track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--f-inter); font-size: 11px; color: var(--sub); }
-  .track li i { width: 18px; height: 18px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); font: 700 10px/18px 'Inter', sans-serif; font-style: normal; text-align: center; color: var(--bg); }
+  .track ol::after { right: auto; width: 25%; transform: scaleX(0); transform-origin: left center; background: var(--fg); animation: t-fill 1s var(--ease-out) 1s forwards; }
+  @keyframes t-fill { to { transform: scaleX(1); } }
+  .track li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--f-inter); font-size: 13px; color: var(--sub); }
+  .track li i { width: 18px; height: 18px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); font: 700 12px/18px 'Inter', sans-serif; font-style: normal; text-align: center; color: var(--bg); }
   .screen .track li.done i { background: var(--fg); color: var(--bg) !important; box-shadow: none; animation: c-pop .45s var(--ease-pop) .8s both; }
   .track li.next i { box-shadow: inset 0 0 0 2px var(--fg); }
   .track li.done, .track li.next { color: var(--fg); }
-  @media (prefers-reduced-motion: reduce) { .track ol::after { animation: none; width: 25%; } .track li i { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .track ol::after { animation: none; transform: none; } .track li i { animation: none !important; } }
   .pill { left: 32px; top: 800px; width: 366px; height: 56px; border-radius: 10.895px; display: flex; align-items: center; justify-content: center; font-family: var(--f-sans); font-weight: 700; font-size: 19.808px; letter-spacing: .5942px; line-height: normal; }
   /* Continue shopping wears the theme's own ink with the background colour as its label, so it stands out on every
      colour (plain black vanished on Ink's near-black screen) */
@@ -96,7 +96,7 @@
     <div class="abs" style="left:0;top:120px;width:366px;height:1px;background:var(--line)"></div>
     <p class="abs in5" style="left:0;top:134px;width:180px;font-size:16px;line-height:28px">Total paid</p>
     <p class="abs in6 rgt" id="total" style="left:202px;top:132px;width:164px;font-size:22px;line-height:30px"></p>
-    <p class="abs in sub" id="brk" style="left:0;top:164px;width:366px;font-size:12px;line-height:16px"></p>
+    <p class="abs in sub" id="brk" style="left:0;top:164px;width:366px;font-size:13px;line-height:17px"></p>
   </section>
   <div class="track up" id="track" style="--d:.22s"></div>
   <a class="pill btn-black hover-brown up" style="--d:.26s" href="shop.html">Continue shopping</a>
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
       <div class="abs" style="left:0;top:${divY}px;width:366px;height:1px;background:var(--line)"></div>
       <p class="abs in5" style="left:0;top:${divY + 24}px;width:180px;font-size:16px;line-height:28px">Total paid · ${t.n} pairs</p>
       <p class="abs in6 rgt" id="total" style="left:202px;top:${divY + 22}px;width:164px;font-size:22px;line-height:30px">${money(t.total)}</p>
-      <p class="abs in sub" id="brk" style="left:0;top:${divY + 56}px;width:366px;font-size:12px;line-height:16px"></p>`;
+      <p class="abs in sub" id="brk" style="left:0;top:${divY + 56}px;width:366px;font-size:13px;line-height:17px"></p>`;
     sec.style.height = h + 'px';
     const delta = h - 184;
     [document.getElementById('track'), scr.querySelector('.c-word'), scr.querySelector('.pill'), scr.querySelector('.pill + p'), scr.querySelector('.m-foot')].forEach((el) => {

@@ -105,7 +105,7 @@
   .rm-one:active { transform: scale(.96); }
   .b-card .rm svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .b-card .rm:hover, .b-card .rm:focus-visible { background: var(--dk-surface-2, #fdf1f0) !important; color: #d0352b !important; outline: none; }
-  .b-card { transition: transform .26s ease, opacity .26s ease; }
+  .b-card { transition: transform .2s var(--ease-out), opacity .2s var(--ease-out); }
   .b-card.leaving { transform: translateX(40px); opacity: 0; }
   .pick .saved { position: absolute; right: 5px; top: 5px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.9);
     display: flex; align-items: center; justify-content: center; }
@@ -310,6 +310,17 @@ document.addEventListener('DOMContentLoaded', function () {
     [0, 800, 1600].forEach((ms) => setTimeout(queue, ms)); window.addEventListener('load', queue);
     scr.addEventListener('animationend', queue); scr.addEventListener('transitionend', queue); // again as the entrance settles
   }
+  // the pairs left behind slide up into the gap instead of jumping (FLIP: measure, change, play the difference)
+  const settle = (els, keyOf, change, scale) => {
+    const before = new Map(els().map((el) => [keyOf(el), el.getBoundingClientRect()]));
+    change();
+    const k = scale() || 1;
+    els().forEach((el) => {
+      const b = before.get(keyOf(el)); if (!b) return;
+      const r = el.getBoundingClientRect(), dx = (b.left - r.left) / k, dy = (b.top - r.top) / k;
+      if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    });
+  };
   scr.addEventListener('click', (e) => {
     const q = e.target.closest('[data-d]'), rm = e.target.closest('[data-rm]'), h = e.target.closest('[data-heart]');
     if (q) { const i = +q.dataset.i; vanzBag.setQty(i, Math.max(1, (vanzBag.items()[i].qty || 1) + +q.dataset.d)); }
@@ -317,7 +328,10 @@ document.addEventListener('DOMContentLoaded', function () {
       // the pair slides out before it's taken from the bag
       const i = +rm.dataset.rm, gone = [...scr.querySelectorAll('.b-card')][i];
       if (gone && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gone.classList.add('leaving'); setTimeout(() => vanzBag.removeAt(i), 260);
+        gone.classList.add('leaving');
+        setTimeout(() => settle(() => [...scr.querySelectorAll('.b-card'), ...scr.querySelectorAll('.sum'), scr.querySelector('.m-foot')].filter(Boolean),
+          (el) => el.classList.contains('b-card') ? el.dataset.id + '|' + el.dataset.size : el,
+          () => vanzBag.removeAt(i), () => mZoom()), 200);
       } else vanzBag.removeAt(i);
     }
     if (h) {

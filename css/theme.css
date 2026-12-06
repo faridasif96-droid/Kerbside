@@ -26,6 +26,7 @@
   /* motion: one set of curves for the whole site */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* entering, leaving, most UI */
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* drawers and bottom sheets */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* moving across the screen and back: the swipe-hint peek */
   --ease-pop-soft: cubic-bezier(.2, .9, .3, 1.25);   /* frequent picks and counters: a small overshoot */
   --ease-pop: cubic-bezier(.2, .9, .3, 1.4);         /* occasional pops: badges, logos, avatar */
   --ease-pop-strong: cubic-bezier(.2, .9, .3, 1.6);  /* rare, celebratory: the heart fill, success ticks */

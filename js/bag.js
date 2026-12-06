@@ -14,8 +14,9 @@
   // ready: one-off CSS entrance animations jump to their end. Endless loops, the home hero's own once-per-visit ride,
   // anything you set off yourself, and the order-confirmed celebration all play as before.
   (function () {
-    let seen = false;
-    try { seen = sessionStorage.getItem('kb-seen') === '1'; sessionStorage.setItem('kb-seen', '1'); } catch (e) {}
+    // js/theme.js (a plain script, so it always runs before this deferred one) marks the visit and puts the kb-seen
+    // class on every page after the first; reading sessionStorage here would find its mark on the first page too
+    const seen = document.documentElement.classList.contains('kb-seen');
     if (!seen || /confirmation\.html$/.test(location.pathname) || !document.getAnimations) return;
     const settle = () => document.getAnimations().forEach((a) => {
       if (typeof CSSAnimation === 'undefined' || !(a instanceof CSSAnimation)) return;
@@ -55,30 +56,34 @@
     clear() { write([]); render(); },
   };
 
-  // ---- "Removed … · Undo": a removed pair can be put back for a few seconds ----
-  let toastT = 0;
+  // ---- "Removed … · Undo": a removed pair can be put back ----
+  // The toast stays until Undo or × is pressed, or another pair is removed: no timer, so a slow reader never loses the undo.
   function undoToast(i, gone) {
     const name = ((window.VANZ_PRODUCTS || []).find((p) => p.id === gone.id) || {}).name || 'Pair';
     document.querySelectorAll('.undo-toast').forEach((t) => t.remove());
     const t = document.createElement('div');
     t.className = 'undo-toast' + (/\/mobile\//.test(location.pathname) ? ' m' : '');
     t.setAttribute('role', 'status');
-    t.innerHTML = `<span>Removed ${name}</span><button type="button">Undo</button>`;
+    t.innerHTML = `<span>Removed ${name}</span><button type="button">Undo</button><button type="button" class="x" aria-label="Dismiss">×</button>`;
     document.body.append(t);
     requestAnimationFrame(() => t.classList.add('on'));
     const hide = () => { t.classList.remove('on'); setTimeout(() => t.remove(), 250); };
+    t.querySelector('.x').addEventListener('click', hide);
     t.querySelector('button').addEventListener('click', () => {
       const b = read(); b.splice(Math.min(i, b.length), 0, gone); write(b); render(); hide();
     });
-    clearTimeout(toastT); toastT = setTimeout(hide, 6000);
   }
   document.head.insertAdjacentHTML('beforeend', `<style>
+    /* prices and totals: every digit the same width, so totals don't shift as the quantity changes and price columns line up */
+    .price, .b-price, .pr, .nm b, #pr, #s-pr, #sub, #ship, #tax, #total, #sum, #s-sub, #s-ship, #s-tax, #s-total,
+    .b-row span, .t-row span, .d-row span, #b-go, #place, #go { font-variant-numeric: tabular-nums; }
     .undo-toast { position: fixed; left: 50%; bottom: 28px; z-index: 1100; display: flex; align-items: center; gap: 18px; padding: 12px 12px 12px 20px;
       border-radius: 14px; background: #1e1e1e; color: #fff; font: 500 15px/1.2 ${UI}; box-shadow: 0 10px 30px rgba(0,0,0,.25);
       transform: translate(-50%, 20px); opacity: 0; transition: transform .25s var(--ease-out), opacity .2s; }
     .undo-toast.on { transform: translate(-50%, 0); opacity: 1; }
     .undo-toast.m { bottom: 100px; } /* above the mobile bottom nav */
     .undo-toast button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--surface); color: var(--ink); font: 600 14px/1 ${UI}; cursor: pointer; }
+    .undo-toast .x { width: 36px; margin-left: -12px; padding: 0; background: transparent; color: #fff; font: 400 22px/1 ${UI}; }
     .undo-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .undo-toast { transition: none; } }
   </style>`);

@@ -67,7 +67,12 @@
     fit.textContent = GUTTER;
     const fitDesktop = () => {
       const cw = document.documentElement.clientWidth || window.innerWidth;
-      const z = cw < 1440 ? Math.max(.5, Math.floor(cw / 1440 * 1000) / 1000) : 1;
+      // Browser zoom (Ctrl +) narrows the page in CSS pixels; scaling the frame down by that much would undo the zoom and
+      // leave the text the same size. So count the zoom back in: only a window that is really narrow gets scaled.
+      // (Chrome, Edge and Safari report outerWidth unzoomed; a ratio under 1.1 is just the window's borders.)
+      const ratio = (window.outerWidth || 0) / (window.innerWidth || 1);
+      const zl = ratio > 1.1 ? Math.min(ratio, 5) : 1;
+      const z = cw * zl < 1440 ? Math.max(.5, Math.floor(cw * zl / 1440 * 1000) / 1000) : 1;
       window.kbZoom = z;
       fit.textContent = GUTTER + (z < 1 ? ` .page { zoom: ${z}; }` : '');
     };

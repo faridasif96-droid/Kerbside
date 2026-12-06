@@ -23,14 +23,14 @@
     font-family: var(--f-inter); font-size: 16px; line-height: 1.25; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-align: center;
     transition: background .3s, color .3s, border-color .3s;
   }
-  .size:hover { border-color: var(--m-ink); }
+  @media (hover: hover) { .size:hover { border-color: var(--m-ink); } }
   .size.sel { background: var(--dk-btn, #121212); border-color: #121212; color: var(--btn-fg); font-weight: 600; }
   .cta { left: 24px; top: 762px; width: 382px; height: 56px; border-radius: 10px; overflow: hidden; }
   .cta.idle { background: var(--surface); border: 1px solid var(--dk-line, #d1d1d1); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-align: center; cursor: default; }
   .cta.ready { background: #000; }
   .cta.ready span { position: absolute; left: 64px; top: 8.5px; width: 254px; padding: 12px; border-radius: 8px; background: var(--dk-btn, #000); font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--btn-fg); text-align: center; transition: background .3s; }
-  .cta.ready:hover span { background: #5c5c5c; }
-  .picked { left: 24px; top: 827px; width: 382px; font-size: 12px; text-align: center; opacity: 0; transition: opacity .3s; }
+  @media (hover: hover) { .cta.ready:hover span { background: #5c5c5c; } }
+  .picked { left: 24px; top: 827px; width: 382px; font-size: 13px; text-align: center; opacity: 0; transition: opacity .3s; }
   /* Good to know, below the button (the screen grows to fit it) */
   .screen { height: 1264px; }
   .gtk { left: 24px; top: 868px; width: 382px; }
@@ -61,7 +61,7 @@
   .sheet .t { line-height: 1.25; }
   .sheet .go { position: absolute; left: 24px; top: 205px; width: 382px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--f-jeju); font-size: 20px; line-height: normal; }
   .sheet .view { position: absolute; left: 24px; top: 275px; width: 382px; height: 52px; border: 1px solid var(--dk-line, #d1d1d1); border-radius: 10px; background: var(--surface); font-family: var(--f-inter); font-weight: 500; font-size: 16px; line-height: 1.25; text-align: center; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); cursor: pointer; transition: border-color .2s; }
-  .sheet .view:hover { border-color: var(--m-ink); }
+  @media (hover: hover) { .sheet .view:hover { border-color: var(--m-ink); } }
   .catcher { inset: 0; z-index: 7; display: none; }
 
   /* shoe signature: pattern + outlined name on the plate, the shoe floats over a soft shadow, sizes pick up the shoe colour */
@@ -94,20 +94,20 @@
   #photo { translate: var(--px, 0) var(--py, 0); transition: translate .5s var(--ease-out); }
   .size { animation: s-rise .5s var(--ease-out) var(--d, 0s) backwards; }
   @keyframes s-rise { from { opacity: 0; transform: translateY(10px); } }
-  .size:hover { border-color: var(--m, var(--m-ink)); }
-  .size.sel { animation: s-pick .35s var(--ease-pop-soft); }
+  @media (hover: hover) { .size:hover { border-color: var(--m, var(--m-ink)); } }
+  .size.sel { animation: s-rise .5s var(--ease-out) var(--d, 0s) backwards, s-pick .35s var(--ease-pop-soft); }
   @keyframes s-pick { 40% { transform: scale(1.05); } }
   .cta.ready { background: var(--m); animation: s-pick .35s var(--ease-pop-soft); }
   /* the label fills the whole button, so the hover lights up the full button, not an inner strip */
   .cta.ready span { left: 0; top: 0; width: 100%; height: 100%; padding: 0; border-radius: 0; background: transparent;
     display: flex; align-items: center; justify-content: center; }
-  .cta.ready:hover span { background: transparent; }
+  @media (hover: hover) { .cta.ready:hover span { background: transparent; } }
   .cta.ready { transition: filter .2s, scale .16s var(--ease-out); }
   .cta.ready:active { scale: .97; }
-  .cta.ready:hover { filter: brightness(1.15); }
+  @media (hover: hover) { .cta.ready:hover { filter: brightness(1.15); } }
   .sheet .go { background: var(--m); transition: filter .2s, scale .16s var(--ease-out); }
   .sheet .go:active { scale: .97; }
-  .sheet .go:hover { background: var(--m); filter: brightness(1.15); }
+  @media (hover: hover) { .sheet .go:hover { background: var(--m); filter: brightness(1.15); } }
   .s-tick { left: 252px; top: 36px; width: 28px; height: 28px; border-radius: 50%; background: var(--m); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; transform: scale(.9); opacity: 0; }
   .sheet-open .s-tick { transform: none; opacity: 1; transition: transform .45s var(--ease-pop-strong) .2s, opacity .2s .2s; }
   @media (prefers-reduced-motion: reduce) { .size, .size.sel, .cta.ready { animation: none; } #photo { transition: none; } }
@@ -156,7 +156,8 @@
   .sheet #s-title { cursor: grab; touch-action: none; outline: none; }
   .sheet .s-close { left: 362px; top: 24px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     font: 300 30px/1 'Inter', sans-serif; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); padding-bottom: 3px; transition: background .2s, color .2s; }
-  .sheet .s-close:hover, .sheet .s-close:focus-visible { background: var(--m-soft); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline: none; }
+  .sheet .s-close:focus-visible { background: var(--m-soft); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline: none; }
+  @media (hover: hover) { .sheet .s-close:hover { background: var(--m-soft); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline: none; } }
   .sheet .go:focus-visible, .sheet .view:focus-visible { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .catcher { transition: none; } }
   /* ---------- Switching pairs happens right here on the page (no reload, so the screen never blanks):
@@ -175,7 +176,7 @@
 <body>
 <main class="screen" id="scr">
   <a href="index.html" aria-label="Back" style="left:20px;top:18px;width:48px;height:48px"><img src="../assets/m/arrow-left.svg" alt="" style="width:48px;height:48px"></a>
-  <p class="t in6 muted" id="eyebrow" style="left:24px;top:84px;width:382px;font-size:12px;text-transform:uppercase">Men’s Shoes</p>
+  <p class="t in6 muted" id="eyebrow" style="left:24px;top:84px;width:382px;font-size:13px;text-transform:uppercase">Men’s Shoes</p>
   <h1 class="t jk" id="nm" style="left:24px;top:108px;width:382px;font-size:36px"></h1>
   <p class="t jk" id="pr" style="left:24px;top:158px;width:382px;font-size:28px"></p>
   <button class="heart" id="heart" aria-label="Save to favourites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9992 9.50021C1.99922 8.3874 2.33682 7.30077 2.96741 6.38384C3.598 5.46691 4.49191 4.76282 5.53108 4.36456C6.57025 3.96629 7.7058 3.8926 8.78773 4.1532C9.86967 4.4138 10.8471 4.99644 11.5909 5.82417C11.6433 5.88019 11.7067 5.92484 11.777 5.95537C11.8474 5.9859 11.9233 6.00166 12 6.00166C12.0767 6.00166 12.1525 5.9859 12.2229 5.95537C12.2933 5.92484 12.3566 5.88019 12.409 5.82417C13.1505 4.99106 14.1282 4.40352 15.2118 4.13976C16.2955 3.87599 17.4339 3.9485 18.4753 4.34764C19.5168 4.74678 20.412 5.45362 21.0418 6.37408C21.6716 7.29454 22.0061 8.38496 22.0007 9.50021C22.0007 11.7902 20.5006 13.5002 19.0005 15.0003L13.5081 20.3133C13.3217 20.5273 13.092 20.6992 12.8341 20.8176C12.5762 20.936 12.296 20.9982 12.0123 21C11.7285 21.0018 11.4476 20.9432 11.1882 20.828C10.9288 20.7129 10.6969 20.5439 10.5079 20.3323L4.99943 15.0003C3.49932 13.5002 1.9992 11.8002 1.9992 9.50021Z"/></svg></button>
