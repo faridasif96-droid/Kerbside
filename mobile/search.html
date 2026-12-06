@@ -18,52 +18,58 @@
 <style>
   .search { left: 24px; top: 164px; width: 382px; height: 52px; background: var(--m-soft); border: 1px solid var(--m-line); border-radius: 10px; overflow: hidden; }
   .search img { position: absolute; left: 12px; top: 12px; width: 24.216px; height: 24.216px; }
-  .search input { position: absolute; left: 52px; top: 0; width: 320px; height: 50px; border: 0; outline: none; background: transparent; font-family: var(--f-inter); font-size: 16px; line-height: 1.3; }
+  .search input { position: absolute; left: 52px; top: 0; width: 320px; height: 50px; border: 0; outline: none; background: transparent; font-family: var(--f-inter); font-size: 16px; line-height: 1.3; -webkit-appearance: none; appearance: none; border-radius: 0; }
+  /* one clear button: the page's own ×, not the browser's blue one as well */
+  .search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
   .search input::placeholder { color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); opacity: 1; }
   .search:focus-within { border-color: var(--m-ink); }
-  .sugg { width: 185px; height: 44px; background: var(--surface); border: 1px solid var(--m-line); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 14px; line-height: 1.3; transition: border-color .2s; }
-  .sugg:hover { border-color: var(--m-ink); }
-  .chip { top: 407px; height: 44px; background: var(--m-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; transition: background .2s; }
+  .chip { top: 336px; height: 44px; background: var(--m-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 13px; line-height: 1.3; transition: background .2s; }
   .chip:hover { background: var(--dk-surface-2, #ebebe6); }
   .screen .chip[aria-pressed="true"] { background: var(--dk-btn, #121212); color: var(--btn-fg) !important; } /* the label follows the button in both modes */
   .res { left: 24px; width: 382px; height: 76px; }
   .res .th { position: absolute; left: 0; top: 0; width: 76px; height: 76px; border-radius: 9px; overflow: hidden; }
   .res .th img { width: 76px; height: 76px; object-fit: cover; }
-  .res .nm { position: absolute; left: 90px; top: 4px; width: 204px; font-size: 20px; }
-  .res .meta { position: absolute; left: 90px; top: 42px; width: 204px; font-size: 14px; }
+  .res .nm { position: absolute; left: 90px; top: 4px; width: 230px; font-size: 20px; }
+  .res .meta { position: absolute; left: 90px; top: 42px; width: 230px; font-size: 14px; }
   .res .th img { transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .res:hover .th img { transform: translateY(-3px) rotate(-5deg) scale(1.05); } }
   .res .nm { transition: color .25s; } .res:hover .nm { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
-  .res { transition: opacity .15s ease; } /* the grey of a miss applies at once; only its fade is animated, and quickly (it follows your typing) */
-  .res.miss { opacity: .3; filter: grayscale(.9); }
-  .res .add { border: 0; background: var(--dk-btn, #121212); color: var(--btn-fg); cursor: pointer; position: absolute; left: 298px; top: 12px; width: 84px; height: 52px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--f-inter); font-weight: 500; font-size: 14px; line-height: 1.3; text-align: center; text-transform: uppercase; }
+  /* a search: the matches move to the top of the list and the rest leave it (no animation: it follows your typing) */
+  .res.gone { visibility: hidden; pointer-events: none; }
+  /* Add: an outline, set in 12px from the row's edge like it is from the top; it fills with the shoe's colour on hover */
+  /* Add: the shared round + in the shoe's colour (js/bag.js .card-add, as on Home and Shop), centred on the row */
+  .res .card-add { top: 20px; bottom: auto; right: 12px; }
   /* more signature: the search box glows in your profile colour and its placeholder cycles through the pairs,
      colour dots filter by shoe, suggestions fill the box, results show their colourway and View takes the shoe colour */
   .search { transition: border-color .2s, box-shadow .2s, background .2s; }
   .search:focus-within { border-color: var(--acc); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 14%, transparent); }
   .screen { height: 1298px; } /* eight results */
-  .s-dots { left: 220px; top: 244px; width: 186px; display: flex; justify-content: flex-end; gap: 7px; }
-  .s-dots button { width: 17px; height: 17px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent;
+  /* Shop by colour: one row of colour swatches, big enough to tap (36px) */
+  .s-dots { left: 24px; top: 280px; width: 382px; display: flex; justify-content: space-between; }
+  .s-dots button { width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--page), 0 0 0 3px transparent;
     transition: transform .2s, box-shadow .2s; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .s-dots button:hover { transform: scale(1.12); } }
-  .s-dots button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--m-ink); }
-  .sugg:active, .chip:active { transform: scale(.97); }
-  .sugg { transition: border-color .2s, transform .15s; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .s-dots button:hover { transform: scale(1.08); } }
+  .s-dots button:active { transform: scale(.94); }
+  .s-dots button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--page), 0 0 0 5px var(--m-ink); }
+  .chip:active { transform: scale(.97); }
+  .chip { transition: background .2s, transform .15s; }
+  /* the list's heading names the search; a long one ends in … */
+  #rh { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .res .cw { position: absolute; left: 90px; top: 64px; display: flex; gap: 4px; }
   .res .cw i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
   .res .meta { top: 38px; }
-  .res .add { transition: background .25s, transform .2s; }
-  .res .add:hover { background: var(--m) !important; color: #fff; color: oklch(from var(--m) clamp(0, (0.57 - l) * 1000, 1) 0 0); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .res .add:hover { transform: translateY(-2px); } } /* white on dark colours, ink on light ones */
   .res .th { transition: box-shadow .3s; }
-  .res.hit .th { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--m); }
+  .res.hit .th { outline: 2px solid oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: -2px; } /* a full ring, drawn inside the photo so the row never clips it */
   .count.bump { animation: bump .35s var(--ease-pop-soft); }
   @keyframes bump { 40% { transform: scale(1.15); color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
   @media (prefers-reduced-motion: reduce) { .count.bump { animation: none; } }
   /* clear button, matched letters underlined in the shoe colour, a heart on saved pairs */
   .search input { width: 282px; }
   .search .clear { position: absolute; right: 8px; top: 9px; width: 32px; height: 32px; border-radius: 50%; font: 400 20px/32px 'Inter', sans-serif; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
-    text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, background .2s, color .2s; }
-  .search.has-q .clear { opacity: 1; pointer-events: auto; }
+    text-align: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility .2s, background .2s, color .2s; }
+  .search .clear::after { content: ''; position: absolute; inset: -6px; } /* 44px to tap */
+  .search .clear:focus-visible { outline: 2px solid var(--m-ink); outline-offset: 2px; }
+  .search.has-q .clear { opacity: 1; visibility: visible; pointer-events: auto; }
   .search .clear:hover { background: color-mix(in srgb, var(--acc) 12%, var(--surface)); color: oklch(from var(--acc) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .res .nm mark { background: linear-gradient(var(--m), var(--m)) 0 100% / 100% 2.5px no-repeat; color: inherit; }
   .res .th .saved { position: absolute; right: 4px; top: 4px; z-index: 2; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.9);
@@ -73,7 +79,7 @@
   /* ---------- Swipe a result left to add that pair to your bag ----------
      The row's contents sit on a sliding layer; behind it is a panel in the shoe's colour. */
   .res { border-radius: 10px; overflow: hidden; }
-  .res .slide { position: absolute; inset: 0; background: var(--surface); touch-action: pan-y; user-select: none; }
+  .res .slide { position: absolute; inset: 0; background: var(--m-soft); touch-action: pan-y; user-select: none; } /* each row is a card in both modes (dark mode sets its own card colour in css/theme.css) */
   .res .slide img, .res .slide a { -webkit-user-drag: none; }
   .res .slide.settle { transition: transform .35s var(--ease-out); }
   .res .act { position: absolute; inset: 1px; border-radius: 10px; background: var(--m); color: #fff; }
@@ -85,7 +91,8 @@
   .res .act .ok { display: none; }
   .res.added .act .yes { display: none; } .res.added .act .ok { display: inline; }
   .res.added .act b { background: var(--surface); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
-  .swipe-tip { left: 24px; top: 508px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px; }
+  .swipe-tip[hidden] { display: none; }
+  .swipe-tip { left: 24px; top: 440px; width: 382px; font: 500 12px/1.2 'Inter', sans-serif; color: var(--m-muted, #767676); display: flex; align-items: center; gap: 6px; }
   .swipe-tip.none { font-size: 14px; color: var(--m-ink, #121212); }
   .swipe-tip .arr { display: inline-block; animation: tip-nudge 1.6s ease-in-out infinite; }
   @keyframes tip-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(-5px); } }
@@ -102,18 +109,14 @@
   <button data-burger></button>
   <p class="t logo" style="left:24px;top:14px;width:170px;font-size:54px">Kerbside</p>
   <h1 class="t jk" style="left:24px;top:100px;width:382px;font-size:36px">Search</h1>
-  <form class="search" onsubmit="event.preventDefault()"><img src="../assets/m/search-sm.svg" alt=""><input type="search" placeholder="Search shoes, colours and styles" aria-label="Search shoes, colours and styles"></form>
-  <h2 class="t jk" style="left:24px;top:238px;width:196px;font-size:25px">Popular searches</h2>
-  <div class="s-dots" id="sdots" role="group" aria-label="Search by colour"></div>
-  <button class="sugg" style="left:24px;top:278px">Canvas</button>
-  <button class="sugg" style="left:221px;top:278px">Chalk Low</button>
-  <button class="sugg" style="left:24px;top:334px">Brick Low</button>
-  <button class="sugg" style="left:221px;top:334px">Violet High</button>
+  <form class="search" onsubmit="event.preventDefault(); this.querySelector('input').blur()"><img src="../assets/m/search-sm.svg" alt=""><input type="search" enterkeyhint="search" placeholder="Search shoes and colours" aria-label="Search shoes, colours and styles"></form>
+  <h2 class="t jk" style="left:24px;top:238px;width:382px;font-size:25px">Shop by colour</h2>
+  <div class="s-dots" id="sdots" role="group" aria-label="Shop by colour"></div>
   <button class="chip" style="left:24px;width:70px" data-q="" aria-pressed="true">All</button>
   <button class="chip" style="left:106px;width:96px" data-q="low">Low tops</button>
   <button class="chip" style="left:214px;width:100px" data-q="high">High tops</button>
-  <h2 class="t jk" style="left:24px;top:468px;width:240px;font-size:25px">All shoes</h2>
-  <p class="t in muted rgt count" style="left:292px;top:477px;width:114px;font-size:13px" aria-live="polite">8 results</p>
+  <h2 class="t jk" id="rh" style="left:24px;top:400px;width:256px;font-size:25px">All shoes</h2>
+  <p class="t in muted rgt count" style="left:292px;top:409px;width:114px;font-size:13px" aria-live="polite">8 results</p>
   <p class="swipe-tip" id="swipe-tip"><span class="arr" aria-hidden="true">←</span> Tap + or swipe a pair left to add it to your bag</p>
   <div id="results"></div>
   <div data-nav="search" data-top="1218"></div>
@@ -122,26 +125,50 @@
 <script src="../js/m.js"></script>
 <script>
   document.getElementById('results').outerHTML = Object.entries(M_SHOES).map(([id, s], i) => `
-    <div class="res m-rise" data-id="${id}" style="top:${536 + i * 82}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
+    <div class="res m-rise" data-id="${id}" style="top:${468 + i * 82}px;--d:${.1 + i * .07}s;--m:${mSig(id).m}">
       <div class="act" aria-hidden="true"><div><b><span class="yes">+</span><span class="ok">✓</span></b><span class="yes">Add to bag</span><span class="ok">Added</span></div></div>
       <div class="slide">
       <a class="th" href="shoe.html?shoe=${id}" style="background:${s.plate}"><img src="../assets/shoes/${s.img}.png" alt="${s.name}"></a>
       <a class="nm t jk" href="shoe.html?shoe=${id}">${s.name.replace('&', '&amp;')}</a>
       <p class="meta t in muted">${s.cat.replace(' Shoes', '')} · ${money(s.price)}</p>
       <span class="cw" title="Colourway: ${mSig(id).cw.map((x) => x[0]).join(' · ')}">${mSig(id).cw.map(([n, c]) => `<i style="background:${c}"></i>`).join('')}</span>
-      <button type="button" class="add bag-btn btn-black hover-grey" data-add="${id}" aria-label="Add ${M_SHOES[id].name} to bag">+ Add</button>
+      <button type="button" class="card-add bag-btn" data-add="${id}" aria-label="Add ${M_SHOES[id].name} to bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
     </div>`).join('');
   document.querySelectorAll('.res').forEach((r) => mDecorate(r.querySelector('.th'), r.dataset.id));
 
-  // Live search: matching pairs stay bright, the rest step back; the count follows
+  // The swipe hint shows until you've added a pair from this list once (swipe or +)
+  const tipEl = document.getElementById('swipe-tip');
+  tipEl.dataset.tip = tipEl.innerHTML;
+  let usedAdd = false;
+  try { usedAdd = localStorage.getItem('vanz-card-swiped') === '1'; } catch (e) {}
+  document.addEventListener('click', (e) => { if (e.target.closest('.res .card-add')) try { localStorage.setItem('vanz-card-swiped', '1'); } catch (err) {} });
+
+  // Lay the list out: the rows in `order` from the top (under the hint, when it shows), then the footer and nav after
+  // the last one, so the page ends where the list does
+  const ROW = 82, FH = 236;
+  const layout = (order) => {
+    const tipOn = !tipEl.hidden;
+    const start = tipOn ? 440 + tipEl.offsetHeight + 14 : 440;
+    const rows = [...document.querySelectorAll('.res')];
+    rows.forEach((r) => { const k = order.indexOf(r); r.style.top = (start + Math.max(k, 0) * ROW) + 'px'; });
+    const footTop = start + Math.max(order.length, 1) * ROW - 6 + 32;
+    const foot = document.querySelector('.m-foot'), nav = document.querySelector('.m-nav'), scr = document.getElementById('scr');
+    if (foot) foot.style.top = footTop + 'px';
+    if (nav) nav.style.top = (footTop + FH) + 'px';
+    scr.style.height = (footTop + FH + 80) + 'px';
+  };
+
+  // Live search: the matching pairs move to the top and the rest leave the list; the heading and count follow.
+  // Nothing matches: say so, and show every pair underneath to pick from instead.
   const COLOR = { white: 'white chalk low', red: 'red brick low', black: 'black ink high top', orange: 'orange blue coast high top',
     yellow: 'yellow sun low', green: 'green forest low', purple: 'purple violet high top', pink: 'pink rose high top' };
   const input = document.querySelector('.search input'), count = document.querySelector('.count');
   input.addEventListener('input', (e) => {
     const words = input.value.toLowerCase().split(/\s+/).filter((w) => w && !/^(shoes?|vans)$/.test(w));
     let n = 0;
-    document.querySelectorAll('.res').forEach((r) => {
+    const all = [...document.querySelectorAll('.res')];
+    all.forEach((r) => {
       const terms = (M_SHOES[r.dataset.id].name + ' ' + COLOR[r.dataset.id] + ' canvas ' + M_SHOES[r.dataset.id].cat.replace(/'s.*/, '')).toLowerCase().split(/[\s&]+/);
       const hit = words.every((w) => terms.some((t) => t.startsWith(w.replace(/s$/, ''))));
       r.classList.toggle('miss', !hit); r.classList.toggle('hit', hit && words.length > 0); if (hit) n++;
@@ -156,13 +183,15 @@
     document.querySelector('.search').classList.toggle('has-q', input.value.length > 0);
     const txt = `${n} result${n === 1 ? '' : 's'}`;
     if (count.textContent !== txt) { count.textContent = txt; if (!e.isTrusted) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } } // typed: just update; a tapped suggestion or chip: bump
-    // nothing matched: say so right above the list (where the swipe tip sits), and the stepped-back rows can't be opened
-    const tipEl = document.getElementById('swipe-tip');
-    if (!tipEl.dataset.tip) tipEl.dataset.tip = tipEl.innerHTML;
+    // nothing matched: say so right above the list (where the swipe tip sits), with every pair below it to choose from
+    const q = input.value.trim().replace(/[<>&]/g, '');
     const none = words.length > 0 && n === 0;
     tipEl.classList.toggle('none', none);
-    tipEl.innerHTML = none ? `No pairs match “${input.value.trim().replace(/[<>&]/g, '')}”. Try a colour, like green.` : tipEl.dataset.tip;
-    document.querySelectorAll('.res').forEach((r) => { const off = words.length > 0 && r.classList.contains('miss'); r.style.pointerEvents = off ? 'none' : ''; r.toggleAttribute('aria-hidden', off); });
+    tipEl.innerHTML = none ? `Nothing matches “${q}”. Try a colour, like green, or pick a pair below.` : tipEl.dataset.tip;
+    tipEl.hidden = !none && usedAdd;
+    document.getElementById('rh').textContent = none ? 'No matches' : words.length ? `Results for “${q}”` : 'All shoes';
+    all.forEach((r) => { const off = !none && r.classList.contains('miss'); r.classList.toggle('gone', off); r.inert = off; if (none) r.classList.remove('miss'); });
+    layout(none ? all : all.filter((r) => !r.classList.contains('gone')));
     dots.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', input.value.trim().toLowerCase() === b.dataset.w.toLowerCase()));
   });
   const run = (v) => { input.value = v; input.dispatchEvent(new Event('input')); };
@@ -183,8 +212,6 @@
     const b = e.target.closest('button'); if (!b) return;
     run(b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.w);
   });
-  // Popular searches fill the box
-  document.querySelectorAll('.sugg').forEach((b) => b.addEventListener('click', () => run(b.textContent)));
   // Quick filters under them: All / Low tops / High tops (every pair is unisex); the pressed one is filled in
   const chips = [...document.querySelectorAll('.chip[data-q]')];
   chips.forEach((b) => b.addEventListener('click', () => run(b.dataset.q)));
@@ -197,13 +224,6 @@
   input.insertAdjacentHTML('afterend', '<button type="button" class="clear" aria-label="Clear search">×</button>');
   document.querySelector('.search .clear').addEventListener('click', () => { run(''); input.focus(); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { e.preventDefault(); run(''); } });
-
-  // Pairs you've hearted carry a small heart on their thumbnail (shared with the shoe, bag and desktop product pages)
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem('vanz-saved') || '[]'); } catch (e) {}
-  document.querySelectorAll('.res').forEach((r) => {
-    const id = r.dataset.id;
-  });
 
   // ---------- Swipe a result left to add it to the bag ----------
   // The row follows your finger; let go past 80px (or flick) and the pair goes in your bag (no size yet; you pick it in the bag).
@@ -265,12 +285,15 @@
   })();
 
   // Placeholder cycles through the pairs while the box is empty
-  const PH = ['Search shoes, colours and styles', ...Object.keys(M_SHOES).map((id) => `Try “${mSig(id).word.charAt(0) + mSig(id).word.slice(1).toLowerCase()}”`)];
+  const PH = ['Search shoes and colours', ...Object.keys(M_SHOES).map((id) => `Try “${mSig(id).word.charAt(0) + mSig(id).word.slice(1).toLowerCase()}”`)];
   let k = 0;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     if (document.activeElement === input || input.value) return;
     k = (k + 1) % PH.length; input.placeholder = PH[k];
   }, 2600);
+
+  // first layout: every pair, with the hint only if you haven't added from here yet
+  input.dispatchEvent(new Event('input'));
 </script>
 </body>
 </html>

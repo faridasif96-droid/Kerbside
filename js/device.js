@@ -44,10 +44,39 @@
   const short = Math.min(sw, sh);
   const phoneUA = /iPhone|iPod|Android.+Mobile|Windows Phone|Mobi/i.test(navigator.userAgent || '');
   const isPhone = short <= 760 || (phoneUA && (navigator.maxTouchPoints || 0) > 0);
-  const w = Math.min(sw, window.outerWidth || Infinity, site === 'mobile' ? window.innerWidth : Infinity);
+  // the screen's width the way it is held now (iOS always reports the portrait size, so ask which way round it is)
+  const across = matchMedia('(orientation: portrait)').matches ? short : Math.max(sw, sh);
+  // a touch tablet held upright (an iPad or Android tablet under 1024px across) would show the 1440px desktop page at
+  // about half size, with 8px text: it gets the mobile site instead, and the desktop site once it is turned sideways
+  const touchOnly = (navigator.maxTouchPoints || 0) > 0 && matchMedia('(pointer: coarse)').matches;
+  const narrowTablet = touchOnly && across < 1024;
+  const w = Math.min(across, window.outerWidth || Infinity, site === 'mobile' ? window.innerWidth : Infinity);
   if (t && !pref && window.top === window.self) {
-    if (site === 'desktop' && isPhone) { location.replace(t); return; }
+    if (site === 'desktop' && (isPhone || narrowTablet)) { location.replace(t); return; }
     if (site === 'mobile' && !isPhone && w >= 1024) { location.replace(t); return; }
+  }
+
+  // Desktop pages are laid out on a 1440px frame. On a narrower window (a 1280 or 1366px laptop, a tablet, or 1440 less
+  // its scrollbar) the frame is scaled down to fit, instead of being cut off on the right and scrolling sideways.
+  // A style tag (rather than a style on .page) so it applies before the page is drawn; it follows window resizes.
+  if (site === 'desktop') {
+    const fit = document.createElement('style');
+    fit.id = 'kb-fit';
+    document.head.appendChild(fit);
+    // the scrollbar's room is kept from the start, so the width measured now is the width the page will have
+    const GUTTER = 'html { scrollbar-gutter: stable; }';
+    fit.textContent = GUTTER;
+    const fitDesktop = () => {
+      const cw = document.documentElement.clientWidth || window.innerWidth;
+      const z = cw < 1440 ? Math.max(.5, Math.floor(cw / 1440 * 1000) / 1000) : 1;
+      window.kbZoom = z;
+      fit.textContent = GUTTER + (z < 1 ? ` .page { zoom: ${z}; }` : '');
+    };
+    fitDesktop();
+    window.addEventListener('resize', fitDesktop);
+    // the scrollbar appears once the page is taller than the window, which narrows it: fit again then
+    document.addEventListener('DOMContentLoaded', fitDesktop);
+    window.addEventListener('load', fitDesktop);
   }
 
   // manual switch link

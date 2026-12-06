@@ -45,10 +45,23 @@ window.mZoom = () => +(document.querySelector('.screen')?.style.zoom || 1);
     const w = document.documentElement.clientWidth || window.innerWidth;
     const z = w < 430 ? Math.max(.6, w / 430) : 1;
     s.style.zoom = z === 1 ? '' : String(Math.floor(z * 1000) / 1000);
+    fitType();
+  };
+  // iPhones zoom the whole page into any text box whose type is under 16px on screen. The scaled-down frame shrinks
+  // the boxes' type with it, so each box is sized up by the same amount (never below its own size) to land at 16px.
+  const fitType = (only) => {
+    const z = mZoom();
+    (only ? [only] : document.querySelectorAll('.screen :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea)')).forEach((el) => {
+      if (!el.dataset.fs) { el.style.fontSize = ''; el.dataset.fs = parseFloat(getComputedStyle(el).fontSize) || 16; }
+      const want = Math.max(+el.dataset.fs, 16 / z);
+      el.style.fontSize = want > +el.dataset.fs + .01 ? want.toFixed(2) + 'px' : '';
+    });
   };
   fitPhone();
   window.addEventListener('resize', fitPhone);
   window.addEventListener('orientationchange', fitPhone);
+  document.addEventListener('DOMContentLoaded', () => fitType());
+  document.addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches('.screen :is(input, select, textarea)')) fitType(e.target); }, true);
 })();
 
 (function () {

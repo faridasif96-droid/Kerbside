@@ -108,7 +108,7 @@
   const KEYS = [['/', 'Search'], ['S', 'Shop all pairs'], ['B', 'Your bag'], ['H', 'Home'], ['← →', 'Next / previous colour (home and product pages)'], ['?', 'Show these shortcuts']];
   document.head.insertAdjacentHTML('beforeend', `<style>
     .f-keys { margin-left: 18px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    .f-keys:hover, .f-keys:focus-visible { color: #fff; outline: none; }
+    .f-keys:hover, .f-keys:focus-visible { color: #fff; } .f-keys:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
     .kb-scrim { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(20,20,20,.45); }
     .kb-dlg { width: 380px; padding: 24px 26px 22px; border-radius: 20px; background: var(--surface); color: var(--ink); font: 400 15px/1.4 'Source Sans 3', sans-serif; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
     .kb-dlg h2 { margin: 0 0 14px; font: 400 26px/1.1 'Jockey One', sans-serif; }

@@ -221,7 +221,7 @@
       const before = els.map((el) => el.getBoundingClientRect());
       change();
       els.forEach((el, i) => {
-        const r = el.getBoundingClientRect(), dx = before[i].left - r.left, dy = before[i].top - r.top;
+        const r = el.getBoundingClientRect(), k = window.kbZoom || 1, dx = (before[i].left - r.left) / k, dy = (before[i].top - r.top) / k; // screen px → the scaled page's px (js/device.js)
         if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }],
           { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
       });

@@ -65,7 +65,8 @@
   .m-trail li { display: flex; align-items: center; gap: 6px; }
   .m-trail li + li::before { content: ''; width: 28px; height: 2px; margin: 0 10px; border-radius: 1px; background: var(--m-line); }
   .m-trail li.done + li::before { background: var(--m); }
-  .m-trail a { display: flex; align-items: center; gap: 6px; color: inherit; }
+  .m-trail a { position: relative; display: flex; align-items: center; gap: 6px; color: inherit; }
+  .m-trail a::after { content: ''; position: absolute; inset: -13px -8px; } /* 44px to tap */
   .m-trail i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--f-inter); font-style: normal;
     box-shadow: inset 0 0 0 1.5px var(--m-line); background: var(--surface); }
   .m-trail li.done i { background: var(--m); box-shadow: none; color: #fff; }
