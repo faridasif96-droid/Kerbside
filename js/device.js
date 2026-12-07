@@ -53,8 +53,7 @@
   const w = Math.min(across, window.outerWidth || Infinity, site === 'mobile' ? window.innerWidth : Infinity);
   // a computer window narrower than half the 1440px frame (720px, counting browser zoom back in) can't fit the desktop
   // page even scaled down, and would scroll sideways: the mobile site fits it
-  const zr = (window.outerWidth || 0) / (window.innerWidth || 1);
-  const narrowWin = (window.innerWidth || Infinity) * (zr > 1.1 ? Math.min(zr, 5) : 1) < 720;
+  const narrowWin = (window.innerWidth || Infinity) * zoomGuess() < 720;
   if (t && !pref && window.top === window.self) {
     if (site === 'desktop' && (isPhone || narrowTablet || narrowWin)) { location.replace(t); return; }
     if (site === 'mobile' && !isPhone && w >= 1024) { location.replace(t); return; }
@@ -73,9 +72,7 @@
       const cw = document.documentElement.clientWidth || window.innerWidth;
       // Browser zoom (Ctrl +) narrows the page in CSS pixels; scaling the frame down by that much would undo the zoom and
       // leave the text the same size. So count the zoom back in: only a window that is really narrow gets scaled.
-      // (Chrome, Edge and Safari report outerWidth unzoomed; a ratio under 1.1 is just the window's borders.)
-      const ratio = (window.outerWidth || 0) / (window.innerWidth || 1);
-      const zl = ratio > 1.1 ? Math.min(ratio, 5) : 1;
+      const zl = zoomGuess();
       const z = cw * zl < 1440 ? Math.max(.5, Math.floor(cw * zl / 1440 * 1000) / 1000) : 1;
       window.kbZoom = z;
       fit.textContent = GUTTER + (z < 1 ? ` .page { zoom: ${z}; }` : '');
@@ -85,6 +82,16 @@
     // the scrollbar appears once the page is taller than the window, which narrows it: fit again then
     document.addEventListener('DOMContentLoaded', fitDesktop);
     window.addEventListener('load', fitDesktop);
+  }
+
+  // Browser zoom, as best a page can tell: the window's outer size over the page's inner size (Chrome, Edge and Safari
+  // report the outer size unzoomed). The width alone is fooled by anything that takes room beside the page (DevTools
+  // docked at the side, an app's browser pane), while zoom scales the height by the same amount: so the height has to
+  // agree, after allowing about 120px for the browser's own toolbars. Anything under 1.1 is just the window's borders.
+  function zoomGuess() {
+    const ow = window.outerWidth || 0, oh = window.outerHeight || 0, iw = window.innerWidth || 1, ih = window.innerHeight || 1;
+    const r = Math.min(ow / iw, oh / (ih + 120));
+    return r > 1.1 ? Math.min(r, 5) : 1;
   }
 
   // manual switch link
