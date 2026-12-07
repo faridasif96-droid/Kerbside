@@ -58,6 +58,66 @@
     clear() { write([]); render(); },
   };
 
+  // Rolling digits: a price or total that changes rolls only its changed characters, like an odometer, up when the
+  // number grows and down when it shrinks (0.3s, a little stagger from the right). Screen readers get the final text
+  // straight away; the rolling copy is hidden from them. A new value mid-roll starts from the one it was heading to.
+  let rollCss = false;
+  bag.roll = (el, txt) => {
+    if (!el) return;
+    // no kerning on numbers it handles (set from the first fill): the rolling digits sit in their own slots and can't
+    // kern, so plain text kerned differently would make the number shift a pixel or two as a roll starts and lands
+    el.style.fontKerning = 'none';
+    const from = el._rollTo != null ? el._rollTo : el.textContent;
+    if (from === txt) return;
+    if (el._rollAnims) { const old = el._rollAnims; el._rollAnims = null; old.forEach((a) => a.cancel()); }
+    // only numbers roll: a first fill, a change of words ("Free" to "$5.00", "1 pair" to "2 pairs") or reduced motion just sets it
+    const words = (s) => s.replace(/[\d.,]/g, '');
+    if (!from || !/\d/.test(from) || !/\d/.test(txt) || words(from) !== words(txt) || matchMedia('(prefers-reduced-motion: reduce)').matches) { el._rollTo = null; el.textContent = txt; return; }
+    if (!rollCss) {
+      rollCss = true;
+      const st = document.createElement('style');
+      // own tag names, so the pages' span rules (row colours, the phone's absolute .qty span) never reach the pieces
+      st.textContent = 'kb-roll{display:inline-grid;justify-items:center;clip-path:inset(0)}kb-roll>kb-d{grid-area:1/1;white-space:pre}'
+        + 'kb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
+      document.head.appendChild(st);
+    }
+    const num = (s) => parseFloat(s.replace(/[^\d.]/g, '')) || 0;
+    // shared words before the number ("$", "Checkout · $") stay put; the rest lines up from the right
+    let k = 0; while (k < from.length && k < txt.length && from[k] === txt[k] && !/\d/.test(from[k])) k++;
+    const A = from.slice(k), B = txt.slice(k), up = num(txt) >= num(from), n = Math.max(A.length, B.length);
+    const a = A.padStart(n), b = B.padStart(n);
+    const sr = document.createElement('kb-sr'), vis = document.createElement('kb-n'), cells = [];
+    sr.textContent = txt; vis.setAttribute('aria-hidden', 'true'); vis.append(txt.slice(0, k));
+    for (let i = 0; i < n; i++) {
+      if (a[i] === b[i]) { if (b[i] !== ' ' || i >= n - B.length) vis.append(b[i]); continue; }
+      const c = document.createElement('kb-roll'), o = document.createElement('kb-d'), w = document.createElement('kb-d');
+      // a gained or lost digit's empty side holds a zero-width space, so the slot still sits on the text's baseline
+      o.textContent = i < n - A.length ? '​' : a[i]; w.textContent = i < n - B.length ? '​' : b[i];
+      c.append(o, w); vis.append(c); cells.push([c, o, w]);
+    }
+    el.textContent = ''; el.append(sr, vis); el._rollTo = txt;
+    // each slot eases from the old digit's width to the new one's, so a gained or lost digit (or a 1 turning into an 8)
+    // slides the price over instead of snapping it at the start or the end
+    // (CSS pixels from the used width, not the on-screen box: desktop pages are scaled to fit the window)
+    const cssW = (d) => parseFloat(getComputedStyle(d).width) || 0;
+    const widths = cells.map(([, o, w]) => [cssW(o), cssW(w)]);
+    const ease = 'cubic-bezier(0.23, 1, 0.32, 1)', dir = up ? 1 : -1;
+    el._rollAnims = [];
+    cells.reverse(); widths.reverse();
+    cells.forEach(([c, o, w], j) => {
+      const t = { duration: 320, delay: Math.min(j, 4) * 20, easing: ease, fill: 'both' };
+      // the old digit leaves with a touch of motion blur; the new one arrives out of it
+      el._rollAnims.push(
+        o.animate({ translate: ['0 0', `0 ${-100 * dir}%`], opacity: [1, 0], filter: ['blur(0)', 'blur(1.5px)'] }, t),
+        w.animate({ translate: [`0 ${100 * dir}%`, '0 0'], opacity: [0, 1, 1], filter: ['blur(1.5px)', 'blur(0)'] }, t));
+      const [wo, wn] = widths[j];
+      if (Math.abs(wo - wn) > .01) el._rollAnims.push(c.animate({ width: [wo + 'px', wn + 'px'] }, t));
+    });
+    // once it has landed, plain text again (a newer roll cancels these, and its own finish takes over)
+    const mine = el._rollAnims;
+    Promise.all(mine.map((x) => x.finished)).then(() => { if (el._rollAnims !== mine) return; el._rollAnims = null; el._rollTo = null; el.textContent = txt; }, () => {});
+  };
+
   // ---- "Removed … · Undo": a removed pair can be put back ----
   // The toast stays until Undo or × is pressed, or another pair is removed: no timer, so a slow reader never loses the undo.
   function undoToast(i, gone) {

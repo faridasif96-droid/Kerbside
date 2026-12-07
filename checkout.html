@@ -154,7 +154,7 @@
 
   /* ---------- Own design (like the mobile payment page): a soft page in the shoe's colour, each step on its own card,
      a trail from cart to confirmation that fills as you go, every pair on a soft card with its name in outline and a bin,
-     Place order carrying the total, a mailing-list tick, and numbers that bump when they change ---------- */
+     Place order carrying the total, a mailing-list tick, and numbers that roll when they change ---------- */
   .co { background: color-mix(in srgb, var(--m) 5%, var(--dk-page, #f7f7f4)); }
   .co-left { height: auto !important; gap: 24px; }
   .co-left > hr { display: none; }
@@ -213,9 +213,7 @@
   .co-help { margin: -6px 0 0; text-align: center; font-family: var(--f-ui); font-size: 13px; line-height: var(--lh-ui); color: var(--muted); }
   .co-help a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .s-note svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .bump { animation: bump .35s var(--ease-pop-soft); display: inline-block; }
-  @keyframes bump { 40% { transform: scale(1.14); color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); } }
-  @media (prefers-reduced-motion: reduce) { .bump { animation: none; } .trail li + li::before, .co-sec { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .trail li + li::before, .co-sec { transition: none; } }
 
   .back-btn { padding: 9.565px 8.29px; }
   .back-btn img { width: 30.94px; height: 28.87px; margin: -2.062px; }
@@ -332,9 +330,8 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
   // Every pair in the bag, with its size, quantity and line price
   const money = (n) => '$' + n.toFixed(2);
   const BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"/></svg>';
-  // numbers that change give a small bump
-  const set = (id, txt) => { const el = document.getElementById(id), had = el.textContent && el.textContent !== txt; el.textContent = txt;
-    if (had) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
+  // numbers that change roll their digits (js/bag.js)
+  const set = (id, txt) => vanzBag.roll(document.getElementById(id), txt);
   function drawItems() {
     const items = vanzBag.items(), t = vanzBag.totals('desktop');
     document.title = items.length > 1 ? `Checkout · ${t.n} pairs — Kerbside` : `Checkout · ${p.name} — Kerbside`;
@@ -355,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function () { // after js/bag.js (
     set('ship', t.ship ? money(t.ship) : 'Free ($0.00)');
     set('tax', money(t.tax));
     set('total', money(t.total));
-    document.getElementById('place').textContent = `Place order · ${money(t.total)}`;
+    vanzBag.roll(document.getElementById('place'), `Place order · ${money(t.total)}`);
     document.getElementById('note').textContent = `Secure checkout · ${t.ship ? money(t.ship) + ' shipping' : 'Free shipping'} · Includes ${money(t.tax)} tax`;
     // the showcase: one shoe, or the pairs side by side
     const show = document.getElementById('show'), ids = [...new Set(items.map((i) => i.id))];
