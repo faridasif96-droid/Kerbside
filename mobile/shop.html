@@ -39,6 +39,7 @@
   .card:active { transform: scale(.98); }
   .cell { position: relative; border-radius: 16px; overflow: hidden; transition: opacity .35s, filter .35s; }
   .cell.miss { opacity: .3; filter: grayscale(.9); }
+  .cell:not(.miss) { z-index: 1; } /* as the filter re-deals the grid, the pairs you asked for slide over the ones stepping back */
   .card .plate { position: absolute; left: 0; top: 0; width: 100%; height: 160px; border-radius: 16px; overflow: hidden; }
   .card .plate img { position: absolute; left: 12px; top: 0; width: 161px; height: 160px; object-fit: contain; transform: rotate(-6deg); transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover .plate img { transform: translateY(-4px) rotate(-10deg) scale(1.04); } }
@@ -144,7 +145,8 @@
     c.setAttribute('aria-label', `${c.querySelector('.nm').textContent}, ${c.querySelector('.pr').textContent}`);
   });
 
-  // filter chips: matching pairs stay, the rest step back; the count follows
+  // filter chips: matching pairs are dealt to the front (in the current sort order) and the rest step back behind
+  // them, dimmed; the count follows
   const TESTS = {
     All: () => true,
     'High tops': (p) => / High$/.test(p.name),
@@ -152,16 +154,17 @@
   };
   const chips = document.getElementById('chips'), count = document.getElementById('count'), cells = [...grid.children];
   chips.innerHTML = Object.keys(TESTS).map((k, i) => `<button type="button" class="chip" aria-pressed="${i === 0}">${k}</button>`).join('');
+  let test = TESTS.All, drawn = false;
   const apply = (chip) => {
-    const test = TESTS[chip.textContent];
+    test = TESTS[chip.textContent];
     let n = 0;
     cells.forEach((c, i) => { const hit = test(P[i]); c.classList.toggle('miss', !hit); if (hit) n++; });
     chips.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', b === chip));
     const txt = n === P.length ? `All <b>${n}</b> pairs` : `<b>${n}</b> of ${P.length} pairs`;
     if (count.innerHTML !== txt) { count.innerHTML = txt; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }
+    arrange(drawn); drawn = true;
   };
   chips.addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) apply(b); });
-  apply(chips.firstElementChild);
 
   // your colour's name, faintly behind the title
   document.getElementById('echo').textContent = (S[fav] || window.VANZ_DEFAULT).word;
@@ -175,9 +178,24 @@
     const [label, cmp] = MODES[mode];
     sortBtn.querySelector('b').textContent = label;
     sortBtn.setAttribute('aria-label', `Sort: ${label}`);
-    const order = P.map((p, i) => i).sort((a, b) => cmp(P[a], P[b]) || a - b);
-    order.forEach((idx, pos) => { cells[idx].style.order = pos; });
+    arrange(true);
   });
+  // the grid's order: pairs that match the filter first, each group in the sort's order. Cards glide to their new
+  // places (0.25s), unless it's the first draw or motion is reduced
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  function arrange(glide) {
+    const order = P.map((p, i) => i).sort((a, b) => test(P[b]) - test(P[a]) || MODES[mode][1](P[a], P[b]) || a - b);
+    const put = () => order.forEach((idx, pos) => { cells[idx].style.order = pos; });
+    if (!glide || still.matches) { put(); return; }
+    cells.forEach((el) => el.getAnimations().forEach((a) => { if (a.effect && a.effect.getKeyframes().some((k) => k.translate)) a.cancel(); }));
+    const before = cells.map((el) => el.getBoundingClientRect());
+    put();
+    cells.forEach((el, i) => {
+      const r = el.getBoundingClientRect(), z = mZoom(), dx = (before[i].left - r.left) / z, dy = (before[i].top - r.top) / z; // screen px → the scaled page's px
+      if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    });
+  }
+  apply(chips.firstElementChild);
 
   // ---------- Swipe a card left to add it to the bag ----------
   // The card follows your finger; let go past 70px (or flick) and the pair goes in your bag (no size yet; you pick it in the bag).

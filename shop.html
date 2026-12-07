@@ -71,6 +71,7 @@
   .filters .count b { color: var(--ink); font-weight: 600; }
   .p-card { transition: opacity .35s, filter .35s; }
   .p-card.miss { opacity: .28; filter: grayscale(.9); }
+  .p-card:not(.miss) { z-index: 1; } /* as the filter re-deals the grid, the pairs you asked for slide over the ones stepping back */
   @media (prefers-reduced-motion: reduce) { .title-sec h1::after { animation: none; transform: none; } }
 
   /* ---------- Own design (like the mobile shop): your colour's name echoes behind the title, soft cards tinted in each
@@ -178,7 +179,8 @@
       a.addEventListener('mouseleave', hide); a.addEventListener('blur', hide);
     });
 
-    // filter chips: matching pairs stay, the rest step back; the count follows
+    // filter chips: matching pairs are dealt to the front (in the current sort order) and the rest step back behind
+    // them, dimmed; the count follows
     const TESTS = {
       "All": () => true,
       'High tops': (p) => / High$/.test(p.name),
@@ -187,19 +189,18 @@
     const chips = [...document.querySelectorAll('.filters .chip')], cards = [...document.querySelectorAll('.p-card')];
     document.querySelector('.filters').insertAdjacentHTML('beforeend', `<span class="count" aria-live="polite"></span>`);
     const count = document.querySelector('.filters .count');
+    let test = TESTS.All, drawn = false;
     const apply = (chip) => {
-      const test = TESTS[chip.textContent.trim()] || TESTS.All;
+      test = TESTS[chip.textContent.trim()] || TESTS.All;
       let n = 0;
       cards.forEach((c, i) => { const hit = test(VANZ_PRODUCTS[i]); c.classList.toggle('miss', !hit); if (hit) n++; });
       chips.forEach((b) => { b.classList.toggle('active', b === chip); b.setAttribute('aria-pressed', b === chip); });
       const txt = n === cards.length ? `All <b>${n}</b> pairs` : `<b>${n}</b> of ${cards.length} pairs`;
       if (count.innerHTML !== txt) { const had = !!count.innerHTML; count.innerHTML = txt;
         if (had) { count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); } }
+      arrange(drawn); drawn = true;
     };
     chips.forEach((b) => b.addEventListener('click', () => apply(b)));
-    // ?f=low / ?f=high (footer "Canvas Lows" / "Canvas Highs") opens with that filter on
-    const f = new URLSearchParams(location.search).get('f');
-    apply(chips.find((b) => f && b.textContent.trim().toLowerCase().startsWith(f)) || chips[0]);
 
     // your colour's name, faintly behind the title (Brick when no colour is chosen)
     document.getElementById('echo').textContent = (VANZ_SIG[fav] || VANZ_DEFAULT).word;
@@ -219,7 +220,7 @@
     const reduceSort = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const flip = (els, change) => {
       if (reduceSort) { change(); return; }
-      els.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+      els.forEach((el) => el.getAnimations().forEach((a) => { if (a.effect && a.effect.getKeyframes().some((k) => k.translate)) a.cancel(); })); // only the glides: the dimming keeps fading
       const before = els.map((el) => el.getBoundingClientRect());
       change();
       els.forEach((el, i) => {
@@ -228,12 +229,20 @@
           { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
       });
     };
+    // the grid's order: pairs that match the filter first, each group in the sort's order (glides unless it's the first draw)
+    function arrange(glide) {
+      const P = VANZ_PRODUCTS, order = P.map((p, i) => i).sort((a, b) => test(P[b]) - test(P[a]) || MODES[mode][1](P[a], P[b]) || a - b);
+      const put = () => order.forEach((idx, pos) => { cards[idx].style.order = pos; });
+      if (glide) flip(cards, put); else put();
+    }
     sortSel.addEventListener('change', () => {
       mode = +sortSel.value;
       sortBtn.dataset.mode = mode;
-      const order = VANZ_PRODUCTS.map((p, i) => i).sort((a, b) => MODES[mode][1](VANZ_PRODUCTS[a], VANZ_PRODUCTS[b]) || a - b);
-      flip(cards, () => order.forEach((idx, pos) => { cards[idx].style.order = pos; }));
+      arrange(true);
     });
+    // ?f=low / ?f=high (footer "Canvas Lows" / "Canvas Highs") opens with that filter on
+    const f = new URLSearchParams(location.search).get('f');
+    apply(chips.find((b) => f && b.textContent.trim().toLowerCase().startsWith(f)) || chips[0]);
   })();
 </script>
 <i id="kb-built" hidden></i>
