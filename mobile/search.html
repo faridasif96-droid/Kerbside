@@ -38,6 +38,8 @@
   .res .nm { transition: color .25s; } .res:hover .nm { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   /* a search: the matches move to the top of the list and the rest leave it (no animation: it follows your typing) */
   .res.gone { visibility: hidden; pointer-events: none; }
+  /* a pair that stops matching fades out where it is; the rest glide up past it (layout below) */
+  @media (prefers-reduced-motion: no-preference) { .res { transition: opacity .15s; } .res.gone { opacity: 0; transition: opacity .15s, visibility 0s .15s; } }
   /* Add: an outline, set in 12px from the row's edge like it is from the top; it fills with the shoe's colour on hover */
   /* Add: the shared round + in the shoe's colour (js/bag.js .card-add, as on Home and Shop), centred on the row */
   .res .card-add { top: 20px; bottom: auto; right: 12px; }
@@ -148,12 +150,26 @@
 
   // Lay the list out: the rows in `order` from the top (under the hint, when it shows), then the footer and nav after
   // the last one, so the page ends where the list does
-  const ROW = 82, FH = 236;
-  const layout = (order) => {
+  // With `glide` (typing a search), rows that stay glide from where they are to their new place (0.25s), and rows that
+  // come back fade in at theirs; a row that leaves keeps its place while it fades out (.res.gone).
+  let ready = false; // the first layout (on load) doesn't glide
+  const ROW = 82, FH = 236, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const layout = (order, glide) => {
     const tipOn = !tipEl.hidden;
     const start = tipOn ? 440 + tipEl.offsetHeight + 14 : 440;
     const rows = [...document.querySelectorAll('.res')];
-    rows.forEach((r) => { const k = order.indexOf(r); r.style.top = (start + Math.max(k, 0) * ROW) + 'px'; });
+    glide = glide && !calm.matches;
+    rows.forEach((r) => {
+      const k = order.indexOf(r);
+      if (k < 0) { if (!glide) r.style.top = start + 'px'; r.dataset.out = '1'; return; }
+      const was = parseFloat(r.style.top), now = start + k * ROW, back = r.dataset.out === '1';
+      const mid = parseFloat((getComputedStyle(r).translate || '0 0').split(' ')[1]) || 0; // still gliding from the last key
+      r.getAnimations().forEach((a) => { if (!(a instanceof CSSAnimation) && !(a instanceof CSSTransition)) a.cancel(); }); // only this list's own glides and fades
+      r.style.top = now + 'px'; delete r.dataset.out;
+      if (!glide) return;
+      if (back) r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+      else if (!isNaN(was) && was + mid !== now) r.animate([{ translate: `0 ${was + mid - now}px` }, { translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    });
     const footTop = start + Math.max(order.length, 1) * ROW - 6 + 32;
     const foot = document.querySelector('.m-foot'), nav = document.querySelector('.m-nav'), scr = document.getElementById('scr');
     if (foot) foot.style.top = footTop + 'px';
@@ -192,7 +208,7 @@
     tipEl.hidden = !none && usedAdd;
     document.getElementById('rh').textContent = none ? 'No matches' : words.length ? `Results for “${q}”` : 'All shoes';
     all.forEach((r) => { const off = !none && r.classList.contains('miss'); r.classList.toggle('gone', off); r.inert = off; if (none) r.classList.remove('miss'); });
-    layout(none ? all : all.filter((r) => !r.classList.contains('gone')));
+    layout(none ? all : all.filter((r) => !r.classList.contains('gone')), ready);
     dots.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', input.value.trim().toLowerCase() === b.dataset.w.toLowerCase()));
   });
   const run = (v) => { input.value = v; input.dispatchEvent(new Event('input')); };
@@ -295,6 +311,7 @@
 
   // first layout: every pair, with the hint only if you haven't added from here yet
   input.dispatchEvent(new Event('input'));
+  ready = true;
 </script>
 <i id="kb-built" hidden></i>
 </body>

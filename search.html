@@ -79,6 +79,7 @@
   /* live results: matches stay bright, the rest step back */
   .p-card { transition: border-color .2s, transform .2s, opacity .35s, filter .35s; }
   .grid.filtering .p-card.miss { opacity: .28; filter: grayscale(.85); pointer-events: none; } /* stepped back: not clickable */
+  .grid.filtering .p-card.hit { z-index: 1; } /* as the matches glide to the front, they pass over the cards stepping back */
   /* nothing matched: say so where you are looking (above the cards), and hide the cards */
   .s-empty { width: 1280px; margin: 0 auto 8px; padding: 28px 32px; border-radius: 16px; background: var(--grey-bg); text-align: center; font-family: var(--f-jeju); font-size: 18px; line-height: 1.5; color: var(--body); }
   .s-empty b { color: var(--ink); font-weight: 400; }
@@ -216,7 +217,7 @@
   const field = document.querySelector('.q-field');
   const nameEls = cards.map((c) => c.querySelector('.name'));
   const lastCount = { v: '8 results' };
-  let sortNow = null; // set below, once the sort button is wired up
+  let sortNow = null, glide = null; // set below, once the sort button is wired up
   function run(q, typing) {
     const words = q.toLowerCase().replace(/shoes?|'s/g, '').split(/\s+/).filter(Boolean);
     let n = 0;
@@ -235,7 +236,7 @@
     grid.classList.toggle('filtering', words.length > 0);
     document.querySelectorAll('.sugg').forEach((a) => a.classList.toggle('on', a.dataset.q === q.toLowerCase().trim()));
     document.querySelectorAll('#sdots button').forEach((b) => b.setAttribute('aria-pressed', q.trim().toLowerCase() === b.dataset.w.toLowerCase()));
-    if (typeof sortNow === 'function') sortNow();
+    if (typeof sortNow === 'function') (glide ? glide(sortNow) : sortNow()); // as you type, the matches glide to the front
     cards.forEach((c) => c.toggleAttribute('aria-hidden', words.length > 0 && c.classList.contains('miss')));
     const none = words.length > 0 && n === 0, safe = q.trim().replace(/[<>&]/g, '');
     grid.classList.toggle('empty', none); empty.hidden = !none; foot.hidden = none; // the message above the cards says it once
@@ -285,8 +286,9 @@
   const reduceSort = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const flip = (els, change) => {
     if (reduceSort) { change(); return; }
-    els.forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+    // measured where the cards are now (mid-glide, if a key was pressed a moment ago), so a new glide picks up from there
     const before = els.map((el) => el.getBoundingClientRect());
+    els.forEach((el) => el.getAnimations().forEach((a) => { if (a.effect && a.effect.getKeyframes().some((k) => k.translate)) a.cancel(); })); // only the glides: the dimming keeps fading
     change();
     els.forEach((el, i) => {
       const r = el.getBoundingClientRect(), k = window.kbZoom || 1, dx = (before[i].left - r.left) / k, dy = (before[i].top - r.top) / k; // screen px → the scaled page's px (js/device.js)
@@ -298,6 +300,7 @@
     const key = (i) => mode === 1 ? P[i].price : mode === 2 ? -P[i].price : (cards[i].classList.contains('miss') ? 1 : 0);
     P.map((p, i) => i).sort((a, b) => key(a) - key(b) || a - b).forEach((idx, pos) => { cards[idx].style.order = pos; });
   };
+  glide = (change) => flip(cards, change);
   sortBtn.addEventListener('click', () => {
     mode = (mode + 1) % MODES.length;
     sortBtn.querySelector('b').textContent = MODES[mode][0];
