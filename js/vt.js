@@ -1,0 +1,67 @@
+// Shoe flies into the page: tapping a shoe card in Shop or Search morphs the card into the product page. The photo
+// grows into the big shoe and the card's colour panel grows into the product's colour plate; Back reverses it.
+// Cross-document view transitions (Chrome, Edge, Safari 18.2+); other browsers load the page as before.
+// Loaded as a plain script in <head> on shop, search and product (desktop and phone), so both handlers exist
+// before the first frame, and a <link rel="expect" href="#kb-built" blocking="render"> holds that frame until the end of
+// <body> is parsed, so the scripts have drawn the cards and the big shoe. Only those pages opt in, so every other
+// navigation is unchanged.
+(function () {
+  if (!('onpagereveal' in window)) return;
+
+  const style = document.createElement('style');
+  style.textContent = `@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }
+  ::view-transition-group(kb-shoe), ::view-transition-group(kb-wash) { animation-duration: .7s; animation-timing-function: var(--ease-drawer); }
+  ::view-transition-old(kb-shoe), ::view-transition-new(kb-shoe), ::view-transition-old(kb-wash), ::view-transition-new(kb-wash) { height: 100%; }
+}`;
+  document.head.appendChild(style);
+
+  // [card, its colour panel, its shoe photo]: desktop cards, phone Shop cards, phone Search rows
+  const LIST = [['.p-card', '.p-img', '.p-art img'], ['.cell .card', '.plate', '.plate img'], ['.res', '.th', '.th img']];
+  // [colour plate, shoe] on the product page (desktop, phone)
+  const HERO = [['#pdp .plate', '#hero-img .img-box'], ['#plate', '#photo']];
+
+  const idOf = (u) => { try { return new URL(u, location.href).searchParams.get('shoe'); } catch (e) { return null; } };
+  const inView = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+  const pair = (root, [, w, s]) => { const wash = root.querySelector(w), shoe = root.querySelector(s); return wash && shoe && inView(wash) ? [wash, shoe] : null; };
+  const fromCard = (a) => { for (const l of LIST) { const c = a.closest(l[0]); if (c) return pair(c, l); } return null; };
+  const cardFor = (id) => {
+    for (const l of LIST) for (const c of document.querySelectorAll(l[0])) {
+      const a = c.matches('a') ? c : c.querySelector('a[href*="shoe="]');
+      if (a && idOf(a.href) === id) { const p = pair(c, l); if (p) return p; }
+    }
+    return null;
+  };
+  const hero = () => { for (const [w, s] of HERO) { const p = pair(document, ['', w, s]); if (p) return p; } return null; };
+
+  let named = [], hid = [], tap = null;
+  const name = (p) => { if (!p) return; p[0].style.viewTransitionName = 'kb-wash'; p[1].style.viewTransitionName = 'kb-shoe'; named = p; };
+  // the page being left drops the heart and arrow buttons on its panel, which would stretch as the panel changes shape
+  const hideControls = () => { if (!named[0]) return; hid = [...named[0].querySelectorAll('button, [role="button"], .pn-hint')]; hid.forEach((el) => el.style.visibility = 'hidden'); };
+  const clear = () => { named.forEach((el) => el.style.removeProperty('view-transition-name')); hid.forEach((el) => el.style.removeProperty('visibility')); named = []; hid = []; };
+
+  addEventListener('click', (e) => { tap = e.target.closest && e.target.closest('a[href]'); }, true);
+
+  // Leaving: the tapped card, or else this page's own big shoe (going back, or to another colour)
+  addEventListener('pageswap', (e) => {
+    clear();
+    const to = e.activation && e.activation.entry && e.activation.entry.url;
+    if (e.viewTransition) {
+      name((tap && (!to || tap.href === to) && fromCard(tap)) || hero());
+      hideControls();
+      e.viewTransition.finished.finally(clear);
+    }
+    tap = null;
+  });
+
+  // Arriving: the product page's big shoe, or back on a list, the card of the shoe just left
+  addEventListener('pagereveal', (e) => {
+    clear();
+    if (!e.viewTransition) return;
+    const act = window.navigation && navigation.activation, from = act && act.from ? act.from.url : document.referrer;
+    const id = idOf(from);
+    name(hero() || (id && cardFor(id)));
+    e.viewTransition.finished.finally(clear);
+  });
+})();

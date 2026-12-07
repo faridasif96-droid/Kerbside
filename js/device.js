@@ -51,8 +51,12 @@
   const touchOnly = (navigator.maxTouchPoints || 0) > 0 && matchMedia('(pointer: coarse)').matches;
   const narrowTablet = touchOnly && across < 1024;
   const w = Math.min(across, window.outerWidth || Infinity, site === 'mobile' ? window.innerWidth : Infinity);
+  // a computer window narrower than half the 1440px frame (720px, counting browser zoom back in) can't fit the desktop
+  // page even scaled down, and would scroll sideways: the mobile site fits it
+  const zr = (window.outerWidth || 0) / (window.innerWidth || 1);
+  const narrowWin = (window.innerWidth || Infinity) * (zr > 1.1 ? Math.min(zr, 5) : 1) < 720;
   if (t && !pref && window.top === window.self) {
-    if (site === 'desktop' && (isPhone || narrowTablet)) { location.replace(t); return; }
+    if (site === 'desktop' && (isPhone || narrowTablet || narrowWin)) { location.replace(t); return; }
     if (site === 'mobile' && !isPhone && w >= 1024) { location.replace(t); return; }
   }
 

@@ -21,6 +21,7 @@
     const settle = () => document.getAnimations().forEach((a) => {
       if (typeof CSSAnimation === 'undefined' || !(a instanceof CSSAnimation)) return;
       if (a.animationName === 'c-peek') return; // the swipe hint is a lesson, not an entrance: it shows until you've swiped once
+      if (/^::view-transition/.test(a.effect && a.effect.pseudoElement || '')) return; // the card-to-page morph (js/vt.js)
       const t = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
       if (!t || !isFinite(t.endTime) || t.endTime > 2500 || a.playState === 'finished') return; // loops and timers (carousel progress) stay
       try { a.finish(); } catch (e) {}
@@ -240,14 +241,19 @@
     .m-nav .bag-badge { top: -6px; right: -10px; left: auto; width: auto; height: 19px; } /* beats ".m-nav span" icon sizing */
     .drawer .bag-badge, .drawer a.item .bag-badge { top: 9px; right: auto; left: 30px; width: auto; height: 19px; font: 600 11px/1 ${UI}; color: #fff; } /* beats ".drawer a.item span" label sizing */
     @media (prefers-reduced-motion: reduce) { .bag-badge.pop { animation: none; } }
+    .bag-fly { position: fixed; z-index: 2147483000; margin: 0; pointer-events: none; will-change: transform, opacity; filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .18)); }
   </style>`);
 
   function targets() {
     // aria-label starts with "Bag" (it becomes "Bag, 2 items" once the badge is shown)
     return document.querySelectorAll('.header a[aria-label^="Bag"], .m-nav [aria-label^="Bag"], .drawer a.item[href$="bag.html"]');
   }
+  let flying = 0, shownN = 0; // pairs in the air (bag.fly): the counts change as each one lands, not when it takes off
+  const shown = () => (flying ? shownN : bag.count()); // the count the page shows right now
   function render(pop) {
     const n = bag.count();
+    if (flying) return;
+    shownN = n;
     targets().forEach((t) => {
       if (getComputedStyle(t).position === 'static') t.style.position = 'relative';
       let b = t.querySelector('.bag-badge');
@@ -258,10 +264,70 @@
       if (pop && n) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
     });
     // mobile "Added to bag" sheet: View bag (n)
-    const vb = document.getElementById('view');
-    if (vb && /^View bag/.test(vb.textContent.trim())) vb.textContent = `View bag (${Math.max(n, 1)})`;
+    document.querySelectorAll('#view, .qa-view').forEach((vb) => { if (/^View bag/.test(vb.textContent.trim())) vb.textContent = `View bag (${Math.max(n, 1)})`; });
     document.dispatchEvent(new CustomEvent('vanzbag', { detail: { count: n } })); // Cart pages re-draw their lists
   }
+
+  // ---- The pair flies into the bag ----
+  // A copy of the shoe photo lifts off and is tossed along an arc into the bag: the header's bag on desktop, or on the
+  // phone the "View bag" button of the sheet that opens over the tab bar. It lands with a squash and the count ticks up.
+  // Call it just before bag.add(). Reduced motion, or no bag on screen: no flight, the count changes at once.
+  const angleOf = (el) => { // the photo's own tilt plus its frames' (rotate property and transform)
+    let a = 0;
+    for (let e = el, k = 0; e && k < 4 && e !== document.body; e = e.parentElement, k++) {
+      const cs = getComputedStyle(e), m = cs.transform, r = parseFloat(cs.rotate) || 0;
+      a += r;
+      if (m && m !== 'none') { const v = m.match(/-?[\d.e-]+/g).map(Number); a += Math.atan2(v[1], v[0]) * 180 / Math.PI; }
+    }
+    return a;
+  };
+  const flyTarget = () => {
+    const sheetBtn = document.querySelector('.chg-scrim.on.bsheet .qa-view, .chg-scrim.bsheet .qa-view, #scr.sheet-open #view');
+    if (sheetBtn) return { el: sheetBtn, size: 30 };
+    const icon = [...targets()].find((t) => { const r = t.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; });
+    return icon ? { el: icon, size: Math.min(icon.getBoundingClientRect().width, 32) * .8 } : null;
+  };
+  bag.fly = (src) => {
+    if (!src || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const R = src.getBoundingClientRect();
+    if (!R.width || R.bottom < 0 || R.top > innerHeight) return;
+    const deg = angleOf(src), th = Math.abs(deg) * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th), d = c * c - sn * sn;
+    const w = d > .3 ? (R.width * c - R.height * sn) / d : R.width, h = d > .3 ? (R.height * c - R.width * sn) / d : R.height;
+    const cs = getComputedStyle(src), img = document.createElement('img');
+    img.className = 'bag-fly'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.src = src.currentSrc || src.src;
+    Object.assign(img.style, { left: (R.left + R.width / 2 - w / 2) + 'px', top: (R.top + R.height / 2 - h / 2) + 'px', width: w + 'px', height: h + 'px',
+      objectFit: cs.objectFit, objectPosition: cs.objectPosition, borderRadius: cs.borderRadius, transform: `rotate(${deg}deg)` });
+    document.body.append(img);
+    flying++;
+    const x0 = R.left + R.width / 2, y0 = R.top + R.height / 2;
+    let t0 = null, tg = null, D = 700, done = false;
+    const land = () => {
+      if (done) return; done = true;
+      img.remove(); flying = Math.max(0, flying - 1); render(true);
+      if (tg) tg.el.animate({ scale: [1, .86, 1.08, 1] }, { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    };
+    const step = (now) => {
+      if (done) return;
+      if (t0 === null) { // decided a frame after the tap, once the page has opened its "Added" sheet or panel
+        t0 = now; tg = flyTarget();
+        if (!tg) return land();
+        const r = tg.el.getBoundingClientRect();
+        D = Math.min(760, Math.max(560, 420 + Math.hypot(r.left - x0, r.top - y0) * .4));
+      }
+      const r = tg.el.getBoundingClientRect(), x1 = r.left + r.width / 2, y1 = r.top + r.height / 2;
+      const t = Math.min(1, (now - t0) / D);
+      // a toss: an arc that rises above both ends, at an even pace across, so it falls into the bag like a thrown shoe
+      const lift = Math.max(60, Math.hypot(x1 - x0, y1 - y0) * .3), cx = (x0 + x1) / 2, cy = Math.max(Math.min(y0, y1) - lift, -30); // the top of the arc stays on screen
+      const u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+      const end = tg.size / Math.max(w, h), k = 1 - (1 - t) ** 3, s = (1 + (end - 1) * k) * (1 + .06 * Math.sin(Math.PI * Math.min(t / .25, 1)));
+      const rot = deg + (x1 >= x0 ? 1 : -1) * 24 * t;
+      img.style.transform = `translate(${x - x0}px, ${y - y0}px) rotate(${rot}deg) scale(${s})`;
+      img.style.opacity = t < .85 ? 1 : (1 - t) / .15;
+      if (t < 1) requestAnimationFrame(step); else land();
+    };
+    if (document.hidden) land(); else requestAnimationFrame(step); // a hidden tab runs no frames: count the pair at once
+  };
 
   // ---- record adds (capture phase, so it runs before the buttons navigate) ----
   document.addEventListener('click', (e) => {
@@ -274,10 +340,12 @@
     }
     if ((el = t.closest('a.bag#bag'))) {                                                              // desktop product page
       const s = document.querySelector('.s-opt.sel');
+      if (s) bag.fly(document.querySelector('#hero-img img'));
       return bag.add(shoeFrom(location.href) || shoeFrom(el.href), s && s.textContent.trim());
     }
     if ((el = t.closest('#cta.ready'))) {                                                             // mobile shoe page
       const s = document.querySelector('.size.sel');
+      bag.fly(document.getElementById('photo'));
       return bag.add(shoeFrom(location.href) || 'white', s && s.textContent.trim());
     }
     if ((el = t.closest('a')) && el.textContent.trim() === 'Remove item' && /bag\.html$/.test(location.pathname)) // mobile bag
@@ -561,7 +629,7 @@
       <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2 id="qa-done-h">Added to your bag</h2>
       <p>${p.name} · ${size} · $${p.price.toFixed(2)}</p>
-      <div class="qa-acts"><button type="button" class="ghost qa-keep">Keep shopping</button><a class="solid" href="${BAG_PAGE}">View bag (${bag.count()})</a></div>
+      <div class="qa-acts"><button type="button" class="ghost qa-keep">Keep shopping</button><a class="solid qa-view" href="${BAG_PAGE}">View bag (${shown()})</a></div>
     </div>`;
   // a pair that's already in the bag (the product page adds it itself): just say so
   bag.showAdded = (id, size, onClose) => {
@@ -609,6 +677,7 @@
       const z = e.target.closest('.chg-size');
       if (z) { size = z.dataset.size; sync(); }
       if (e.target.closest('.chg-ok') && size) {
+        bag.fly(sc.querySelector('.qa-shoe img'));
         bag.add(id, size);
         try { localStorage.setItem('vanz-size', size); } catch (err) {}
         dlg.setAttribute('aria-labelledby', 'qa-done-h');

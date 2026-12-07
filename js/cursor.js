@@ -72,6 +72,11 @@
         filter: brightness(var(--kb-b)) drop-shadow(0 0 .7px rgba(0,0,0,.75)) drop-shadow(0 0 .4px rgba(0,0,0,.5)) drop-shadow(0 3px 3px rgba(0,0,0,.26)) drop-shadow(0 9px 14px rgba(0,0,0,.16)); }
       html[data-theme="dark"] .kb-cursor { filter: brightness(var(--kb-b)) drop-shadow(0 0 .8px rgba(255,255,255,.45)) drop-shadow(0 3px 4px rgba(0,0,0,.55)) drop-shadow(0 10px 16px rgba(0,0,0,.45)); }
       .kb-cursor.on { opacity: 1; }
+      /* page transitions (js/vt.js) photograph the page: the shoe gets a layer of its own that stays live, so a frozen
+         copy never hangs where the pointer was */
+      .kb-cursor { view-transition-name: kb-cursor; }
+      ::view-transition-group(kb-cursor), ::view-transition-new(kb-cursor) { animation: none; }
+      ::view-transition-old(kb-cursor) { display: none; }
       /* it lights up over anything clickable, and flashes brighter as you click */
       .kb-cursor.hot { --kb-b: 1.14; }
       .kb-cursor.down { --kb-b: 1.32; transition: opacity .15s, filter .06s; }
