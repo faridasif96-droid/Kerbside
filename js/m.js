@@ -1,13 +1,13 @@
 // Kerbside mobile — shared bottom nav, burger drawer, and shoe catalogue.
 window.M_SHOES = {
-  white:  { name: 'Chalk Low',   cat: 'Unisex · Low top',   price: 34.99, img: 'chalk',  plate: '#bfbfbf', page: '#e6e6e6' },
-  red:    { name: 'Brick Low',   cat: 'Unisex · Low top',   price: 40.99, img: 'brick',  plate: '#cc7075', page: '#f5d6d6' },
-  black:  { name: 'Ink High',    cat: 'Unisex · High top',   price: 50.99, img: 'ink',    plate: '#474747', page: '#e0e0e0' },
-  orange: { name: 'Coast High',  cat: 'Unisex · High top',   price: 62.99, img: 'coast',  plate: '#e07347', page: '#ffdec4' },
-  yellow: { name: 'Sun Low',     cat: 'Unisex · Low top', price: 38.99, img: 'sun',    plate: '#eccb6a', page: '#fdf3d2' },
-  green:  { name: 'Forest Low',  cat: 'Unisex · Low top', price: 42.99, img: 'forest', plate: '#8fbf86', page: '#e2f0de' },
-  purple: { name: 'Violet High', cat: 'Unisex · High top', price: 55.99, img: 'violet', plate: '#a98bc4', page: '#ece3f5' },
-  pink:   { name: 'Rose High',   cat: 'Unisex · High top', price: 65.99, img: 'rose',   plate: '#e7a9b4', page: '#fbe3e8' },
+  white:  { name: 'Chalk Low',   cat: 'Unisex · Low top',   price: 39.99, img: 'chalk',  plate: '#bfbfbf', page: '#e6e6e6' },
+  red:    { name: 'Brick Low',   cat: 'Unisex · Low top',   price: 39.99, img: 'brick',  plate: '#cc7075', page: '#f5d6d6' },
+  black:  { name: 'Ink High',    cat: 'Unisex · High top',   price: 59.99, img: 'ink',    plate: '#474747', page: '#e0e0e0' },
+  orange: { name: 'Coast High',  cat: 'Unisex · High top',   price: 59.99, img: 'coast',  plate: '#e07347', page: '#ffdec4' },
+  yellow: { name: 'Sun Low',     cat: 'Unisex · Low top', price: 39.99, img: 'sun',    plate: '#eccb6a', page: '#fdf3d2' },
+  green:  { name: 'Forest Low',  cat: 'Unisex · Low top', price: 39.99, img: 'forest', plate: '#8fbf86', page: '#e2f0de' },
+  purple: { name: 'Violet High', cat: 'Unisex · High top', price: 59.99, img: 'violet', plate: '#a98bc4', page: '#ece3f5' },
+  pink:   { name: 'Rose High',   cat: 'Unisex · High top', price: 59.99, img: 'rose',   plate: '#e7a9b4', page: '#fbe3e8' },
 };
 // desktop product id → mobile shoe id (only Coast differs)
 window.mFromDesk = (id) => (id === 'orange-blue' ? 'orange' : id);

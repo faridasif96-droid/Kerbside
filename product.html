@@ -38,9 +38,6 @@
   .from { margin-top: 10px; font-family: var(--f-jeju); font-size: 15px; line-height: 1.5; color: var(--c-desc, #4a4a4a); max-width: 520px; text-wrap: pretty; }
   .from b { font-weight: 600; }
   .s-guide { color: inherit; text-decoration: underline; text-underline-offset: 3px; } .s-guide:hover { color: oklch(from var(--m, var(--ink)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
-  .rating { display: flex; align-items: center; gap: 8px; font-family: var(--f-jeju); font-size: 14px; line-height: normal; color: var(--muted); }
-  .stars { display: flex; gap: 2px; }
-  .stars img { width: 16px; height: 16px; }
   .price { font-family: var(--f-display); font-size: 32px; line-height: normal; color: var(--c-price); }
   .desc { font-family: var(--f-jeju); font-size: 16px; line-height: 1.5; color: var(--c-desc); }
 
@@ -253,10 +250,6 @@
         <p class="eyebrow" id="eyebrow"></p>
         <div class="t-row">
           <h1 id="title"></h1>
-          <div class="rating">
-            <div class="stars"><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star.svg" alt=""><img src="assets/pdp/star-half.svg" alt=""></div>
-            <span>4.5 out of 5</span>
-          </div>
         </div>
         <p class="price" id="price"></p>
         <p class="desc" id="desc"></p>

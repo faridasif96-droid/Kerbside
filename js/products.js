@@ -1,17 +1,17 @@
 // Kerbside product catalogue + shared product-grid renderer (shop & search pages).
 window.VANZ_PRODUCTS = [
-  { id: 'white',       name: 'Chalk Low',   cat: 'Unisex · Low top',   price: 34.99, img: 'chalk',  bg: '#b8b7b7',
+  { id: 'white',       name: 'Chalk Low',   cat: 'Unisex · Low top',   price: 39.99, img: 'chalk',  bg: '#b8b7b7',
     art: `<div class="f160"><div class="abs" style="left:-44.89px;top:-26px;width:255.781px;height:213px"><div style="transform:rotate(7.45deg);width:233.867px;height:184.232px;flex:none"><img class="fill" src="assets/shoes/chalk.webp" alt="Chalk Low"></div></div></div>` },
-  { id: 'red',         name: 'Brick Low',   cat: 'Unisex · Low top',   price: 40.99, img: 'brick',  bg: '#cc787b',
+  { id: 'red',         name: 'Brick Low',   cat: 'Unisex · Low top',   price: 39.99, img: 'brick',  bg: '#cc787b',
     art: `<div style="width:195.088px;height:195.088px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div class="f160" style="transform:rotate(14.56deg);flex:none"><div class="abs" style="left:-72.27px;top:-67.71px;width:304.094px;height:295.549px"><div style="transform:rotate(-9.71deg);width:264.965px;height:254.506px;flex:none"><img class="fill" src="assets/shoes/brick.webp" alt="Brick Low"></div></div></div></div>` },
-  { id: 'black',       name: 'Ink High',    cat: 'Unisex · High top',   price: 50.99, img: 'ink',    bg: '#cacaca',
+  { id: 'black',       name: 'Ink High',    cat: 'Unisex · High top',   price: 59.99, img: 'ink',    bg: '#cacaca',
     art: `<div class="f160"><div class="abs" style="left:-15px;top:-14px;width:198px;height:174px"><img src="assets/shoes/ink.webp" alt="Ink High"></div></div>` },
-  { id: 'orange-blue', name: 'Coast High',  cat: 'Unisex · High top',   price: 62.99, img: 'coast',  bg: '#f6a78d',
+  { id: 'orange-blue', name: 'Coast High',  cat: 'Unisex · High top',   price: 59.99, img: 'coast',  bg: '#f6a78d',
     art: `<div class="f160"><div class="abs" style="left:-21px;top:-14px;width:201px;height:189px"><img src="assets/shoes/coast.webp" alt="Coast High"></div></div>` },
-  { id: 'yellow',      name: 'Sun Low',     cat: 'Unisex · Low top', price: 38.99, img: 'sun',    bg: '#fff3b0' },
-  { id: 'green',       name: 'Forest Low',  cat: 'Unisex · Low top', price: 42.99, img: 'forest', bg: '#bfe3b6' },
-  { id: 'purple',      name: 'Violet High', cat: 'Unisex · High top', price: 55.99, img: 'violet', bg: '#d5c1ef' },
-  { id: 'pink',        name: 'Rose High',   cat: 'Unisex · High top', price: 65.99, img: 'rose',   bg: '#fbd5e0' },
+  { id: 'yellow',      name: 'Sun Low',     cat: 'Unisex · Low top', price: 39.99, img: 'sun',    bg: '#fff3b0' },
+  { id: 'green',       name: 'Forest Low',  cat: 'Unisex · Low top', price: 39.99, img: 'forest', bg: '#bfe3b6' },
+  { id: 'purple',      name: 'Violet High', cat: 'Unisex · High top', price: 59.99, img: 'violet', bg: '#d5c1ef' },
+  { id: 'pink',        name: 'Rose High',   cat: 'Unisex · High top', price: 59.99, img: 'rose',   bg: '#fbd5e0' },
 ];
 
 window.vanzProduct = (id) => window.VANZ_PRODUCTS.find((p) => p.id === id) || window.VANZ_PRODUCTS[0];
