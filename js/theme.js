@@ -123,7 +123,7 @@ window.kbWash = {
     snap.forEach(function (pair) {
       var el = pair[0], from = pair[1];
       var cs = getComputedStyle(el);
-      if (!el.animate || cs.position === 'static' || from === cs.backgroundColor) return;
+      if (cs.position === 'static' || from === cs.backgroundColor) return;
       var w = document.createElement('i');
       w.setAttribute('aria-hidden', 'true');
       w.style.cssText = 'position:absolute;inset:0;border-radius:inherit;background:' + from + ';z-index:-1;pointer-events:none';

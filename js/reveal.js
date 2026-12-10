@@ -4,7 +4,7 @@
 // hidden that the visitor is looking at. Off entirely under reduced motion.
 // Loaded in <head> with defer + blocking="render", so the first frame already knows what waits below.
 (function () {
-  if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // What reveals, page by page (selectors that match nothing on a page are skipped)
   const ITEMS = [
