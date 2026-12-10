@@ -12,6 +12,7 @@
 <script src="js/vt.js"></script>
 <link rel="expect" href="#kb-built" blocking="render">
 <script src="js/bag.js" defer blocking="render"></script>
+<script src="js/reveal.js" defer blocking="render"></script>
 <script>
   // The hero's entrance plays once per visit: the first time Home opens in this tab. Coming back to Home
   // (Back button, a link, a reload) shows it already in place. Set before the CSS so nothing flashes.
@@ -471,9 +472,7 @@
   .why-card .why-icon { transition: transform .3s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .why-card:hover .why-icon { transform: rotate(-8deg) scale(1.06); } }
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s var(--ease-out); }
-  .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .h-sig { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .h-sig { transition: none; } } /* sections below the fold rise in via js/reveal.js */
 
   /* ---------- More signature ---------- */
   /* section titles: a short bar in your colour draws in under them as they arrive */
@@ -991,7 +990,7 @@
   if (!('IntersectionObserver' in window)) document.documentElement.classList.add('no-io');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-    document.querySelectorAll('.catalog .section-title, .catalog .row, .kerb-photo, .kerb-text').forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+    document.querySelectorAll('.catalog .section-title').forEach((el) => io.observe(el)); // draws the title's underline; the reveal itself is js/reveal.js
   }
 
   // Add to bag on a card opens the size picker in place (js/bag.js quickAdd)
