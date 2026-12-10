@@ -1,17 +1,31 @@
-// Shoe flies into the page: tapping a shoe card in Shop or Search morphs the card into the product page. The photo
-// grows into the big shoe and the card's colour panel grows into the product's colour plate; Back reverses it.
-// Cross-document view transitions (Chrome, Edge, Safari 18.2+); other browsers load the page as before.
-// Loaded as a plain script in <head> on shop, search and product (desktop and phone), so both handlers exist
-// before the first frame, and a <link rel="expect" href="#kb-built" blocking="render"> holds that frame until the end of
-// <body> is parsed, so the scripts have drawn the cards and the big shoe. Only those pages opt in, so every other
-// navigation is unchanged.
+// One continuous site: every page change is a cross-document view transition (Chrome, Edge, Safari 18.2+; other
+// browsers load the page as before). The header and the phone's bottom nav stay put while the page under them
+// fades across and settles 8px, and tapping a shoe card in Shop or Search morphs the card into the product page:
+// the photo grows into the big shoe and the card's colour panel into the product's colour plate; Back reverses it.
+// Loaded as a plain script in <head> on every page, so the handlers exist before the first frame, and a
+// <link rel="expect" href="#kb-built" blocking="render"> holds that frame until the end of <body> is parsed, so the
+// scripts have drawn the page before it shows: nothing pops in mid-fade.
 (function () {
+  // pages download while the pointer rests on (or presses) a link, so they are already here when it's clicked
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(rules);
+  }
+
   if (!('onpagereveal' in window)) return;
 
   const style = document.createElement('style');
   style.textContent = `@media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; }
+  .header { view-transition-name: kb-head; }
+  .m-nav { view-transition-name: kb-nav; }
+  ::view-transition-group(kb-head), ::view-transition-group(kb-nav) { animation-duration: .32s; animation-timing-function: cubic-bezier(.23, 1, .32, 1); }
+  ::view-transition-old(root) { animation: kb-page-out .18s cubic-bezier(.23, 1, .32, 1) both; }
+  ::view-transition-new(root) { animation: kb-page-in .36s cubic-bezier(.23, 1, .32, 1) both; }
+  @keyframes kb-page-out { to { opacity: 0; } }
+  @keyframes kb-page-in { from { opacity: 0; translate: 0 8px; } }
   ::view-transition-group(kb-shoe), ::view-transition-group(kb-wash) { animation-duration: .7s; animation-timing-function: var(--ease-drawer); }
   ::view-transition-old(kb-shoe), ::view-transition-new(kb-shoe), ::view-transition-old(kb-wash), ::view-transition-new(kb-wash) { height: 100%; }
 }`;

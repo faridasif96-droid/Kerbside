@@ -9,7 +9,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#b9533d">
 <script src="../js/device.js" data-site="mobile"></script>
-<script src="../js/bag.js" defer></script>
+<script src="../js/vt.js"></script>
+<link rel="expect" href="#kb-built" blocking="render">
+<script src="../js/bag.js" defer blocking="render"></script>
 <script>
   // The hero's entrance plays once per visit: the first time Home opens in this tab. Coming back to Home
   // (Back button, a link, a reload) shows it already in place. Set before the CSS so nothing flashes.
@@ -587,5 +589,6 @@
     });
   })();
 </script>
+<i id="kb-built" hidden></i>
 </body>
 </html>

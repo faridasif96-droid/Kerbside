@@ -9,7 +9,9 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#b9533d">
 <script src="../js/device.js" data-site="mobile"></script>
-<script src="../js/bag.js" defer></script>
+<script src="../js/vt.js"></script>
+<link rel="expect" href="#kb-built" blocking="render">
+<script src="../js/bag.js" defer blocking="render"></script>
 <title>Your bag — Kerbside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,5 +343,6 @@ document.addEventListener('DOMContentLoaded', function () {
   draw();
 });
 </script>
+<i id="kb-built" hidden></i>
 </body>
 </html>
