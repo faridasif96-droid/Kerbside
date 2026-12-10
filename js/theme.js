@@ -5,14 +5,6 @@
    Sets on <html>: data-theme="light|dark", data-fav="<id>" (or none), and --fav-tint (the colour behind the page wash). */
 (function () {
   var d = document.documentElement;
-  // The shoe cursor (js/cursor.js): the system cursor is hidden from the very first paint (css/theme.css, html.kb-shoe),
-  // so it never flashes while a new page loads, and the shoe's picture starts loading now. If the shoe hasn't started
-  // 3s later (its picture failed to load), the system cursor comes back.
-  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    d.classList.add('kb-shoe');
-    try { var me = document.currentScript; if (me) new Image().src = new URL('../assets/cursor/shoe-cursor.webp', me.src).href; } catch (e) {}
-    setTimeout(function () { if (!window.kbShoeOn) d.classList.remove('kb-shoe'); }, 3000);
-  }
   // the wash behind each page: a colour from the shoe itself (Chalk = its warm canvas, not black)
   var TINT = { white: '#cdbf9c', red: '#bc2d2d', black: '#3a3f47', 'orange-blue': '#137ea2', yellow: '#d29f41', green: '#316736', purple: '#725284', pink: '#b56f6b' };
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : { matches: false };
