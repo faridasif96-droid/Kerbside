@@ -40,7 +40,7 @@
   .qty:focus-within, .qty:hover { border-color: color-mix(in srgb, var(--m) 45%, var(--m-line)); }
   .qty { transition: border-color .2s; }
   @keyframes pop { 40% { transform: scale(1.3); } }
-  #go { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s, scale .16s var(--ease-out); }
+  #go { background: var(--m); transition: transform .2s var(--ease-out), box-shadow .2s, filter .2s, scale .16s var(--ease-out); }
   #go:hover { background: var(--m); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { #go:hover { transform: translateY(-2px); } }
   .chg { text-align: right; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .chg:hover { text-decoration-color: var(--m); }
@@ -79,7 +79,7 @@
   @keyframes e-spin { to { transform: rotate(360deg); } }
   @keyframes e-bob { 50% { transform: translateY(-6px); } }
   .go-shop { left: 24px; top: 638px; width: 382px; height: 56px; border-radius: 10px; align-items: center; justify-content: center;
-    font-family: var(--f-sans); font-weight: 700; font-size: 17.218px; line-height: normal; transition: background .25s, transform .2s, box-shadow .2s; }
+    font-family: var(--f-sans); font-weight: 700; font-size: 17.218px; line-height: normal; transition: background .25s, transform .2s var(--ease-out), box-shadow .2s; }
   .is-empty .go-shop { display: flex; }
   .go-shop:hover { background: var(--acc) !important; box-shadow: 0 10px 22px color-mix(in srgb, var(--acc) 30%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .go-shop:hover { transform: translateY(-2px); } }
   .pick { position: absolute; overflow: hidden; width: 82px; height: 82px; border-radius: 14px; transition: box-shadow .25s; }
@@ -89,7 +89,7 @@
   .pick.mine { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pm); }
   .pick .yours { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 3px 6px; border-radius: 100px; background: var(--pm); color: #fff;
     font: 700 8px/1.2 'Inter', sans-serif; letter-spacing: .4px; text-transform: uppercase; }
-  .p-label { left: 190px; top: 728px; width: 216px; font-size: 13px; text-align: right; opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
+  .p-label { left: 190px; top: 728px; width: 216px; font-size: 13px; text-align: right; opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s var(--ease-out); }
   .p-label.on { opacity: 1; transform: none; }
   .p-label b { font-weight: 600; color: oklch(from var(--pm) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   @media (prefers-reduced-motion: reduce) { .e-ring, .e-bag { animation: none; } }
@@ -99,7 +99,7 @@
   /* Remove button beside the quantity (one pair): outlined pill with a bin icon, turns red on hover */
   .rm-one { width: 130px; height: 44px; border-radius: 100px; background: var(--surface); box-shadow: inset 0 0 0 1.5px #b8b7b7; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
     display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-inter); font-weight: 500; font-size: 15px;
-    transition: box-shadow .2s, color .2s, background .2s, transform .15s; }
+    transition: box-shadow .2s, color .2s, background .2s, transform .15s var(--ease-out); }
   .rm-one svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .rm-one:hover, .rm-one:focus-visible { color: #d0352b; box-shadow: inset 0 0 0 1.5px #d0352b; background: var(--dk-surface-2, #fdf1f0); outline: none; }
   .rm-one:active { transform: scale(.96); }

@@ -18,7 +18,7 @@
     .footer .f-motif i { position: absolute; inset: 0; background: var(--surface); -webkit-mask: var(--mask); mask: var(--mask); }
     .footer .f-dots { display: flex; gap: 8px; margin-top: 4px; }
     .footer .f-dots a { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18);
-      transition: transform .2s, box-shadow .2s; }
+      transition: transform .2s var(--ease-out), box-shadow .2s; }
     .footer .f-dots a:hover { box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(255,255,255,.7); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .footer .f-dots a:hover { transform: scale(1.25); } }
     .footer .foot-col a { position: relative; align-self: flex-start; }
     .footer .foot-col a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 2px;
@@ -34,7 +34,7 @@
     @keyframes f-hop { 40% { transform: translateY(-9px) rotate(-4deg); } }
     .footer .f-dots { position: relative; }
     .footer .f-name { position: absolute; left: 0; top: calc(100% + 10px); white-space: nowrap; font: 600 13px/1.2 'Source Sans 3', sans-serif; color: var(--c, #fff);
-      opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+      opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s var(--ease-out); pointer-events: none; }
     .footer .f-name span { color: var(--foot-muted, #a4a4a4); font-weight: 500; }
     .footer .f-name.on { opacity: 1; transform: none; }
     .footer .f-top { position: absolute; left: 50%; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #1e1e1e;

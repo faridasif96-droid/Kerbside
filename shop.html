@@ -44,7 +44,7 @@
   /* the eight colours, as dots under the intro — each jumps to its shoe */
   .swatches { display: flex; gap: 10px; margin-top: 4px; }
   .swatches a { width: 22px; height: 22px; border-radius: 50%; background: var(--m); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent;
-    transition: transform .2s, box-shadow .2s; animation: dot-in .5s var(--ease-pop) both; animation-delay: calc(var(--i) * 50ms + .2s); }
+    transition: transform .2s var(--ease-out), box-shadow .2s; animation: dot-in .5s var(--ease-pop) both; animation-delay: calc(var(--i) * 50ms + .2s); }
   .swatches a:hover { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px #b8b7b7; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .swatches a:hover { transform: scale(1.18); } }
   @keyframes dot-in { from { opacity: 0; transform: scale(.4); } }
   .title-sec h1, .title-sec p { animation: card-rise .4s var(--ease-out) both; }
@@ -61,10 +61,10 @@
   .swatch-row { display: flex; align-items: center; gap: 16px; margin-top: 8px; min-height: 26px; }
   .swatch-row .swatches { margin-top: 0; }
   .sw-lbl { font: 500 14px/1.2 var(--f-sans); color: var(--muted); white-space: nowrap; } /* says the dots open a pair (they are links, not filters) */
-  .sw-name { font: 600 14px/1.2 'Source Sans 3', sans-serif; color: var(--c); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .sw-name { font: 600 14px/1.2 'Source Sans 3', sans-serif; color: var(--c); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .2s var(--ease-out); white-space: nowrap; }
   .sw-name span { color: var(--muted); font-weight: 500; }
   .sw-name.on { opacity: 1; transform: none; }
-  .chip { transition: background .25s, color .25s, transform .15s; }
+  .chip { transition: background .25s, color .25s, transform .15s var(--ease-out); }
   .chip:active { transform: scale(.96); }
   .chip.active { background: var(--acc, var(--accent)); }
   .filters .count { margin-left: 8px; font: 500 14px/1.2 'Source Sans 3', sans-serif; color: var(--muted); white-space: nowrap; }
@@ -92,7 +92,7 @@
   .sort:hover { background: color-mix(in srgb, var(--acc) 10%, var(--dk-page, #f3f3f0)); }
   .sort span { color: var(--muted); }
   .sort b { font-weight: 400; color: var(--ink); min-width: 62px; }
-  .sort img { transition: transform .25s; }
+  .sort img { transition: transform .25s var(--ease-out); }
   /* a real menu (the chevron promises one): a native select, styled to match */
   .sort { position: relative; }
   .sort select { appearance: none; -webkit-appearance: none; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; padding: 0 22px 0 0; margin-right: -22px; outline: none; }
@@ -103,7 +103,7 @@
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
   .grid-row { display: contents; }
   .p-card { position: relative; border: 0; padding: 16px 16px 20px; background: color-mix(in srgb, var(--m) 5%, var(--dk-page, #f5f5f2));
-    transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s; }
+    transition: opacity .35s, filter .35s, background .3s, box-shadow .3s, transform .2s var(--ease-out); }
   .p-card:focus-visible { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 2px oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h), 0 14px 30px rgba(0,0,0,.06); outline: none; } .p-card:hover { background: color-mix(in srgb, var(--m) var(--hv, 9%), var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 2px oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h), 0 14px 30px rgba(0,0,0,.06); outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .p-card:hover { transform: translateY(-3px); } }
   .p-card .p-img { border-radius: 14px; }
   .p-card .p-info { padding: 0 4px; }

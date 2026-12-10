@@ -62,7 +62,7 @@ img { display: block; }
 .m-foot .mf-logo { left: 24px; top: 22px; font-size: 44px; line-height: 1.2; color: #fff; transform-origin: 30% 60%; transition: transform .35s var(--ease-pop); }
 .m-foot .mf-tag { left: 24px; top: 82px; width: 220px; font-family: var(--f-inter); font-size: 13px; line-height: 1.45; color: #a4a4a4; }
 .m-foot .mf-dots { left: 24px; top: 146px; display: flex; gap: 8px; }
-.m-foot .mf-dots a { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18); transition: transform .2s; }
+.m-foot .mf-dots a { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.18); transition: transform .2s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .m-foot .mf-dots a:hover { transform: scale(1.25); } }
 .m-foot .mf-links { left: 290px; top: 30px; display: flex; flex-direction: column; gap: 14px; }
 .m-foot .mf-links a { position: relative; align-self: flex-start; font-family: var(--f-display); font-size: 17px; line-height: 1.2; color: #fff; }
@@ -79,7 +79,7 @@ img { display: block; }
 .burger { transition: transform .25s var(--ease-pop), opacity .3s; animation: h-drop .55s var(--ease-out) .08s both; }
 .burger:active { transform: scale(.9); }
 .drawer-open .burger { opacity: 0; }
-.h-back { transition: transform .2s; animation: h-drop .55s var(--ease-out) both; }
+.h-back { transition: transform .2s var(--ease-out); animation: h-drop .55s var(--ease-out) both; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .h-back:hover { transform: translateX(-4px); } }
 .h-title::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 34px; height: 4px; border-radius: 2px; background: var(--m, var(--h-acc));
   transform: scaleX(0); transform-origin: left; animation: h-bar .6s var(--ease-out) .35s forwards; }
@@ -98,7 +98,7 @@ img { display: block; }
 .m-nav span[aria-current]::after { content: none; } /* the label under the current tab marks it now (was a dot) */
 .m-nav span[aria-current] img { position: relative; }
 @keyframes n-pop { from { transform: scale(.9); opacity: 0; } }
-.m-nav a { transition: opacity .2s, transform .2s; }
+.m-nav a { transition: opacity .2s, transform .2s var(--ease-out); }
 .m-nav a.tap img { animation: n-tap .35s var(--ease-pop); }
 @keyframes n-tap { 40% { transform: scale(.82); } }
 @media (prefers-reduced-motion: reduce) { .m-nav, .m-nav span[aria-current]::before, .m-nav span[aria-current]::after, .m-nav a.tap img { animation: none; } }
@@ -116,7 +116,7 @@ img { display: block; }
 .drawer a.item span { position: absolute; left: 60px; top: 17px; width: 174px; font-family: var(--f-display); font-size: 20px; line-height: 1.3; color: oklch(from var(--m-ink) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
 
 /* Drawer signature touches (built in js/m.js): accent from the profile colour, staggered entrance, colour tiles */
-.drawer a.item { transition: background .2s, transform .25s; }
+.drawer a.item { transition: background .2s, transform .25s var(--ease-out); }
 .drawer a.item:hover { background: color-mix(in srgb, var(--m, #121212) 8%, var(--surface)); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer a.item:hover { transform: translateX(3px); } }
 .drawer a.item.here { background: color-mix(in srgb, var(--m, #121212) 10%, var(--surface)); }
 .drawer a.item.here span { color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
@@ -194,7 +194,7 @@ img { display: block; }
 .drawer a.item img { transition: transform .35s var(--ease-pop); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer a.item:hover img { transform: translateY(-3px) rotate(-8deg); } }
 .drawer .d-lab { left: 130px; top: 468px; width: 132px; white-space: nowrap; text-align: right; font-family: var(--f-inter); font-weight: 600; font-size: 11.5px; line-height: 1.3;
-  opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; }
+  opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s var(--ease-out); }
 .drawer .d-lab.on { opacity: 1; transform: none; }
 
 /* bottom nav, more signature: your colour's pattern glows faintly around the current tab,
@@ -232,7 +232,7 @@ html.kb-seen .screen { animation: none; }
    and the footer's parts fade up one after another when it scrolls into view */
 .m-foot .mf-logo .h-l { display: inline-block; }
 .m-foot .mf-name { left: 24px; top: 166px; font-family: var(--f-inter); font-weight: 600; font-size: 11px; line-height: 1.3; color: var(--c, #fff);
-  opacity: 0; transform: translateY(3px); transition: opacity .2s, transform .2s; pointer-events: none; }
+  opacity: 0; transform: translateY(3px); transition: opacity .2s, transform .2s var(--ease-out); pointer-events: none; }
 .m-foot .mf-name.on { opacity: 1; transform: none; }
 .m-foot .mf-top { left: 198px; top: 169px; width: 34px; height: 34px; border-radius: 50%; background: #121212; box-shadow: inset 0 0 0 1px #3a3a3a;
   color: #fff; font-family: var(--f-inter); font-size: 15px; line-height: 34px; text-align: center; transition: box-shadow .25s, transform .25s var(--ease-pop), color .25s; }
@@ -248,7 +248,7 @@ html.kb-seen .screen { animation: none; }
 .drawer .df-tag::after { width: 64px; transform-origin: left; transform: scaleX(.4375); transition: transform .35s var(--ease-out); } /* 28px, stretching to 64 */
 @media (hover: hover) and (pointer: fine) { .drawer .d-foot:hover .df-tag::after { transform: none; } }
 .drawer .df-dots { left: auto; right: 24px; top: 123px; display: flex; gap: 5px; }
-.drawer .df-dots a { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); transition: transform .2s; }
+.drawer .df-dots a { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring); transition: transform .2s var(--ease-out); }
 .drawer .df-dots a:focus-visible { outline: none; } .drawer .df-dots a:hover { outline: none; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .drawer .df-dots a:hover { transform: scale(1.35); } }
 .drawer .df-copy { transition: opacity .2s; }
 .drawer .df-copy.swap { opacity: 0; }

@@ -147,7 +147,7 @@
     .sv-title span { font-family: var(--f-inter); font-size: 14px; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); margin-left: 6px; vertical-align: middle; }
     .sv-row { left: 0; width: 430px; display: flex; gap: 12px; padding: 0 24px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; scrollbar-width: none; }
     .sv-row::-webkit-scrollbar { display: none; }
-    .sv-tile { position: relative; flex: 0 0 104px; scroll-snap-align: start; transition: opacity .3s, transform .3s; }
+    .sv-tile { position: relative; flex: 0 0 104px; scroll-snap-align: start; transition: opacity .3s, transform .3s var(--ease-out); }
     .sv-tile.out { opacity: 0; transform: scale(.9); }
     .sv-tile a.pic { display: block; width: 104px; height: 104px; border-radius: 14px; overflow: hidden; }
     .sv-tile a.pic img { width: 104px; height: 104px; object-fit: cover; }

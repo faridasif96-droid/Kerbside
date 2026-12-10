@@ -112,3 +112,25 @@
     },
   };
 })();
+// A big colour change, done by the graphics card: the element takes its new background at once, and a layer of the
+// old colour on top of that background (under all its content) fades away. Fading background-color itself repaints
+// the whole area on every frame, which is what made the Home slideshow's colour changes heavy.
+// Call kbWash.before(els) before changing the colours, then kbWash.fade(snapshot) after. Only positioned elements
+// can hold the layer; give a static one a CSS background-color transition instead.
+window.kbWash = {
+  before: function (els) { return els.filter(Boolean).map(function (el) { return [el, getComputedStyle(el).backgroundColor]; }); },
+  fade: function (snap, ms) {
+    snap.forEach(function (pair) {
+      var el = pair[0], from = pair[1];
+      var cs = getComputedStyle(el);
+      if (!el.animate || cs.position === 'static' || from === cs.backgroundColor) return;
+      var w = document.createElement('i');
+      w.setAttribute('aria-hidden', 'true');
+      w.style.cssText = 'position:absolute;inset:0;border-radius:inherit;background:' + from + ';z-index:-1;pointer-events:none';
+      el.style.isolation = 'isolate'; // the layer sits above the element's own background and below everything in it
+      el.appendChild(w);
+      var a = w.animate({ opacity: [1, 0] }, { duration: ms || 900, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+      a.finished.then(function () { w.remove(); }, function () { w.remove(); });
+    });
+  },
+};

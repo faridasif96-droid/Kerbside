@@ -23,13 +23,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jockey+One&family=Jolly+Lodger&family=Source+Sans+3:wght@700&display=swap" rel="stylesheet">
 <link href="../css/m.css" rel="stylesheet">
 <style>
-  .card { left: 24px; width: 382px; height: 112px; border-radius: 14px; overflow: hidden; background: var(--m-soft); transition: transform .2s; }
+  .card { left: 24px; width: 382px; height: 112px; border-radius: 14px; overflow: hidden; background: var(--m-soft); transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
   .card .plate { position: absolute; left: 0; top: 0; width: 112px; height: 112px; border-radius: 14px; overflow: hidden; }
   .card .plate img { width: 112px; height: 112px; object-fit: cover; }
   .card .nm { position: absolute; left: 130px; top: 20px; width: 226px; font-size: 24px; }
   .card .pr { position: absolute; left: 130px; top: 65px; width: 200px; font-size: 17px; }
-  .card .chev { position: absolute; left: 352px; top: 43px; width: 20px; font-size: 24px; transition: transform .25s; }
+  .card .chev { position: absolute; left: 352px; top: 43px; width: 20px; font-size: 24px; transition: transform .25s var(--ease-out); }
   /* shoe signature: pattern on the plate, shoe tilts and the chevron nudges on hover, cw dots under the price */
   .card .plate img { transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card:hover .plate img { transform: translateY(-4px) rotate(-5deg) scale(1.05); } }
@@ -50,9 +50,9 @@
     color: transparent; -webkit-text-stroke: 1.1px var(--acc); opacity: .2; pointer-events: none; user-select: none; }
   .search { transition: border-color .2s, box-shadow .2s, background .2s; }
   .search:hover, .search:focus-visible { border-color: var(--acc); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 14%, transparent); outline: none; }
-  .search span { transition: opacity .25s, transform .25s; }
+  .search span { transition: opacity .25s, transform .25s var(--ease-out); }
   .search span.swap { opacity: 0; transform: translateY(6px); }
-  .card { transition: transform .2s, background .3s, box-shadow .3s; }
+  .card { transition: transform .2s var(--ease-out), background .3s, box-shadow .3s; }
   .card:hover, .card:focus-visible { background: color-mix(in srgb, var(--m) 8%, var(--dk-page, #f5f5f2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m) 22%, transparent); outline: none; }
   .card:active { transform: scale(.985); }
   .card .c-word { position: absolute; right: 40px; bottom: -10px; font-family: var(--f-display); font-size: 56px; line-height: 1; color: transparent;
@@ -108,7 +108,7 @@
   .kerb .pick-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 10px; }
   .kerb .pick-dot { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 0; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
   .kerb .pick-dot.def i { background: linear-gradient(135deg, #fff 0 50%, #b9533d 50% 100%); } /* Default: white pages, the Kerbside orange */
-  .kerb .pick-dot i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--sand), 0 0 0 4px transparent; transition: box-shadow .2s, transform .2s; }
+  .kerb .pick-dot i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--sand), 0 0 0 4px transparent; transition: box-shadow .2s, transform .2s var(--ease-out); }
   .kerb .pick-dot span { font: 500 12px/1 var(--f-inter); color: var(--body); }
   .kerb .pick-dot:active i { transform: scale(.92); }
   .kerb .pick-dot[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 3px var(--sand), 0 0 0 5px var(--m); }
@@ -116,7 +116,7 @@
   .kerb .pick-note { min-height: 20px; margin-top: 6px; font: 400 13px/1.4 var(--f-inter); color: var(--body); }
   .promise { left: 24px; top: 1806px; width: 382px; text-align: center; font-size: 13px; color: var(--body); }
   .hero { left: 0; top: 232px; width: 430px; height: 500px; overflow: hidden; /* edge to edge */
-    background-color: var(--h-bg, #f3f1ed); transition: background-color .8s ease; }
+    background-color: var(--h-bg, #f3f1ed); } /* colour changes fade via kbWash (js/theme.js) */
   .hero > * { position: absolute; }
   .hero .bg { inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .34; pointer-events: none; animation: hb-drift 26s ease-in-out infinite alternate; }
   @keyframes hb-drift { to { transform: scale(1.08) translate(-8px, -6px); } }
@@ -168,7 +168,7 @@
   .hero .m-sparks { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
   .m-sparks i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #fff3c4; opacity: 0;
     box-shadow: 0 0 7px 3px rgba(255,176,32,.9), 0 0 2px 1px #ffd25a; }
-  .hero .disc .tint { position: absolute; inset: 0; background: var(--h-tint, rgba(93,93,93,.51)); transition: background-color .8s ease; }
+  .hero .disc .tint { position: absolute; inset: 0; background: var(--h-tint, rgba(93,93,93,.51)); }
   .hero .disc .tex { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .18; }
   .hero .disc .motif { position: absolute; inset: 0; opacity: .35; transition: opacity .35s;
     -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%); mask-image: radial-gradient(circle, #000 35%, transparent 70%); }
@@ -205,7 +205,7 @@
      translate, so the row never reflows (no width animation) */
   .hero .dots button { transition: translate .35s var(--ease-out); }
   .hero .dots button.on ~ button { translate: 20px 0; }
-  .hero .dots button i { position: relative; display: block; width: 14px; height: 14px; transform-origin: 7px 50%; transition: transform .15s; }
+  .hero .dots button i { position: relative; display: block; width: 14px; height: 14px; transform-origin: 7px 50%; transition: transform .15s var(--ease-out); }
   .hero .dots button i::before { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 14px; border-radius: 10px; background: var(--c);
     box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgba(0,0,0,.25); clip-path: inset(-4px 16px -6px -4px round 11px); transition: clip-path .35s var(--ease-out); }
   .hero .dots button.on i::before { clip-path: inset(-4px -4px -6px -4px round 11px); }
@@ -225,7 +225,7 @@
   @keyframes hd-prog { to { transform: scaleX(1); } }
   .hero .cta { left: 90px; top: 430px; width: 250px; height: 50px; border-radius: 100px; background: var(--h-cta, #000); color: #fff;
     display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--f-sans); font-weight: 700; font-size: 17px;
-    transition: background-color .8s ease, transform .15s; }
+    transition: transform .15s var(--ease-out); }
   .hero .cta:active { transform: scale(.97); }
   @media (prefers-reduced-motion: reduce) {
     .hero .bg, .hero .disc, .hero .slide.on img, .hero .ttl .m > span, .hero .swoosh path { animation: none; }
@@ -442,7 +442,9 @@
       slides.forEach((el, i) => el.classList.toggle('on', i === n));
       btns.forEach((b, i) => { b.classList.remove('on'); b.setAttribute('aria-pressed', i === n); });
       void btns[n].offsetWidth; btns[n].classList.add('on');
+      const was = animate && cur !== -1 && window.kbWash && kbWash.before([hero, disc.querySelector('.tint'), cta]);
       [['--h-bg', t.bg], ['--h-title', t.title], ['--h-copy', t.copy], ['--h-cta', t.cta], ['--h-swoosh', t.swoosh], ['--h-tint', t.tint]].forEach(([k, v]) => hero.style.setProperty(k, window.vanzTheme ? vanzTheme.adapt(k === '--h-bg' ? 'page' : k === '--h-cta' ? 'fill' : k === '--h-tint' ? 'keep' : 'text', v) : v)); // dark mode: js/theme.js
+      if (was) kbWash.fade(was, 800);
   if (window.vanzTheme) window.addEventListener('vanzthemechange', vanzTheme.reload); // light / dark switched: this page colours itself in script, so redraw it
       const setSig = () => { disc.style.setProperty('--mask', g.mask); word.textContent = g.word; disc.classList.remove('swap'); };
       if (animate && cur !== -1) { disc.classList.add('swap'); setTimeout(setSig, 300); } else setSig();

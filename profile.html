@@ -76,17 +76,17 @@
   .fav p b { font-weight: 600; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: color .5s; }
   .fav .dots { display: flex; gap: 8px; }
   .fav button { width: 20px; height: 20px; border-radius: 50%; background: var(--c);
-    box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s, box-shadow .2s; }
+    box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3px transparent; transition: transform .2s var(--ease-out), box-shadow .2s; }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .fav button:hover { transform: scale(1.15); } }
   .fav button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--dot-ring), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
 
   .menu a.active { background: color-mix(in srgb, var(--m) 8%, var(--surface)); color: oklch(from color-mix(in srgb, var(--m) 82%, #000) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); transition: background .5s, color .5s; }
   .menu a.active::after { background: var(--m); }
-  .menu a { transition: background .2s, transform .2s; }
+  .menu a { transition: background .2s, transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .menu a:hover { transform: translateX(3px); } }
   .field input { transition: border-color .2s, box-shadow .2s; }
   .field input:focus { border-color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m) 14%, transparent); }
-  .save { transition: background .3s, transform .2s, box-shadow .2s; min-width: 220px; }
+  .save { transition: background .3s, transform .2s var(--ease-out), box-shadow .2s; min-width: 220px; }
   .save:hover { background: var(--m); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 28%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .save:hover { transform: translateY(-2px); } }
   .save.done { background: var(--m); }
 
@@ -117,13 +117,13 @@
   .sv-all { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .2s; }
   .sv-all:hover { color: oklch(from var(--m, var(--accent)) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); }
   .sv-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s; }
+  .sv-card { position: relative; display: flex; flex-direction: column; gap: 10px; transition: opacity .3s, transform .3s var(--ease-out); }
   .sv-card.out { opacity: 0; transform: scale(.94); }
   .sv-tile { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg); }
   .sv-tile img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; transform: rotate(-6deg); transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sv-card:hover .sv-tile img { transform: translateY(-5px) rotate(-10deg) scale(1.04); } }
   .sv-heart { position: absolute; right: 10px; top: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
-    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s; }
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s var(--ease-out); }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .sv-heart:hover { transform: scale(1.08); } }
   .sv-heart svg { width: 18px; height: 18px; overflow: visible; }
   .sv-heart svg path { fill: #e0303f; stroke: #e0303f; stroke-width: 2; stroke-linejoin: round; }

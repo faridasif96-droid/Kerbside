@@ -46,7 +46,7 @@
   .step.done::before { content: '✓'; }
   .cw { display: flex; gap: 5px; }
   .cw i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--dot-ring); }
-  #buy { background: var(--m); transition: transform .2s, box-shadow .2s, filter .2s, scale .16s var(--ease-out); }
+  #buy { background: var(--m); transition: transform .2s var(--ease-out), box-shadow .2s, filter .2s, scale .16s var(--ease-out); }
   #buy:hover { background: var(--m); filter: brightness(1.15); box-shadow: 0 10px 22px color-mix(in srgb, var(--m) 32%, transparent); } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { #buy:hover { transform: translateY(-2px); } }
   .edit { text-align: right; color: oklch(from var(--m) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--m) 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color .2s; }
   .edit:hover { text-decoration-color: var(--m); }
@@ -57,7 +57,7 @@
   @media (prefers-reduced-motion: reduce) { .up { animation: none; } .step { transition: none; } }
   /* remove from the summary card: the same bin button as the bag, red on hover */
   .rm { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: oklch(from var(--m-muted) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h);
-    transition: background .2s, color .2s, transform .15s; }
+    transition: background .2s, color .2s, transform .15s var(--ease-out); }
   .rm svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .rm:hover, .rm:focus-visible { background: var(--dk-surface-2, #fdf1f0); color: #d0352b; outline: none; }
   .rm:active { transform: scale(.92); }

@@ -15,7 +15,7 @@
     .header .nav a::after { content: ''; position: absolute; left: 0; right: -2px; bottom: -7px; height: 2px; border-radius: 2px;
       background: var(--h-acc); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
     .header .nav a.active::after { transform: none; } @media (hover: hover) and (pointer: fine) { .header .nav a:hover::after { transform: none; } }
-    .header .actions a { transition: transform .2s, opacity .2s; }
+    .header .actions a { transition: transform .2s var(--ease-out), opacity .2s; }
     .header .actions a:hover { opacity: 1; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .header .actions a:hover { transform: translateY(-2px); } }
     .header .h-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; display: flex; pointer-events: none;
       transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
@@ -40,7 +40,7 @@
     .header .actions a { position: relative; }
     .header .actions a::after { content: attr(aria-label); position: absolute; left: 50%; top: calc(100% + 8px); transform: translate(-50%, -4px);
       padding: 4px 9px; border-radius: 100px; background: var(--ink, #121212); color: #fff; white-space: nowrap; pointer-events: none;
-      font: 600 11px/1.2 'Inter', sans-serif; letter-spacing: .3px; opacity: 0; transition: opacity .2s, transform .2s; }
+      font: 600 11px/1.2 'Inter', sans-serif; letter-spacing: .3px; opacity: 0; transition: opacity .2s, transform .2s var(--ease-out); }
     .header .actions a:focus-visible::after { opacity: 1; } .header .actions a:hover::after { opacity: 1; } @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .header .actions a:hover::after { transform: translate(-50%, 0); } }
     .header .actions .h-me { position: absolute; right: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--h-acc);
       box-shadow: 0 0 0 2px var(--surface); animation: h-pop .45s var(--ease-pop) .5s both; }

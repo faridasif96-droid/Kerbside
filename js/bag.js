@@ -772,7 +772,7 @@
   };
   document.head.insertAdjacentHTML('beforeend', `<style>
     .card-heart { position: absolute; z-index: 4; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 50%;
-      background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; transition: transform .2s; }
+      background: var(--surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; transition: transform .2s var(--ease-out); }
     @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .card-heart:hover { transform: scale(1.08); } }
     .card-heart svg { overflow: visible; }
     .card-heart path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill .2s, stroke .2s; }
@@ -785,7 +785,7 @@
     .card-heart.ch-mr { right: 4px; top: 4px; width: 24px; height: 24px; }   .card-heart.ch-mr svg { width: 13px; height: 13px; }
     @media (prefers-reduced-motion: reduce) { .card-heart.pop svg { animation: none; } }
     .card-add { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 36px; height: 36px; border: 0; padding: 0; border-radius: 50%;
-      display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; /* text turns ink on light colours (see "readable text" above) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s; }
+      display: grid; place-items: center; background: var(--m, #1e1e1e); color: #fff; /* text turns ink on light colours (see "readable text" above) */ box-shadow: 0 2px 8px rgba(0,0,0,.16); cursor: pointer; transition: transform .15s var(--ease-out); }
     .card-add::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
     .card-add:active { transform: scale(.92); }
     .card-add:focus-visible { outline: 2px solid oklch(from var(--m, #1e1e1e) clamp(var(--l-lo), l, 1) calc(c * var(--c-k, 1)) h); outline-offset: 3px; }
