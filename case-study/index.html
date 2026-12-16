@@ -130,7 +130,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .tile[aria-pressed=true] .on{opacity:1;transform:none}
 .tile:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-4px)}.tile:hover img{transform:translateX(6px) rotate(-3deg)}}
-@media(max-width:520px){.tiles{gap:10px}.tile{min-height:0;padding:12px 12px 14px;border-radius:14px}.tile .w{top:30px;font-size:34px;-webkit-text-stroke-width:1px}.tile img{margin-top:14px}.tile .n{margin-top:10px;flex-wrap:wrap;gap:2px 8px}.tile .n b{font-size:19px}.tile .n span{font-size:13px}.tile .f{display:none}.tile .sw{margin-top:8px;font-size:12px}}
+@media(max-width:520px){.tiles{gap:10px}.tile{min-height:0;padding:12px 12px 14px;border-radius:14px}.tile .w{top:30px;font-size:34px;-webkit-text-stroke-width:1px}.tile img{margin-top:14px}.tile .n{margin-top:10px;flex-wrap:wrap;gap:2px 8px}.tile .n b{font-size:19px}.tile .n span{font-size:13px}.tile .f{font-size:13px;line-height:1.35;margin-top:4px}.tile .sw{margin-top:8px;font-size:12px}}
 .reset{all:unset;cursor:pointer;font-size:15px;color:#c9c9c9;padding:10px 14px;border:1px solid #444;border-radius:99px;min-height:24px}
 .reset:hover{color:#fff;border-color:#777}
 .reset:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -147,7 +147,14 @@ figcaption b{color:var(--ink);font-weight:600}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:48px}
 .wide{margin-top:48px}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
-.wash{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.wash-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:end}
+@media(max-width:860px){.wash-top{grid-template-columns:minmax(0,1fr)}}
+.wpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:44px}
+@media(max-width:760px){.wpair{grid-template-columns:minmax(0,1fr)}}
+.wpair figure{margin:0}.wpair figcaption{font-size:15px;color:var(--body);margin-top:12px}.wpair figcaption b{color:var(--ink)}
+.clash{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:40px}
+@media(max-width:860px){.clash{grid-template-columns:minmax(0,1fr)}}
+.clash h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}.clash p{color:var(--body);margin:0}
 .phones2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:520px;justify-self:center;width:100%}
 .phones2 .phone{border-radius:28px}.phones2 .phone img{border-radius:22px}
 @media(max-width:860px){.wash{grid-template-columns:minmax(0,1fr)}}
@@ -175,6 +182,9 @@ figcaption b{color:var(--ink);font-weight:600}
 .pair{display:grid;gap:14px}
 .pair figure{background:var(--well);border-radius:14px;padding:12px;margin:0}
 .pair img{border-radius:8px;width:100%}
+.sizes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sizes figure{margin:0;background:var(--well);border-radius:14px;padding:12px}
+.sizes img{width:100%;border-radius:10px;border:1px solid var(--line)}
 .lab{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:0 0 8px 2px}
 .alt{font-size:16px;color:var(--body);margin:10px 0 0}
 .alt b{color:var(--ink)}
@@ -257,6 +267,8 @@ figcaption b{color:var(--ink);font-weight:600}
 .next{background:var(--panel);color:#ececec;padding-bottom:24px}
 .next h2{color:#fff}
 .next .lede{color:#c9c9c9}
+.qs .lead{grid-column:1/-1}
+.qs .k{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#a8a8a8;margin-bottom:6px}
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
 @media(max-width:760px){.qs{grid-template-columns:minmax(0,1fr)}}
 .qs div{border:1px solid #3a3a3a;border-radius:18px;padding:22px}
@@ -267,8 +279,9 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .foot .logo{color:#fff;font-size:28px}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out)}
-.rv.in{opacity:1;transform:none}
+.rv{transform:translateY(16px);transition:transform .8s var(--ease-out)}
+.rv.in{transform:none}
+@media print{.rv{transform:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{transition-duration:0s!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -334,13 +347,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><b>Settle size early, then get out of the way</b><span>Size is the one real decision. Ask for it where it matters, and fill in everything else from the account.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><b>Say only what is true</b><span>No ratings without reviews, no fake urgency, and prices that follow one rule.</span></li>
       </ul>
-      <h3 style="margin:36px 0 14px">How I’d know it worked</h3>
-      <div class="targets">
-        <div><b>More pairs in the bag</b><span>add-to-bag rate, by colour, against a shop that shows colour as a row of dots</span></div>
-        <div><b>Under a minute</b><span>from a product page to a sized pair in the bag</span></div>
-        <div><b>Fewer size returns</b><span>than a shop that asks for size only on the product page</span></div>
-      </div>
-      <p class="sub" style="margin-top:12px">Targets, not results: none of this has been measured yet. How many people change the site’s colour is an early signal to watch, not the goal.</p>
+      <p class="sub" style="margin-top:28px">How I’d know it worked: add-to-bag by colour, against a shop that shows colour as a row of dots. The tests that would prove the idea, or kill it, are at the end.</p>
     </div>
   </div>
 </section>
@@ -366,20 +373,29 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 </section>
 
 <section aria-labelledby="h-wash">
-  <div class="wrap wash">
-    <div class="rv">
-      <h2 id="h-wash">Then the whole site wears it.</h2>
-      <p class="lede" style="margin-top:18px">Under the story on Home sits one question: pick your colour. The choice follows you to every page, on desktop and phone, and it is the smallest change that still reads as yours.</p>
+  <div class="wrap">
+    <div class="rv wash-top">
+      <div>
+        <h2 id="h-wash">Then the whole site wears it.</h2>
+        <p class="lede" style="margin-top:18px">Under the story on Home sits one question: pick your colour. The choice follows you to every page, on desktop and phone, and it is the smallest change that still reads as yours.</p>
+      </div>
       <ul class="facts">
         <li>A 3.5% wash of the colour on the page itself. Cards and fields stay clean so they still lift off it.</li>
-        <li>The active tab, underlines and profile dot take the accent.</li>
+        <li>The active tab, underlines, filters and profile dot take the accent, and the page’s watermark becomes its word.</li>
         <li>Chalk washes with its warm canvas, not black, because a grey page read as broken.</li>
         <li>It is set in the page head before first paint, so there is never a flash of the default.</li>
       </ul>
     </div>
-    <div class="phones2 rv">
-      <figure><div class="phone"><img src="img/ba-colour-default.webp" width="600" height="641" alt="Phone Profile screen with no colour chosen: white page, Kerbside orange accents" loading="lazy"></div><figcaption><b>Default.</b> White page, Kerbside orange.</figcaption></figure>
-      <figure><div class="phone"><img src="img/ba-colour-forest.webp" width="600" height="641" alt="The same Profile screen with Forest chosen: a faint green wash, green tab, green accents" loading="lazy"></div><figcaption><b>Forest chosen.</b> Same screen: the wash, the underline, the name and the active tab go green.</figcaption></figure>
+    <div class="wpair">
+      <figure class="rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/wash-shop-default.webp" width="1200" height="758" alt="Shop page with no colour chosen: white page, KERBSIDE watermark, orange All filter and underline" loading="lazy"></div><figcaption><b>No colour chosen.</b> White page, the KERBSIDE watermark, Kerbside orange.</figcaption></figure>
+      <figure class="rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/wash-shop-forest.webp" width="1200" height="758" alt="The same Shop page with Forest chosen: a faint green wash, FOREST watermark, green All filter and underline" loading="lazy"></div><figcaption><b>Forest chosen.</b> The same page: a green wash, FOREST in the watermark, a green filter and underline.</figcaption></figure>
+    </div>
+    <div class="clash rv">
+      <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/wash-clash.webp" width="1200" height="758" alt="Coast High product page in its own orange and blue, while the header keeps the shopper’s Forest green underline and profile dot" loading="lazy"></div>
+      <div>
+        <h3>When two colours meet.</h3>
+        <p>Your colour is Forest and you open Coast High. The pair wins on its own page: you see the shoe in its own orange and blue, because that is what you are buying. The header keeps yours, with the green Shop underline and profile dot, so the site still feels like your site.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -422,12 +438,15 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <article class="call rv">
         <div>
           <h3>Ask for size where it matters.</h3>
-          <p>Size is the shopper’s only real worry, so it gets the attention. The size you picked last time is already chosen. Add a pair from a card without one and the bag asks right there, “One more thing: your size”, instead of failing at payment. Address and contact fill in from the account, so checkout is a check, not a form.</p>
+          <p>Size is the shopper’s only real worry, so it gets the attention. Add a pair from a card and the size picker opens right there, with the size you picked last time already chosen. If a pair still has no size when you place the order, checkout asks once, “One more thing: your size”, then carries on with the order instead of failing. Address and contact fill in from the account, so checkout is a check, not a form.</p>
           <p class="for"><b>For the shopper:</b> size is the thing they worry about, so it’s settled before anything can go wrong, not after.</p>
           <p class="alt"><b>Ruled out:</b> a card’s Add to bag going straight to checkout to choose a size, as it did until 30 Nov. And a size chart at the end, which is where shoppers find out too late.</p>
           <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper, and payment errors and a guest path are not designed yet. That is the next piece of real work.</p>
         </div>
-        <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-checkout.webp" width="1600" height="1011" alt="Desktop checkout page with details already filled in" loading="lazy"></div>
+        <div class="sizes">
+          <figure><span class="lab">Adding from a card</span><img src="img/size-quick.webp" width="600" height="837" alt="Phone Pick your size sheet for Coast High, with M 8 / W 9.5 already selected from last time and Add to bag · $59.99 ready" loading="lazy"></figure>
+          <figure><span class="lab">At Place order, if a pair has no size</span><img src="img/size-onemore.webp" width="600" height="837" alt="Phone sheet headed One more thing: your size, explaining Coast High needs a size before it can be sent" loading="lazy"></figure>
+        </div>
       </article>
       <article class="call rv">
         <div>
@@ -482,7 +501,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <li><span class="jn">6</span><img src="img/j-6.webp" width="600" height="1298" alt="Delivery and payment page with the saved address and card filled in" loading="lazy"><b>Checkout</b><span class="jd">Address and card already filled in.</span><span class="jt">Tap: Place order</span></li>
       <li><span class="jn">7</span><img src="img/j-7.webp" width="600" height="1298" alt="Your order is confirmed, with order number and delivery tracker" loading="lazy"><b>Confirmed</b><span class="jd">An order number and a delivery date.</span><span class="jt done">Done: 6 taps</span></li>
     </ol>
-    <p class="note2">Walked signed in, with an address and card saved. A guest would also fill in the checkout form; that path isn’t designed yet. Two of these taps are ones I’d try to cut: steps 3 and 4. See “Could it be four taps?” below.</p>
+    <p class="note2">Walked signed in on a first purchase, with an address and card saved. On a return visit, adding from a card skips the size tap: your last size is already chosen. A guest would also fill in the checkout form; that path isn’t designed yet. Two of these taps are ones I’d try to cut: steps 3 and 4. See “Could it be four taps?” below.</p>
   </div>
 </section>
 
@@ -503,15 +522,12 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 <section id="motion" style="padding-top:0" aria-labelledby="h-motion">
   <div class="wrap">
     <div class="rv">
-      <h2 id="h-motion">Six curves for the interface.</h2>
-      <p class="lede" style="margin-top:18px">Motion is how this shop feels in the hand, so it got a system: six shared curves for the interface, each with one job, in place of 185 hand-typed ones.</p>
+      <h2 id="h-motion">The motion people notice.</h2>
+      <p class="lede" style="margin-top:18px">Motion is how this shop feels in the hand. Four moments carry it; everything else stays out of the way.</p>
     </div>
-    <div class="curves" id="curves"></div>
-
     <div class="moments">
       <div class="rv">
-        <h3 style="margin-bottom:12px">The moments people notice</h3>
-        <ul class="mlist">
+                <ul class="mlist">
           <li><b>The shoe flies into the bag</b><em>0.56–0.76s</em><span>A copy of the pair is tossed into the bag icon, which counts up as it lands. A longer throw takes a little longer.</span></li>
           <li><b>Totals roll like an odometer</b><em>0.4s</em><span>Only the digits that changed roll: up when the total grows, down when it shrinks. Screen readers get the final value.</span></li>
           <li><b>Filters re-deal the cards</b><em>0.25s</em><span>Matching pairs glide to the front past the dimmed ones; a new keystroke picks up mid-glide.</span></li>
@@ -521,7 +537,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <div class="odo rv" aria-labelledby="odo-h">
         <div class="item">
           <div class="thumb"><img src="img/s-coast.webp" width="560" height="560" alt=""></div>
-          <div><div class="nm" id="odo-h">Coast High</div><div class="sm">High top · Size 9 · $59.99</div></div>
+          <div><div class="nm" id="odo-h">Coast High</div><div class="sm">High top · M 8 / W 9.5 · $59.99</div></div>
           <div class="step"><button type="button" id="minus" aria-label="One fewer pair">−</button><output id="qty" aria-live="off">1</output><button type="button" id="plus" aria-label="One more pair">+</button></div>
         </div>
         <div class="tot"><span>Total</span><span class="roll" id="roll" aria-hidden="true"></span><span class="sr" id="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span></div>
@@ -541,10 +557,10 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <ol class="loop">
         <li><b>Build both sites in a day</b><span>Desktop, phone and a working checkout on 28 Nov, so the reviews were of a real thing, not a mock-up.</span></li>
         <li><b>Review against the brief</b><span>Three rounds of design review against the brief brought the in-place size picker, real order numbers, unisex labels and the honest-store changes.</span></li>
-        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out: the size sheet now closes in 0.2s instead of 0.81s.</span></li>
+        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out. The size sheet now closes in 0.2s instead of 0.81s, and six shared curves for the interface replaced 185 hand-typed ones.</span></li>
         <li><b>Cut what doesn’t earn its place</b><span>The shoe cursor, a first try at page transitions, and a star rating with nothing behind it.</span></li>
       </ol>
-      <h3 style="margin:32px 0 12px">Checked before it shipped</h3>
+      <h3 style="margin:32px 0 12px">Checked before calling it done</h3>
       <ul class="facts" id="checks"></ul>
     </div>
   </div>
@@ -557,9 +573,8 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <p class="lede" style="margin-top:18px">Kerbside hasn’t met a real shopper yet, so none of this is proven. These are the questions I’d put to people first, and how I’d know.</p>
     </div>
     <div class="qs">
-      
-      <div class="rv"><b>Does a colour story sell a pair?</b><p>Test product pages with and without “Why Coast?”. <em>Measure add-to-bag by colour, not overall. This is the test that says whether the idea works.</em></p></div>
-      <div class="rv"><b>Do people find “pick your colour”?</b><p>It lives under the story on Home and in Profile. I’d watch five first visits and count who changes it without a prompt. <em>If fewer than half do, it moves higher.</em></p></div>
+      <div class="rv lead"><span class="k">The test that decides it</span><b>Does a colour story sell a pair?</b><p>Put two versions in front of shoppers: this shop, and the same shop with colour as a row of dots and no stories. Measure add-to-bag by colour, not overall. <em>If the colour-story version doesn’t lift it, the colours are decoration, and the shop should go back to plain.</em></p></div>
+      <div class="rv"><b>Do people find “pick your colour”?</b><p>It lives under the story on Home and in Profile. I’d watch five first visits and count who changes it without a prompt. It’s an early signal, not the goal. <em>If fewer than half do, it moves higher.</em></p></div>
       <div class="rv"><b>Is the account-first checkout fair to guests?</b><p>Design the guest path and time both. <em>The guest path should add one screen, not five.</em></p></div>
       <div class="rv"><b>Could it be four taps?</b><p>Let tapping a size add the pair, and put Checkout on the Added sheet. That drops Add to bag and the Bag page from the path. <em>Test whether people miss checking the bag; if they don’t, the two taps go.</em></p></div>
     </div>
@@ -606,7 +621,7 @@ const C = [
 const DEF = { a: '#b9533d', al: '#e08a74' };
 
 const tiles = document.getElementById('tiles');
-tiles.innerHTML = C.map((c) => `<button class="tile rv" type="button" data-id="${c.id}" aria-pressed="false" style="--t:${c.t};--c:${c.hex}">
+tiles.innerHTML = C.map((c) => `<button class="tile rv" type="button" data-id="${c.id}" aria-pressed="false" style="--t:${c.t};--c:${c.a}">
   <span class="on">Wearing it</span><span class="w" aria-hidden="true">${c.word}</span>
   <img src="img/s-${c.id}.webp" width="560" height="560" alt="" loading="lazy">
   <span class="n"><b>${c.name}</b><span>$${c.price.toFixed(2)}</span></span>
@@ -629,27 +644,6 @@ tiles.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if
 document.getElementById('reset').addEventListener('click', () => wear(null));
 let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
 if (saved) wear(saved);
-
-// easing curves
-const E = [
-  ['--ease-out', [.23, 1, .32, 1], 'Most of the interface.'],
-  ['--ease-drawer', [.32, .72, 0, 1], 'Drawers and sheets.'],
-  ['--ease-in-out', [.77, 0, .175, 1], 'Across the screen and back.'],
-  ['--ease-pop-soft', [.2, .9, .3, 1.25], 'Picks and counters.'],
-  ['--ease-pop', [.2, .9, .3, 1.4], 'Badges, the logo.'],
-  ['--ease-pop-strong', [.2, .9, .3, 1.6], 'The heart, success ticks.'],
-];
-const cv = document.getElementById('curves');
-cv.innerHTML = E.map(([n, b, d]) => {
-  const [x1, y1, x2, y2] = b, Y = (y) => 100 - y * 70 - 15;
-  return `<div class="curve rv" tabindex="0" style="--e:cubic-bezier(${b.join(',')})">
-    <svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 ${Y(0)}H200M0 ${Y(1)}H200"/><path class="p" vector-effect="non-scaling-stroke" d="M0 ${Y(0)}C${x1 * 200} ${Y(y1)} ${x2 * 200} ${Y(y2)} 200 ${Y(1)}"/></svg>
-    <div class="track"><span class="ball"></span></div>
-    <b>${n.slice(2).replace(/-/g, ' ')}</b><p>${d}</p></div>`;
-}).join('');
-const sizeTracks = () => cv.querySelectorAll('.curve').forEach((c) => c.style.setProperty('--tw', c.querySelector('.track').clientWidth + 'px'));
-const tro = new ResizeObserver(sizeTracks); tro.observe(cv);
-
 
 // odometer
 const roll = document.getElementById('roll'), sr = document.getElementById('sr'), qo = document.getElementById('qty');
@@ -687,11 +681,11 @@ document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${
 
 // select a screen to see it full size
 const lb = document.getElementById('lb'), lbi = document.createElement('img'); lb.append(lbi); // made here, so no empty <img> ships in the markup
-const shots = () => document.querySelectorAll('.browser img, .phone img, .pair img, .journey img');
+const shots = () => document.querySelectorAll('.browser img, .phone img, .pair img, .journey img, .sizes img');
 shots().forEach((im) => { im.classList.add('zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); if (!im.getAttribute('aria-label')) im.setAttribute('aria-label', (im.alt || 'Screen') + ', view full size'); });
 const openLb = (im) => { lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; if (lb.showModal) lb.showModal(); };
-document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img, .pair img, .journey img'); if (im) openLb(im); });
-document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img, .pair img, .journey img')) { e.preventDefault(); openLb(e.target); } });
+document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img, .pair img, .journey img, .sizes img'); if (im) openLb(im); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img, .pair img, .journey img, .sizes img')) { e.preventDefault(); openLb(e.target); } });
 lb.addEventListener('click', () => lb.close());
 
 // reveal on scroll
