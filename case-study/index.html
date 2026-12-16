@@ -216,7 +216,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .jd{font-size:14px;line-height:1.35;color:var(--body);margin-top:4px}
 .jt{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--acc);transition:color .4s}
 .jt.done{color:var(--ink)}
-.day1{margin:36px 0 0;max-width:820px}.day1 figcaption{font-size:15px;color:var(--body);margin-top:12px}.day1 figcaption b{color:var(--ink)}
+.day1{margin:36px 0 0;max-width:820px}.day1 figcaption{max-width:none;font-size:15px;color:var(--body);margin-top:12px}.day1 figcaption b{color:var(--ink)}
 .ret{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;max-width:640px}
 .ret img{width:100%;border-radius:16px;border:1px solid var(--line)}.ret h3{font-size:22px;margin-bottom:6px}.ret p{margin:0;color:var(--body);font-size:15px}
 .note2{margin-top:18px;font-size:15px;color:var(--muted)}
@@ -570,7 +570,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <p class="lede" style="margin-top:18px">Kerbside hasn’t met a real shopper yet, so none of this is proven. These are the questions I’d put to people first, and how I’d know.</p>
     </div>
     <div class="qs">
-      <div class="rv lead"><span class="k">The test that decides it</span><b>Does a colour story sell a pair?</b><p>An unmoderated test, two groups of about 15 people who own canvas shoes. One gets this shop; the other the same shop with colour as a row of dots and no stories. The task: “Pick a pair you’d buy and put it in your bag.” Measure how many finish with a pair in the bag, and ask how sure they are of the colour, 1 to 5. <em>If the colour-story group doesn’t finish more often by at least 20 points, or isn’t clearly surer, the colours are decoration, and the shop goes back to plain.</em></p></div>
+      <div class="rv lead"><span class="k">The test that comes first</span><b>Does a colour story sell a pair?</b><p>An unmoderated test, two groups of about 15 people who own canvas shoes. One gets this shop; the other the same shop with colour as a row of dots and no stories. The task: “Pick a pair you’d buy and put it in your bag.” Measure how many finish with a pair in the bag, and ask how sure they are of the colour, 1 to 5. At 15 a group this is a first, directional check, not proof: each person is about 7 points. <em>If at least three more people in the colour-story group finish with a pair, and they’re surer of the colour, it earns a larger test. If not, the colours are decoration, and the shop goes back to plain.</em></p></div>
       <div class="rv"><b>Do people find “pick your colour”?</b><p>It lives under the story on Home and in Profile. I’d watch five first visits and count who changes it without a prompt. It’s an early signal, not the goal. <em>If fewer than half do, it moves higher.</em></p></div>
       <div class="rv"><b>Is the account-first checkout fair to guests?</b><p>Design the guest path and time both. <em>The guest path should add one screen, not five.</em></p></div>
       <div class="rv"><b>Could it be four taps?</b><p>Let tapping a size add the pair, and put Checkout on the Added sheet. That drops Add to bag and the Bag page from the path. <em>Test whether people miss checking the bag; if they don’t, the two taps go.</em></p></div>
@@ -672,7 +672,7 @@ const K = [
   ['A menu you can leave', 'The phone menu says whether it is open, keeps Tab inside, and Escape returns focus to its button.'],
   ['Reduced motion respected', 'Moves and rolls switch off; reveals still show their content, just without travelling.'],
   ['Numbers that hold still', 'Prices use tabular digits, and screen readers hear the final total, not rolling digits.'],
-  ['A quarter of the weight', 'Shoe photos and the hero moved to WebP, with transparency kept: pages weigh about a quarter of what they did.'],
+  ['A third of the weight', 'Shoe photos and the hero moved to WebP, with transparency kept. Measured on five pages, they weigh about a third of what they did; Shop and the phone’s Home, a fifth.'],
 ];
 document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${h}.</b> ${p}</span></li>`).join('');
 
