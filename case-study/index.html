@@ -8,7 +8,9 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kerbside: a shoe shop that wears your colour">
 <meta property="og:description" content="A product design case study: Kerbside, a concept shop for one canvas sneaker in eight colours, where colour is the whole system. Desktop and phone, light and dark.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:url" content="https://kerbside-shoes.vercel.app/case-study/">
+<meta property="og:image" content="https://kerbside-shoes.vercel.app/case-study/img/og.jpg">
+<link rel="canonical" href="https://kerbside-shoes.vercel.app/case-study/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kerbside product page: Coast High, an orange and blue high top, on a wave pattern with its size grid">
 <meta name="twitter:card" content="summary_large_image">
@@ -73,6 +75,9 @@ section{padding:clamp(72px,10vw,128px) 0}
 .brief b{display:block;color:var(--acc-s);font-weight:700;margin-bottom:2px;transition:color .4s}
 @media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
 .meta dt{font-size:14px;color:var(--muted)}
+.try{display:inline-block;margin-top:4px;color:var(--acc-s);text-decoration:underline;text-underline-offset:3px;font-weight:700}.try:hover{text-decoration-thickness:2px}
+.next .try{color:oklch(from var(--al) max(l,.78) c h)} /* the closing band is dark in both modes */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .meta dd{margin:2px 0 0;font-weight:600;font-size:16px;line-height:1.35}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,290px);gap:clamp(16px,2.4vw,32px);align-items:end;margin-top:clamp(36px,5vw,60px)}
 .hint{font-size:14px;color:var(--muted);margin:14px 0 0}
@@ -330,7 +335,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
         <div><dt>Role</dt><dd>Product design and direction, built with Claude</dd></div>
         <div><dt>Timeline</dt><dd>28 Nov to 10 Dec 2026 · 71 commits</dd></div>
         <div><dt>Scope</dt><dd>Desktop and phone sites, light and dark, 18 pages</dd></div>
-        <div><dt>Status</dt><dd>Working concept. No orders are processed.</dd></div>
+        <div><dt>Status</dt><dd>Working concept. No orders are processed. <a class="try" href="https://kerbside-shoes.vercel.app/" target="_blank" rel="noopener">Try the working shop<span aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span></a></dd></div>
     </dl>
     <div class="brief">
       <p><b>The problem.</b> Eight colours of one shoe, sold to people who already know the shoe. A row of dots made them all look the same.</p>
@@ -598,7 +603,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
     </div>
     <div class="foot">
       <span class="logo">Kerbside</span>
-      <span>Concept project. Current screens captured from the working build on 15 Dec 2026; “before” screens from earlier versions in its history. Kerbside isn’t a real shop, and no orders are processed.</span>
+      <span>Concept project. Current screens captured from the working build on 15 Dec 2026; “before” screens from earlier versions in its history. Kerbside isn’t a real shop, and no orders are processed. <a class="try" href="https://kerbside-shoes.vercel.app/" target="_blank" rel="noopener">Try it yourself<span aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span></a></span>
     </div>
   </div>
 </section>
