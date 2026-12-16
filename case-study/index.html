@@ -492,7 +492,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   </div>
 </section>
 </main>
-<dialog id="lb" aria-label="Screen at full size"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
+<dialog id="lb" aria-label="Screen at full size"><button type="button" id="lbx" aria-label="Close">×</button></dialog>
 
 <script>
 {
@@ -625,7 +625,7 @@ const K = [
 document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${h}.</b> ${p}</span></li>`).join('');
 
 // select a screen to see it full size
-const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+const lb = document.getElementById('lb'), lbi = document.createElement('img'); lb.append(lbi); // made here, so no empty <img> ships in the markup
 const shots = () => document.querySelectorAll('.browser img, .phone img');
 shots().forEach((im) => { im.classList.add('zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); if (!im.getAttribute('aria-label')) im.setAttribute('aria-label', (im.alt || 'Screen') + ', view full size'); });
 const openLb = (im) => { lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; if (lb.showModal) lb.showModal(); };
