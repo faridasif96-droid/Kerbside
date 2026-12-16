@@ -83,6 +83,20 @@ section{padding:clamp(72px,10vw,128px) 0}
 .pull{font-family:var(--f-d);font-size:clamp(26px,3vw,36px);line-height:1.3;margin:28px 0 0;color:var(--ink)}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 
+.persona{display:grid;gap:12px;margin-top:8px}
+.persona p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;color:var(--body);font-size:16px}
+.persona b{color:var(--ink);font-weight:700}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.targets div{border-top:3px solid var(--a);padding-top:12px;transition:border-color .4s}
+.targets b{display:block;font-family:var(--f-d);font-weight:400;font-size:22px;line-height:1.1}
+.targets span{display:block;font-size:15px;color:var(--body);margin-top:4px;line-height:1.4}
+@media(max-width:560px){.targets{grid-template-columns:minmax(0,1fr)}}
+.loop{list-style:none;margin:0;padding:0;counter-reset:l;display:grid;gap:0}
+.loop li{counter-increment:l;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.loop li::before{content:counter(l);grid-row:1/3;width:28px;height:28px;border-radius:50%;background:var(--a);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;transition:background .4s}
+.loop b{font-weight:700}
+.loop span{color:var(--body);font-size:16px}
+
 /* signatures */
 .sig{background:var(--panel);color:#ececec;padding-bottom:clamp(56px,8vw,96px)}
 .sig h2{color:#fff}
@@ -174,19 +188,6 @@ figcaption b{color:var(--ink);font-weight:600}
 .ball{position:absolute;top:-5px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .9s var(--e)}
 .curve:hover .ball,.curve:focus-visible .ball,.curve.play .ball{transform:translateX(calc(var(--tw,200px) - 16px))}
 .curve:focus-visible{box-shadow:0 0 0 3px var(--acc)}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:64px;align-items:start}
-@media(max-width:860px){.nums{grid-template-columns:minmax(0,1fr)}}
-.bars{display:grid;gap:22px}
-.bar-l{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin-bottom:6px}
-.bar-l b{font-weight:600}
-.bar-r{display:grid;gap:6px}
-.bar-r div{height:30px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap}
-.bar-r .was{background:var(--well);color:var(--muted)}
-.bar-r .now{background:var(--a);color:#fff;transition:background .4s}
-.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.big div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.big b{display:block;font-family:var(--f-d);font-weight:400;font-size:clamp(40px,4.4vw,54px);line-height:1;color:var(--acc);transition:color .4s}
-.big span{display:block;font-size:15px;color:var(--body);margin-top:8px;line-height:1.4}
 .moments{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:64px;align-items:center}
 @media(max-width:860px){.moments{grid-template-columns:minmax(0,1fr)}}
 .mlist{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -213,23 +214,6 @@ figcaption b{color:var(--ink);font-weight:600}
 .roll .col span{height:1em}
 .odo .hint{font-size:14px;color:var(--muted);margin:14px 0 0}
 
-/* process */
-.days{display:grid;gap:10px;margin-top:48px}
-.day{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
-.day time{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.day .b{display:flex;align-items:center;gap:14px;min-height:44px}
-.day .fill{height:30px;border-radius:7px;background:var(--a);flex:none;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;color:#fff;font-size:14px;font-weight:700;min-width:30px;transition:background .4s}
-.day .txt{font-size:15px;color:var(--body);line-height:1.35}
-@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:4px}.day .b{flex-wrap:wrap;gap:8px}}
-
-/* craft */
-.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
-@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.checks{grid-template-columns:minmax(0,1fr)}}
-.checks div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.checks b{display:block;font-family:var(--f-d);font-weight:400;font-size:22px;line-height:1.1;margin-bottom:6px}
-.checks p{margin:0;font-size:16px;color:var(--body)}
-
 /* next */
 .next{background:var(--panel);color:#ececec;padding-bottom:24px}
 .next h2{color:#fff}
@@ -255,7 +239,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   <div class="wrap">
     <a class="logo" href="#start" aria-label="Kerbside case study, back to top">Kerbside</a>
     <nav class="scroll" aria-label="Sections">
-      <a href="#problem">Problem</a><a href="#colour">Colour system</a><a href="#screens">Screens</a><a href="#decisions">Decisions</a><a href="#motion">Motion</a><a href="#process">Process</a><a href="#next">Next</a>
+      <a href="#who">Who it's for</a><a href="#decisions">Decisions</a><a href="#colour">Colour system</a><a href="#motion">Motion</a><a href="#how">How it was made</a><a href="#next">Next</a>
     </nav>
   </div>
 </header>
@@ -268,7 +252,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <h1 id="h1">A shoe shop that <em>wears your colour.</em></h1>
       <p class="lede">Kerbside sells one canvas sneaker, low or high, in eight colours. With nothing else to tell the pairs apart, colour became the whole system: each one has a place it came from, a word, a pattern and an accent, and the site takes on whichever you choose.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Product design and front-end build</dd></div>
+        <div><dt>Role</dt><dd>Product design and direction, built with Claude</dd></div>
         <div><dt>Timeline</dt><dd>28 Nov to 10 Dec 2026 · 71 commits</dd></div>
         <div><dt>Scope</dt><dd>Desktop and phone sites, light and dark, 18 pages</dd></div>
         <div><dt>Status</dt><dd>Working concept. No orders are processed.</dd></div>
@@ -282,20 +266,97 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   <div class="kerb" aria-hidden="true"></div>
 </section>
 
-<section id="problem" aria-labelledby="h-problem">
+<section id="who" aria-labelledby="h-who">
   <div class="wrap split">
     <div class="rv">
-      <h2 id="h-problem">Eight products with one difference.</h2>
+      <h2 id="h-who">For people who know the shoe and shop for the colour.</h2>
       <p class="pull">Every pair is the same shoe. So choosing a colour had to feel like choosing who you are, not ticking a swatch.</p>
     </div>
     <div class="rv">
-      <p class="lede">Most sneaker shops treat colour as a variant: a row of dots under the real product. At Kerbside the dots <i>are</i> the product. Two cuts, two prices, eight colours. If the colour picker stays a row of dots, the shop has nothing to say.</p>
-      <p class="lede">I set myself three goals before drawing anything:</p>
+      <p class="lede">I didn't run research for this concept. This is the shopper I designed for, written down first so every later call could be checked against it.</p>
+      <div class="persona">
+        <p><b>They already own a pair of canvas shoes.</b> They know the shape and how it fits, so the real choice is the colour, and whether it says something about them.</p>
+        <p><b>They shop on their phone, often on the move.</b> Thumb reach, one-handed gestures and a short checkout matter more than a big grid.</p>
+        <p><b>Their only worry is size.</b> They have sent shoes back before, and a size chart at the end of checkout doesn't help.</p>
+      </div>
+      <p class="lede" style="margin-top:28px">Typical shops fail them in three ways: colour is a row of dots under the “real” product, checkout is a long form, and star ratings are hard to trust. So the goals were:</p>
       <ul class="goals">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg><b>Give every colour a reason</b><span>A story, a pattern and a word of its own, so eight near-identical pages each feel like a place.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><b>Keep buying quick</b><span>Size is the only real decision. Everything else fills itself in from your account.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><b>Settle size early, then get out of the way</b><span>Size is the one real decision. Ask for it where it matters, and fill in everything else from the account.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><b>Say only what is true</b><span>No ratings without reviews, no fake urgency, and prices that follow one rule.</span></li>
       </ul>
+      <h3 style="margin:36px 0 14px">How I'd know it worked</h3>
+      <div class="targets">
+        <div><b>Most first visits</b><span>change the site's colour without being prompted</span></div>
+        <div><b>Under a minute</b><span>from a product page to a sized pair in the bag</span></div>
+        <div><b>Fewer size returns</b><span>than a shop that asks for size only on the product page</span></div>
+      </div>
+      <p class="sub" style="margin-top:12px">Targets, not results: none of this has been measured yet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="decisions" aria-labelledby="h-dec">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="h-dec">Five calls worth explaining.</h2>
+      <p class="lede" style="margin-top:18px">Each one goes back to that shopper. Some of them cost me something I liked.</p>
+    </div>
+    <div class="calls">
+      <article class="call rv">
+        <div>
+          <h3>Dark mode is a second design, not an inversion.</h3>
+          <p>The first night pass flipped the greys and kept the pastels dimmed. Cards became three near greys stacked on each other, and Chalk and Ink, whose accent is near-black, vanished.</p>
+          <p>Now a card is one plain grey a clear step off the page, and the shoe's colour lives only in its photo tile as a deep tint. Chalk and Ink turn light grey at night, and the hero's asphalt photo is darkened.</p>
+          <p class="trade"><b>Trade-off:</b> two sets of colour rules to maintain, checked pair by pair in both modes.</p>
+        </div>
+        <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-shop-dark.webp" width="1600" height="1011" alt="" loading="lazy"></div>
+      </article>
+      <article class="call rv">
+        <div>
+          <h3>Honest by default.</h3>
+          <p>A concept shop is tempting to dress up. I took things out instead. A 4.5-star rating with no reviews behind it came off the product page. Prices follow one rule per cut. A cancelled order says it was cancelled.</p>
+          <p class="trade"><b>Trade-off:</b> the product page lost a familiar trust cue. I'd rather earn it with real reviews than fake one.</p>
+        </div>
+        <div class="ba">
+          <div><small>Before</small><p><s>★★★★½ 4.5</s></p><p style="margin-top:8px"><s>Chalk $34.99, Brick $40.99<br>Ink $50.99, Coast $62.99</s></p></div>
+          <div><small>After</small><p>No rating until there are reviews</p><p style="margin-top:8px">Low tops $39.99<br>High tops $59.99</p></div>
+        </div>
+      </article>
+      <article class="call rv">
+        <div>
+          <h3>Ask for size where it matters.</h3>
+          <p>Size is the shopper's only real worry, so it gets the attention. The size you picked last time is already chosen. Add a pair from a card without one and the bag asks right there, “One more thing: your size”, instead of failing at payment. Address and contact fill in from the account, so checkout is a check, not a form.</p>
+          <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper, and payment errors and a guest path are not designed yet. That is the next piece of real work.</p>
+        </div>
+        <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-checkout.webp" width="1600" height="1011" alt="Desktop checkout page with details already filled in" loading="lazy"></div>
+      </article>
+      <article class="call rv">
+        <div>
+          <h3>I cut my favourite feature.</h3>
+          <p>A 3D shoe followed your pointer around the site. It looked great in stills. In use it lagged, and it slowed every page, so on 10 December it went, along with its images and code on all 18 pages.</p>
+          <p>Page transitions went the other way. The first version was reverted the same day it landed. The rebuild holds the header and tab bar still, waits until each page is fully built, and fetches a page when you hover its link.</p>
+          <p class="trade"><b>Trade-off:</b> less wow in a screenshot, a faster shop in the hand.</p>
+        </div>
+        <div class="cut">
+          <div class="row"><span>2 Dec</span><span>3D shoe cursor added</span></div>
+          <div class="row"><span>2 Dec</span><span>Page transitions added, then reverted</span></div>
+          <div class="row"><span>7 Dec</span><span>Shoe flies from card into product page</span></div>
+          <div class="row"><span>10 Dec</span><span>Cursor removed: laggy, slowed every page</span></div>
+          <div class="row"><span>10 Dec</span><span>Every page change flows, header held still</span></div>
+        </div>
+      </article>
+      <article class="call rv">
+        <div>
+          <h3>Phone and desktop are twins, not one layout.</h3>
+          <p>The shopper buys on their phone, and a responsive grid couldn't give them what they need there: a Checkout button that stays under the thumb, swiping between colours, and a size sheet you flick away. So each desktop page has a phone twin. Phones and upright tablets get the phone site; sideways tablets and computers get desktop. A computer window under 720px wide also gets the phone site instead of scrolling sideways. Switch by hand and the shoe, size and quantity come with you.</p>
+          <p class="trade"><b>Trade-off:</b> two sets of pages to keep in step. Every fix in this project was checked on both.</p>
+        </div>
+        <div class="duo" style="margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start">
+          <div class="phone"><img src="img/m-shoe-rose.webp" width="780" height="1688" alt="Phone product page for Rose High" loading="lazy"></div>
+          <div class="phone" style="margin-top:36px"><img src="img/m-bag.webp" width="780" height="1688" alt="Phone bag with a floating Checkout button above the tab bar" loading="lazy"></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -339,25 +400,6 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   </div>
 </section>
 
-<section id="screens" style="padding-top:0" aria-labelledby="h-screens">
-  <div class="wrap">
-    <div class="rv">
-      <h2 id="h-screens">The desktop shop, end to end.</h2>
-      <p class="lede" style="margin-top:18px">Home, shop, product, bag, checkout, confirmation and About, each in light and dark. All screens here are captured from the working build.</p>
-    </div>
-    <figure class="wide rv">
-      <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-home.webp" width="1600" height="930" alt="Desktop Home: Find your stride headline beside a Chalk Low shoe in a circle over a skatepark photo, with colour dots underneath" loading="lazy"></div>
-      <figcaption><b>Home.</b> The hero shoe skates in once per visit. Drag or flick it to change pair: past 90px, or faster than 0.11px per ms, it moves on; a short drag springs back and a click still opens the pair.</figcaption>
-    </figure>
-    <div class="duo">
-      <figure class="rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-shop-dark.webp" width="1600" height="1011" alt="Desktop Shop in dark mode: four cards with each shoe on a deep tint of its colour" loading="lazy"></div><figcaption><b>Shop, at night.</b> Filters glide matching pairs to the front in 0.25s instead of reloading the grid.</figcaption></figure>
-      <figure class="rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-product-sun-dark.webp" width="1600" height="1011" alt="Desktop product page for Sun Low in dark mode with a sunburst pattern" loading="lazy"></div><figcaption><b>Sun Low.</b> “Four o’clock light on warm tarmac.” Its accent is lightened at night so it still reads.</figcaption></figure>
-      <figure class="rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-cart.webp" width="1600" height="1011" alt="Desktop bag with Coast High and two Violet High, an order summary and a blue Checkout button" loading="lazy"></div><figcaption><b>Bag.</b> Each row keeps its pair's colour: Coast's price in its blue, Violet's in violet.</figcaption></figure>
-      <figure class="rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-confirm.webp" width="1600" height="1011" alt="Desktop order confirmation with a large tick, an order number and an order tracker" loading="lazy"></div><figcaption><b>Confirmation.</b> A real-looking order number, a tracker, and the pair's watermark behind it.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section style="padding-top:0" aria-labelledby="h-phone">
   <div class="wrap rail-head">
     <div class="rv">
@@ -369,97 +411,19 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   <div class="rail" id="rail" tabindex="0" aria-label="Phone screens, scroll sideways"></div>
 </section>
 
-<section id="decisions" style="padding-top:0" aria-labelledby="h-dec">
-  <div class="wrap">
-    <div class="rv">
-      <h2 id="h-dec">Five calls worth explaining.</h2>
-      <p class="lede" style="margin-top:18px">The screens are the easy part to show. These are the decisions behind them, including the ones that cost me something I liked.</p>
-    </div>
-    <div class="calls">
-      <article class="call rv">
-        <div>
-          <h3>Dark mode is a second design, not an inversion.</h3>
-          <p>The first night pass flipped the greys and kept the pastels dimmed. Cards became three near greys stacked on each other, and Chalk and Ink, whose accent is near-black, vanished.</p>
-          <p>Now a card is one plain grey a clear step off the page, and the shoe's colour lives only in its photo tile as a deep tint. Chalk and Ink turn light grey at night, and the hero's asphalt photo is darkened.</p>
-          <p class="trade"><b>Trade-off:</b> two sets of colour rules to maintain, checked pair by pair in both modes.</p>
-        </div>
-        <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-shop-dark.webp" width="1600" height="1011" alt="" loading="lazy"></div>
-      </article>
-      <article class="call rv">
-        <div>
-          <h3>Honest by default.</h3>
-          <p>A concept shop is tempting to dress up. I took things out instead. A 4.5-star rating with no reviews behind it came off the product page. Prices follow one rule per cut. A cancelled order says it was cancelled.</p>
-          <p class="trade"><b>Trade-off:</b> the product page lost a familiar trust cue. I'd rather earn it with real reviews than fake one.</p>
-        </div>
-        <div class="ba">
-          <div><small>Before</small><p><s>★★★★½ 4.5</s></p><p style="margin-top:8px"><s>Prices set pair by pair</s></p></div>
-          <div><small>After</small><p>No rating until there are reviews</p><p style="margin-top:8px">Low tops $39.99<br>High tops $59.99</p></div>
-        </div>
-      </article>
-      <article class="call rv">
-        <div>
-          <h3>Checkout asks for nothing.</h3>
-          <p>Address, card and contact fill in from the account, so checkout is a check, not a form. The one thing it can't guess is size. If you add a pair without one, the bag asks at the moment it matters: “One more thing: your size.” Your last size is already picked.</p>
-          <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper. A guest path would need its own pass.</p>
-        </div>
-        <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-checkout.webp" width="1600" height="1011" alt="Desktop checkout page with details already filled in" loading="lazy"></div>
-      </article>
-      <article class="call rv">
-        <div>
-          <h3>I cut my favourite feature.</h3>
-          <p>A 3D shoe followed your pointer around the site. It looked great in stills. In use it lagged, and it slowed every page, so on 10 December it went, along with its images and code on all 18 pages.</p>
-          <p>Page transitions went the other way. The first version was reverted the same day it landed. The rebuild holds the header and tab bar still, waits until each page is fully built, and fetches a page when you hover its link.</p>
-          <p class="trade"><b>Trade-off:</b> less wow in a screenshot, a faster shop in the hand.</p>
-        </div>
-        <div class="cut">
-          <div class="row"><span>2 Dec</span><span>3D shoe cursor added</span></div>
-          <div class="row"><span>2 Dec</span><span>Page transitions added, then reverted</span></div>
-          <div class="row"><span>7 Dec</span><span>Shoe flies from card into product page</span></div>
-          <div class="row"><span>10 Dec</span><span>Cursor removed: laggy, slowed every page</span></div>
-          <div class="row"><span>10 Dec</span><span>Every page change flows, header held still</span></div>
-        </div>
-      </article>
-      <article class="call rv">
-        <div>
-          <h3>Phone and desktop are twins, not one layout.</h3>
-          <p>Each desktop page has a phone twin. Phones and upright tablets get the phone site; sideways tablets and computers get desktop. A computer window under 720px wide also gets the phone site instead of scrolling sideways. Switch by hand and the shoe, size and quantity come with you.</p>
-          <p class="trade"><b>Trade-off:</b> two sets of pages to keep in step. Every fix in this project was checked on both.</p>
-        </div>
-        <div class="duo" style="margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start">
-          <div class="phone"><img src="img/m-shoe-rose.webp" width="780" height="1688" alt="Phone product page for Rose High" loading="lazy"></div>
-          <div class="phone" style="margin-top:36px"><img src="img/m-bag.webp" width="780" height="1688" alt="Phone bag with a floating Checkout button above the tab bar" loading="lazy"></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section id="motion" style="padding-top:0" aria-labelledby="h-motion">
   <div class="wrap">
     <div class="rv">
       <h2 id="h-motion">Six curves for the whole site.</h2>
-      <p class="lede" style="margin-top:18px">Two animation audits found 185 hand-typed easing curves. They are now six shared tokens, each with one job. Hover a card to see it move.</p>
+      <p class="lede" style="margin-top:18px">Motion is how this shop feels in the hand, so it got a system: six shared curves, each with one job, in place of 185 hand-typed ones. Hover a card to see it move.</p>
     </div>
     <div class="curves" id="curves"></div>
-
-    <div class="nums">
-      <div class="rv">
-        <h3 style="margin-bottom:22px">What the audits changed</h3>
-        <div class="bars" id="bars"></div>
-      </div>
-      <div class="big rv">
-        <div><b>14</b><span>audit plans written and every one carried out</span></div>
-        <div><b>91</b><span>hover moves that now run only with a mouse, and never with reduced motion</span></div>
-        <div><b>6</b><span>easing tokens, replacing 185 hand-typed curves</span></div>
-        <div><b>13</b><span>main buttons that now give under your press, scaling to 97%</span></div>
-      </div>
-    </div>
 
     <div class="moments">
       <div class="rv">
         <h3 style="margin-bottom:12px">The moments people notice</h3>
         <ul class="mlist">
-          <li><b>The shoe flies into the bag</b><em>bag.js</em><span>A copy of the pair is tossed into the bag icon, which counts up as it lands.</span></li>
+          <li><b>The shoe flies into the bag</b><em>on add</em><span>A copy of the pair is tossed into the bag icon, which counts up as it lands.</span></li>
           <li><b>Totals roll like an odometer</b><em>0.4s</em><span>Only the digits that changed roll: up when the total grows, down when it shrinks. Screen readers get the final value.</span></li>
           <li><b>Filters re-deal the cards</b><em>0.25s</em><span>Matching pairs glide to the front past the dimmed ones; a new keystroke picks up mid-glide.</span></li>
           <li><b>The size sheet flicks shut</b><em>806 → 200ms</em><span>On the phone it opens on the drawer curve and closes on a flick.</span></li>
@@ -478,22 +442,22 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   </div>
 </section>
 
-<section id="process" style="padding-top:0" aria-labelledby="h-proc">
-  <div class="wrap">
+<section id="how" style="padding-top:0" aria-labelledby="h-how">
+  <div class="wrap split">
     <div class="rv">
-      <h2 id="h-proc">Thirteen days, 71 commits, three design reviews.</h2>
-      <p class="lede" style="margin-top:18px">The first day built both sites and a working checkout. Everything after was review and repair: three rounds of design review, two animation audits, an accessibility pass. Bars are commits per day.</p>
+      <h2 id="h-how">How it was made, and who made what.</h2>
+      <p class="lede" style="margin-top:18px">I set the brief, the direction and every design call. Claude, an AI model, wrote most of the code: 69 of the 71 commits are co-authored with it. My part was the one a design lead plays: define what good looks like, review every screen at both sizes and in both modes, and decide what stays.</p>
     </div>
-    <div class="days" id="days"></div>
-  </div>
-</section>
-
-<section style="padding-top:0" aria-labelledby="h-craft">
-  <div class="wrap">
     <div class="rv">
-      <h2 id="h-craft">The details nobody screenshots.</h2>
+      <ol class="loop">
+        <li><b>Build both sites in a day</b><span>Desktop, phone and a working checkout on 28 Nov, so the reviews were of a real thing, not a mock-up.</span></li>
+        <li><b>Review against the brief</b><span>Three rounds of design review. They brought the in-place size picker, real order numbers, unisex labels and the honest-store changes.</span></li>
+        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out: the size sheet now closes in 200ms instead of 806ms.</span></li>
+        <li><b>Cut what doesn't earn its place</b><span>The shoe cursor, a first try at page transitions, and a star rating with nothing behind it.</span></li>
+      </ol>
+      <h3 style="margin:32px 0 12px">Checked on every pass</h3>
+      <ul class="facts" id="checks"></ul>
     </div>
-    <div class="checks" id="checks"></div>
   </div>
 </section>
 
@@ -612,10 +576,6 @@ cv.innerHTML = E.map(([n, b, d]) => {
 const sizeTracks = () => cv.querySelectorAll('.curve').forEach((c) => c.style.setProperty('--tw', c.querySelector('.track').clientWidth + 'px'));
 const tro = new ResizeObserver(sizeTracks); tro.observe(cv);
 
-// before / after bars
-const B = [['Phone size sheet closes', 806, 200, 'ms'], ['Working-page entrances', 700, 400, 'ms'], ['Thumbnail hovers', 400, 200, 'ms']];
-document.getElementById('bars').innerHTML = B.map(([l, a, b, u]) => `<div><div class="bar-l"><b>${l}</b><span class="sub">${a}${u} → ${b}${u}</span></div>
-  <div class="bar-r"><div class="was" style="width:${a / 806 * 100}%">${a}${u}</div><div class="now" style="width:${Math.max(b / 806 * 100, 18)}%">${b}${u}</div></div></div>`).join('');
 
 // odometer
 const roll = document.getElementById('roll'), sr = document.getElementById('sr'), qo = document.getElementById('qty');
@@ -639,30 +599,17 @@ document.getElementById('plus').addEventListener('click', () => setQ(q + 1));
 document.getElementById('minus').addEventListener('click', () => setQ(q - 1));
 paint(fmt(59.99));
 
-// process
-const D = [
-  ['28 Nov', 10, 'Both sites built, first design review, a working checkout'],
-  ['29 Nov', 1, 'Mobile tab bar pinned'],
-  ['30 Nov', 4, 'Second design review: in-place size picker, real order numbers'],
-  ['1 Dec', 25, 'Dark mode, “your colour”, the kerb story, an honest store'],
-  ['2 Dec', 13, 'Animation audit, drag the hero shoe, the cursor experiment'],
-  ['5 Dec', 6, 'Accessibility, tablets, WebP images at a quarter of the weight'],
-  ['7 Dec', 5, 'Shoe flies into the bag, rolling totals, cards re-deal'],
-  ['9 Dec', 1, 'One price per cut, no rating without reviews'],
-  ['10 Dec', 6, 'Cursor cut, every page change flows, scroll reveals'],
-];
-document.getElementById('days').innerHTML = D.map(([d, n, t]) => `<div class="day rv"><time>${d}</time><div class="b"><span class="fill" style="width:calc(${n / 25} * min(52%, 520px))">${n}</span><span class="txt">${t}</span></div></div>`).join('');
 
 // craft
 const K = [
-  ['44px tap areas', 'Every control on the phone, including search clear, the checkout Bag step and the About link.'],
+  ['44px tap areas', 'On the phone’s small controls: search clear, the checkout Bag step, the About link.'],
   ['No zoom on iPhone', 'Phone inputs are 16px, so iOS never zooms the page when you tap a field.'],
   ['A menu you can leave', 'The phone menu says whether it is open, keeps Tab inside, and Escape returns focus to its button.'],
   ['Reduced motion respected', 'Moves and rolls switch off; reveals still show their content, just without travelling.'],
   ['Numbers that hold still', 'Prices use tabular digits, and screen readers hear the final total, not rolling digits.'],
   ['A quarter of the weight', 'Shoe photos and the hero moved to WebP, with transparency kept: pages weigh about a quarter of what they did.'],
 ];
-document.getElementById('checks').innerHTML = K.map(([h, p]) => `<div class="rv"><b>${h}</b><p>${p}</p></div>`).join('');
+document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${h}.</b> ${p}</span></li>`).join('');
 
 // reveal on scroll
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
