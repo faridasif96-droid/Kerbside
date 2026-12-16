@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "case-study/index.html"
+        ],
+        "createdAt": "2026-12-16T07:18:36.297Z",
+        "reason": "Claude triage: .cut timeline rows sit inside a 22px-padded panel; the flagged row's text is not flush to any visible edge"
+      }
+    ]
+  }
+}
