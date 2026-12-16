@@ -626,6 +626,15 @@
     if (!was) drawBag(); else bagBtn.textContent = `Add to bag · ${money(p.price)}`;
   });
 
+  // the size you added last time is already chosen; tap another to change it
+  (() => {
+    let last = null; try { last = localStorage.getItem('vanz-size'); } catch (e) {}
+    const m = [...sg.querySelectorAll('.s-opt')].find((o) => o.textContent === last);
+    if (!m) return;
+    m.classList.add('sel'); m.setAttribute('aria-pressed', 'true'); drawBag();
+    sNote.innerHTML = `Your size from last time: <b>${last}</b>`;
+  })();
+
   // Add to bag: with no size yet, the sizes give a little shake (and nothing is added — this runs before js/bag.js's own listener);
   // with a size, the pair goes in the bag and the "Added to bag" panel opens instead of jumping to checkout
   window.addEventListener('click', (e) => {

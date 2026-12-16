@@ -216,6 +216,9 @@ figcaption b{color:var(--ink);font-weight:600}
 .jd{font-size:14px;line-height:1.35;color:var(--body);margin-top:4px}
 .jt{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--acc);transition:color .4s}
 .jt.done{color:var(--ink)}
+.day1{margin:36px 0 0;max-width:820px}.day1 figcaption{font-size:15px;color:var(--body);margin-top:12px}.day1 figcaption b{color:var(--ink)}
+.ret{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;max-width:640px}
+.ret img{width:100%;border-radius:16px;border:1px solid var(--line)}.ret h3{font-size:22px;margin-bottom:6px}.ret p{margin:0;color:var(--body);font-size:15px}
 .note2{margin-top:18px;font-size:15px;color:var(--muted)}
 .journey:focus-visible{outline:3px solid var(--acc);outline-offset:6px;border-radius:8px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px;max-width:920px}
@@ -315,7 +318,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
     <div class="brief">
       <p><b>The problem.</b> Eight colours of one shoe, sold to people who already know the shoe. A row of dots made them all look the same.</p>
       <p><b>The call.</b> Make colour the product. Each pair gets a place, a word and a pattern, and the whole site wears the one you pick.</p>
-      <p><b>Where it landed.</b> A working shop on phone and desktop: home to a placed order in six taps, with no fake ratings. Not yet tested with shoppers.</p>
+      <p><b>Where it landed.</b> A working shop on phone and desktop: home to a placed order in six taps, five on a return visit, with no fake ratings. Not yet tested with shoppers.</p>
     </div>
   </div>
   <div class="wrap">
@@ -367,7 +370,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <div class="rv"><b>A place</b><p>One line on where the colour came from, shown on About and on its product page as “Why Coast?”.</p></div>
       <div class="rv"><b>A word</b><p>An outlined watermark behind the shoe: CHALK, BRICK, INK. Bags and confirmations keep it.</p></div>
       <div class="rv"><b>A pattern</b><p>Bricks for Brick, waves for Coast, rays for Sun: drawn behind the shoe on its page, its card and its confirmation.</p></div>
-      <div class="rv"><b>An accent</b><p>Headings, prices, buttons and focus rings take the pair’s colour, with a darker shade for small text.</p></div>
+      <div class="rv"><b>An accent</b><p>Headings, prices, buttons and focus rings take the pair’s colour, with a darker shade for small text. Measured on all eight product pages, small text clears 4.5:1 in light and dark; the lowest is 4.59.</p></div>
     </div>
   </div>
 </section>
@@ -405,6 +408,10 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
     <div class="rv">
       <h2 id="h-dec">Five calls that followed.</h2>
       <p class="lede" style="margin-top:18px">Each one comes back to the shopper above. Two of them are shown as they were before and after, taken from the project’s history.</p>
+      <figure class="day1">
+        <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/day1-shop.webp" width="1200" height="758" alt="The Shop page from the first build on 28 Nov: Men’s Shoes labels, Men’s and Women’s filters, and four different prices from $34.99 to $62.99" loading="lazy"></div>
+        <figcaption><b>The first build, 28 Nov.</b> The words and patterns were there from day one; the calls below are what changed after. Every pair was labelled Men’s Shoes and filtered by gender, though the shoe is unisex, and four colours of one shoe had four prices.</figcaption>
+      </figure>
     </div>
     <div class="calls">
       <article class="call rv">
@@ -438,7 +445,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <article class="call rv">
         <div>
           <h3>Ask for size where it matters.</h3>
-          <p>Size is the shopper’s only real worry, so it gets the attention. Add a pair from a card and the size picker opens right there, with the size you picked last time already chosen. If a pair still has no size when you place the order, checkout asks once, “One more thing: your size”, then carries on with the order instead of failing. Address and contact fill in from the account, so checkout is a check, not a form.</p>
+          <p>Size is the shopper’s only real worry, so it gets the attention. The size you added last time is already chosen, on product pages and cards alike. Add a pair from a card and the size picker opens right there. If a pair still has no size when you place the order, checkout asks once, “One more thing: your size”, then carries on with the order instead of failing. Address and contact fill in from the account, so checkout is a check, not a form.</p>
           <p class="for"><b>For the shopper:</b> size is the thing they worry about, so it’s settled before anything can go wrong, not after.</p>
           <p class="alt"><b>Ruled out:</b> a card’s Add to bag going straight to checkout to choose a size, as it did until 30 Nov. And a size chart at the end, which is where shoppers find out too late.</p>
           <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper, and payment errors and a guest path are not designed yet. That is the next piece of real work.</p>
@@ -501,21 +508,11 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <li><span class="jn">6</span><img src="img/j-6.webp" width="600" height="1298" alt="Delivery and payment page with the saved address and card filled in" loading="lazy"><b>Checkout</b><span class="jd">Address and card already filled in.</span><span class="jt">Tap: Place order</span></li>
       <li><span class="jn">7</span><img src="img/j-7.webp" width="600" height="1298" alt="Your order is confirmed, with order number and delivery tracker" loading="lazy"><b>Confirmed</b><span class="jd">An order number and a delivery date.</span><span class="jt done">Done: 6 taps</span></li>
     </ol>
-    <p class="note2">Walked signed in on a first purchase, with an address and card saved. On a return visit, adding from a card skips the size tap: your last size is already chosen. A guest would also fill in the checkout form; that path isn’t designed yet. Two of these taps are ones I’d try to cut: steps 3 and 4. See “Could it be four taps?” below.</p>
-  </div>
-</section>
-
-<section style="padding-top:0" aria-labelledby="h-phone">
-  <div class="wrap">
-    <div class="rv">
-      <h2 id="h-phone">What the path skips.</h2>
-      <p class="lede" style="margin-top:18px">The six taps are for someone who knows what they want. These are the phone screens for everyone else: browsing, searching, and the shop at night.</p>
+    <div class="ret rv">
+      <img src="img/j-return.webp" width="600" height="1298" alt="Chalk Low product page on a return visit: M 8 / W 9.5 already selected, Add to bag ready, and the line Your size from last time" loading="lazy">
+      <div><h3>On a return visit, five taps.</h3><p>Every add remembers the size, so the product page opens with it already chosen and Add to bag ready. Step 2 goes; tap another size to change it.</p></div>
     </div>
-    <div class="trio">
-      <figure class="rv"><div class="phone"><img src="img/m-shop.webp" width="780" height="1688" alt="Phone Shop screen: filters, sort, and a two-column grid of pairs" loading="lazy"></div><figcaption><b>Shop.</b> Filters and sort re-deal the cards instead of reloading.</figcaption></figure>
-      <figure class="rv"><div class="phone"><img src="img/m-search.webp" width="780" height="1688" alt="Phone Search screen: shop by colour swatches above a list of results" loading="lazy"></div><figcaption><b>Search.</b> Shop by colour first, then type. Results reshuffle as you go.</figcaption></figure>
-      <figure class="rv"><div class="phone"><img src="img/m-home-dark.webp" width="780" height="1688" alt="Phone Home screen in dark mode" loading="lazy"></div><figcaption><b>Home, at night.</b> Deep tints, lifted accents, a darker photo.</figcaption></figure>
-    </div>
+    <p class="note2">Walked signed in on a first purchase, with an address and card saved. A guest would also fill in the checkout form; that path isn’t designed yet. Two of these taps are ones I’d try to cut: steps 3 and 4. See “Could it be four taps?” below.</p>
   </div>
 </section>
 
@@ -557,7 +554,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <ol class="loop">
         <li><b>Build both sites in a day</b><span>Desktop, phone and a working checkout on 28 Nov, so the reviews were of a real thing, not a mock-up.</span></li>
         <li><b>Review against the brief</b><span>Three rounds of design review against the brief brought the in-place size picker, real order numbers, unisex labels and the honest-store changes.</span></li>
-        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out. The size sheet now closes in 0.2s instead of 0.81s, and six shared curves for the interface replaced 185 hand-typed ones.</span></li>
+        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out. Among them, six shared curves for the interface replaced 185 hand-typed ones.</span></li>
         <li><b>Cut what doesn’t earn its place</b><span>The shoe cursor, a first try at page transitions, and a star rating with nothing behind it.</span></li>
       </ol>
       <h3 style="margin:32px 0 12px">Checked before calling it done</h3>
@@ -573,7 +570,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <p class="lede" style="margin-top:18px">Kerbside hasn’t met a real shopper yet, so none of this is proven. These are the questions I’d put to people first, and how I’d know.</p>
     </div>
     <div class="qs">
-      <div class="rv lead"><span class="k">The test that decides it</span><b>Does a colour story sell a pair?</b><p>Put two versions in front of shoppers: this shop, and the same shop with colour as a row of dots and no stories. Measure add-to-bag by colour, not overall. <em>If the colour-story version doesn’t lift it, the colours are decoration, and the shop should go back to plain.</em></p></div>
+      <div class="rv lead"><span class="k">The test that decides it</span><b>Does a colour story sell a pair?</b><p>An unmoderated test, two groups of about 15 people who own canvas shoes. One gets this shop; the other the same shop with colour as a row of dots and no stories. The task: “Pick a pair you’d buy and put it in your bag.” Measure how many finish with a pair in the bag, and ask how sure they are of the colour, 1 to 5. <em>If the colour-story group doesn’t finish more often by at least 20 points, or isn’t clearly surer, the colours are decoration, and the shop goes back to plain.</em></p></div>
       <div class="rv"><b>Do people find “pick your colour”?</b><p>It lives under the story on Home and in Profile. I’d watch five first visits and count who changes it without a prompt. It’s an early signal, not the goal. <em>If fewer than half do, it moves higher.</em></p></div>
       <div class="rv"><b>Is the account-first checkout fair to guests?</b><p>Design the guest path and time both. <em>The guest path should add one screen, not five.</em></p></div>
       <div class="rv"><b>Could it be four taps?</b><p>Let tapping a size add the pair, and put Checkout on the Added sheet. That drops Add to bag and the Bag page from the path. <em>Test whether people miss checking the bag; if they don’t, the two taps go.</em></p></div>
@@ -681,11 +678,11 @@ document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${
 
 // select a screen to see it full size
 const lb = document.getElementById('lb'), lbi = document.createElement('img'); lb.append(lbi); // made here, so no empty <img> ships in the markup
-const shots = () => document.querySelectorAll('.browser img, .phone img, .pair img, .journey img, .sizes img');
+const shots = () => document.querySelectorAll('.browser img, .phone img, .pair img, .journey img, .sizes img, .ret img');
 shots().forEach((im) => { im.classList.add('zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); if (!im.getAttribute('aria-label')) im.setAttribute('aria-label', (im.alt || 'Screen') + ', view full size'); });
 const openLb = (im) => { lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; if (lb.showModal) lb.showModal(); };
-document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img, .pair img, .journey img, .sizes img'); if (im) openLb(im); });
-document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img, .pair img, .journey img, .sizes img')) { e.preventDefault(); openLb(e.target); } });
+document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img, .pair img, .journey img, .sizes img, .ret img'); if (im) openLb(im); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img, .pair img, .journey img, .sizes img, .ret img')) { e.preventDefault(); openLb(e.target); } });
 lb.addEventListener('click', () => lb.close());
 
 // reveal on scroll

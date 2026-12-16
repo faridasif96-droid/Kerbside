@@ -411,6 +411,15 @@
     cta.innerHTML = '<span>Add to bag</span>';
     document.getElementById('picked').textContent = 'Selected: ' + size;
   });
+  // the size you added last time is already chosen; tap another to change it
+  (() => {
+    let last = null; try { last = localStorage.getItem('vanz-size'); } catch (e) {}
+    const m = [...scr.querySelectorAll('.size')].find((o) => o.textContent === last);
+    if (!m) return;
+    size = last; m.classList.add('sel'); scr.classList.add('has-size');
+    cta.className = 'cta ready'; cta.innerHTML = '<span>Add to bag</span>';
+    document.getElementById('picked').textContent = 'Your size from last time: ' + last;
+  })();
   // ---------- "Added to bag" sheet ----------
   // It rises from the bottom of the part of the page you're looking at (not a fixed spot on the tall page), dims the page
   // behind it and holds it still, takes focus, and closes with ×, a tap on the dimmed page, Esc, or a drag down.

@@ -38,6 +38,7 @@
       const b = read(), key = norm(id), hit = b.find((i) => i.id === key && i.size === (size || null));
       if (hit) hit.qty = (hit.qty || 1) + 1; else b.push({ id: key, size: size || null, qty: 1 });
       write(b); render(true);
+      if (size) try { localStorage.setItem('vanz-size', size); } catch (e) {} // every add remembers the size, so the next pair starts on it
     },
     remove(id) { write(read().filter((i) => i.id !== norm(id))); render(); },
     // edit by position (used by the Cart pages)
