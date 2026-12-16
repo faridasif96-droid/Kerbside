@@ -167,7 +167,7 @@ figcaption b{color:var(--ink);font-weight:600}
 
 /* decisions */
 .calls{display:grid;gap:18px;margin-top:48px}
-.call{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,44px);align-items:center}
+.call{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,44px);align-items:start}
 .call h3{font-size:clamp(26px,2.8vw,34px);margin-bottom:14px}
 .call p{color:var(--body)}
 .for{font-size:16px;color:var(--body);margin:0}
@@ -192,6 +192,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .cut{position:relative;border-radius:14px;background:var(--well);padding:22px;display:grid;gap:10px}
 .cut .row{display:flex;justify-content:space-between;gap:12px;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .cut .row:last-child{border:0;padding-bottom:0}
+.cut .row span:first-child{white-space:nowrap}
 .cut .row span:last-child{color:var(--muted);text-align:right}
 @media(max-width:860px){.call{grid-template-columns:minmax(0,1fr)}}
 
@@ -210,7 +211,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px;max-width:920px}
 .trio figcaption{font-size:15px;margin-top:14px;color:var(--body)}
 .trio figcaption b{color:var(--ink)}
-@media(max-width:640px){.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trio figcaption{font-size:13px}}
+@media(max-width:640px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;scrollbar-width:thin}.trio figure{flex:0 0 64%;scroll-snap-align:start;margin:0}}
 /* motion */
 .curves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:36px}
 @media(max-width:1000px){.curves{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -511,10 +512,10 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <div class="rv">
         <h3 style="margin-bottom:12px">The moments people notice</h3>
         <ul class="mlist">
-          <li><b>The shoe flies into the bag</b><em>on add</em><span>A copy of the pair is tossed into the bag icon, which counts up as it lands.</span></li>
+          <li><b>The shoe flies into the bag</b><em>0.56–0.76s</em><span>A copy of the pair is tossed into the bag icon, which counts up as it lands. A longer throw takes a little longer.</span></li>
           <li><b>Totals roll like an odometer</b><em>0.4s</em><span>Only the digits that changed roll: up when the total grows, down when it shrinks. Screen readers get the final value.</span></li>
           <li><b>Filters re-deal the cards</b><em>0.25s</em><span>Matching pairs glide to the front past the dimmed ones; a new keystroke picks up mid-glide.</span></li>
-          <li><b>The size sheet flicks shut</b><em>806 → 200ms</em><span>On the phone it opens on the drawer curve and closes on a flick.</span></li>
+          <li><b>The size sheet flicks shut</b><em>0.81 → 0.2s</em><span>On the phone it opens on the drawer curve and closes on a flick.</span></li>
         </ul>
       </div>
       <div class="odo rv" aria-labelledby="odo-h">
@@ -540,7 +541,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
       <ol class="loop">
         <li><b>Build both sites in a day</b><span>Desktop, phone and a working checkout on 28 Nov, so the reviews were of a real thing, not a mock-up.</span></li>
         <li><b>Review against the brief</b><span>Three rounds of design review against the brief brought the in-place size picker, real order numbers, unisex labels and the honest-store changes.</span></li>
-        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out: the size sheet now closes in 200ms instead of 806ms.</span></li>
+        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out: the size sheet now closes in 0.2s instead of 0.81s.</span></li>
         <li><b>Cut what doesn’t earn its place</b><span>The shoe cursor, a first try at page transitions, and a star rating with nothing behind it.</span></li>
       </ol>
       <h3 style="margin:32px 0 12px">Checked before it shipped</h3>
