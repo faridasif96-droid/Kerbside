@@ -34,6 +34,7 @@
       </div>
       <div class="foot-col"><h4>Shop</h4><a href="shop.html?f=low">Canvas lows</a><a href="shop.html?f=high">Canvas highs</a><a href="shop.html">Colour edit</a><a href="shop.html">New arrivals</a></div>
       <div class="foot-col"><h4>Help</h4><a href="help.html">Help centre</a><a href="help.html#orders">Order tracking</a><a href="help.html#returns">Shipping &amp; returns</a><a href="help.html#contact">Contact us</a></div>
+      <div class="foot-col"><h4>The project</h4><a href="case-study/index.html">Case study</a></div>
     </div>
     <div class="foot-line"></div>
     <div class="foot-bottom"><p>© 2026 Kerbside Inc. A design demo: no orders are processed and nothing is charged.</p><p>Privacy policy · Terms of service</p></div>

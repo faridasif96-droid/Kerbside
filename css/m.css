@@ -73,6 +73,7 @@ img { display: block; }
 .m-foot .mf-copy, .m-foot .mf-legal { top: 202px; font-family: var(--f-inter); font-size: 13px; line-height: 1.3; color: #a4a4a4; }
 .m-foot .mf-copy { left: 24px; }
 .m-foot .mf-legal { right: 24px; }
+.m-foot .mf-copy a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--m, #fff); }
 
 /* Header signature touches (classes added in js/m.js) */
 .h-logo { cursor: pointer; transform-origin: 30% 60%; transition: color .3s, transform .35s var(--ease-pop); animation: h-drop .55s var(--ease-out) both; }
