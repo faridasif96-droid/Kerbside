@@ -48,23 +48,30 @@ section{padding:clamp(72px,10vw,128px) 0}
 
 /* hero */
 .hero{padding:clamp(40px,6vw,72px) 0 0;position:relative}
-.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:.95;margin:18px 0 24px}
+.hero-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:.95;margin:18px 0 0}
 .hero h1 em{font-style:normal;color:var(--acc);transition:color .4s var(--ease-out)}
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .tag i{width:10px;height:10px;border-radius:50%;background:var(--a);transition:background .4s}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px;margin:0;padding:24px 0 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .meta dt{font-size:14px;color:var(--muted)}
 .meta dd{margin:2px 0 0;font-weight:600;font-size:16px;line-height:1.35}
-.stage{position:relative;padding-bottom:40px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,22vw,290px);gap:clamp(16px,2.4vw,32px);align-items:end;margin-top:clamp(36px,5vw,60px)}
+.hint{font-size:14px;color:var(--muted);margin:14px 0 0}
 .browser{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 30px 60px -30px rgba(0,0,0,.35);border:1px solid var(--line)}
 .browser .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--well)}
 .browser .bar b{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .phone{background:#111;border-radius:34px;padding:7px;box-shadow:0 0 0 1px light-dark(transparent,#3a3a3a),0 30px 60px -24px rgba(0,0,0,.5)}
 .phone img{border-radius:28px}
-.stage .phone{position:absolute;right:-8px;bottom:0;width:31%;transform:rotate(2deg)}
-.stage .browser{width:88%}
-@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.stage{margin-top:8px}}
+@media(max-width:900px){.hero-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}.stage .phone{order:-1;width:min(300px,78%);justify-self:center}}
+.zoom{cursor:zoom-in}
+#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+#lb::backdrop{background:rgba(10,10,10,.86)}
+#lb img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
+#lb button{all:unset;cursor:pointer;position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:24px}
+#lb button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* kerb strip, as on the About page */
 .kerb{height:64px;margin-top:clamp(40px,6vw,72px);position:relative;
@@ -246,22 +253,27 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 
 <main id="start">
 <section class="hero" aria-labelledby="h1">
-  <div class="wrap hero-grid">
+  <div class="wrap hero-top">
     <div>
       <span class="tag"><i></i>Case study · concept e-commerce · desktop and phone</span>
       <h1 id="h1">A shoe shop that <em>wears your colour.</em></h1>
+    </div>
+    <div>
       <p class="lede">Kerbside sells one canvas sneaker, low or high, in eight colours. With nothing else to tell the pairs apart, colour became the whole system: each one has a place it came from, a word, a pattern and an accent, and the site takes on whichever you choose.</p>
-      <dl class="meta">
+    </div>
+    <dl class="meta">
         <div><dt>Role</dt><dd>Product design and direction, built with Claude</dd></div>
         <div><dt>Timeline</dt><dd>28 Nov to 10 Dec 2026 · 71 commits</dd></div>
         <div><dt>Scope</dt><dd>Desktop and phone sites, light and dark, 18 pages</dd></div>
         <div><dt>Status</dt><dd>Working concept. No orders are processed.</dd></div>
-      </dl>
-    </div>
+    </dl>
+  </div>
+  <div class="wrap">
     <div class="stage">
-      <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/d-product-coast.webp" width="1600" height="1011" alt="Kerbside product page on desktop: Coast High, an orange and blue high top, on a wave pattern with its size grid"></div>
+      <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/hero-product.webp" width="1800" height="1191" alt="Kerbside product page on desktop: Coast High, an orange and blue high top, on a wave pattern with its size grid"></div>
       <div class="phone"><img src="img/m-shoe.webp" width="780" height="1688" alt="The same Coast High page on the phone site, in an orange colour field with a swipe hint"></div>
     </div>
+    <p class="hint">Select any screen to see it full size.</p>
   </div>
   <div class="kerb" aria-hidden="true"></div>
 </section>
@@ -480,6 +492,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   </div>
 </section>
 </main>
+<dialog id="lb" aria-label="Screen at full size"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
 
 <script>
 {
@@ -610,6 +623,15 @@ const K = [
   ['A quarter of the weight', 'Shoe photos and the hero moved to WebP, with transparency kept: pages weigh about a quarter of what they did.'],
 ];
 document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${h}.</b> ${p}</span></li>`).join('');
+
+// select a screen to see it full size
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+const shots = () => document.querySelectorAll('.browser img, .phone img');
+shots().forEach((im) => { im.classList.add('zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); if (!im.getAttribute('aria-label')) im.setAttribute('aria-label', (im.alt || 'Screen') + ', view full size'); });
+const openLb = (im) => { lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; if (lb.showModal) lb.showModal(); };
+document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img'); if (im) openLb(im); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img')) { e.preventDefault(); openLb(e.target); } });
+lb.addEventListener('click', () => lb.close());
 
 // reveal on scroll
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
