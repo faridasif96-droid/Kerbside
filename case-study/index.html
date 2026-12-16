@@ -191,6 +191,18 @@ figcaption b{color:var(--ink);font-weight:600}
 .cut .row span:last-child{color:var(--muted);text-align:right}
 @media(max-width:860px){.call{grid-template-columns:minmax(0,1fr)}}
 
+/* journey */
+.journey{list-style:none;margin:40px 0 0;padding:0 0 12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.journey{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:8px;gap:14px;padding:12px 0 12px 8px;margin-top:28px;scrollbar-width:thin}.journey li{flex:0 0 160px;scroll-snap-align:start}}
+.journey li{position:relative;display:flex;flex-direction:column}
+.journey img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 14px 28px -22px rgba(0,0,0,.4)}
+.jn{position:absolute;top:-10px;left:-6px;z-index:1;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;transition:background .4s}
+.journey b{font-family:var(--f-d);font-weight:400;font-size:19px;margin-top:12px;line-height:1.1}
+.jd{font-size:14px;line-height:1.35;color:var(--body);margin-top:4px}
+.jt{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:var(--acc);transition:color .4s}
+.jt.done{color:var(--ink)}
+.note2{margin-top:18px;font-size:15px;color:var(--muted)}
+.journey:focus-visible{outline:3px solid var(--acc);outline-offset:6px;border-radius:8px}
 /* motion */
 .curves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:36px}
 @media(max-width:1000px){.curves{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -257,7 +269,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
   <div class="wrap">
     <a class="logo" href="#start" aria-label="Kerbside case study, back to top">Kerbside</a>
     <nav class="scroll" aria-label="Sections">
-      <a href="#who">Who it's for</a><a href="#colour">Colour system</a><a href="#decisions">Decisions</a><a href="#motion">Motion</a><a href="#how">How it was made</a><a href="#next">Next</a>
+      <a href="#who">Who it's for</a><a href="#colour">Colour system</a><a href="#decisions">Decisions</a><a href="#journey">Journey</a><a href="#motion">Motion</a><a href="#how">How it was made</a><a href="#next">Next</a>
     </nav>
   </div>
 </header>
@@ -440,6 +452,25 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 
 
 
+
+<section id="journey" aria-labelledby="h-journey">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="h-journey">Home to a placed order in six taps.</h2>
+      <p class="lede" style="margin-top:18px">The decisions above add up to one path. This is it on the phone, walked on the working build: every screen between opening the shop and a confirmed order, and the one tap that moves you on.</p>
+    </div>
+    <ol class="journey rv" tabindex="0" aria-label="Seven screens, home to confirmed order">
+      <li><span class="jn">1</span><img src="img/j-1.webp" width="600" height="1298" alt="Phone Home screen: the Chalk Low hero with a View this pair button" loading="lazy"><b>Home</b><span class="jd">The hero pair, ready to open.</span><span class="jt">Tap: View this pair</span></li>
+      <li><span class="jn">2</span><img src="img/j-2.webp" width="600" height="1298" alt="Chalk Low product page with the size grid" loading="lazy"><b>Product</b><span class="jd">Colour and price first, sizes in reach.</span><span class="jt">Tap: M 8 / W 9.5</span></li>
+      <li><span class="jn">3</span><img src="img/j-3.webp" width="600" height="1298" alt="The same page with M 8 / W 9.5 selected and Add to bag active" loading="lazy"><b>Size chosen</b><span class="jd">The button wakes up and names the size.</span><span class="jt">Tap: Add to bag</span></li>
+      <li><span class="jn">4</span><img src="img/j-4.webp" width="600" height="1298" alt="Added to your bag sheet showing Chalk Low in M 8 / W 9.5" loading="lazy"><b>Added</b><span class="jd">A sheet confirms the pair and size.</span><span class="jt">Tap: View bag</span></li>
+      <li><span class="jn">5</span><img src="img/j-5.webp" width="600" height="1298" alt="Your bag with one pair and a total of $48.59" loading="lazy"><b>Bag</b><span class="jd">Size, quantity and total in one place.</span><span class="jt">Tap: Checkout</span></li>
+      <li><span class="jn">6</span><img src="img/j-6.webp" width="600" height="1298" alt="Delivery and payment page with the saved address and card filled in" loading="lazy"><b>Checkout</b><span class="jd">Address and card already filled in.</span><span class="jt">Tap: Place order</span></li>
+      <li><span class="jn">7</span><img src="img/j-7.webp" width="600" height="1298" alt="Your order is confirmed, with order number and delivery tracker" loading="lazy"><b>Confirmed</b><span class="jd">An order number and a delivery date.</span><span class="jt done">Done: 6 taps</span></li>
+    </ol>
+    <p class="note2">Walked signed in, with an address and card saved. A guest would also fill in the checkout form; that path isn't designed yet.</p>
+  </div>
+</section>
 
 <section style="padding-top:0" aria-labelledby="h-phone">
   <div class="wrap rail-head">
@@ -656,11 +687,11 @@ document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${
 
 // select a screen to see it full size
 const lb = document.getElementById('lb'), lbi = document.createElement('img'); lb.append(lbi); // made here, so no empty <img> ships in the markup
-const shots = () => document.querySelectorAll('.browser img, .phone img, .pair img');
+const shots = () => document.querySelectorAll('.browser img, .phone img, .pair img, .journey img');
 shots().forEach((im) => { im.classList.add('zoom'); im.tabIndex = 0; im.setAttribute('role', 'button'); if (!im.getAttribute('aria-label')) im.setAttribute('aria-label', (im.alt || 'Screen') + ', view full size'); });
 const openLb = (im) => { lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; if (lb.showModal) lb.showModal(); };
-document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img, .pair img'); if (im) openLb(im); });
-document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img, .pair img')) { e.preventDefault(); openLb(e.target); } });
+document.addEventListener('click', (e) => { const im = e.target.closest('.browser img, .phone img, .pair img, .journey img'); if (im) openLb(im); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.browser img, .phone img, .pair img, .journey img')) { e.preventDefault(); openLb(e.target); } });
 lb.addEventListener('click', () => lb.close());
 
 // reveal on scroll
