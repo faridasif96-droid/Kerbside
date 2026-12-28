@@ -133,7 +133,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .sig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:18px;overflow:hidden;background:var(--t);color:#1e1e1e;display:flex;flex-direction:column;min-height:330px;padding:18px 18px 20px;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:18px;overflow:hidden;background:var(--t);color:#1e1e1e;display:flex;flex-direction:column;min-height:330px;padding:18px 18px 20px}
 .tile::before{content:"";position:absolute;inset:0;background:rgba(30,30,30,.16);-webkit-mask:var(--m);mask:var(--m)}
 .tile .w{position:absolute;left:0;right:0;top:64px;text-align:center;font-family:var(--f-d);font-size:clamp(54px,6vw,76px);line-height:1;color:transparent;-webkit-text-stroke:1.2px rgba(30,30,30,.28)}
 .tile img{position:relative;width:86%;margin:28px auto 0;transition:transform .45s var(--ease-out)}
@@ -147,10 +147,10 @@ section{padding:clamp(72px,10vw,128px) 0}
 .tile[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
 .tile[aria-pressed=true] .on{opacity:1;transform:none}
 .tile:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover{transform:translateY(-4px)}.tile:hover img{transform:translateX(6px) rotate(-3deg)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tile:hover{translate:0 -4px}.tile:hover img{transform:translateX(6px) rotate(-3deg)}}
 @media(max-width:520px){.tiles{gap:10px}.tile{min-height:0;padding:12px 12px 14px;border-radius:14px}.tile .w{top:30px;font-size:34px;-webkit-text-stroke-width:1px}.tile img{margin-top:14px}.tile .n{margin-top:10px;flex-wrap:wrap;gap:2px 8px}.tile .n b{font-size:19px}.tile .n span{font-size:13px}.tile .f{font-size:13px;line-height:1.35;margin-top:4px}.tile .sw{margin-top:8px;font-size:12px}}
 .reset{all:unset;cursor:pointer;font-size:15px;color:#c9c9c9;padding:10px 14px;border:1px solid #444;border-radius:99px;min-height:24px}
-.reset:hover{color:#fff;border-color:#777}
+@media(hover:hover) and (pointer:fine){.reset:hover{color:#fff;border-color:#777}}
 .reset:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .sig .note{margin-top:22px;color:#a8a8a8;font-size:15px}
 .anat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid #333}
@@ -274,15 +274,15 @@ figcaption b{color:var(--ink);font-weight:600}
 .odo .nm{font-family:var(--f-d);font-size:22px;line-height:1.1}
 .odo .sm{font-size:14px;color:var(--muted)}
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;margin-left:auto;background:var(--bg)}
-.step button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px;border-radius:12px}
-.step button:hover{background:var(--well)}
+.step button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px;border-radius:12px;transition:scale .16s var(--ease-out),background-color .2s}
+@media(hover:hover) and (pointer:fine){.step button:hover{background:var(--well)}}
 .step button:focus-visible{outline:3px solid var(--acc)}
 .step output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px}
 .tot span{font-family:var(--f-d);font-size:26px}
 .roll{display:inline-flex;font-family:var(--f-d);font-size:clamp(36px,4vw,44px);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;transition:color .4s}
 .roll .d{display:inline-block;height:1em;overflow:hidden;position:relative}
-.roll .col{display:flex;flex-direction:column;transition:transform .45s var(--ease-out)}
+.roll .col{display:flex;flex-direction:column;transition:transform .32s var(--ease-out)}
 .roll .col span{height:1em}
 .odo .hint{font-size:14px;color:var(--muted);margin:14px 0 0}
 
@@ -304,8 +304,12 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 /* reveal */
 .rv{transform:translateY(16px);transition:transform .8s var(--ease-out)}
 .rv.in{transform:none}
+/* a tile reveals with transform and lifts with translate, so neither overrides the other */
+.tile.rv{transition:transform .8s var(--ease-out),translate .25s var(--ease-out),scale .16s var(--ease-out)}
+/* reset sits in the header row and reveals too */
+.reset.rv{transition:transform .8s var(--ease-out),scale .16s var(--ease-out),color .2s,border-color .2s}
 @media print{.rv{transform:none}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{transition-duration:0s!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tile.rv{transition:none}.reset.rv{transition:color .2s,border-color .2s}*,::before,::after{transition-property:color,background-color,border-color,opacity,stroke!important;scroll-behavior:auto!important}}
 @media(max-width:600px){.sizes{grid-template-columns:minmax(0,1fr)}}
 /* compare: drag or arrow keys; "before" is clipped from the right */
 .cmp{position:relative;overflow:hidden;--p:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -318,17 +322,17 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .cmp:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
 .cmp .tag{position:absolute;bottom:10px;padding:5px 11px;border-radius:99px;background:rgba(20,20,20,.78);color:#fff;font-size:13px;font-weight:700;pointer-events:none;transition:opacity .25s}
 .cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
-.cmp.nudge{animation:nudge 1.3s var(--ease-out) .2s}
-@keyframes nudge{0%,100%{--p:50%}35%{--p:34%}70%{--p:58%}}
+.cmp.nudge{animation:nudge .35s cubic-bezier(.77,0,.175,1) .2s 2 alternate}
+@keyframes nudge{to{--p:40%}}
 @property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
 .seg{display:inline-flex;gap:4px;padding:3px;margin:0 0 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-.seg button{all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted);min-height:24px;transition:background-color .25s,color .25s}
+.seg button{all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted);min-height:24px;transition:background-color .2s,color .2s,scale .16s var(--ease-out)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.seg button:hover:not([aria-pressed=true]){color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.seg button:hover:not([aria-pressed=true]){color:var(--ink)}}
 .seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.fw{display:grid}.fw img{grid-area:1/1;transition:opacity .3s var(--ease-out)}
-.fw .fb{opacity:0}.flip.b .fb{opacity:1}.flip.b .fa{opacity:0}
-@media print{.fw{grid-template-rows:auto auto}.fw .fb{grid-area:auto;opacity:1}.fw .fa{grid-area:auto;opacity:1}.seg{display:none}}
+.fw{display:grid}.fw img{grid-area:1/1;transition:opacity .2s var(--ease-out)}
+.flip.b .fa{opacity:0} /* “before” stays solid underneath, so the fade never shows the background */
+@media print{.fw{grid-template-rows:auto auto}.fw .fb{grid-area:auto;opacity:1}.flip .fw .fa{grid-area:auto;opacity:1}.seg{display:none}}
 .wcmp{margin-top:44px}.wcmp figcaption{font-size:15px;color:var(--body);margin-top:12px}.wcmp figcaption b{color:var(--ink)}
 .wcmp-m{display:none}
 @media(max-width:600px){.wcmp{display:none}.wcmp-m{display:block;margin:32px 0 0}.wcmp-m .cmp{border-radius:14px;border:1px solid var(--line)}.wcmp-m figcaption{font-size:14px;color:var(--body);margin-top:8px}.wcmp-m figcaption b{color:var(--ink)}}
@@ -336,18 +340,16 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 
 /* journey modes */
 .jmodes{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:28px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
-.jmodes label{position:relative;cursor:pointer;padding:9px 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--body);min-height:24px;transition:background-color .25s,color .25s}
+.jmodes label{position:relative;cursor:pointer;padding:9px 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--body);min-height:24px;transition:background-color .2s,color .2s,scale .16s var(--ease-out)}
 .jmodes input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .jmodes label:has(input:checked){background:oklch(from var(--at) min(l,.5) c h);color:#fff}
 .jmodes label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .jmodes label b{font-weight:700}
 @media(max-width:520px){.jmodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:16px;width:100%}.jmodes label{padding:8px 4px;border-radius:12px;text-align:center;font-size:14px;line-height:1.25}}
-.journey.n7{grid-template-columns:repeat(7,minmax(0,1fr))}.journey.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.journey.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .journey li.gone{display:none}
 .journey li.chg .jt{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .jnote{margin:18px 0 0;max-width:720px;font-size:16px;color:var(--body)}
 .jnote b{color:var(--ink)}
-::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
 
 /* the bag card: a pair tossed into the bag */
 .odo .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
@@ -356,6 +358,16 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .bagi svg{width:28px;height:28px}
 .bagi i{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:oklch(from var(--at) min(l,.5) c h);color:#fff;font:700 12px/20px var(--f-b);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
 .fly{position:fixed;z-index:50;margin:0;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+
+/* every press answers */
+@media(prefers-reduced-motion:no-preference){.tile:active{scale:.98}.reset:active,.seg button:active,.jmodes label:active,.step button:active,#lb button:active{scale:.96}}
+/* full-size screen: fades up from 97%, leaves a little faster */
+#lb{opacity:0;scale:.97;transition:opacity .15s var(--ease-out),scale .15s var(--ease-out),overlay .15s allow-discrete,display .15s allow-discrete}
+#lb[open]{opacity:1;scale:1;transition-duration:.2s}
+#lb::backdrop{opacity:0;transition:opacity .15s var(--ease-out),overlay .15s allow-discrete,display .15s allow-discrete}
+#lb[open]::backdrop{opacity:1;transition-duration:.2s}
+@starting-style{#lb[open]{opacity:0;scale:.97}#lb[open]::backdrop{opacity:0}}
+@media(prefers-reduced-motion:reduce){#lb{scale:1}@starting-style{#lb[open]{scale:1}}}
 </style>
 </head>
 <body>
@@ -571,7 +583,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
         <label><input type="radio" name="jm" value="four">Proposed · <b>4</b></label>
       </div>
     </div>
-    <ol class="journey n7 rv" id="journey-l" tabindex="0" aria-label="Seven screens, home to confirmed order">
+    <ol class="journey rv" id="journey-l" tabindex="0" aria-label="Seven screens, home to confirmed order">
       <li><span class="jn">1</span><img src="img/j-1.webp" width="600" height="1298" alt="Phone Home screen: the Chalk Low hero with a View this pair button" loading="lazy"><b>Home</b><span class="jd">The hero pair, ready to open.</span><span class="jt">Tap: View this pair</span></li>
       <li><span class="jn">2</span><img src="img/j-2.webp" width="600" height="1298" alt="Chalk Low product page with the size grid" loading="lazy"><b>Product</b><span class="jd">Colour and price first, sizes in reach.</span><span class="jt">Tap: M 8 / W 9.5</span></li>
       <li><span class="jn">3</span><img src="img/j-3.webp" width="600" height="1298" alt="The same page with M 8 / W 9.5 selected and Add to bag active" loading="lazy"><b>Size chosen</b><span class="jd">The button wakes up and names the size.</span><span class="jt">Tap: Add to bag</span></li>
@@ -717,16 +729,20 @@ if (saved) wear(saved);
 const roll = document.getElementById('roll'), sr = document.getElementById('sr'), qo = document.getElementById('qty');
 let q = 1;
 const fmt = (n) => '$' + n.toFixed(2);
+const digit = () => { const d = document.createElement('span'); d.className = 'd';
+  d.innerHTML = `<span class="col">${[...'0123456789'].map((x) => `<span>${x}</span>`).join('')}</span>`; return d; };
 function paint(str) {
-  const cur = roll.querySelectorAll('.d, .s');
-  if (cur.length !== str.length) {
-    roll.innerHTML = [...str].map((ch) => /\d/.test(ch)
-      ? `<span class="d"><span class="col">${[...'0123456789'].map((x) => `<span>${x}</span>`).join('')}</span></span>`
-      : `<span class="s">${ch}</span>`).join('');
-  }
-  [...str].forEach((ch, i) => {
-    const el = roll.children[i];
-    if (/\d/.test(ch)) el.firstChild.style.transform = `translateY(${-ch}em)`;
+  if (!roll.children.length) [...str].forEach((ch) => { if (/\d/.test(ch)) roll.append(digit()); else { const p = document.createElement('span'); p.className = 's'; p.textContent = ch; roll.append(p); } });
+  // the total gained or lost its leading digit: add or drop one slot after the $, so the others still roll
+  while (roll.children.length < str.length) roll.children[0].after(digit());
+  while (roll.children.length > str.length) roll.children[1].remove();
+  roll.getBoundingClientRect(); // a new slot starts from 0
+  let j = 0; // as in the shop: 320ms, each changed digit 20ms after the one to its right
+  [...str].reverse().forEach((ch, k) => {
+    if (!/\d/.test(ch)) return;
+    const col = roll.children[str.length - 1 - k].firstChild, to = `translateY(${-ch}em)`;
+    if (col.style.transform === to) return;
+    col.style.transitionDelay = Math.min(j++, 4) * 20 + 'ms'; col.style.transform = to;
   });
   sr.textContent = 'Total ' + str;
 }
@@ -789,7 +805,6 @@ document.querySelectorAll('.flip').forEach((f) => {
 // journey: first visit, return visit, the proposed four taps
 const jl = document.getElementById('journey-l'), jli = [...jl.children], jnote = document.getElementById('jnote');
 const J0 = jli.map((li) => ({ img: li.querySelector('img').getAttribute('src'), alt: li.querySelector('img').alt, b: li.querySelector('b').textContent, d: li.querySelector('.jd').textContent, t: li.querySelector('.jt').textContent }));
-jli.forEach((li, i) => { li.style.viewTransitionName = 'j' + i; });
 const MODES = {
   first: { hide: [], ch: {}, note: '<b>First visit, six taps.</b> Walked signed in, with an address and card saved, so checkout is a check, not a form.' },
   return: { hide: [1], ch: { 2: { img: 'img/j-return.webp', alt: 'Chalk Low product page on a return visit: M 8 / W 9.5 already selected, Add to bag ready, and the line Your size from last time', b: 'Product', d: 'Your size from last time, already chosen.', t: 'Tap: Add to bag' } },
@@ -797,26 +812,57 @@ const MODES = {
   four: { hide: [2, 4], ch: { 1: { t: 'Tap: M 8 / W 9.5, which adds it' }, 3: { d: 'The sheet confirms it and offers Checkout.', t: 'Tap: Checkout' } },
     note: '<b>Proposed, not built: four taps.</b> Tapping a size adds the pair, and the Added sheet carries Checkout, so Add to bag and the Bag page drop out. The screens are today’s; the underlined taps are the ones that would change. More in “Could it be four taps?” below.' },
 };
-function jmode(m, anim) {
+let jcur = 'first';
+function jset(m) {
   const M = MODES[m];
-  const apply = () => {
-    let n = 0;
-    jli.forEach((li, i) => {
-      const gone = M.hide.includes(i), v = { ...J0[i], ...(M.ch[i] || {}) };
-      li.classList.toggle('gone', gone); li.classList.toggle('chg', m === 'four' && !!M.ch[i]);
-      const im = li.querySelector('img'); if (im.getAttribute('src') !== v.img) { im.src = v.img; } im.alt = v.alt; im.setAttribute('aria-label', v.alt + ', view full size');
-      li.querySelector('b').textContent = v.b; li.querySelector('.jd').textContent = v.d;
-      if (!gone) li.querySelector('.jn').textContent = ++n;
-      const jt = li.querySelector('.jt'); jt.textContent = i === 6 ? `Done: ${n - 1} taps` : v.t;
-    });
-    jl.className = `journey n${n} rv in`;
-    jl.setAttribute('aria-label', `${n} screens, home to confirmed order`);
-    jnote.innerHTML = M.note;
-  };
-  if (anim && !reduce && document.startViewTransition) document.startViewTransition(apply); else apply();
+  let n = 0;
+  jli.forEach((li, i) => {
+    const gone = M.hide.includes(i), v = { ...J0[i], ...(M.ch[i] || {}) };
+    li.classList.toggle('gone', gone); li.classList.toggle('chg', m === 'four' && !!M.ch[i]);
+    li.querySelector('b').textContent = v.b; li.querySelector('.jd').textContent = v.d;
+    if (!gone) li.querySelector('.jn').textContent = ++n;
+    li.querySelector('.jt').textContent = i === 6 ? `Done: ${n - 1} taps` : v.t;
+  });
+  jl.setAttribute('aria-label', `${n} screens, home to confirmed order`);
+  jnote.innerHTML = M.note;
 }
-document.querySelectorAll('.jmodes input').forEach((r) => r.addEventListener('change', () => jmode(r.value, true)));
-jmode('first', false);
+function jmode(m, anim) {
+  const old = anim && !reduce ? jli.map((li) => (li.classList.contains('gone') ? null : li.querySelector('img').getBoundingClientRect().left)) : null; // mid-move, this is where the screen is now
+  jcur = m; jset(m);
+  jli.forEach((li, i) => {
+    const v = { ...J0[i], ...(MODES[m].ch[i] || {}) }, im = li.querySelector('img');
+    if (im.getAttribute('src') !== v.img) im.src = v.img;
+    im.alt = v.alt; im.setAttribute('aria-label', v.alt + ', view full size');
+    [im, li.querySelector('.jn')].forEach((el) => el.getAnimations().forEach((x) => { if (x.id === 'jm') x.cancel(); }));
+  });
+  if (!old) return;
+  // only the screens and their numbers move; the words change at once
+  const now = jli.map((li) => (li.classList.contains('gone') ? null : li.querySelector('img').getBoundingClientRect().left));
+  jli.forEach((li, i) => {
+    if (now[i] === null) return;
+    const dx = old[i] === null ? 0 : old[i] - now[i];
+    if (old[i] !== null && Math.abs(dx) < 1) return;
+    const kf = old[i] === null ? { opacity: [0, 1], scale: [.97, 1] } : { translate: [`${dx}px 0`, '0 0'] };
+    [li.querySelector('img'), li.querySelector('.jn')].forEach((el) => el.animate(kf, { duration: 250, easing: 'cubic-bezier(.23,1,.32,1)', id: 'jm' }));
+  });
+}
+// hold the tallest path's height, so switching never moves the page below
+function jhold() {
+  jl.style.minHeight = jnote.style.minHeight = '';
+  let a = 0, b = 0;
+  Object.keys(MODES).forEach((m) => { jset(m); a = Math.max(a, Math.ceil(jl.getBoundingClientRect().height)); b = Math.max(b, Math.ceil(jnote.getBoundingClientRect().height)); });
+  jl.style.minHeight = a + 'px'; jnote.style.minHeight = b + 'px';
+  jset(jcur);
+}
+let jptr = false; // arrow keys switch at once; only a tap or click animates
+const jm = document.querySelector('.jmodes');
+jm.addEventListener('pointerdown', () => { jptr = true; });
+jm.addEventListener('keydown', () => { jptr = false; });
+jm.addEventListener('change', (e) => jmode(e.target.value, jptr));
+jmode('first', false); jhold();
+if (document.fonts) document.fonts.ready.then(jhold);
+let jw = innerWidth; addEventListener('resize', () => { if (innerWidth !== jw) { jw = innerWidth; jhold(); } });
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); new Image().src = 'img/j-return.webp'; } }, { rootMargin: '600px' }).observe(jl); // ready before the first switch
 
 
 // craft
