@@ -44,6 +44,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .scroll{overflow-x:auto}
 section{padding:clamp(72px,10vw,128px) 0}
+#motion,#how{scroll-margin-top:clamp(72px,10vw,128px)}
 .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--body);max-width:62ch}
 .sub{color:var(--muted);font-size:15px}
 .acc{color:var(--acc)}
@@ -239,7 +240,6 @@ figcaption b{color:var(--ink);font-weight:600}
 .day1{margin:36px 0 0;max-width:820px}.day1 figcaption{max-width:none;font-size:15px;color:var(--body);margin-top:12px}.day1 figcaption b{color:var(--ink)}
 .ret{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;max-width:640px}
 .ret img{width:100%;border-radius:16px;border:1px solid var(--line)}.ret h3{font-size:22px;margin-bottom:6px}.ret p{margin:0;color:var(--body);font-size:15px}
-.note2{margin-top:18px;font-size:15px;color:var(--muted)}
 .journey:focus-visible{outline:3px solid var(--acc);outline-offset:6px;border-radius:8px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px;max-width:920px}
 .trio figcaption{font-size:15px;margin-top:14px;color:var(--body)}
@@ -508,7 +508,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
       <article class="call rv">
         <div>
           <h3>Honest by default.</h3>
-          <p>A concept shop is tempting to dress up. I took things out instead: a 4.5-star rating with no reviews behind it, and prices set pair by pair, from $34.99 to $62.99. Now every low top costs the same, and every high top.</p>
+          <p>A concept shop is tempting to dress up. I took things out instead: a 4.5-star rating with no reviews behind it, and prices set pair by pair, from $34.99 to $62.99. Now all lows are $39.99 and all highs are $59.99.</p>
           <p class="trade"><b>Trade-off:</b> the page has no trust cue until there are real reviews.</p>
         </div>
         <div class="pair">
@@ -519,7 +519,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
         <div>
           <h3>Ask for size where it matters.</h3>
           <p>Size is the shopper’s only real worry, so it’s settled early. The size you added last time is already chosen. Add from a card and the picker opens right there, instead of sending you to checkout to find out. If a pair still has no size at the end, checkout asks once, then carries on.</p>
-          <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper. Payment errors and a guest path aren’t designed yet.</p>
+          <p class="trade"><b>Trade-off:</b> a remembered size is wrong when you’re buying for someone else, so it stays easy to change.</p>
         </div>
         <div class="sizes">
           <figure><span class="lab">Adding from a card</span><img src="img/size-quick.webp" width="600" height="837" alt="Phone Pick your size sheet for Coast High, with M 8 / W 9.5 already selected from last time and Add to bag · $59.99 ready" loading="lazy"></figure>
@@ -553,7 +553,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
   <div class="wrap">
     <div class="rv">
       <h2 id="h-journey">Home to a placed order in six taps.</h2>
-      <p class="lede" style="margin-top:18px">Every screen on the phone from opening the shop to a confirmed order, and the one tap that moves you on. The phone has its own set of pages, so Checkout and sizes sit under the thumb. The cost is keeping two sets in step.</p>
+      <p class="lede" style="margin-top:18px">Every screen on the phone from opening the shop to a confirmed order, and the one tap that moves you on. The phone has its own set of pages, which keeps sizes and Checkout within thumb reach, but every change has to be made twice.</p>
       <div class="jmodes" role="radiogroup" aria-label="Which path to show, in taps">
         <label><input type="radio" name="jm" value="first" checked>First visit · <b>6</b></label>
         <label><input type="radio" name="jm" value="return">Return visit · <b>5</b></label>
@@ -570,7 +570,6 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
       <li><span class="jn">7</span><img src="img/j-7.webp" width="600" height="1298" alt="Your order is confirmed, with order number and delivery tracker" loading="lazy"><b>Confirmed</b><span class="jd">An order number and a delivery date.</span><span class="jt done">Done: 6 taps</span></li>
     </ol>
     <p class="jnote" id="jnote" aria-live="polite"></p>
-    <p class="note2">A guest would also fill in the checkout form; that path isn’t designed yet.</p>
   </div>
 </section>
 
@@ -579,7 +578,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
     <div class="moments">
       <div class="rv">
         <h2 id="h-motion">The motion people notice.</h2>
-        <p class="lede" style="margin-top:18px">A copy of the pair flies into the bag, the count goes up as it lands, and only the digits that changed roll. Most of the rest stays out of the way.</p>
+        <p class="lede" style="margin-top:18px">A copy of the pair flies into the bag, the count goes up as it lands, and only the digits that changed roll.</p>
       </div>
       <div class="odo rv" aria-labelledby="odo-h">
         <div class="bh"><span>Your bag</span><span class="bagi" id="bagi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="bagn">1</i></span></div>
@@ -621,7 +620,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
     <div class="qs">
       <div class="rv lead"><span class="k">The test that comes first</span><b>Does a colour story sell a pair?</b><p>Two groups of about 15 people who own canvas shoes. One gets this shop; the other the same shop with colour as a row of dots. The task: “Pick a pair you’d buy and put it in your bag.” I’d count who finishes, and ask how sure they are of the colour. <em>If at least three more people finish with the colour stories, and they’re surer, it earns a larger test. If not, the shop goes back to plain.</em></p></div>
       <div class="rv"><b>Do people find “pick your colour”?</b><p>Watch five first visits. If fewer than half do, it moves higher.</p></div>
-      <div class="rv"><b>Is checkout fair to guests?</b><p>Design the guest path. It should add one screen at most.</p></div>
+      <div class="rv"><b>Is checkout fair to guests?</b><p>There’s no guest path or payment-error screen yet. I’d design both, and a guest should see one extra screen at most.</p></div>
       <div class="rv"><b>Could it be four taps?</b><p>Drop Add to bag and the Bag page, and see if anyone misses them.</p></div>
     </div>
     <div class="foot">
