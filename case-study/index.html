@@ -366,6 +366,8 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 :is(.tile,.reset,.step button,.seg button,.jmodes label,.jmodes input,.zoom,#lb button){touch-action:manipulation} /* fast taps never zoom */
 html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place behind a full-size screen */
 
+@media(min-width:761px){.qs{grid-template-columns:repeat(3,minmax(0,1fr))}.qs .lead{grid-column:1/-1}}
+
 /* every press answers */
 @media(prefers-reduced-motion:no-preference){.tile:active{scale:.98}.reset:active,.seg button:active,.jmodes label:active,.step button:not([aria-disabled=true]):active,#lb button:active{scale:.96}}
 /* full-size screen: fades up from 97%, leaves a little faster */
@@ -428,19 +430,18 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
       <p class="pull">Every pair is the same shoe. So choosing a colour had to feel like choosing who you are, not ticking a swatch.</p>
     </div>
     <div class="rv">
-      <p class="lede">I didn’t run research for this concept. This is the shopper I designed for, written down first so every later call could be checked against it.</p>
+      <p class="lede">No research behind this one: it’s the shopper I assumed, written down first so every later call could be checked against it.</p>
       <div class="persona">
-        <p><b>They already own a pair of canvas shoes.</b> They know the shape and how it fits, so the real choice is the colour, and whether it says something about them.</p>
-        <p><b>They shop on their phone, often on the move.</b> Thumb reach, one-handed gestures and a short checkout matter more than a big grid.</p>
-        <p><b>Their only worry is size.</b> They have sent shoes back before, and a size chart at the end of checkout doesn’t help.</p>
+        <p><b>They already own a pair of canvas shoes.</b> They know the fit, so the real choice is the colour.</p>
+        <p><b>They shop on their phone, often on the move.</b> Thumb reach and a short checkout matter more than a big grid.</p>
+        <p><b>Their only worry is size.</b> They have sent shoes back before.</p>
       </div>
-      <p class="lede" style="margin-top:28px">As I see it, most shops fail them in three ways: colour is a row of dots under the “real” product, checkout is a long form, and star ratings are hard to trust. So the goals were:</p>
+      <p class="lede" style="margin-top:28px">So the goals were:</p>
       <ul class="goals">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg><b>Give every colour a reason</b><span>A story, a pattern and a word of its own, so eight near-identical pages each feel like a place.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><b>Settle size early, then get out of the way</b><span>Size is the one real decision. Ask for it where it matters, and fill in everything else from the account.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><b>Say only what is true</b><span>No ratings without reviews, no fake urgency, and prices that follow one rule.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18"/></svg><b>Give every colour a reason</b><span>So eight near-identical pages each feel like a place.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h12M12 6l6 6-6 6"/></svg><b>Settle size early, then get out of the way</b><span>Fill in everything else from the account.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><b>Say only what is true</b><span>No ratings without reviews, and one price rule per cut.</span></li>
       </ul>
-      <p class="sub" style="margin-top:28px">How I’d know it worked: add-to-bag by colour, against a shop that shows colour as a row of dots. The tests that would prove the idea, or kill it, are at the end.</p>
     </div>
   </div>
 </section>
@@ -450,17 +451,16 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
     <div class="sig-head">
       <div class="rv">
         <h2 id="h-sig">The first call: make colour the product.</h2>
-        <p class="lede" style="margin-top:18px">For someone who already knows the shoe, the colour is the whole decision, so a row of dots wasn’t enough. Each colour is named for something you can see from the kerb, where you sit, wait, watch and meet, and carries a signature through every page it touches. Pick one: this page will wear it, the way the shop does.</p>
+        <p class="lede" style="margin-top:18px">Each colour is named for something you can see from the kerb, and carries its signature through every page it touches. Pick one: this page will wear it, the way the shop does.</p>
       </div>
       <button class="reset rv" id="reset" type="button">Back to Kerbside orange</button>
     </div>
     <div class="tiles" id="tiles" role="group" aria-label="The eight colours"></div>
-    <p class="note">Patterns, words and accents are the ones the build uses.</p>
     <div class="anat">
-      <div class="rv"><b>A place</b><p>One line on where the colour came from, shown on About and on its product page as “Why Coast?”.</p></div>
-      <div class="rv"><b>A word</b><p>An outlined watermark behind the shoe: CHALK, BRICK, INK. Bags and confirmations keep it.</p></div>
-      <div class="rv"><b>A pattern</b><p>Bricks for Brick, waves for Coast, rays for Sun: drawn behind the shoe on its page, its card and its confirmation.</p></div>
-      <div class="rv"><b>An accent</b><p>Headings, prices, buttons and focus rings take the pair’s colour, with a darker shade for small text. Measured on all eight product pages, small text clears 4.5:1 in light and dark; the lowest is 4.59.</p></div>
+      <div class="rv"><b>A place</b><p>One line on where the colour came from.</p></div>
+      <div class="rv"><b>A word</b><p>A watermark behind the shoe, kept through to the order.</p></div>
+      <div class="rv"><b>A pattern</b><p>Bricks for Brick, waves for Coast, rays for Sun.</p></div>
+      <div class="rv"><b>An accent</b><p>Prices and buttons take the colour. Small text clears 4.5:1 contrast on all eight pages, light and dark.</p></div>
     </div>
   </div>
 </section>
@@ -470,46 +470,35 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
     <div class="rv wash-top">
       <div>
         <h2 id="h-wash">Then the whole site wears it.</h2>
-        <p class="lede" style="margin-top:18px">Under the story on Home sits one question: pick your colour. The choice follows you to every page, on desktop and phone, and it is the smallest change that still reads as yours.</p>
+        <p class="lede" style="margin-top:18px">Home asks one question: pick your colour. The choice follows you to every page, and it is the smallest change that still reads as yours.</p>
       </div>
       <ul class="facts">
-        <li>A 3.5% wash of the colour on the page itself. Cards and fields stay clean so they still lift off it.</li>
-        <li>The active tab, underlines, filters and profile dot take the accent, and the page’s watermark becomes its word.</li>
-        <li>Chalk washes with its warm canvas, not black, because a grey page read as broken.</li>
-        <li>It is set in the page head before first paint, so there is never a flash of the default.</li>
+        <li>A 3.5% wash on the page itself. Cards stay clean, so they still lift off it.</li>
+        <li>On a product page the pair’s own colours win, because that is what you’re buying. The header keeps yours.</li>
       </ul>
     </div>
-    <figure class="wcmp rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><div class="cmp"><img src="img/wash-shop-forest.webp" width="1200" height="758" alt="The same Shop page with Forest chosen: a faint green wash, FOREST watermark, green All filter and underline" loading="lazy"><div class="b"><img src="img/wash-shop-default.webp" width="1200" height="758" alt="Shop page with no colour chosen: white page, KERBSIDE watermark, orange All filter and underline" loading="lazy"></div><span class="tag l">No colour</span><span class="tag r">Forest</span><span class="h"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the Shop page with no colour and with Forest chosen"></div></div><figcaption><b>Drag across the page.</b> No colour chosen on the left: white page, the KERBSIDE watermark, Kerbside orange. Forest on the right: the same page with a green wash, FOREST in the watermark, a green filter and underline.</figcaption></figure>
-    <figure class="wcmp-m rv"><div class="cmp"><img src="img/wash-m-forest.webp" width="700" height="574" alt="The same phone Shop screen with Forest chosen: FOREST watermark, a green All filter and underline, a faint green wash" loading="lazy"><div class="b"><img src="img/wash-m-default.webp" width="700" height="574" alt="Phone Shop screen with no colour chosen: KERBSIDE watermark, orange All filter and underline" loading="lazy"></div><span class="tag l">No colour</span><span class="tag r">Forest</span><span class="h"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the phone Shop screen with no colour and with Forest chosen"></div><figcaption><b>Drag across the screen.</b> No colour on the left, Forest on the right: the watermark, filter, underline and wash change; the cards don’t.</figcaption></figure>
-    <div class="clash rv">
-      <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/wash-clash.webp" width="1200" height="758" alt="Coast High product page in its own orange and blue, while the header keeps the shopper’s Forest green underline and profile dot" loading="lazy"></div>
-      <div>
-        <h3>When two colours meet.</h3>
-        <p>Your colour is Forest and you open Coast High. The pair wins on its own page: you see the shoe in its own orange and blue, because that is what you are buying. The header keeps yours, with the green Shop underline and profile dot, so the site still feels like your site.</p>
-      </div>
-    </div>
+    <figure class="wcmp rv"><div class="browser"><div class="bar"><b></b><b></b><b></b></div><div class="cmp"><img src="img/wash-shop-forest.webp" width="1200" height="758" alt="The same Shop page with Forest chosen: a faint green wash, FOREST watermark, green All filter and underline" loading="lazy"><div class="b"><img src="img/wash-shop-default.webp" width="1200" height="758" alt="Shop page with no colour chosen: white page, KERBSIDE watermark, orange All filter and underline" loading="lazy"></div><span class="tag l">No colour</span><span class="tag r">Forest</span><span class="h"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the Shop page with no colour and with Forest chosen"></div></div><figcaption><b>Drag across the page.</b> No colour chosen on the left, Forest on the right.</figcaption></figure>
+    <figure class="wcmp-m rv"><div class="cmp"><img src="img/wash-m-forest.webp" width="700" height="574" alt="The same phone Shop screen with Forest chosen: FOREST watermark, a green All filter and underline, a faint green wash" loading="lazy"><div class="b"><img src="img/wash-m-default.webp" width="700" height="574" alt="Phone Shop screen with no colour chosen: KERBSIDE watermark, orange All filter and underline" loading="lazy"></div><span class="tag l">No colour</span><span class="tag r">Forest</span><span class="h"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the phone Shop screen with no colour and with Forest chosen"></div><figcaption><b>Drag across the screen.</b> No colour on the left, Forest on the right.</figcaption></figure>
   </div>
 </section>
 
 <section id="decisions" aria-labelledby="h-dec">
   <div class="wrap">
     <div class="rv">
-      <h2 id="h-dec">Five calls that followed.</h2>
-      <p class="lede" style="margin-top:18px">Each one comes back to the shopper above. Two of them are shown as they were before and after, taken from the project’s history.</p>
+      <h2 id="h-dec">Four calls that followed.</h2>
+      <p class="lede" style="margin-top:18px">Each one comes back to that shopper. “Before” screens are from the project’s own history.</p>
       <figure class="day1">
         <div class="browser"><div class="bar"><b></b><b></b><b></b></div><img src="img/day1-shop.webp" width="1200" height="758" alt="The Shop page from the first build on 28 Nov: Men’s Shoes labels, Men’s and Women’s filters, and four different prices from $34.99 to $62.99" loading="lazy"></div>
-        <figcaption><b>The first build, 28 Nov.</b> The words and patterns were there from day one; the calls below are what changed after. Every pair was labelled Men’s Shoes and filtered by gender, though the shoe is unisex, and four colours of one shoe had four prices.</figcaption>
+        <figcaption><b>The first build, 28 Nov.</b> Words and patterns were there from day one. So were gender labels on a unisex shoe, and a different price for each of these four pairs.</figcaption>
       </figure>
     </div>
     <div class="calls">
       <article class="call rv">
         <div>
           <h3>Dark mode is a second design, not an inversion.</h3>
-          <p>The first night pass flipped the greys and kept the pastels dimmed. Cards became three near greys stacked on each other, and Chalk and Ink, whose accent is near-black, vanished.</p>
-          <p>Now a card is one plain grey a clear step off the page, and the shoe’s colour lives only in its photo tile as a deep tint. Chalk and Ink turn light grey at night, and the hero’s asphalt photo is darkened.</p>
-          <p class="for"><b>For the shopper:</b> they choose by colour, so a pair has to look like itself in either mode. A muddy tile misrepresents the shoe they’re buying.</p>
-          <p class="alt"><b>Ruled out:</b> flipping the light theme’s colours. That was the first pass, below, and it lost Chalk and Ink.</p>
-          <p class="trade"><b>Trade-off:</b> two sets of colour rules to maintain, checked pair by pair in both modes.</p>
+          <p>The first night pass flipped the light theme. Cards became near-greys stacked on each other, and Chalk and Ink, whose accent is near-black, vanished.</p>
+          <p>People choose here by colour, so a pair has to look like itself in either mode. Now cards are one plain grey, and the shoe’s colour lives only in its photo tile.</p>
+          <p class="trade"><b>Trade-off:</b> two sets of colour rules to maintain.</p>
         </div>
         <div class="pair">
           <figure class="flip"><div class="seg" role="group" aria-label="Show dark mode cards before 2 Dec and now"><button type="button" aria-pressed="false" data-v="b">Before · until 2 Dec</button><button type="button" aria-pressed="true" data-v="a">After</button></div><div class="fw"><img class="fb" src="img/ba-dark-before.webp" width="960" height="630" alt="Earlier dark Brick and Ink cards: Brick’s whole card tinted brown and sunk into the page, Ink’s photo tile the same grey as its card, filled grey buttons" loading="lazy" aria-hidden="true"><img class="fa" src="img/ba-dark-after.webp" width="960" height="630" alt="Current dark Brick and Ink cards: both cards one grey a step off the page, Brick on a deep red tile, Ink on a lighter tile with its rings, outlined buttons" loading="lazy"></div></figure>
@@ -519,10 +508,8 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
       <article class="call rv">
         <div>
           <h3>Honest by default.</h3>
-          <p>A concept shop is tempting to dress up. I took things out instead. A 4.5-star rating with no reviews behind it came off the product page. Prices follow one rule per cut. A cancelled order says it was cancelled.</p>
-          <p class="for"><b>For the shopper:</b> they already know the shoe, so a rating tells them little. A price they can predict from the cut tells them more.</p>
-          <p class="alt"><b>Ruled out:</b> keeping the stars, and pricing each pair on its own, from $34.99 to $62.99, as the shop did until 9 Dec.</p>
-          <p class="trade"><b>Trade-off:</b> the product page lost a familiar trust cue. I’d rather earn it with real reviews than fake one.</p>
+          <p>A concept shop is tempting to dress up. I took things out instead: a 4.5-star rating with no reviews behind it, and prices set pair by pair, from $34.99 to $62.99. Now every low top costs the same, and every high top.</p>
+          <p class="trade"><b>Trade-off:</b> the page lost a familiar trust cue. I’d rather earn it with real reviews than fake one.</p>
         </div>
         <div class="pair">
           <figure class="flip"><div class="seg" role="group" aria-label="Show the product title before 9 Dec and now"><button type="button" aria-pressed="false" data-v="b">Before · until 9 Dec</button><button type="button" aria-pressed="true" data-v="a">After</button></div><div class="fw"><img class="fb" src="img/ba-rating-before.webp" width="900" height="430" alt="Coast High product title with a 4.5 out of 5 star rating and a price of $62.99" loading="lazy" aria-hidden="true"><img class="fa" src="img/ba-rating-after.webp" width="900" height="430" alt="Coast High product title with no rating and a price of $59.99, the same as every high top" loading="lazy"></div></figure>
@@ -531,10 +518,8 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
       <article class="call rv">
         <div>
           <h3>Ask for size where it matters.</h3>
-          <p>Size is the shopper’s only real worry, so it gets the attention. The size you added last time is already chosen, on product pages and cards alike. Add a pair from a card and the size picker opens right there. If a pair still has no size when you place the order, checkout asks once, “One more thing: your size”, then carries on with the order instead of failing. Address and contact fill in from the account, so checkout is a check, not a form.</p>
-          <p class="for"><b>For the shopper:</b> size is the thing they worry about, so it’s settled before anything can go wrong, not after.</p>
-          <p class="alt"><b>Ruled out:</b> a card’s Add to bag going straight to checkout to choose a size, as it did until 30 Nov. And a size chart at the end, which is where shoppers find out too late.</p>
-          <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper, and payment errors and a guest path are not designed yet. That is the next piece of real work.</p>
+          <p>Size is the shopper’s only real worry, so it’s settled early. The size you added last time is already chosen. Add from a card and the picker opens right there, instead of sending you to checkout to find out. If a pair still has no size at the end, checkout asks once, then carries on.</p>
+          <p class="trade"><b>Trade-off:</b> it assumes a signed-in shopper. Payment errors and a guest path aren’t designed yet.</p>
         </div>
         <div class="sizes">
           <figure><span class="lab">Adding from a card</span><img src="img/size-quick.webp" width="600" height="837" alt="Phone Pick your size sheet for Coast High, with M 8 / W 9.5 already selected from last time and Add to bag · $59.99 ready" loading="lazy"></figure>
@@ -544,10 +529,8 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
       <article class="call rv">
         <div>
           <h3>I cut my favourite feature.</h3>
-          <p>A 3D shoe followed your pointer around the site. It looked great in stills. In use it lagged, and it slowed every page, so on 10 December it went, along with its images and code on all 18 pages.</p>
-          <p>Page transitions went the other way. The first version was reverted the same day it landed. The rebuild holds the header and tab bar still, waits until each page is fully built, and fetches a page when you hover its link.</p>
-          <p class="for"><b>For the shopper:</b> on their phone the cursor never appeared at all, and on a computer it made every page slower to respond.</p>
-          <p class="alt"><b>Ruled out:</b> patching it again. It had already had two rounds of fixes, and still slowed every page.</p>
+          <p>A 3D shoe followed your pointer around the site. It looked great in stills. In use it lagged, and it slowed every page. After two rounds of fixes it still did, so on 10 December it went, along with its images and code on all 18 pages.</p>
+          <p>Page transitions went the other way: reverted the day they landed, then rebuilt to wait until each page is ready.</p>
           <p class="trade"><b>Trade-off:</b> less wow in a screenshot, a faster shop in the hand.</p>
         </div>
         <div class="cut">
@@ -556,19 +539,6 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
           <div class="row"><span>7 Dec</span><span>Shoe flies from card into product page</span></div>
           <div class="row"><span>10 Dec</span><span>Cursor removed: laggy, slowed every page</span></div>
           <div class="row"><span>10 Dec</span><span>Every page change flows, header held still</span></div>
-        </div>
-      </article>
-      <article class="call rv">
-        <div>
-          <h3>Phone and desktop are twins, not one layout.</h3>
-          <p>The shopper buys on their phone, and a responsive grid couldn’t give them what they need there: a Checkout button that stays under the thumb, swiping between colours, and a size sheet you flick away. So each desktop page has a phone twin. Phones and upright tablets get the phone site; sideways tablets and computers get desktop. A computer window under 720px wide also gets the phone site instead of scrolling sideways. Switch by hand and the shoe, size and quantity come with you.</p>
-          <p class="for"><b>For the shopper:</b> they shop on their phone, so the phone gets the design made for it, not the leftovers of a desktop grid.</p>
-          <p class="alt"><b>Ruled out:</b> one responsive layout, which would have given the phone a squeezed grid and a checkout button out of thumb reach.</p>
-          <p class="trade"><b>Trade-off:</b> two sets of pages to keep in step, and every change has to land on both.</p>
-        </div>
-        <div class="duo" style="margin:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start">
-          <div class="phone"><img src="img/m-shoe-rose.webp" width="780" height="1688" alt="Phone product page for Rose High" loading="lazy"></div>
-          <div class="phone" style="margin-top:36px"><img src="img/m-bag.webp" width="780" height="1688" alt="Phone bag with a floating Checkout button above the tab bar" loading="lazy"></div>
         </div>
       </article>
     </div>
@@ -583,7 +553,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
   <div class="wrap">
     <div class="rv">
       <h2 id="h-journey">Home to a placed order in six taps.</h2>
-      <p class="lede" style="margin-top:18px">The decisions above add up to one path. This is it on the phone, walked on the working build: every screen between opening the shop and a confirmed order, and the one tap that moves you on. Switch to see the return visit, and the shorter path I’d test next.</p>
+      <p class="lede" style="margin-top:18px">Every screen on the phone from opening the shop to a confirmed order, and the one tap that moves you on. The phone has its own set of pages, so Checkout and sizes sit under the thumb. The cost is keeping two sets in step.</p>
       <div class="jmodes" role="radiogroup" aria-label="Which path to show, in taps">
         <label><input type="radio" name="jm" value="first" checked>First visit · <b>6</b></label>
         <label><input type="radio" name="jm" value="return">Return visit · <b>5</b></label>
@@ -606,18 +576,10 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
 
 <section id="motion" style="padding-top:0" aria-labelledby="h-motion">
   <div class="wrap">
-    <div class="rv">
-      <h2 id="h-motion">The motion people notice.</h2>
-      <p class="lede" style="margin-top:18px">Motion is how this shop feels in the hand. Four moments carry it; everything else stays out of the way.</p>
-    </div>
     <div class="moments">
       <div class="rv">
-                <ul class="mlist">
-          <li><b>The shoe flies into the bag</b><em>0.56–0.76s</em><span>A copy of the pair is tossed into the bag icon, which counts up as it lands. A longer throw takes a little longer.</span></li>
-          <li><b>Totals roll like an odometer</b><em>0.4s</em><span>Only the digits that changed roll: up when the total grows, down when it shrinks. Screen readers get the final value.</span></li>
-          <li><b>Filters re-deal the cards</b><em>0.25s</em><span>Matching pairs glide to the front past the dimmed ones; a new keystroke picks up mid-glide.</span></li>
-          <li><b>The size sheet flicks shut</b><em>0.81 → 0.2s</em><span>On the phone it opens on the drawer curve and closes on a flick.</span></li>
-        </ul>
+        <h2 id="h-motion">The motion people notice.</h2>
+        <p class="lede" style="margin-top:18px">A copy of the pair flies into the bag, the count goes up as it lands, and only the digits that changed roll. Most of the rest stays out of the way.</p>
       </div>
       <div class="odo rv" aria-labelledby="odo-h">
         <div class="bh"><span>Your bag</span><span class="bagi" id="bagi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="bagn">1</i></span></div>
@@ -627,7 +589,7 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
           <div class="step"><button type="button" id="minus" aria-label="One fewer pair">−</button><output id="qty" aria-live="off">1</output><button type="button" id="plus" aria-label="One more pair">+</button></div>
         </div>
         <div class="tot"><span>Total</span><span class="roll" id="roll" aria-hidden="true"></span><span class="sr" id="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span></div>
-        <p class="hint">Try it: + tosses a pair into the bag, and the total rolls when it lands. The same arc, timing and ease-out the shop uses.</p>
+        <p class="hint">Try it: press +. Same arc and timing as the shop.</p>
       </div>
     </div>
   </div>
@@ -637,17 +599,15 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
   <div class="wrap split">
     <div class="rv">
       <h2 id="h-how">How it was made, and who made what.</h2>
-      <p class="lede" style="margin-top:18px">I set the brief, the direction and every design call. Claude, an AI model, wrote most of the code: 70 of the 71 commits are co-authored with it. My part was the one a design lead plays: define what good looks like, review every screen at both sizes and in both modes, and decide what stays.</p>
+      <p class="lede" style="margin-top:18px">I set the brief, the direction and every design call. Claude, an AI model, wrote most of the code: 70 of the 71 commits are co-authored with it. I defined what good looks like, reviewed every screen, and decided what stayed.</p>
     </div>
     <div class="rv">
       <ol class="loop">
-        <li><b>Build both sites in a day</b><span>Desktop, phone and a working checkout on 28 Nov, so the reviews were of a real thing, not a mock-up.</span></li>
-        <li><b>Review against the brief</b><span>Three rounds of design review against the brief brought the in-place size picker, real order numbers, unisex labels and the honest-store changes.</span></li>
-        <li><b>Audit the motion</b><span>Two audits produced 14 written fix plans, every one carried out. Among them, six shared curves for the interface replaced 185 hand-typed ones.</span></li>
-        <li><b>Cut what doesn’t earn its place</b><span>The shoe cursor, a first try at page transitions, and a star rating with nothing behind it.</span></li>
+        <li><b>Build both sites in a day</b><span>A working checkout on 28 Nov, so reviews were of a real thing.</span></li>
+        <li><b>Review against the brief</b><span>Three rounds brought the in-place size picker, unisex labels and honest prices.</span></li>
+        <li><b>Audit the motion</b><span>Six shared curves replaced 185 hand-typed ones.</span></li>
+        <li><b>Cut what doesn’t earn its place</b><span>The shoe cursor, and a star rating with nothing behind it.</span></li>
       </ol>
-      <h3 style="margin:32px 0 12px">Checked before calling it done</h3>
-      <ul class="facts" id="checks"></ul>
     </div>
   </div>
 </section>
@@ -656,13 +616,13 @@ html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place 
   <div class="wrap">
     <div class="rv">
       <h2 id="h-next">What I’d test next.</h2>
-      <p class="lede" style="margin-top:18px">Kerbside hasn’t met a real shopper yet, so none of this is proven. These are the questions I’d put to people first, and how I’d know.</p>
+      <p class="lede" style="margin-top:18px">Kerbside hasn’t met a real shopper yet, so none of this is proven.</p>
     </div>
     <div class="qs">
-      <div class="rv lead"><span class="k">The test that comes first</span><b>Does a colour story sell a pair?</b><p>An unmoderated test, two groups of about 15 people who own canvas shoes. One gets this shop; the other the same shop with colour as a row of dots and no stories. The task: “Pick a pair you’d buy and put it in your bag.” Measure how many finish with a pair in the bag, and ask how sure they are of the colour, 1 to 5. At 15 a group this is a first, directional check, not proof: each person is about 7 points. <em>If at least three more people in the colour-story group finish with a pair, and they’re surer of the colour, it earns a larger test. If not, the colours are decoration, and the shop goes back to plain.</em></p></div>
-      <div class="rv"><b>Do people find “pick your colour”?</b><p>It lives under the story on Home and in Profile. I’d watch five first visits and count who changes it without a prompt. It’s an early signal, not the goal. <em>If fewer than half do, it moves higher.</em></p></div>
-      <div class="rv"><b>Is the account-first checkout fair to guests?</b><p>Design the guest path and time both. <em>The guest path should add one screen, not five.</em></p></div>
-      <div class="rv"><b>Could it be four taps?</b><p>Let tapping a size add the pair, and put Checkout on the Added sheet. That drops Add to bag and the Bag page from the path. <em>Test whether people miss checking the bag; if they don’t, the two taps go.</em></p></div>
+      <div class="rv lead"><span class="k">The test that comes first</span><b>Does a colour story sell a pair?</b><p>Two groups of about 15 people who own canvas shoes. One gets this shop; the other the same shop with colour as a row of dots. The task: “Pick a pair you’d buy and put it in your bag.” I’d count who finishes, and ask how sure they are of the colour. <em>If at least three more people finish with the colour stories, and they’re surer, it earns a larger test. If not, the shop goes back to plain.</em></p></div>
+      <div class="rv"><b>Do people find “pick your colour”?</b><p>Watch five first visits. If fewer than half do, it moves higher.</p></div>
+      <div class="rv"><b>Is checkout fair to guests?</b><p>Design the guest path. It should add one screen, not five.</p></div>
+      <div class="rv"><b>Could it be four taps?</b><p>Drop Add to bag and the Bag page, and see if anyone misses them.</p></div>
     </div>
     <div class="foot">
       <span class="logo">Kerbside</span>
@@ -898,16 +858,6 @@ let jw = innerWidth; addEventListener('resize', () => { if (innerWidth !== jw) {
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); new Image().src = 'img/j-return.webp'; } }, { rootMargin: '600px' }).observe(jl); // ready before the first switch
 
 
-// craft
-const K = [
-  ['44px tap areas', 'On the phone’s small controls: search clear, the checkout Bag step, the About link.'],
-  ['No zoom on iPhone', 'Phone inputs are 16px, so iOS never zooms the page when you tap a field.'],
-  ['A menu you can leave', 'The phone menu says whether it is open, keeps Tab inside, and Escape returns focus to its button.'],
-  ['Reduced motion respected', 'Moves and rolls switch off; reveals still show their content, just without travelling.'],
-  ['Numbers that hold still', 'Prices use tabular digits, and screen readers hear the final total, not rolling digits.'],
-  ['A third of the weight', 'Shoe photos and the hero moved to WebP, with transparency kept. Measured on five pages, they weigh about a third of what they did; Shop and the phone’s Home, a fifth.'],
-];
-document.getElementById('checks').innerHTML = K.map(([h, p]) => `<li><span><b>${h}.</b> ${p}</span></li>`).join('');
 
 // select a screen to see it full size
 const lb = document.getElementById('lb'), lbi = document.createElement('img'); lbi.alt = ''; lb.append(lbi); // made here, so no empty <img> ships in the markup
