@@ -273,8 +273,8 @@ figcaption b{color:var(--ink);font-weight:600}
 .odo .thumb img{width:92%}
 .odo .nm{font-family:var(--f-d);font-size:22px;line-height:1.1}
 .odo .sm{font-size:14px;color:var(--muted)}
-.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;margin-left:auto;background:var(--bg)}
-.step button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px;border-radius:12px;transition:scale .16s var(--ease-out),background-color .2s}
+.step{flex:none;display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;margin-left:auto;background:var(--bg)}
+.step button{all:unset;flex:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px;border-radius:12px;transition:scale .16s var(--ease-out),background-color .2s}
 @media(hover:hover) and (pointer:fine){.step button:hover{background:var(--well)}}
 .step button:focus-visible{outline:3px solid var(--acc)}
 .step output{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
@@ -312,13 +312,13 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.tile.rv{transition:none}.reset.rv{transition:color .2s,border-color .2s}*,::before,::after{transition-property:color,background-color,border-color,opacity,stroke!important;scroll-behavior:auto!important}}
 @media(max-width:600px){.sizes{grid-template-columns:minmax(0,1fr)}}
 /* compare: drag or arrow keys; "before" is clipped from the right */
-.cmp{position:relative;overflow:hidden;--p:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cmp{position:relative;overflow:hidden;--p:50%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .cmp img{width:100%;pointer-events:none}
 .cmp .b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .cmp .b img{height:100%;object-fit:cover}
 .cmp .h{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
 .cmp .h::after{content:'‹ ›';position:absolute;top:50%;left:50%;translate:-50% -50%;width:40px;height:40px;border-radius:50%;background:#fff;color:#1e1e1e;display:grid;place-items:center;font:700 17px/1 var(--f-b);letter-spacing:2px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none} /* keyboard and screen readers; pointers are handled on .cmp */
 .cmp:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:3px}
 .cmp .tag{position:absolute;bottom:10px;padding:5px 11px;border-radius:99px;background:rgba(20,20,20,.78);color:#fff;font-size:13px;font-weight:700;pointer-events:none;transition:opacity .25s}
 .cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
@@ -326,7 +326,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 @keyframes nudge{to{--p:40%}}
 @property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
 .seg{display:inline-flex;gap:4px;padding:3px;margin:0 0 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-.seg button{all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted);min-height:24px;transition:background-color .2s,color .2s,scale .16s var(--ease-out)}
+.seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;padding:6px 15px;border-radius:99px;font-size:14px;font-weight:700;color:var(--muted);min-height:44px;transition:background-color .2s,color .2s,scale .16s var(--ease-out)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(hover:hover) and (pointer:fine){.seg button:hover:not([aria-pressed=true]){color:var(--ink)}}
 .seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -340,7 +340,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 
 /* journey modes */
 .jmodes{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-top:28px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
-.jmodes label{position:relative;cursor:pointer;padding:9px 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--body);min-height:24px;transition:background-color .2s,color .2s,scale .16s var(--ease-out)}
+.jmodes label{position:relative;display:flex;align-items:center;justify-content:center;gap:.25em;cursor:pointer;padding:9px 16px;border-radius:99px;font-size:15px;font-weight:600;color:var(--body);min-height:44px;transition:background-color .2s,color .2s,scale .16s var(--ease-out)}
 .jmodes input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .jmodes label:has(input:checked){background:oklch(from var(--at) min(l,.5) c h);color:#fff}
 .jmodes label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
@@ -359,8 +359,15 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 .bagi i{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:oklch(from var(--at) min(l,.5) c h);color:#fff;font:700 12px/20px var(--f-b);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
 .fly{position:fixed;z-index:50;margin:0;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
 
+@media(max-width:520px){.odo .item{gap:12px}.odo .thumb{width:60px;height:60px}}
+.step button[aria-disabled=true]{opacity:.35;cursor:default}
+.bagi i{transition:background-color .4s}.try{transition:color .4s}
+:is(.tile,.reset,.step button,.seg button,.jmodes label,.jmodes input,.zoom,#lb button,.cmp){-webkit-tap-highlight-color:transparent}
+:is(.tile,.reset,.step button,.seg button,.jmodes label,.jmodes input,.zoom,#lb button){touch-action:manipulation} /* fast taps never zoom */
+html:has(#lb[open]){overflow:hidden;scrollbar-gutter:stable} /* keep your place behind a full-size screen */
+
 /* every press answers */
-@media(prefers-reduced-motion:no-preference){.tile:active{scale:.98}.reset:active,.seg button:active,.jmodes label:active,.step button:active,#lb button:active{scale:.96}}
+@media(prefers-reduced-motion:no-preference){.tile:active{scale:.98}.reset:active,.seg button:active,.jmodes label:active,.step button:not([aria-disabled=true]):active,#lb button:active{scale:.96}}
 /* full-size screen: fades up from 97%, leaves a little faster */
 #lb{opacity:0;scale:.97;transition:opacity .15s var(--ease-out),scale .15s var(--ease-out),overlay .15s allow-discrete,display .15s allow-discrete}
 #lb[open]{opacity:1;scale:1;transition-duration:.2s}
@@ -616,7 +623,7 @@ foot,.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
         <div class="bh"><span>Your bag</span><span class="bagi" id="bagi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="bagn">1</i></span></div>
         <div class="item">
           <div class="thumb"><img src="img/s-coast.webp" width="560" height="560" alt=""></div>
-          <div><div class="nm" id="odo-h">Coast High</div><div class="sm">High top · M 8 / W 9.5 · $59.99</div></div>
+          <div><div class="nm" id="odo-h">Coast High</div><div class="sm">High top · <span style="white-space:nowrap">M 8 / W 9.5</span> · $59.99</div></div>
           <div class="step"><button type="button" id="minus" aria-label="One fewer pair">−</button><output id="qty" aria-live="off">1</output><button type="button" id="plus" aria-label="One more pair">+</button></div>
         </div>
         <div class="tot"><span>Total</span><span class="roll" id="roll" aria-hidden="true"></span><span class="sr" id="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span></div>
@@ -747,8 +754,10 @@ function paint(str) {
   sr.textContent = 'Total ' + str;
 }
 const bagi = document.getElementById('bagi'), bagn = document.getElementById('bagn'), thumb = document.querySelector('.odo .thumb img');
-let air = 0; // pairs still in the air: they count when they land, as in the shop
-function setQ(n) { q = Math.min(9, Math.max(1, n)); qo.textContent = q; bagn.textContent = q; paint(fmt(q * 59.99)); }
+const air = []; // pairs still in the air, each with a way to call it back: they count when they land, as in the shop
+const plus = document.getElementById('plus'), minus = document.getElementById('minus');
+const limits = () => { const n = q + air.length; plus.setAttribute('aria-disabled', n >= 9); minus.setAttribute('aria-disabled', n <= 1); };
+function setQ(n) { q = Math.min(9, Math.max(1, n)); qo.textContent = q; bagn.textContent = q; paint(fmt(q * 59.99)); limits(); }
 function toss(done) {
   const R = thumb.getBoundingClientRect();
   if (reduce || !R.width || R.bottom < 0 || R.top > innerHeight) return done();
@@ -757,8 +766,9 @@ function toss(done) {
   document.body.append(img);
   const x0 = R.left + R.width / 2, y0 = R.top + R.height / 2, r0 = bagi.getBoundingClientRect();
   const D = Math.min(760, Math.max(560, 420 + Math.hypot(r0.left - x0, r0.top - y0) * .4));
-  let t0 = null;
+  let t0 = null, off = false;
   const step = (now) => {
+    if (off) return;
     if (t0 === null) t0 = now;
     const r = bagi.getBoundingClientRect(), x1 = r.left + r.width / 2, y1 = r.top + r.height / 2;
     const t = Math.min(1, (now - t0) / D);
@@ -772,12 +782,19 @@ function toss(done) {
     else { img.remove(); bagi.animate({ scale: [1, .86, 1.08, 1] }, { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' }); done(); }
   };
   if (document.hidden) { img.remove(); done(); } else requestAnimationFrame(step);
+  return () => { off = true; img.animate({ opacity: [getComputedStyle(img).opacity, 0] }, { duration: 120, easing: 'ease-out' }).onfinish = () => img.remove(); };
 }
-document.getElementById('plus').addEventListener('click', () => {
-  if (q + air >= 9) return;
-  air++; toss(() => { air--; setQ(q + 1); });
+plus.addEventListener('click', () => {
+  if (q + air.length >= 9) return;
+  const f = {}; air.push(f);
+  f.back = toss(() => { air.splice(air.indexOf(f), 1); setQ(q + 1); });
+  limits();
 });
-document.getElementById('minus').addEventListener('click', () => setQ(q - 1));
+minus.addEventListener('click', () => {
+  if (air.length) { air.pop().back(); limits(); } // take back the last throw before it lands
+  else if (q > 1) setQ(q - 1);
+});
+limits();
 paint(fmt(59.99));
 
 // compare sliders
@@ -786,6 +803,22 @@ document.querySelectorAll('.cmp').forEach((c) => {
   const set = () => { const v = +r.value; c.style.setProperty('--p', v + '%'); tl.style.opacity = v < 12 ? 0 : 1; tr.style.opacity = v > 88 ? 0 : 1;
     r.setAttribute('aria-valuetext', v <= 0 ? 'all after' : v >= 100 ? 'all before' : `${v}% before, ${100 - v}% after`); };
   r.addEventListener('input', () => { c.classList.remove('nudge'); set(); });
+  // a mouse moves it at once; a finger only after it goes sideways, so scrolling past leaves it alone
+  let drag = null;
+  const to = (x) => { const b = c.getBoundingClientRect(); c.classList.remove('nudge'); r.value = Math.round((x - b.left) / b.width * 100); set(); };
+  c.addEventListener('pointerdown', (e) => {
+    if (drag || !e.isPrimary || e.button) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: e.pointerType === 'mouse' };
+    if (drag.on) { c.setPointerCapture(e.pointerId); r.focus({ preventScroll: true }); to(e.clientX); e.preventDefault(); }
+  });
+  c.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+    if (!drag.on && dx > 6 && dx > dy) { drag.on = true; c.setPointerCapture(e.pointerId); }
+    if (drag.on) to(e.clientX);
+  });
+  c.addEventListener('pointerup', (e) => { if (!drag || e.pointerId !== drag.id) return; if (!drag.on && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) to(e.clientX); drag = null; });
+  c.addEventListener('pointercancel', () => { drag = null; }); // the page took the swipe to scroll
   set();
   if (!reduce) { // one small sweep the first time it comes into view, so it reads as draggable
     const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); if (+r.value === 50) { c.classList.add('nudge'); c.addEventListener('animationend', () => c.classList.remove('nudge'), { once: true }); } }, { threshold: .6 });
